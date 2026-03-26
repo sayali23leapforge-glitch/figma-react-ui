@@ -1,0 +1,569 @@
+import { createBrowserRouter } from "react-router";
+
+// Layout Components
+import { Root } from "./pages/Root";
+import { Home } from "./pages/Home";
+import { HelpDeskLayout } from "./pages/helpdesk/HelpDeskLayout";
+import { KarnovateLayout } from "./pages/karnovate/KarnovateLayout";
+
+// HelpDesk Pro Components
+import { HelpDeskDashboard } from "./pages/helpdesk/Dashboard";
+import { TicketLifecycle } from "./pages/helpdesk/TicketLifecycle";
+import { AllChannels } from "./pages/helpdesk/AllChannels";
+import { AuditTrail } from "./pages/helpdesk/AuditTrail";
+import { AutomationBuilder } from "./pages/helpdesk/AutomationBuilder";
+import { AutomationRules } from "./pages/helpdesk/AutomationRules";
+import { AutomationBuilderDefineActions } from "./pages/helpdesk/AutomationBuilderDefineActions";
+import { SystemEvents } from "./pages/helpdesk/SystemEvents";
+import { AuditFlow } from "./pages/helpdesk/AuditFlow";
+import { AgentAssignment } from "./pages/helpdesk/AgentAssignment";
+import { AgentPerformance } from "./pages/helpdesk/AgentPerformance";
+import { EmailInbox } from "./pages/helpdesk/EmailInbox";
+import { CreateArticle } from "./pages/helpdesk/CreateArticle";
+import { KnowledgeBase } from "./pages/helpdesk/KnowledgeBase";
+import { EscalationManagement } from "./pages/helpdesk/EscalationManagement";
+import { OmniChannelInbox } from "./pages/helpdesk/OmniChannelInbox";
+import { OpenTicketsPage } from "./pages/helpdesk/OpenTicketsPage";
+import { AutomationBuilderCreate } from "./pages/helpdesk/AutomationBuilderCreate";
+import { AutomationBuilderPreview } from "./pages/helpdesk/AutomationBuilderPreview";
+import { PriorityUpgrade } from "./pages/helpdesk/PriorityUpgrade";
+import { ChatMessage } from "./pages/helpdesk/ChatMessage";
+import { ReceiveEmail } from "./pages/helpdesk/ReceiveEmail";
+import { QueueAssignment } from "./pages/helpdesk/QueueAssignment";
+import { SupportQueues } from "./pages/helpdesk/SupportQueues";
+import { ReportsAnalyticsHelpDesk } from "./pages/helpdesk/ReportsAnalyticsHelpDesk";
+import { CustomerPortal } from "./pages/helpdesk/CustomerPortal";
+import { AutomationBuilderSelectTrigger } from "./pages/helpdesk/AutomationBuilderSelectTrigger";
+import { SettingsHelpDesk } from "./pages/helpdesk/SettingsHelpDesk";
+import { OpenTicketsWithSLA } from "./pages/helpdesk/OpenTicketsWithSLA";
+import { EscalationTriggerConfiguration } from "./pages/helpdesk/EscalationTriggerConfiguration";
+import { SLAManagementPage } from "./pages/helpdesk/SLAManagementPage";
+import { AgentAssignmentV2 } from "./pages/helpdesk/AgentAssignmentV2";
+import { WarningThresholdConfiguration } from "./pages/helpdesk/WarningThresholdConfiguration";
+import { SystemRoutingPage } from "./pages/helpdesk/SystemRoutingPage";
+import { TicketCreatedSuccessfully } from "./pages/helpdesk/TicketCreatedSuccessfully";
+
+// Karnovate IAM Components
+import { KarnovateDashboard } from "./pages/karnovate/Dashboard";
+import { CreateApplication } from "./pages/karnovate/CreateApplication";
+import { ApplicationSettings } from "./pages/karnovate/ApplicationSettings";
+import { EmployeeDirectory } from "./pages/karnovate/EmployeeDirectory";
+import { EmployeeProfile } from "./pages/karnovate/EmployeeProfile";
+import { EmployeePersonalDetails } from "./pages/karnovate/EmployeePersonalDetails";
+import { OfferAcceptance } from "./pages/karnovate/OfferAcceptance";
+import { JobRequisitionApproval } from "./pages/karnovate/JobRequisitionApproval";
+import { CreateJobRequisition } from "./pages/karnovate/CreateJobRequisition";
+import { AccrualRules } from "./pages/karnovate/AccrualRules";
+import { ApplyLeave } from "./pages/karnovate/ApplyLeave";
+import { HRApproval } from "./pages/karnovate/HRApproval";
+import { PerformanceCalibration } from "./pages/karnovate/PerformanceCalibration";
+import { EmployeeSelfReview } from "./pages/karnovate/EmployeeSelfReview";
+import { FinalPerformanceRating } from "./pages/karnovate/FinalPerformanceRating";
+import { OnboardingComplete } from "./pages/karnovate/OnboardingComplete";
+import { CreateOnboardingTask } from "./pages/karnovate/CreateOnboardingTask";
+import { DocumentUpload } from "./pages/karnovate/DocumentUpload";
+import { PendingApprovals } from "./pages/karnovate/PendingApprovals";
+import { HRApprovalRequests } from "./pages/karnovate/HRApprovalRequests";
+import { DisbursementStatus } from "./pages/karnovate/DisbursementStatus";
+import { GenerateDraftPayroll } from "./pages/karnovate/GenerateDraftPayroll";
+import { FinanceApproval } from "./pages/karnovate/FinanceApproval";
+import { Tenants } from "./pages/karnovate/Tenants";
+import { InterviewManagement } from "./pages/karnovate/InterviewManagement";
+import { HRApprovalDashboard } from "./pages/karnovate/HRApprovalDashboard";
+import { LeaveManagementDashboard } from "./pages/karnovate/LeaveManagementDashboard";
+import { ITProvisioning } from "./pages/karnovate/ITProvisioning";
+import { LeaveManagement } from "./pages/karnovate/LeaveManagement";
+import { LeavePolicySetup } from "./pages/karnovate/LeavePolicySetup";
+import { LeaveTypesManagement } from "./pages/karnovate/LeaveTypesManagement";
+import { ManagerApproval } from "./pages/karnovate/ManagerApproval";
+import { ManagerApprovalTable } from "./pages/karnovate/ManagerApprovalTable";
+import { ManagerApprovalLeave } from "./pages/karnovate/ManagerApprovalLeave";
+import { PayrollApprovalSuccess } from "./pages/karnovate/PayrollApprovalSuccess";
+import { ManagerReview } from "./pages/karnovate/ManagerReview";
+import { AttendanceDashboard } from "./pages/karnovate/AttendanceDashboard";
+import { OfferManagement } from "./pages/karnovate/OfferManagement";
+import { OnboardingDashboard } from "./pages/karnovate/OnboardingDashboard";
+import { PayrollArchive } from "./pages/karnovate/PayrollArchive";
+import { PayrollDashboardIAM } from "./pages/karnovate/PayrollDashboardIAM";
+import { PayrollDashboardAdmin } from "./pages/karnovate/PayrollDashboardAdmin";
+import { PayrollStatus } from "./pages/karnovate/PayrollStatus";
+import { PayrollManagement } from "./pages/karnovate/PayrollManagement";
+import { PayslipGeneration } from "./pages/karnovate/PayslipGeneration";
+import { HRMDashboard } from "./pages/karnovate/HRMDashboard";
+import { PerformanceDashboard } from "./pages/karnovate/PerformanceDashboard";
+import { PerformanceManagementPage } from "./pages/karnovate/PerformanceManagementPage";
+import { EmployeeDirectoryGrid } from "./pages/karnovate/EmployeeDirectoryGrid";
+import { CandidateApplication } from "./pages/karnovate/CandidateApplication";
+import { RecruitmentDashboard } from "./pages/karnovate/RecruitmentDashboard";
+import { RecruitmentManagement } from "./pages/karnovate/RecruitmentManagement";
+import { RegularizationRequest } from "./pages/karnovate/RegularizationRequest";
+import { ReportsAnalytics } from "./pages/karnovate/ReportsAnalytics";
+import { ReviewPayrollPage } from "./pages/karnovate/ReviewPayrollPage";
+import { SalaryLockPage } from "./pages/karnovate/SalaryLockPage";
+import { CandidateScreeningPage } from "./pages/karnovate/CandidateScreeningPage";
+import { EmployeeProfileOverview } from "./pages/karnovate/EmployeeProfileOverview";
+import { SettingsPage } from "./pages/karnovate/SettingsPage";
+import { AdminAssignment } from "./pages/karnovate/AdminAssignment";
+import { AssignTenantAdmin } from "./pages/karnovate/AssignTenantAdmin";
+import { ProductAccessManagement } from "./pages/karnovate/ProductAccessManagement";
+import { ProductEnablement } from "./pages/karnovate/ProductEnablement";
+import { AuditLogDetailView } from "./pages/karnovate/AuditLogDetailView";
+import { AuditLogsFiltered } from "./pages/karnovate/AuditLogsFiltered";
+import { RoleManagement } from "./pages/karnovate/RoleManagement";
+import { PermissionMatrix } from "./pages/karnovate/PermissionMatrix";
+import { AccessPolicies } from "./pages/karnovate/AccessPolicies";
+import { SessionManagement } from "./pages/karnovate/SessionManagement";
+import { PreviewPermissionChanges } from "./pages/karnovate/PreviewPermissionChanges";
+import { EditRolePage } from "./pages/karnovate/EditRolePage";
+import { CloneRolePage } from "./pages/karnovate/CloneRolePage";
+import { SeniorDeveloperRole } from "./pages/karnovate/SeniorDeveloperRole";
+import { SuspendTenantAccess } from "./pages/karnovate/SuspendTenantAccess";
+import { UserDeactivatedSuccessfully } from "./pages/karnovate/UserDeactivatedSuccessfully";
+import { AutomationFlowBuilder } from "./pages/karnovate/AutomationFlowBuilder";
+import { SecurityAlertsPage } from "./pages/karnovate/SecurityAlertsPage";
+import { APIKeysManagement } from "./pages/karnovate/APIKeysManagement";
+import { ComplianceReports } from "./pages/karnovate/ComplianceReports";
+import { UsersManagement } from "./pages/karnovate/UsersManagement";
+import { UsersPage } from "./pages/karnovate/UsersPage";
+import { RolesPage } from "./pages/karnovate/RolesPage";
+import { ApplicationsPage } from "./pages/karnovate/ApplicationsPage";
+import { CreateNewRole } from "./pages/karnovate/CreateNewRole";
+import { CreateTenantStep1 } from "./pages/karnovate/CreateTenantStep1";
+import { CreateTenantStep2 } from "./pages/karnovate/CreateTenantStep2";
+import { CreateTenantSimple } from "./pages/karnovate/CreateTenantSimple";
+import { CreateTenantFilled } from "./pages/karnovate/CreateTenantFilled";
+import { CreateNewUserBasicInfo } from "./pages/karnovate/CreateNewUserBasicInfo";
+import { CreateNewUserProductAccess } from "./pages/karnovate/CreateNewUserProductAccess";
+import { UserProfilePage } from "./pages/karnovate/UserProfilePage";
+import { UserManagementDetail } from "./pages/karnovate/UserManagementDetail";
+import { UserDeactivatedModal } from "./pages/karnovate/UserDeactivatedModal";
+import { DeactivateEmployeeModal } from "./pages/karnovate/DeactivateEmployeeModal";
+import { EditRoleSuperAdmin } from "./pages/karnovate/EditRoleSuperAdmin";
+import { EditRoleDetail } from "./pages/karnovate/EditRoleDetail";
+import { EditUserProfile } from "./pages/karnovate/EditUserProfile";
+import { EditPasswordPolicyRules } from "./pages/karnovate/EditPasswordPolicyRules";
+import { ProductAccessDetail } from "./pages/karnovate/ProductAccessDetail";
+import { EmployeeDirectoryList } from "./pages/karnovate/EmployeeDirectoryList";
+import { PasswordPolicySaved } from "./pages/karnovate/PasswordPolicySaved";
+import { EnableProduct } from "./pages/karnovate/EnableProduct";
+import { MFAEnforcement } from "./pages/karnovate/MFAEnforcement";
+import { CreateNewUserSingle } from "./pages/karnovate/CreateNewUserSingle";
+import { TokensAuditLog } from "./pages/karnovate/TokensAuditLog";
+import { ProductEnabledSuccess } from "./pages/karnovate/ProductEnabledSuccess";
+import { ImpactWarningHRM } from "./pages/karnovate/ImpactWarningHRM";
+import { OnboardingChecklistDetail } from "./pages/karnovate/OnboardingChecklistDetail";
+import { AttendanceCalendar } from "./pages/karnovate/AttendanceCalendar";
+import { LeaveRequestDetail } from "./pages/karnovate/LeaveRequestDetail";
+import { PayrollSummaryDetail } from "./pages/karnovate/PayrollSummaryDetail";
+import { PerformanceReviewDetail } from "./pages/karnovate/PerformanceReviewDetail";
+import { JobPostingDetail } from "./pages/karnovate/JobPostingDetail";
+import { TrainingProgramsPage } from "./pages/karnovate/TrainingProgramsPage";
+import { OrganizationChart } from "./pages/karnovate/OrganizationChart";
+import { ProductEnablementToggle } from "./pages/karnovate/ProductEnablementToggle";
+import { ManageRolesPage } from "./pages/karnovate/ManageRolesPage";
+import { TenantsListPage } from "./pages/karnovate/TenantsListPage";
+import { MFAPolicyConfiguration } from "./pages/karnovate/MFAPolicyConfiguration";
+import { OnboardingDashboardEnhanced } from "./pages/karnovate/OnboardingDashboardEnhanced";
+import { AuditLogsWithDetails } from "./pages/karnovate/AuditLogsWithDetails";
+import { PasswordPolicyConfig } from "./pages/karnovate/PasswordPolicyConfig";
+import { PayrollProcessingFlow } from "./pages/karnovate/PayrollProcessingFlow";
+import { OmnichannelFlow } from "./pages/karnovate/OmnichannelFlow";
+import { PermissionMatrixDetailed } from "./pages/karnovate/PermissionMatrixDetailed";
+import { PermissionMatrixSimplified } from "./pages/karnovate/PermissionMatrixSimplified";
+import { RolePermissionMatrix } from "./pages/karnovate/RolePermissionMatrix";
+import { ProductActivatedSuccess } from "./pages/karnovate/ProductActivatedSuccess";
+import { ProductDetailOverview } from "./pages/karnovate/ProductDetailOverview";
+import { ProductAccessRoles } from "./pages/karnovate/ProductAccessRoles";
+import { ProductInfoOverview } from "./pages/karnovate/ProductInfoOverview";
+import { PerformanceManagementFlow } from "./pages/karnovate/PerformanceManagementFlow";
+import { ProductsApplicationsList } from "./pages/karnovate/ProductsApplicationsList";
+import { ApplicationCatalog } from "./pages/karnovate/ApplicationCatalog";
+import { ProductsAppsGridView } from "./pages/karnovate/ProductsAppsGridView";
+import { RevokeSessionPage } from "./pages/karnovate/RevokeSessionPage";
+import { RevokeTokenModal } from "./pages/karnovate/RevokeTokenModal";
+import { AdminRoleDetail } from "./pages/karnovate/AdminRoleDetail";
+import { SuperAdminRoleDetails } from "./pages/karnovate/SuperAdminRoleDetails";
+import { RolesSystemList } from "./pages/karnovate/RolesSystemList";
+import { RolesPermissionsTable } from "./pages/karnovate/RolesPermissionsTable";
+import { ProductAccessRolesGrid } from "./pages/karnovate/ProductAccessRolesGrid";
+import { PermissionMatrixTable } from "./pages/karnovate/PermissionMatrixTable";
+import { RoleCreatedSuccess } from "./pages/karnovate/RoleCreatedSuccess";
+import { SecurityPoliciesOverview } from "./pages/karnovate/SecurityPoliciesOverview";
+import { SecurityPolicyConfig } from "./pages/karnovate/SecurityPolicyConfig";
+import { SelectProductPage } from "./pages/karnovate/SelectProductPage";
+import { SelectUserPage } from "./pages/karnovate/SelectUserPage";
+import { FeaturePermissionMatrix } from "./pages/karnovate/FeaturePermissionMatrix";
+import { FeatureManagementList } from "./pages/karnovate/FeatureManagementList";
+import { SessionPolicyManagement } from "./pages/karnovate/SessionPolicyManagement";
+import { UserDeactivatedDetail } from "./pages/karnovate/UserDeactivatedDetail";
+import { SubscriptionConfiguration } from "./pages/karnovate/SubscriptionConfiguration";
+import { SubscriptionSettings } from "./pages/karnovate/SubscriptionSettings";
+import { TenantSuspensionConfirm } from "./pages/karnovate/TenantSuspensionConfirm";
+import { TenantSuspendedSuccess } from "./pages/karnovate/TenantSuspendedSuccess";
+import { TenantsListView } from "./pages/karnovate/TenantsListView";
+import { TenantsOverviewDashboard } from "./pages/karnovate/TenantsOverviewDashboard";
+import { APITokenDetail } from "./pages/karnovate/APITokenDetail";
+import { APITokensList } from "./pages/karnovate/APITokensList";
+import { TenantManagementFlow } from "./pages/karnovate/TenantManagementFlow";
+import { TicketLifecycleFlowDiagram } from "./pages/karnovate/TicketLifecycleFlowDiagram";
+import { TicketingNavigationFlow } from "./pages/karnovate/TicketingNavigationFlow";
+import { TimeAttendanceFlow } from "./pages/karnovate/TimeAttendanceFlow";
+import { UserManagementMain } from "./pages/karnovate/UserManagementMain";
+import { UserManagementFlowDiagram } from "./pages/karnovate/UserManagementFlowDiagram";
+import { UserProfileDetail } from "./pages/karnovate/UserProfileDetail";
+import { ProductUserAccessManagement } from "./pages/karnovate/ProductUserAccessManagement";
+import { AuditHistory } from "./pages/karnovate/AuditHistory";
+import { ProductFeaturePermissionMatrix } from "./pages/karnovate/ProductFeaturePermissionMatrix";
+import { ViewSessionsMain } from "./pages/karnovate/ViewSessionsMain";
+import { ViewSessionsAlternate } from "./pages/karnovate/ViewSessionsAlternate";
+import { TenantDetailsPage } from "./pages/karnovate/TenantDetailsPage";
+import { TenantSuspensionPage } from "./pages/karnovate/TenantSuspensionPage";
+import { SystemSettingsAPIKeysMain } from "./pages/karnovate/SystemSettingsAPIKeysMain";
+import { AuditLogsMain } from "./pages/karnovate/AuditLogsMain";
+import { AuditLogMobile } from "./pages/karnovate/AuditLogMobile";
+import { BrandingConfigurationMain } from "./pages/karnovate/BrandingConfigurationMain";
+import { EmailConfigurationMain } from "./pages/karnovate/EmailConfigurationMain";
+import { IAMDashboardMobile } from "./pages/karnovate/IAMDashboardMobile";
+import { IAMDashboardDesktop } from "./pages/karnovate/IAMDashboardDesktop";
+import { IAMDashboardAlternate } from "./pages/karnovate/IAMDashboardAlternate";
+import { NotificationsPage } from "./pages/karnovate/NotificationsPage";
+import { NotificationsMobile } from "./pages/karnovate/NotificationsMobile";
+import { PermissionsMobileView } from "./pages/karnovate/PermissionsMobileView";
+import { ProductsAppsMobile } from "./pages/karnovate/ProductsAppsMobile";
+import { ProductsAppsDesktop } from "./pages/karnovate/ProductsAppsDesktop";
+import { RolesPermissionsDesktop } from "./pages/karnovate/RolesPermissionsDesktop";
+import { RolesMobileView } from "./pages/karnovate/RolesMobileView";
+import { RolesPermissionsDesktopFull } from "./pages/karnovate/RolesPermissionsDesktopFull";
+import { SecurityPoliciesDesktop } from "./pages/karnovate/SecurityPoliciesDesktop";
+import { SecurityPoliciesMobile } from "./pages/karnovate/SecurityPoliciesMobile";
+import { SecurityPolicyCenter } from "./pages/karnovate/SecurityPolicyCenter";
+import { SessionsTokensMobile } from "./pages/karnovate/SessionsTokensMobile";
+import { SessionsTokensDesktop } from "./pages/karnovate/SessionsTokensDesktop";
+import { SystemSettingsDesktop } from "./pages/karnovate/SystemSettingsDesktop";
+import { SystemSettingsMobile } from "./pages/karnovate/SystemSettingsMobile";
+import { UserManagementDesktop } from "./pages/karnovate/UserManagementDesktop";
+import { UserManagementMobile } from "./pages/karnovate/UserManagementMobile";
+import { UsersMFADisabledAlert } from "./pages/karnovate/UsersMFADisabledAlert";
+import { SecurityAlertsDesktop } from "./pages/karnovate/SecurityAlertsDesktop";
+import { WebhookConfiguration } from "./pages/karnovate/WebhookConfiguration";
+import { IAMDashboardSidebar } from "./pages/karnovate/IAMDashboardSidebar";
+import { ComponentShowcase } from "./pages/karnovate/ComponentShowcase";
+import { LoginMobile } from "./pages/karnovate/LoginMobile";
+import { LoginDesktop } from "./pages/karnovate/LoginDesktop";
+import { LogoutModal } from "./pages/karnovate/LogoutModal";
+import { LogoutModalDemo } from "./pages/karnovate/LogoutModalDemo";
+import { CollapsedSidebarView } from "./pages/karnovate/CollapsedSidebarView";
+import { DashboardWithAlerts } from "./pages/karnovate/DashboardWithAlerts";
+import { DashboardMobileView } from "./pages/karnovate/DashboardMobileView";
+import { ProductSelectionMobile } from "./pages/karnovate/ProductSelectionMobile";
+import { ProductSelectionDesktop } from "./pages/karnovate/ProductSelectionDesktop";
+import { StatusPagesOverview } from "./pages/karnovate/StatusPagesOverview";
+import { UserProfileMenu } from "./pages/karnovate/UserProfileMenu";
+import { LoadingPermissionsMobile } from "./pages/karnovate/LoadingPermissionsMobile";
+import { LoadingPermissionsDesktop } from "./pages/karnovate/LoadingPermissionsDesktop";
+import { SessionTimeoutWarning } from "./pages/karnovate/SessionTimeoutWarning";
+import { SelectOrganizationDesktop } from "./pages/karnovate/SelectOrganizationDesktop";
+import { SelectOrganizationMobile } from "./pages/karnovate/SelectOrganizationMobile";
+import { CreateApplicationStep1 } from "./pages/karnovate/CreateApplicationStep1";
+
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    Component: Root,
+    children: [
+      { index: true, Component: Home },
+      
+      // HelpDesk Pro Routes
+      {
+        path: "helpdesk",
+        Component: HelpDeskLayout,
+        children: [
+          { index: true, Component: HelpDeskDashboard },
+          { path: "tickets", Component: TicketLifecycle },
+          { path: "channels", Component: AllChannels },
+          { path: "audit", Component: AuditTrail },
+          { path: "automation", Component: AutomationBuilder },
+          { path: "automation-rules", Component: AutomationRules },
+          { path: "automation-builder/actions", Component: AutomationBuilderDefineActions },
+          { path: "events", Component: SystemEvents },
+          { path: "audit-flow", Component: AuditFlow },
+          { path: "agent-assignment", Component: AgentAssignment },
+          { path: "agent-performance", Component: AgentPerformance },
+          { path: "email-inbox", Component: EmailInbox },
+          { path: "knowledge-base/create", Component: CreateArticle },
+          { path: "knowledge-base", Component: KnowledgeBase },
+          { path: "escalations", Component: EscalationManagement },
+          { path: "omni-channel-inbox", Component: OmniChannelInbox },
+          { path: "open-tickets", Component: OpenTicketsPage },
+          { path: "automation-builder/create", Component: AutomationBuilderCreate },
+          { path: "automation-builder/preview", Component: AutomationBuilderPreview },
+          { path: "priority-upgrade", Component: PriorityUpgrade },
+          { path: "chat-message", Component: ChatMessage },
+          { path: "receive-email", Component: ReceiveEmail },
+          { path: "queue-assignment", Component: QueueAssignment },
+          { path: "support-queues", Component: SupportQueues },
+          { path: "reports-analytics", Component: ReportsAnalyticsHelpDesk },
+          { path: "customer-portal", Component: CustomerPortal },
+          { path: "automation-builder/select-trigger", Component: AutomationBuilderSelectTrigger },
+          { path: "settings-helpdesk", Component: SettingsHelpDesk },
+          { path: "open-tickets-with-sla", Component: OpenTicketsWithSLA },
+          { path: "escalation-trigger-configuration", Component: EscalationTriggerConfiguration },
+          { path: "sla-management-page", Component: SLAManagementPage },
+          { path: "agent-assignment-v2", Component: AgentAssignmentV2 },
+          { path: "warning-threshold-configuration", Component: WarningThresholdConfiguration },
+          { path: "system-routing-page", Component: SystemRoutingPage },
+          { path: "ticket-created-successfully", Component: TicketCreatedSuccessfully },
+        ],
+      },
+      
+      // Karnovate IAM Routes
+      {
+        path: "karnovate",
+        Component: KarnovateLayout,
+        children: [
+          { index: true, Component: KarnovateDashboard },
+          { path: "applications/create", Component: CreateApplication },
+          { path: "applications/:id", Component: ApplicationSettings },
+          { path: "employees", Component: EmployeeDirectory },
+          { path: "employees/:id", Component: EmployeeProfile },
+          { path: "employees/:id/details", Component: EmployeePersonalDetails },
+          { path: "recruitment/acceptance", Component: OfferAcceptance },
+          { path: "recruitment/requisition-approval", Component: JobRequisitionApproval },
+          { path: "recruitment/create-requisition", Component: CreateJobRequisition },
+          { path: "leave/accrual-rules", Component: AccrualRules },
+          { path: "leave/apply", Component: ApplyLeave },
+          { path: "leave/approval", Component: HRApproval },
+          { path: "performance/calibration", Component: PerformanceCalibration },
+          { path: "performance/self-review", Component: EmployeeSelfReview },
+          { path: "performance/final-rating", Component: FinalPerformanceRating },
+          { path: "onboarding/complete", Component: OnboardingComplete },
+          { path: "onboarding/create-task", Component: CreateOnboardingTask },
+          { path: "onboarding/document-upload", Component: DocumentUpload },
+          { path: "approvals/pending", Component: PendingApprovals },
+          { path: "approvals/hr-requests", Component: HRApprovalRequests },
+          { path: "payroll/disbursement", Component: DisbursementStatus },
+          { path: "payroll/generate-draft", Component: GenerateDraftPayroll },
+          { path: "payroll/finance-approval", Component: FinanceApproval },
+          { path: "tenants", Component: Tenants },
+          { path: "interviews", Component: InterviewManagement },
+          { path: "hr-approval-dashboard", Component: HRApprovalDashboard },
+          { path: "leave-management-dashboard", Component: LeaveManagementDashboard },
+          { path: "it-provisioning", Component: ITProvisioning },
+          { path: "leave-management", Component: LeaveManagement },
+          { path: "leave-policy-setup", Component: LeavePolicySetup },
+          { path: "leave-types-management", Component: LeaveTypesManagement },
+          { path: "manager-approval", Component: ManagerApproval },
+          { path: "manager-approval-table", Component: ManagerApprovalTable },
+          { path: "manager-approval-leave", Component: ManagerApprovalLeave },
+          { path: "payroll-approval-success", Component: PayrollApprovalSuccess },
+          { path: "manager-review", Component: ManagerReview },
+          { path: "attendance-dashboard", Component: AttendanceDashboard },
+          { path: "offer-management", Component: OfferManagement },
+          { path: "onboarding-dashboard", Component: OnboardingDashboard },
+          { path: "payroll-archive", Component: PayrollArchive },
+          { path: "payroll-dashboard-iam", Component: PayrollDashboardIAM },
+          { path: "payroll-dashboard-admin", Component: PayrollDashboardAdmin },
+          { path: "payroll-status", Component: PayrollStatus },
+          { path: "payroll-management", Component: PayrollManagement },
+          { path: "payslip-generation", Component: PayslipGeneration },
+          { path: "hrm-dashboard", Component: HRMDashboard },
+          { path: "performance-dashboard", Component: PerformanceDashboard },
+          { path: "performance-management-page", Component: PerformanceManagementPage },
+          { path: "employee-directory-grid", Component: EmployeeDirectoryGrid },
+          { path: "candidate-application", Component: CandidateApplication },
+          { path: "recruitment-dashboard", Component: RecruitmentDashboard },
+          { path: "recruitment-management", Component: RecruitmentManagement },
+          { path: "regularization-request", Component: RegularizationRequest },
+          { path: "reports-analytics", Component: ReportsAnalytics },
+          { path: "review-payroll-page", Component: ReviewPayrollPage },
+          { path: "salary-lock-page", Component: SalaryLockPage },
+          { path: "candidate-screening-page", Component: CandidateScreeningPage },
+          { path: "employee-profile-overview", Component: EmployeeProfileOverview },
+          { path: "settings-page", Component: SettingsPage },
+          { path: "admin-assignment", Component: AdminAssignment },
+          { path: "assign-tenant-admin", Component: AssignTenantAdmin },
+          { path: "product-access-management", Component: ProductAccessManagement },
+          { path: "product-enablement", Component: ProductEnablement },
+          { path: "audit-log-detail-view", Component: AuditLogDetailView },
+          { path: "audit-logs-filtered", Component: AuditLogsFiltered },
+          { path: "role-management", Component: RoleManagement },
+          { path: "permission-matrix", Component: PermissionMatrix },
+          { path: "access-policies", Component: AccessPolicies },
+          { path: "session-management", Component: SessionManagement },
+          { path: "preview-permission-changes", Component: PreviewPermissionChanges },
+          { path: "edit-role-page", Component: EditRolePage },
+          { path: "clone-role-page", Component: CloneRolePage },
+          { path: "senior-developer-role", Component: SeniorDeveloperRole },
+          { path: "suspend-tenant-access", Component: SuspendTenantAccess },
+          { path: "user-deactivated-successfully", Component: UserDeactivatedSuccessfully },
+          { path: "automation-flow-builder", Component: AutomationFlowBuilder },
+          { path: "security-alerts-page", Component: SecurityAlertsPage },
+          { path: "api-keys-management", Component: APIKeysManagement },
+          { path: "compliance-reports", Component: ComplianceReports },
+          { path: "users-management", Component: UsersManagement },
+          { path: "users", Component: UsersPage },
+          { path: "roles-page", Component: RolesPage },
+          { path: "roles", Component: RolesPage },
+          { path: "applications-page", Component: ApplicationsPage },
+          { path: "apps", Component: ApplicationsPage },
+          { path: "create-new-role", Component: CreateNewRole },
+          { path: "create-tenant-step1", Component: CreateTenantStep1 },
+          { path: "create-tenant-step2", Component: CreateTenantStep2 },
+          { path: "create-tenant-simple", Component: CreateTenantSimple },
+          { path: "create-tenant-filled", Component: CreateTenantFilled },
+          { path: "create-new-user-basic-info", Component: CreateNewUserBasicInfo },
+          { path: "create-new-user-product-access", Component: CreateNewUserProductAccess },
+          { path: "user-profile-page", Component: UserProfilePage },
+          { path: "user-management-detail", Component: UserManagementDetail },
+          { path: "user-deactivated-modal", Component: UserDeactivatedModal },
+          { path: "deactivate-employee-modal", Component: DeactivateEmployeeModal },
+          { path: "edit-role-superadmin", Component: EditRoleSuperAdmin },
+          { path: "edit-role-detail", Component: EditRoleDetail },
+          { path: "edit-user-profile", Component: EditUserProfile },
+          { path: "edit-password-policy-rules", Component: EditPasswordPolicyRules },
+          { path: "product-access-detail", Component: ProductAccessDetail },
+          { path: "employee-directory-list", Component: EmployeeDirectoryList },
+          { path: "password-policy-saved", Component: PasswordPolicySaved },
+          { path: "enable-product", Component: EnableProduct },
+          { path: "mfa-enforcement", Component: MFAEnforcement },
+          { path: "create-new-user-single", Component: CreateNewUserSingle },
+          { path: "tokens-audit-log", Component: TokensAuditLog },
+          { path: "product-enabled-success", Component: ProductEnabledSuccess },
+          { path: "impact-warning-hrm", Component: ImpactWarningHRM },
+          { path: "onboarding-checklist-detail", Component: OnboardingChecklistDetail },
+          { path: "attendance-calendar", Component: AttendanceCalendar },
+          { path: "leave-request-detail", Component: LeaveRequestDetail },
+          { path: "payroll-summary-detail", Component: PayrollSummaryDetail },
+          { path: "performance-review-detail", Component: PerformanceReviewDetail },
+          { path: "job-posting-detail", Component: JobPostingDetail },
+          { path: "training-programs-page", Component: TrainingProgramsPage },
+          { path: "organization-chart", Component: OrganizationChart },
+          { path: "product-enablement-toggle", Component: ProductEnablementToggle },
+          { path: "manage-roles-page", Component: ManageRolesPage },
+          { path: "tenants-list-page", Component: TenantsListPage },
+          { path: "mfa-policy-configuration", Component: MFAPolicyConfiguration },
+          { path: "onboarding-dashboard-enhanced", Component: OnboardingDashboardEnhanced },
+          { path: "audit-logs-with-details", Component: AuditLogsWithDetails },
+          { path: "password-policy-config", Component: PasswordPolicyConfig },
+          { path: "payroll-processing-flow", Component: PayrollProcessingFlow },
+          { path: "omnichannel-flow", Component: OmnichannelFlow },
+          { path: "permission-matrix-detailed", Component: PermissionMatrixDetailed },
+          { path: "permission-matrix-simplified", Component: PermissionMatrixSimplified },
+          { path: "role-permission-matrix", Component: RolePermissionMatrix },
+          { path: "product-activated-success", Component: ProductActivatedSuccess },
+          { path: "product-detail-overview", Component: ProductDetailOverview },
+          { path: "product-access-roles", Component: ProductAccessRoles },
+          { path: "product-info-overview", Component: ProductInfoOverview },
+          { path: "performance-management-flow", Component: PerformanceManagementFlow },
+          { path: "products-applications-list", Component: ProductsApplicationsList },
+          { path: "application-catalog", Component: ApplicationCatalog },
+          { path: "products-apps-grid-view", Component: ProductsAppsGridView },
+          { path: "revoke-session-page", Component: RevokeSessionPage },
+          { path: "revoke-token-modal", Component: RevokeTokenModal },
+          { path: "admin-role-detail", Component: AdminRoleDetail },
+          { path: "super-admin-role-details", Component: SuperAdminRoleDetails },
+          { path: "roles-system-list", Component: RolesSystemList },
+          { path: "roles-permissions-table", Component: RolesPermissionsTable },
+          { path: "product-access-roles-grid", Component: ProductAccessRolesGrid },
+          { path: "permission-matrix-table", Component: PermissionMatrixTable },
+          { path: "role-created-success", Component: RoleCreatedSuccess },
+          { path: "security-policies-overview", Component: SecurityPoliciesOverview },
+          { path: "security-policy-config", Component: SecurityPolicyConfig },
+          { path: "select-product-page", Component: SelectProductPage },
+          { path: "select-user-page", Component: SelectUserPage },
+          { path: "feature-permission-matrix", Component: FeaturePermissionMatrix },
+          { path: "feature-management-list", Component: FeatureManagementList },
+          { path: "session-policy-management", Component: SessionPolicyManagement },
+          { path: "user-deactivated-detail", Component: UserDeactivatedDetail },
+          { path: "subscription-configuration", Component: SubscriptionConfiguration },
+          { path: "subscription-settings", Component: SubscriptionSettings },
+          { path: "tenant-suspension-confirm", Component: TenantSuspensionConfirm },
+          { path: "tenant-suspended-success", Component: TenantSuspendedSuccess },
+          { path: "tenants-list-view", Component: TenantsListView },
+          { path: "tenants-overview-dashboard", Component: TenantsOverviewDashboard },
+          { path: "api-token-detail", Component: APITokenDetail },
+          { path: "api-tokens-list", Component: APITokensList },
+          { path: "tenant-management-flow", Component: TenantManagementFlow },
+          { path: "ticket-lifecycle-flow-diagram", Component: TicketLifecycleFlowDiagram },
+          { path: "ticketing-navigation-flow", Component: TicketingNavigationFlow },
+          { path: "time-attendance-flow", Component: TimeAttendanceFlow },
+          { path: "user-management-main", Component: UserManagementMain },
+          { path: "user-management-flow-diagram", Component: UserManagementFlowDiagram },
+          { path: "user-profile-detail", Component: UserProfileDetail },
+          { path: "product-user-access-management", Component: ProductUserAccessManagement },
+          { path: "audit-history", Component: AuditHistory },
+          { path: "product-feature-permission-matrix", Component: ProductFeaturePermissionMatrix },
+          { path: "view-sessions-main", Component: ViewSessionsMain },
+          { path: "view-sessions-alternate", Component: ViewSessionsAlternate },
+          { path: "tenant-details-page", Component: TenantDetailsPage },
+          { path: "tenant-suspension-page", Component: TenantSuspensionPage },
+          { path: "system-settings/api-keys/main", Component: SystemSettingsAPIKeysMain },
+          { path: "audit-logs/main", Component: AuditLogsMain },
+          { path: "audit-log/mobile", Component: AuditLogMobile },
+          { path: "branding-configuration/main", Component: BrandingConfigurationMain },
+          { path: "email-configuration/main", Component: EmailConfigurationMain },
+          { path: "iam-dashboard/mobile", Component: IAMDashboardMobile },
+          { path: "iam-dashboard/desktop", Component: IAMDashboardDesktop },
+          { path: "iam-dashboard/alternate", Component: IAMDashboardAlternate },
+          { path: "notifications/page", Component: NotificationsPage },
+          { path: "notifications/mobile", Component: NotificationsMobile },
+          { path: "permissions/mobile-view", Component: PermissionsMobileView },
+          { path: "products-apps/mobile", Component: ProductsAppsMobile },
+          { path: "products-apps/desktop", Component: ProductsAppsDesktop },
+          { path: "roles-permissions/desktop", Component: RolesPermissionsDesktop },
+          { path: "roles/mobile-view", Component: RolesMobileView },
+          { path: "roles-permissions/desktop-full", Component: RolesPermissionsDesktopFull },
+          { path: "security-policies/desktop", Component: SecurityPoliciesDesktop },
+          { path: "security-policies/mobile", Component: SecurityPoliciesMobile },
+          { path: "security-policy/center", Component: SecurityPolicyCenter },
+          { path: "sessions-tokens/mobile", Component: SessionsTokensMobile },
+          { path: "sessions-tokens/desktop", Component: SessionsTokensDesktop },
+          { path: "system-settings/desktop", Component: SystemSettingsDesktop },
+          { path: "system-settings/mobile", Component: SystemSettingsMobile },
+          { path: "user-management/desktop", Component: UserManagementDesktop },
+          { path: "user-management/mobile", Component: UserManagementMobile },
+          { path: "users-mfa-disabled-alert", Component: UsersMFADisabledAlert },
+          { path: "security-alerts/desktop", Component: SecurityAlertsDesktop },
+          { path: "webhook-configuration", Component: WebhookConfiguration },
+          { path: "iam-dashboard/sidebar", Component: IAMDashboardSidebar },
+          { path: "component-showcase", Component: ComponentShowcase },
+          { path: "login/mobile", Component: LoginMobile },
+          { path: "login/desktop", Component: LoginDesktop },
+          { path: "logout/modal", Component: LogoutModal },
+          { path: "logout/modal-demo", Component: LogoutModalDemo },
+          { path: "collapsed-sidebar-view", Component: CollapsedSidebarView },
+          { path: "dashboard-with-alerts", Component: DashboardWithAlerts },
+          { path: "dashboard/mobile-view", Component: DashboardMobileView },
+          { path: "product-selection/mobile", Component: ProductSelectionMobile },
+          { path: "product-selection/desktop", Component: ProductSelectionDesktop },
+          { path: "status-pages/overview", Component: StatusPagesOverview },
+          { path: "user-profile-menu", Component: UserProfileMenu },
+          { path: "loading-permissions-mobile", Component: LoadingPermissionsMobile },
+          { path: "loading-permissions-desktop", Component: LoadingPermissionsDesktop },
+          { path: "session-timeout-warning", Component: SessionTimeoutWarning },
+          { path: "select-organization-desktop", Component: SelectOrganizationDesktop },
+          { path: "select-organization-mobile", Component: SelectOrganizationMobile },
+          { path: "create-application-step1", Component: CreateApplicationStep1 },
+          // HRM Shortened Routes
+          { path: "hrm/dashboard", Component: HRMDashboard },
+          { path: "hrm/employee-directory", Component: EmployeeDirectoryList },
+          { path: "hrm/employee/:id", Component: EmployeeProfile },
+          { path: "hrm/onboarding", Component: OnboardingDashboard },
+          { path: "hrm/onboarding/checklist", Component: OnboardingChecklistDetail },
+          { path: "hrm/attendance", Component: AttendanceDashboard },
+          { path: "hrm/attendance/calendar", Component: AttendanceCalendar },
+          { path: "hrm/leave-management", Component: LeaveManagement },
+          { path: "hrm/leave-request/:id", Component: LeaveRequestDetail },
+          { path: "hrm/payroll", Component: PayrollManagement },
+          { path: "hrm/payroll/summary/:id", Component: PayrollSummaryDetail },
+          { path: "hrm/performance", Component: PerformanceManagementPage },
+          { path: "hrm/performance/review/:id", Component: PerformanceReviewDetail },
+          { path: "hrm/recruitment", Component: RecruitmentDashboard },
+          { path: "hrm/recruitment/job/:id", Component: JobPostingDetail },
+          { path: "hrm/training", Component: TrainingProgramsPage },
+          { path: "hrm/organization", Component: OrganizationChart },
+        ],
+      },
+    ],
+  },
+]);

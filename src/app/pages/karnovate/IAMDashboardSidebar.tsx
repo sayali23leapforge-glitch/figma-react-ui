@@ -1,290 +1,285 @@
-import { Link } from "react-router";
+import { Link as RouterLink } from "react-router";
 import {
-  Bell, User, Plus, Users, Activity, Shield, AlertTriangle,
-  CheckCircle, TrendingUp, Server, ChevronDown, Settings, HelpCircle,
-  FileText, Headphones
-} from "lucide-react";
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Chip,
+  Grid,
+  IconButton,
+  Link as MuiLink,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
+import NotificationsIcon from "@mui/icons-material/Notifications";
+import AddIcon from "@mui/icons-material/Add";
+import PeopleIcon from "@mui/icons-material/People";
+import TimelineIcon from "@mui/icons-material/Timeline";
+import SecurityIcon from "@mui/icons-material/Security";
+import WarningAmberIcon from "@mui/icons-material/WarningAmber";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import StorageIcon from "@mui/icons-material/Storage";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import SettingsIcon from "@mui/icons-material/Settings";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import DescriptionIcon from "@mui/icons-material/Description";
+import HeadsetMicIcon from "@mui/icons-material/HeadsetMic";
 
 export function IAMDashboardSidebar() {
   const recentActivity = [
     {
       id: "1",
-      type: "user",
       title: "New user registered",
       description: "sarah.johnson@company.com joined Tenant: Acme Corp",
       time: "2 minutes ago",
-      icon: User,
-      color: "blue",
+      icon: <PeopleIcon />,
+      bg: "#e3f2fd",
+      color: "#1d4ed8",
     },
     {
       id: "2",
-      type: "security",
       title: "Security policy updated",
       description: "Password policy strengthened for all tenants",
       time: "15 minutes ago",
-      icon: Shield,
-      color: "green",
+      icon: <SecurityIcon />,
+      bg: "#dcfce7",
+      color: "#15803d",
     },
     {
       id: "3",
-      type: "role",
       title: "Role assignment changed",
       description: "Michael Chen promoted to Super Admin",
       time: "1 hour ago",
-      icon: Users,
-      color: "purple",
+      icon: <PeopleIcon />,
+      bg: "#f3e8ff",
+      color: "#6b21a8",
     },
     {
       id: "4",
-      type: "alert",
       title: "Failed login attempt detected",
       description: "Multiple failed attempts from IP: 192.168.1.100",
       time: "2 hours ago",
-      icon: AlertTriangle,
-      color: "red",
+      icon: <WarningAmberIcon />,
+      bg: "#fee2e2",
+      color: "#b91c1c",
     },
   ];
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
-      {/* Sidebar */}
-      <div className="w-64 bg-slate-800 text-white flex flex-col">
-        <div className="p-4 border-b border-slate-700">
-          <div className="flex items-center gap-2 mb-4">
-            <div className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
-              <span className="text-xl">K</span>
-            </div>
-            <div>
-              <h1 className="font-semibold">Karnovate</h1>
-              <p className="text-xs text-gray-400">Enterprise Suite</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 px-3 py-2 bg-green-500/20 rounded-md">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span className="text-sm text-green-400">Production</span>
-          </div>
-        </div>
+    <Box sx={{ display: "flex", minHeight: "100vh", bgcolor: "#f8fafc" }}>
+      <Box sx={{ width: 260, bgcolor: "#1e293b", color: "#fff", display: "flex", flexDirection: "column" }}>
+        <Box sx={{ p: 2, borderBottom: "1px solid #334155" }}>
+          <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
+            <Box sx={{ width: 40, height: 40, bgcolor: "#f97316", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Typography fontWeight={700}>K</Typography>
+            </Box>
+            <Box>
+              <Typography fontWeight={600}>Karnovate</Typography>
+              <Typography variant="caption" sx={{ color: "#94a3b8" }}>
+                Enterprise Suite
+              </Typography>
+            </Box>
+          </Stack>
+          <Stack direction="row" spacing={1} alignItems="center" sx={{ px: 1.5, py: 1, bgcolor: "rgba(34,197,94,0.2)", borderRadius: 1 }}>
+            <Box sx={{ width: 8, height: 8, bgcolor: "#22c55e", borderRadius: "50%" }} />
+            <Typography variant="body2" sx={{ color: "#86efac" }}>
+              Production
+            </Typography>
+          </Stack>
+        </Box>
 
-        <div className="p-4 border-b border-slate-700">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center">
-              <span className="text-sm">IA</span>
-            </div>
-            <div className="flex-1">
-              <p className="text-sm font-medium">IAM Admin</p>
-              <p className="text-xs text-gray-400">Identity & Access</p>
-            </div>
-            <ChevronDown className="w-4 h-4" />
-          </div>
-        </div>
+        <Box sx={{ p: 2, borderBottom: "1px solid #334155" }}>
+          <Stack direction="row" spacing={1.5} alignItems="center" justifyContent="space-between">
+            <Stack direction="row" spacing={1.5} alignItems="center">
+              <Avatar sx={{ bgcolor: "#f97316", width: 32, height: 32 }}>IA</Avatar>
+              <Box>
+                <Typography variant="body2" fontWeight={600}>
+                  IAM Admin
+                </Typography>
+                <Typography variant="caption" sx={{ color: "#94a3b8" }}>
+                  Identity & Access
+                </Typography>
+              </Box>
+            </Stack>
+            <ExpandMoreIcon sx={{ color: "#94a3b8", fontSize: 18 }} />
+          </Stack>
+        </Box>
 
-        <nav className="flex-1 py-4">
-          <Link to="/karnovate" className="flex items-center gap-3 px-4 py-2.5 bg-slate-700 text-white border-l-4 border-orange-500">
-            <Activity className="w-5 h-5" />
-            <span>Dashboard</span>
-            <span className="ml-auto text-xs bg-blue-600 px-2 py-0.5 rounded-full">12</span>
-          </Link>
+        <Box sx={{ flex: 1, py: 2 }}>
+          <Stack spacing={0.5}>
+            <Button component={RouterLink} to="/karnovate" startIcon={<TimelineIcon />} sx={{ justifyContent: "space-between", color: "#fff", px: 2, bgcolor: "#334155", borderLeft: "4px solid #f97316" }}>
+              <span>Dashboard</span>
+              <Chip label="12" size="small" sx={{ bgcolor: "#2563eb", color: "#fff" }} />
+            </Button>
 
-          <div className="mt-6 px-4 text-xs font-semibold text-gray-500 mb-2">CORE MANAGEMENT</div>
+            <Typography variant="caption" sx={{ color: "#94a3b8", px: 2, pt: 2 }}>
+              CORE MANAGEMENT
+            </Typography>
 
-          <Link to="/karnovate/tenants" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Server className="w-5 h-5" />
-            <span>Tenants</span>
-            <span className="ml-auto text-xs bg-gray-700 px-2 py-0.5 rounded-full">8</span>
-          </Link>
+            <Button component={RouterLink} to="/karnovate/tenants" startIcon={<StorageIcon />} sx={{ justifyContent: "space-between", color: "#cbd5f5", px: 2 }}>
+              <span>Tenants</span>
+              <Chip label="8" size="small" sx={{ bgcolor: "#334155", color: "#e2e8f0" }} />
+            </Button>
 
-          <Link to="/karnovate/users" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <User className="w-5 h-5" />
-            <span>Users</span>
-            <span className="ml-auto text-xs bg-gray-700 px-2 py-0.5 rounded-full">247</span>
-          </Link>
+            <Button component={RouterLink} to="/karnovate/users" startIcon={<PeopleIcon />} sx={{ justifyContent: "space-between", color: "#cbd5f5", px: 2 }}>
+              <span>Users</span>
+              <Chip label="247" size="small" sx={{ bgcolor: "#334155", color: "#e2e8f0" }} />
+            </Button>
 
-          <div className="mt-6 px-4 text-xs font-semibold text-gray-500 mb-2">SECURITY</div>
+            <Typography variant="caption" sx={{ color: "#94a3b8", px: 2, pt: 2 }}>
+              SECURITY
+            </Typography>
 
-          <Link to="/karnovate/security" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Shield className="w-5 h-5" />
-            <span>Security Policies</span>
-          </Link>
+            <Button component={RouterLink} to="/karnovate/security" startIcon={<SecurityIcon />} sx={{ justifyContent: "flex-start", color: "#cbd5f5", px: 2 }}>
+              Security Policies
+            </Button>
 
-          <Link to="/karnovate/audit" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <FileText className="w-5 h-5" />
-            <span>Audit Logs</span>
-            <div className="w-2 h-2 bg-red-500 rounded-full ml-auto"></div>
-          </Link>
-        </nav>
+            <Button component={RouterLink} to="/karnovate/audit" startIcon={<DescriptionIcon />} sx={{ justifyContent: "space-between", color: "#cbd5f5", px: 2 }}>
+              <span>Audit Logs</span>
+              <Box sx={{ width: 8, height: 8, bgcolor: "#ef4444", borderRadius: "50%" }} />
+            </Button>
+          </Stack>
+        </Box>
 
-        <div className="border-t border-slate-700 py-4">
-          <Link to="/help" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <HelpCircle className="w-5 h-5" />
-            <span>Help Center</span>
-          </Link>
-          <Link to="/docs" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <FileText className="w-5 h-5" />
-            <span>Documentation</span>
-          </Link>
-          <Link to="/support" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Headphones className="w-5 h-5" />
-            <span>Support</span>
-          </Link>
-        </div>
+        <Box sx={{ py: 1, borderTop: "1px solid #334155" }}>
+          <Button component={RouterLink} to="/help" startIcon={<HelpOutlineIcon />} sx={{ justifyContent: "flex-start", color: "#cbd5f5", px: 2 }}>
+            Help Center
+          </Button>
+          <Button component={RouterLink} to="/docs" startIcon={<DescriptionIcon />} sx={{ justifyContent: "flex-start", color: "#cbd5f5", px: 2 }}>
+            Documentation
+          </Button>
+          <Button component={RouterLink} to="/support" startIcon={<HeadsetMicIcon />} sx={{ justifyContent: "flex-start", color: "#cbd5f5", px: 2 }}>
+            Support
+          </Button>
+        </Box>
 
-        <div className="p-4 border-t border-slate-700">
-          <div className="flex items-center gap-3">
-            <img
-              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop"
-              alt="User"
-              className="w-10 h-10 rounded-full"
-            />
-            <div className="flex-1">
-              <p className="text-sm font-medium">Michael Chen</p>
-              <p className="text-xs text-gray-400">Super Admin</p>
-            </div>
-          </div>
-        </div>
-      </div>
+        <Box sx={{ p: 2, borderTop: "1px solid #334155" }}>
+          <Stack direction="row" spacing={1.5} alignItems="center">
+            <Avatar src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop" />
+            <Box>
+              <Typography variant="body2" fontWeight={600}>
+                Michael Chen
+              </Typography>
+              <Typography variant="caption" sx={{ color: "#94a3b8" }}>
+                Super Admin
+              </Typography>
+            </Box>
+          </Stack>
+        </Box>
+      </Box>
 
-      {/* Main Content */}
-      <div className="flex-1">
-        {/* Header */}
-        <div className="bg-white border-b px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-semibold text-gray-900">IAM Dashboard</h1>
-              <div className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-                <Link to="/" className="hover:text-gray-700">Home</Link>
-                <span>/</span>
-                <Link to="/karnovate" className="hover:text-gray-700">IAM</Link>
-                <span>/</span>
-                <span className="text-gray-900">Dashboard</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <button className="p-2 hover:bg-gray-100 rounded-lg relative">
-                <Bell className="w-5 h-5 text-gray-600" />
-                <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-              </button>
-              <button className="flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
-                <Plus className="w-4 h-4" />
-                <span>New Tenant</span>
-              </button>
-            </div>
-          </div>
-        </div>
+      <Box sx={{ flex: 1 }}>
+        <Box sx={{ bgcolor: "#fff", borderBottom: "1px solid", borderColor: "divider", px: 4, py: 3 }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+            <Box>
+              <Typography variant="h5" fontWeight={600} color="text.primary">
+                IAM Dashboard
+              </Typography>
+              <Breadcrumbs sx={{ mt: 0.5 }}>
+                <MuiLink component={RouterLink} to="/" underline="hover" color="text.secondary">
+                  Home
+                </MuiLink>
+                <MuiLink component={RouterLink} to="/karnovate" underline="hover" color="text.secondary">
+                  IAM
+                </MuiLink>
+                <Typography color="text.primary">Dashboard</Typography>
+              </Breadcrumbs>
+            </Box>
+            <Stack direction="row" spacing={2} alignItems="center">
+              <IconButton>
+                <NotificationsIcon />
+              </IconButton>
+              <Button variant="contained" color="warning" startIcon={<AddIcon />}>
+                New Tenant
+              </Button>
+            </Stack>
+          </Stack>
+        </Box>
 
-        {/* Content */}
-        <div className="p-8">
-          {/* Metrics Grid */}
-          <div className="grid grid-cols-4 gap-6 mb-8">
-            <div className="bg-white border border-gray-200 rounded-lg p-6">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                  <Server className="w-5 h-5 text-blue-600" />
-                </div>
-                <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded">+12%</span>
-              </div>
-              <div className="text-3xl font-semibold text-gray-900 mb-1">24</div>
-              <div className="text-sm text-gray-500">Active Tenants</div>
-            </div>
+        <Box sx={{ p: 4 }}>
+          <Grid container spacing={3} sx={{ mb: 3 }}>
+            {[
+              { label: "Active Tenants", value: "24", icon: <StorageIcon />, bg: "#e3f2fd", color: "#1d4ed8", chip: "+12%" },
+              { label: "Total Users", value: "1,247", icon: <PeopleIcon />, bg: "#f3e8ff", color: "#6b21a8", chip: "+8%" },
+              { label: "Active Roles", value: "156", icon: <SecurityIcon />, bg: "#dcfce7", color: "#15803d", chip: "42" },
+              { label: "Security Alerts", value: "8", icon: <WarningAmberIcon />, bg: "#fee2e2", color: "#b91c1c", chip: "3" },
+            ].map((item) => (
+              <Grid item xs={12} sm={6} lg={3} key={item.label}>
+                <Paper variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
+                  <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+                    <Box sx={{ width: 40, height: 40, bgcolor: item.bg, color: item.color, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      {item.icon}
+                    </Box>
+                    <Chip label={item.chip} size="small" sx={{ bgcolor: "#dcfce7", color: "#15803d" }} />
+                  </Stack>
+                  <Typography variant="h4" fontWeight={700} color="text.primary">
+                    {item.value}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {item.label}
+                  </Typography>
+                </Paper>
+              </Grid>
+            ))}
+          </Grid>
 
-            <div className="bg-white border border-gray-200 rounded-lg p-6">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                  <Users className="w-5 h-5 text-purple-600" />
-                </div>
-                <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded">+8%</span>
-              </div>
-              <div className="text-3xl font-semibold text-gray-900 mb-1">1,247</div>
-              <div className="text-sm text-gray-500">Total Users</div>
-            </div>
+          <Paper variant="outlined" sx={{ borderRadius: 2 }}>
+            <Box sx={{ px: 3, py: 2, borderBottom: "1px solid", borderColor: "divider" }}>
+              <Typography fontWeight={700} color="text.primary">
+                Recent Activity
+              </Typography>
+            </Box>
+            <Stack divider={<Box sx={{ height: 1, bgcolor: "divider" }} />}>
+              {recentActivity.map((activity) => (
+                <Box key={activity.id} sx={{ p: 3 }}>
+                  <Stack direction="row" spacing={2} alignItems="flex-start">
+                    <Box sx={{ width: 40, height: 40, bgcolor: activity.bg, color: activity.color, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      {activity.icon}
+                    </Box>
+                    <Box>
+                      <Typography fontWeight={700} color="text.primary">
+                        {activity.title}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary" sx={{ mb: 0.5 }}>
+                        {activity.description}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {activity.time}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                </Box>
+              ))}
+            </Stack>
+          </Paper>
 
-            <div className="bg-white border border-gray-200 rounded-lg p-6">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-                  <Shield className="w-5 h-5 text-green-600" />
-                </div>
-                <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded">42</span>
-              </div>
-              <div className="text-3xl font-semibold text-gray-900 mb-1">156</div>
-              <div className="text-sm text-gray-500">Active Roles</div>
-            </div>
-
-            <div className="bg-white border border-gray-200 rounded-lg p-6">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
-                  <AlertTriangle className="w-5 h-5 text-red-600" />
-                </div>
-                <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded">3</span>
-              </div>
-              <div className="text-3xl font-semibold text-gray-900 mb-1">8</div>
-              <div className="text-sm text-gray-500">Security Alerts</div>
-            </div>
-          </div>
-
-          {/* Recent Activity */}
-          <div className="bg-white border border-gray-200 rounded-lg">
-            <div className="px-6 py-4 border-b border-gray-200">
-              <h2 className="font-semibold text-gray-900">Recent Activity</h2>
-            </div>
-
-            <div className="divide-y divide-gray-100">
-              {recentActivity.map((activity) => {
-                const IconComponent = activity.icon;
-                return (
-                  <div key={activity.id} className="p-6 hover:bg-gray-50">
-                    <div className="flex items-start gap-4">
-                      <div
-                        className={`w-10 h-10 bg-${activity.color}-100 rounded-lg flex items-center justify-center flex-shrink-0`}
-                      >
-                        <IconComponent className={`w-5 h-5 text-${activity.color}-600`} />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-semibold text-gray-900 mb-1">{activity.title}</h3>
-                        <p className="text-sm text-gray-600 mb-2">{activity.description}</p>
-                        <p className="text-xs text-gray-500">{activity.time}</p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Sidebar Component Showcase */}
-          <div className="mt-8 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl p-8 text-white">
-            <h2 className="text-2xl font-semibold mb-4">Sidebar Component Showcase</h2>
-            <div className="space-y-2 mb-6">
-              <div className="flex items-center gap-2">
-                <CheckCircle className="w-5 h-5" />
-                <span>✅ Expanded sidebar (left) with full navigation</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="w-5 h-5" />
-                <span>✅ Collapsed sidebar (middle) with icon-only view and tooltips</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="w-5 h-5" />
-                <span>✅ Role-aware with permission indicators</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="w-5 h-5" />
-                <span>✅ Product switcher for IAM, HRM, Ticketing</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="w-5 h-5" />
-                <span>✅ Notification badges and alert indicators</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="w-5 h-5" />
-                <span>✅ Karnovate brand colors applied</span>
-              </div>
-            </div>
-            <p className="text-sm opacity-90">
+          <Paper variant="outlined" sx={{ mt: 3, p: 3, borderRadius: 3, bgcolor: "#2563eb", color: "#fff" }}>
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+              Sidebar Component Showcase
+            </Typography>
+            <Stack spacing={1} sx={{ mb: 2 }}>
+              {[
+                "Expanded sidebar (left) with full navigation",
+                "Collapsed sidebar (middle) with icon-only view and tooltips",
+                "Role-aware with permission indicators",
+                "Product switcher for IAM, HRM, Ticketing",
+                "Notification badges and alert indicators",
+                "Karnovate brand colors applied",
+              ].map((item) => (
+                <Stack direction="row" spacing={1} alignItems="center" key={item}>
+                  <CheckCircleIcon sx={{ fontSize: 18 }} />
+                  <Typography variant="body2">{item}</Typography>
+                </Stack>
+              ))}
+            </Stack>
+            <Typography variant="body2" sx={{ opacity: 0.9 }}>
               This dashboard demonstrates the comprehensive sidebar navigation system with all enterprise features including
               user profile, environment indicator, collapsible sections, and integrated help resources.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+            </Typography>
+          </Paper>
+        </Box>
+      </Box>
+    </Box>
   );
 }

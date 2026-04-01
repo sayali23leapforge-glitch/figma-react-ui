@@ -1,293 +1,255 @@
-import { Link } from "react-router";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Chip,
+  Grid,
+  IconButton,
+  Link as MuiLink,
+  Paper,
+  Slider,
+  Stack,
+  Switch,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
+import LockIcon from "@mui/icons-material/Lock";
+import WarningAmberIcon from "@mui/icons-material/WarningAmber";
+import PhoneIphoneIcon from "@mui/icons-material/PhoneIphone";
+import VpnKeyIcon from "@mui/icons-material/VpnKey";
+import EmailIcon from "@mui/icons-material/Email";
+import SearchIcon from "@mui/icons-material/Search";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 
 export function MFAEnforcement() {
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">MFA Enforcement</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <Link to="/karnovate" className="text-blue-600 hover:underline">Home</Link>
-            <span>/</span>
-            <Link to="/karnovate/security-alerts-page" className="text-blue-600 hover:underline">Security</Link>
-            <span>/</span>
-            <span className="text-gray-900">MFA Enforcement</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 flex items-center gap-2">
-          + New Policy
-        </button>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700} color="text.primary">
+            MFA Enforcement
+          </Typography>
+          <Breadcrumbs sx={{ mt: 0.5 }}>
+            <MuiLink component={RouterLink} to="/karnovate" underline="hover" color="primary">
+              Home
+            </MuiLink>
+            <MuiLink component={RouterLink} to="/karnovate/security-alerts-page" underline="hover" color="primary">
+              Security
+            </MuiLink>
+            <Typography color="text.primary">MFA Enforcement</Typography>
+          </Breadcrumbs>
+        </Box>
+        <Button variant="contained" color="warning">
+          New Policy
+        </Button>
+      </Stack>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-4 gap-6 mb-6">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 text-2xl">
-              🔒
-            </div>
-            <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">+15%</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900">847</p>
-          <p className="text-sm text-gray-600">MFA Enabled Users</p>
-        </div>
+      <Grid container spacing={3} sx={{ mb: 3 }}>
+        {[
+          { label: "MFA Enabled Users", value: "847", icon: <LockIcon />, bg: "#dcfce7", color: "#15803d", chip: "+15%" },
+          { label: "Pending MFA Setup", value: "124", icon: <WarningAmberIcon />, bg: "#fee2e2", color: "#b91c1c", chip: "-8%" },
+          { label: "App-based MFA", value: "784", icon: <PhoneIphoneIcon />, bg: "#e3f2fd", color: "#1d4ed8", chip: "92%" },
+          { label: "Hardware Keys", value: "63", icon: <VpnKeyIcon />, bg: "#f3e8ff", color: "#6b21a8", chip: "8%" },
+        ].map((stat) => (
+          <Grid item xs={12} sm={6} lg={3} key={stat.label}>
+            <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+              <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ mb: 1.5 }}>
+                <Box sx={{ width: 48, height: 48, bgcolor: stat.bg, color: stat.color, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  {stat.icon}
+                </Box>
+                <Chip label={stat.chip} size="small" sx={{ bgcolor: stat.bg, color: stat.color }} />
+              </Stack>
+              <Typography variant="h4" fontWeight={700} color="text.primary">
+                {stat.value}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                {stat.label}
+              </Typography>
+            </Paper>
+          </Grid>
+        ))}
+      </Grid>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center text-red-600 text-2xl">
-              ⚠️
-            </div>
-            <span className="px-2 py-1 bg-red-100 text-red-700 rounded text-xs font-medium">-8%</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900">124</p>
-          <p className="text-sm text-gray-600">Pending MFA Setup</p>
-        </div>
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={8}>
+          <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+            <Typography fontWeight={700} color="text.primary" sx={{ mb: 3 }}>
+              Enforcement Rules
+            </Typography>
+            <Stack spacing={2} sx={{ mb: 3 }}>
+              <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "#f8fafc" }}>
+                <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ sm: "center" }} justifyContent="space-between">
+                  <Box>
+                    <Typography fontWeight={700} color="text.primary">
+                      Global MFA Requirement
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      Require MFA for all users across all tenants
+                    </Typography>
+                  </Box>
+                  <Switch defaultChecked />
+                </Stack>
+              </Paper>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-2xl">
-              📱
-            </div>
-            <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium">92%</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900">784</p>
-          <p className="text-sm text-gray-600">App-based MFA</p>
-        </div>
+              <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "#f8fafc" }}>
+                <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ sm: "center" }} justifyContent="space-between">
+                  <Box>
+                    <Typography fontWeight={700} color="text.primary">
+                      Admin Role MFA
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      Require MFA for admin and super admin roles
+                    </Typography>
+                  </Box>
+                  <Switch defaultChecked />
+                </Stack>
+              </Paper>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 text-2xl">
-              🔑
-            </div>
-            <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs font-medium">8%</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900">63</p>
-          <p className="text-sm text-gray-600">Hardware Keys</p>
-        </div>
-      </div>
+              <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "#f8fafc" }}>
+                <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
+                  <Box>
+                    <Typography fontWeight={700} color="text.primary">
+                      Grace Period
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      Time allowed for users to set up MFA before access is restricted
+                    </Typography>
+                  </Box>
+                  <Typography fontWeight={700} color="primary">7 days</Typography>
+                </Stack>
+                <Slider defaultValue={7} min={0} max={30} />
+                <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
+                  <Typography variant="caption" color="text.secondary">0 days</Typography>
+                  <Typography variant="caption" color="text.secondary">30 days</Typography>
+                </Stack>
+              </Paper>
 
-      <div className="grid grid-cols-3 gap-6">
-        {/* Enforcement Rules */}
-        <div className="col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h3 className="font-bold text-gray-900 mb-6">Enforcement Rules</h3>
+              <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "#f8fafc" }}>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 1 }}>
+                  Remember Trusted Devices
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  Allow users to trust devices for 30 days
+                </Typography>
+              </Paper>
+            </Stack>
 
-          <div className="space-y-4 mb-6">
-            {/* Global MFA Requirement */}
-            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-              <div className="flex-1">
-                <h4 className="font-bold text-gray-900 mb-1">Global MFA Requirement</h4>
-                <p className="text-sm text-gray-600">Require MFA for all users across all tenants</p>
-              </div>
-              <label className="relative inline-flex items-center cursor-pointer">
-                <input type="checkbox" className="sr-only peer" defaultChecked />
-                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-              </label>
-            </div>
+            <Button variant="contained" color="warning" fullWidth>
+              Update Enforcement Settings
+            </Button>
+          </Paper>
+        </Grid>
 
-            {/* Admin Role MFA */}
-            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-              <div className="flex-1">
-                <h4 className="font-bold text-gray-900 mb-1">Admin Role MFA</h4>
-                <p className="text-sm text-gray-600">Require MFA for admin and super admin roles</p>
-              </div>
-              <label className="relative inline-flex items-center cursor-pointer">
-                <input type="checkbox" className="sr-only peer" defaultChecked />
-                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-              </label>
-            </div>
+        <Grid item xs={12} lg={4}>
+          <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+            <Typography fontWeight={700} color="text.primary" sx={{ mb: 3 }}>
+              Available MFA Methods
+            </Typography>
+            <Stack spacing={2}>
+              {[
+                { title: "Authenticator Apps", desc: "Google Auth, Microsoft Auth, Authy", icon: <PhoneIphoneIcon />, enabled: true },
+                { title: "SMS/Voice", desc: "Text message or voice call verification", icon: <PhoneIphoneIcon />, enabled: true },
+                { title: "Hardware Security Keys", desc: "YubiKey, FIDO2 compatible devices", icon: <VpnKeyIcon />, enabled: true },
+                { title: "Email Verification", desc: "Email-based backup verification", icon: <EmailIcon />, enabled: false },
+              ].map((method) => (
+                <Paper key={method.title} variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
+                  <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Box sx={{ width: 40, height: 40, bgcolor: "#e3f2fd", color: "#1d4ed8", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        {method.icon}
+                      </Box>
+                      <Box>
+                        <Typography fontWeight={700} color="text.primary">
+                          {method.title}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {method.desc}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                    <Stack spacing={1} alignItems="flex-end">
+                      <Chip
+                        label={method.enabled ? "Enabled" : "Disabled"}
+                        sx={{ bgcolor: method.enabled ? "#dcfce7" : "#f1f5f9", color: method.enabled ? "#15803d" : "#475569" }}
+                      />
+                      <Switch defaultChecked={method.enabled} />
+                    </Stack>
+                  </Stack>
+                </Paper>
+              ))}
+            </Stack>
+          </Paper>
+        </Grid>
+      </Grid>
 
-            {/* Grace Period */}
-            <div className="p-4 bg-gray-50 rounded-lg">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex-1">
-                  <h4 className="font-bold text-gray-900 mb-1">Grace Period</h4>
-                  <p className="text-sm text-gray-600">Time allowed for users to set up MFA before access is restricted</p>
-                </div>
-                <span className="font-bold text-blue-600">7 days</span>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max="30"
-                defaultValue="7"
-                className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
-              />
-              <div className="flex justify-between text-xs text-gray-500 mt-1">
-                <span>0 days</span>
-                <span>30 days</span>
-              </div>
-            </div>
+      <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, mt: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 2 }}>
+          <Typography fontWeight={700} color="text.primary">
+            User MFA Status
+          </Typography>
+          <TextField
+            placeholder="Search users..."
+            size="small"
+            InputProps={{
+              startAdornment: <SearchIcon fontSize="small" />,
+            }}
+          />
+        </Stack>
 
-            {/* Remember Trusted Devices */}
-            <div className="p-4 bg-gray-50 rounded-lg">
-              <h4 className="font-bold text-gray-900 mb-3">Remember Trusted Devices</h4>
-              <p className="text-sm text-gray-600 mb-3">Allow users to trust devices for 30 days</p>
-            </div>
-          </div>
-
-          <button className="w-full px-6 py-3 bg-orange-500 text-white rounded-lg hover:bg-orange-600 font-medium">
-            Update Enforcement Settings
-          </button>
-        </div>
-
-        {/* Available MFA Methods */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h3 className="font-bold text-gray-900 mb-6">Available MFA Methods</h3>
-
-          <div className="space-y-4">
-            {/* Authenticator Apps */}
-            <div className="p-4 border border-gray-200 rounded-lg">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
-                    📱
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-gray-900">Authenticator Apps</h4>
-                    <p className="text-xs text-gray-600">Google Auth, Microsoft Auth, Authy</p>
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Enabled</span>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" className="sr-only peer" defaultChecked />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-              </div>
-            </div>
-
-            {/* SMS/Voice */}
-            <div className="p-4 border border-gray-200 rounded-lg">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
-                    💬
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-gray-900">SMS/Voice</h4>
-                    <p className="text-xs text-gray-600">Text message or voice call verification</p>
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Enabled</span>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" className="sr-only peer" defaultChecked />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-              </div>
-            </div>
-
-            {/* Hardware Security Keys */}
-            <div className="p-4 border border-gray-200 rounded-lg">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600">
-                    🔑
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-gray-900">Hardware Security Keys</h4>
-                    <p className="text-xs text-gray-600">YubiKey, FIDO2 compatible devices</p>
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Enabled</span>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" className="sr-only peer" defaultChecked />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-              </div>
-            </div>
-
-            {/* Email Verification */}
-            <div className="p-4 border border-gray-200 rounded-lg">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600">
-                    📧
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-gray-900">Email Verification</h4>
-                    <p className="text-xs text-gray-600">Email-based backup verification</p>
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">Disabled</span>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" className="sr-only peer" />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* User MFA Status */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mt-6">
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="font-bold text-gray-900">User MFA Status</h3>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Search users..."
-              className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg"
-            />
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
-          </div>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase">User</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase">Department</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase">MFA Status</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase">Method</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase">Last Verified</th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-600 uppercase">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
+        <TableContainer>
+          <Table>
+            <TableHead sx={{ bgcolor: "#f8fafc" }}>
+              <TableRow>
+                <TableCell>User</TableCell>
+                <TableCell>Department</TableCell>
+                <TableCell>MFA Status</TableCell>
+                <TableCell>Method</TableCell>
+                <TableCell>Last Verified</TableCell>
+                <TableCell align="right">Actions</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
               {[
                 { name: "Sarah Johnson", dept: "Engineering", status: "Enabled", method: "Authenticator App", time: "2 hours ago", avatar: 5 },
                 { name: "Michael Chen", dept: "Product", status: "Enabled", method: "Hardware Key", time: "1 day ago", avatar: 7 },
                 { name: "Emily Davis", dept: "Design", status: "Pending", method: "Not configured", time: "Never", avatar: 9 },
-              ].map((user, i) => (
-                <tr key={i} className="hover:bg-gray-50">
-                  <td className="px-6 py-4">
-                    <div className="flex items-center gap-3">
-                      <img
-                        src={`https://i.pravatar.cc/150?img=${user.avatar}`}
-                        alt={user.name}
-                        className="w-10 h-10 rounded-full"
-                      />
-                      <span className="font-medium text-gray-900">{user.name}</span>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4 text-gray-700">{user.dept}</td>
-                  <td className="px-6 py-4">
-                    <span className={`px-2 py-1 rounded text-xs font-medium ${
-                      user.status === "Enabled" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"
-                    }`}>
-                      {user.status}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 text-gray-700">{user.method}</td>
-                  <td className="px-6 py-4 text-gray-700">{user.time}</td>
-                  <td className="px-6 py-4 text-right">
-                    <button className="text-gray-400 hover:text-gray-600">⋮</button>
-                  </td>
-                </tr>
+              ].map((user) => (
+                <TableRow key={user.name} hover>
+                  <TableCell>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Box component="img" src={`https://i.pravatar.cc/150?img=${user.avatar}`} alt={user.name} sx={{ width: 40, height: 40, borderRadius: "50%" }} />
+                      <Typography fontWeight={600} color="text.primary">
+                        {user.name}
+                      </Typography>
+                    </Stack>
+                  </TableCell>
+                  <TableCell>{user.dept}</TableCell>
+                  <TableCell>
+                    <Chip
+                      label={user.status}
+                      sx={{ bgcolor: user.status === "Enabled" ? "#dcfce7" : "#fef3c7", color: user.status === "Enabled" ? "#15803d" : "#b45309" }}
+                    />
+                  </TableCell>
+                  <TableCell>{user.method}</TableCell>
+                  <TableCell>{user.time}</TableCell>
+                  <TableCell align="right">
+                    <IconButton>
+                      <MoreVertIcon fontSize="small" />
+                    </IconButton>
+                  </TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
+            </TableBody>
+          </Table>
+        </TableContainer>
+      </Paper>
+    </Box>
   );
 }

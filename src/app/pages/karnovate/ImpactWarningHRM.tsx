@@ -1,18 +1,34 @@
-import { AlertTriangle, Clock, Database, AlertCircle, Bell, Zap, CheckCircle, Server } from "lucide-react";
-import { Button } from "../../components/ui/button";
-import { Badge } from "../../components/ui/badge";
-import { Link } from "react-router";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Chip,
+  Grid,
+  Link as MuiLink,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
+import WarningAmberIcon from "@mui/icons-material/WarningAmber";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import StorageIcon from "@mui/icons-material/Storage";
+import ReportProblemIcon from "@mui/icons-material/ReportProblem";
+import NotificationsIcon from "@mui/icons-material/Notifications";
+import BoltIcon from "@mui/icons-material/Bolt";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import DnsIcon from "@mui/icons-material/Dns";
 
 export function ImpactWarningHRM() {
   const databaseChanges = [
     {
-      icon: Database,
+      icon: <StorageIcon />,
       title: "New Tables",
       description: "15 tables will be created:",
       items: ["employees", "departments", "positions", "payroll", "attendance", "leaves", "benefits", "performance_reviews", "documents"],
     },
     {
-      icon: Server,
+      icon: <DnsIcon />,
       title: "Storage Impact",
       description: "Initial setup size:",
       items: ["50MB initial size", "Growth estimated at 10MB/month"],
@@ -21,17 +37,17 @@ export function ImpactWarningHRM() {
 
   const userNotifications = [
     {
-      icon: Bell,
+      icon: <NotificationsIcon />,
       title: "Email Notifications",
       items: ["247 users"],
     },
     {
-      icon: Zap,
+      icon: <BoltIcon />,
       title: "New Permissions",
       items: ["180 new roles created"],
     },
     {
-      icon: AlertCircle,
+      icon: <ReportProblemIcon />,
       title: "System Alerts",
       items: ["Admin notifications"],
     },
@@ -39,25 +55,25 @@ export function ImpactWarningHRM() {
 
   const performanceMetrics = [
     {
-      icon: Clock,
+      icon: <AccessTimeIcon />,
       label: "Setup Time",
       value: "2-3 min",
-      color: "text-blue-600",
-      bg: "bg-blue-50",
+      color: "#1d4ed8",
+      bg: "#eff6ff",
     },
     {
-      icon: Database,
+      icon: <StorageIcon />,
       label: "Memory Usage",
       value: "+15MB",
-      color: "text-purple-600",
-      bg: "bg-purple-50",
+      color: "#6b21a8",
+      bg: "#f3e8ff",
     },
     {
-      icon: Server,
+      icon: <DnsIcon />,
       label: "CPU Impact",
       value: "Minimal",
-      color: "text-green-600",
-      bg: "bg-green-50",
+      color: "#15803d",
+      bg: "#dcfce7",
     },
   ];
 
@@ -66,249 +82,290 @@ export function ImpactWarningHRM() {
       name: "IAM Integration",
       description: "User sync and authentication",
       status: "Ready",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#dcfce7",
+      statusText: "#15803d",
     },
     {
       name: "Email Service",
       description: "SMTP configuration required for notifications",
       status: "Setup Required",
-      statusColor: "bg-yellow-100 text-yellow-700",
+      statusColor: "#fef3c7",
+      statusText: "#b45309",
     },
     {
       name: "Tenant Management",
       description: "Multi-tenant user isolation",
       status: "Ready",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#dcfce7",
+      statusText: "#15803d",
     },
   ];
 
   const summaryStats = [
-    { label: "New Tables", value: "15", color: "text-orange-600" },
-    { label: "Records Notified", value: "247", color: "text-blue-600" },
-    { label: "New Roles", value: "3", color: "text-purple-600" },
-    { label: "Storage Used", value: "50MB", color: "text-green-600" },
+    { label: "New Tables", value: "15", color: "#c2410c" },
+    { label: "Records Notified", value: "247", color: "#1d4ed8" },
+    { label: "New Roles", value: "3", color: "#6b21a8" },
+    { label: "Storage Used", value: "50MB", color: "#15803d" },
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Impact Warning</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-            <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-            <span>/</span>
-            <Link to="/karnovate/products-apps" className="hover:text-gray-700">Products & Apps</Link>
-            <span>/</span>
-            <Link to="/karnovate/products-apps/enable-product" className="hover:text-gray-700">Enable Product</Link>
-            <span>/</span>
-            <span className="text-gray-900">Impact Warning</span>
-          </nav>
-        </div>
-      </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f8fafc" }}>
+      <Box sx={{ bgcolor: "#fff", borderBottom: "1px solid", borderColor: "divider", px: 4, py: 3 }}>
+        <Typography variant="h4" fontWeight={700} color="text.primary">
+          Impact Warning
+        </Typography>
+        <Breadcrumbs sx={{ mt: 1 }}>
+          <MuiLink component={RouterLink} to="/karnovate" underline="hover" color="text.secondary">
+            Home
+          </MuiLink>
+          <MuiLink component={RouterLink} to="/karnovate/products-apps" underline="hover" color="text.secondary">
+            Products & Apps
+          </MuiLink>
+          <MuiLink component={RouterLink} to="/karnovate/products-apps/enable-product" underline="hover" color="text.secondary">
+            Enable Product
+          </MuiLink>
+          <Typography color="text.primary">Impact Warning</Typography>
+        </Breadcrumbs>
+      </Box>
 
-      <div className="max-w-7xl mx-auto p-8">
-        {/* Main Alert */}
-        <div className="bg-orange-50 border border-orange-200 rounded-xl p-6 mb-6">
-          <div className="flex items-start gap-4">
-            <div className="bg-orange-100 p-3 rounded-lg">
-              <AlertTriangle className="w-6 h-6 text-orange-600" />
-            </div>
-            <div className="flex-1">
-              <h2 className="text-lg font-semibold text-gray-900 mb-2">Impact Assessment Required</h2>
-              <p className="text-gray-700 mb-4">
+      <Box sx={{ maxWidth: 1200, mx: "auto", p: 4 }}>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, bgcolor: "#fff7ed", borderColor: "#fed7aa", mb: 3 }}>
+          <Stack direction="row" spacing={2} alignItems="flex-start">
+            <Box sx={{ bgcolor: "#fed7aa", p: 1.5, borderRadius: 2 }}>
+              <WarningAmberIcon sx={{ color: "#ea580c" }} />
+            </Box>
+            <Box sx={{ flex: 1 }}>
+              <Typography fontWeight={700} color="text.primary" sx={{ mb: 1 }}>
+                Impact Assessment Required
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
                 Please review the following system impacts before enabling the Human Resource Management module:
-              </p>
-              <Badge className="bg-purple-100 text-purple-700">Human Resource Management</Badge>
-            </div>
-          </div>
-        </div>
+              </Typography>
+              <Chip label="Human Resource Management" sx={{ bgcolor: "#f3e8ff", color: "#6b21a8", fontWeight: 600 }} />
+            </Box>
+          </Stack>
+        </Paper>
 
-        {/* Database Schema Changes */}
-        <div className="bg-red-50 border border-red-200 rounded-xl p-6 mb-6">
-          <div className="flex items-start gap-4 mb-4">
-            <div className="bg-red-100 p-2 rounded-lg">
-              <Database className="w-5 h-5 text-red-600" />
-            </div>
-            <h3 className="font-semibold text-gray-900">Database Schema Changes</h3>
-          </div>
-          <p className="text-sm text-gray-600 mb-4">The following database modifications will be applied to your system:</p>
-          
-          <div className="grid grid-cols-2 gap-4">
-            {databaseChanges.map((change, index) => {
-              const Icon = change.icon;
-              return (
-                <div key={index} className="bg-white rounded-lg p-4 border border-red-100">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Icon className="w-4 h-4 text-red-600" />
-                    <h4 className="font-medium text-gray-900">{change.title}</h4>
-                  </div>
-                  <p className="text-sm text-gray-600 mb-2">{change.description}</p>
-                  <ul className="space-y-1">
-                    {change.items.map((item, idx) => (
-                      <li key={idx} className="text-sm text-gray-700 flex items-center gap-2">
-                        <span className="w-1 h-1 bg-red-400 rounded-full" />
-                        {item}
-                      </li>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, bgcolor: "#fef2f2", borderColor: "#fecaca", mb: 3 }}>
+          <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+            <Box sx={{ bgcolor: "#fee2e2", p: 1, borderRadius: 2 }}>
+              <StorageIcon sx={{ color: "#dc2626" }} />
+            </Box>
+            <Typography fontWeight={700} color="text.primary">
+              Database Schema Changes
+            </Typography>
+          </Stack>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            The following database modifications will be applied to your system:
+          </Typography>
+          <Grid container spacing={2}>
+            {databaseChanges.map((change) => (
+              <Grid item xs={12} md={6} key={change.title}>
+                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "#fff" }}>
+                  <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+                    <Box sx={{ color: "#dc2626" }}>{change.icon}</Box>
+                    <Typography fontWeight={600} color="text.primary">
+                      {change.title}
+                    </Typography>
+                  </Stack>
+                  <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                    {change.description}
+                  </Typography>
+                  <Stack spacing={0.5}>
+                    {change.items.map((item) => (
+                      <Stack key={item} direction="row" spacing={1} alignItems="center">
+                        <Box sx={{ width: 6, height: 6, bgcolor: "#f87171", borderRadius: "50%" }} />
+                        <Typography variant="body2" color="text.primary">
+                          {item}
+                        </Typography>
+                      </Stack>
                     ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
+                  </Stack>
+                </Paper>
+              </Grid>
+            ))}
+          </Grid>
 
-          <div className="mt-4 bg-red-100 border border-red-200 rounded-lg p-4">
-            <div className="flex items-start gap-2">
-              <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
-              <div>
-                <h4 className="font-medium text-gray-900 mb-1">Critical Warning</h4>
-                <p className="text-sm text-gray-700">
+          <Paper variant="outlined" sx={{ mt: 2, p: 2, borderRadius: 2, bgcolor: "#fee2e2", borderColor: "#fecaca" }}>
+            <Stack direction="row" spacing={2} alignItems="flex-start">
+              <ReportProblemIcon sx={{ color: "#dc2626" }} />
+              <Box>
+                <Typography fontWeight={700} color="text.primary">
+                  Critical Warning
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
                   Database changes cannot be easily reverted. Ensure you have a backup before proceeding.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+                </Typography>
+              </Box>
+            </Stack>
+          </Paper>
+        </Paper>
 
-        {/* User Notifications & Access */}
-        <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-6 mb-6">
-          <div className="flex items-start gap-4 mb-4">
-            <div className="bg-yellow-100 p-2 rounded-lg">
-              <Bell className="w-5 h-5 text-yellow-600" />
-            </div>
-            <h3 className="font-semibold text-gray-900">User Notifications & Access</h3>
-          </div>
-          <p className="text-sm text-gray-600 mb-4">All system users will be affected by this activation:</p>
-          
-          <div className="grid grid-cols-3 gap-4">
-            {userNotifications.map((notification, index) => {
-              const Icon = notification.icon;
-              return (
-                <div key={index} className="bg-white rounded-lg p-4 border border-yellow-100">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Icon className="w-4 h-4 text-yellow-600" />
-                    <h4 className="font-medium text-gray-900">{notification.title}</h4>
-                  </div>
-                  <ul className="space-y-1">
-                    {notification.items.map((item, idx) => (
-                      <li key={idx} className="text-sm text-gray-700">{item}</li>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, bgcolor: "#fefce8", borderColor: "#fde68a", mb: 3 }}>
+          <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+            <Box sx={{ bgcolor: "#fef3c7", p: 1, borderRadius: 2 }}>
+              <NotificationsIcon sx={{ color: "#ca8a04" }} />
+            </Box>
+            <Typography fontWeight={700} color="text.primary">
+              User Notifications & Access
+            </Typography>
+          </Stack>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            All system users will be affected by this activation:
+          </Typography>
+          <Grid container spacing={2}>
+            {userNotifications.map((notification) => (
+              <Grid item xs={12} md={4} key={notification.title}>
+                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "#fff" }}>
+                  <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+                    <Box sx={{ color: "#ca8a04" }}>{notification.icon}</Box>
+                    <Typography fontWeight={600} color="text.primary">
+                      {notification.title}
+                    </Typography>
+                  </Stack>
+                  <Stack spacing={0.5}>
+                    {notification.items.map((item) => (
+                      <Typography key={item} variant="body2" color="text.primary">
+                        {item}
+                      </Typography>
                     ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
+                  </Stack>
+                </Paper>
+              </Grid>
+            ))}
+          </Grid>
 
-          <div className="mt-4 bg-yellow-100 border border-yellow-200 rounded-lg p-4">
-            <div className="flex items-start gap-2">
-              <AlertCircle className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
-              <div>
-                <h4 className="font-medium text-gray-900 mb-1">Notice</h4>
-                <p className="text-sm text-gray-700">
+          <Paper variant="outlined" sx={{ mt: 2, p: 2, borderRadius: 2, bgcolor: "#fef3c7", borderColor: "#fde68a" }}>
+            <Stack direction="row" spacing={2} alignItems="flex-start">
+              <ReportProblemIcon sx={{ color: "#ca8a04" }} />
+              <Box>
+                <Typography fontWeight={700} color="text.primary">
+                  Notice
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
                   Users will receive immediate notifications emails about the new HRM features and access changes.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+                </Typography>
+              </Box>
+            </Stack>
+          </Paper>
+        </Paper>
 
-        {/* System Performance & Resources */}
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-6">
-          <div className="flex items-start gap-4 mb-4">
-            <div className="bg-blue-100 p-2 rounded-lg">
-              <Server className="w-5 h-5 text-blue-600" />
-            </div>
-            <h3 className="font-semibold text-gray-900">System Performance & Resources</h3>
-          </div>
-          <p className="text-sm text-gray-600 mb-4">Expected system resource utilization changes:</p>
-          
-          <div className="grid grid-cols-3 gap-4">
-            {performanceMetrics.map((metric, index) => {
-              const Icon = metric.icon;
-              return (
-                <div key={index} className="bg-white rounded-lg p-4 border border-blue-100">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className={`${metric.bg} p-2 rounded-lg`}>
-                      <Icon className={`w-5 h-5 ${metric.color}`} />
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold text-gray-900">{metric.value}</div>
-                      <div className="text-sm text-gray-600">{metric.label}</div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, bgcolor: "#eff6ff", borderColor: "#bfdbfe", mb: 3 }}>
+          <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+            <Box sx={{ bgcolor: "#dbeafe", p: 1, borderRadius: 2 }}>
+              <DnsIcon sx={{ color: "#2563eb" }} />
+            </Box>
+            <Typography fontWeight={700} color="text.primary">
+              System Performance & Resources
+            </Typography>
+          </Stack>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            Expected system resource utilization changes:
+          </Typography>
+          <Grid container spacing={2}>
+            {performanceMetrics.map((metric) => (
+              <Grid item xs={12} md={4} key={metric.label}>
+                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "#fff" }}>
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <Box sx={{ bgcolor: metric.bg, color: metric.color, p: 1.5, borderRadius: 2 }}>
+                      {metric.icon}
+                    </Box>
+                    <Box>
+                      <Typography variant="h5" fontWeight={700} color="text.primary">
+                        {metric.value}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {metric.label}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                </Paper>
+              </Grid>
+            ))}
+          </Grid>
 
-          <div className="mt-4 bg-blue-100 border border-blue-200 rounded-lg p-4">
-            <div className="flex items-start gap-2">
-              <CheckCircle className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-              <div>
-                <h4 className="font-medium text-gray-900 mb-1">Performance Note</h4>
-                <p className="text-sm text-gray-700">
+          <Paper variant="outlined" sx={{ mt: 2, p: 2, borderRadius: 2, bgcolor: "#dbeafe", borderColor: "#bfdbfe" }}>
+            <Stack direction="row" spacing={2} alignItems="flex-start">
+              <CheckCircleIcon sx={{ color: "#2563eb" }} />
+              <Box>
+                <Typography fontWeight={700} color="text.primary">
+                  Performance Note
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
                   System performance impact is expected to be minimal. No downtime required during activation.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+                </Typography>
+              </Box>
+            </Stack>
+          </Paper>
+        </Paper>
 
-        {/* Integration Dependencies */}
-        <div className="bg-purple-50 border border-purple-200 rounded-xl p-6 mb-6">
-          <div className="flex items-start gap-4 mb-4">
-            <div className="bg-purple-100 p-2 rounded-lg">
-              <Zap className="w-5 h-5 text-purple-600" />
-            </div>
-            <h3 className="font-semibold text-gray-900">Integration Dependencies</h3>
-          </div>
-          <p className="text-sm text-gray-600 mb-4">The following system integrations will be automatically configured:</p>
-          
-          <div className="space-y-3">
-            {integrationDependencies.map((integration, index) => (
-              <div key={index} className="bg-white rounded-lg p-4 border border-purple-100 flex items-start justify-between">
-                <div className="flex items-start gap-3">
-                  <div className="bg-purple-50 p-2 rounded-lg">
-                    <CheckCircle className="w-4 h-4 text-purple-600" />
-                  </div>
-                  <div>
-                    <h4 className="font-medium text-gray-900">{integration.name}</h4>
-                    <p className="text-sm text-gray-600">{integration.description}</p>
-                  </div>
-                </div>
-                <Badge className={integration.statusColor}>{integration.status}</Badge>
-              </div>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, bgcolor: "#f3e8ff", borderColor: "#e9d5ff", mb: 3 }}>
+          <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+            <Box sx={{ bgcolor: "#ede9fe", p: 1, borderRadius: 2 }}>
+              <BoltIcon sx={{ color: "#7c3aed" }} />
+            </Box>
+            <Typography fontWeight={700} color="text.primary">
+              Integration Dependencies
+            </Typography>
+          </Stack>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            The following system integrations will be automatically configured:
+          </Typography>
+          <Stack spacing={2}>
+            {integrationDependencies.map((integration) => (
+              <Paper key={integration.name} variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "#fff" }}>
+                <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <Box sx={{ bgcolor: "#ede9fe", p: 1, borderRadius: 2 }}>
+                      <CheckCircleIcon sx={{ color: "#7c3aed" }} />
+                    </Box>
+                    <Box>
+                      <Typography fontWeight={600} color="text.primary">
+                        {integration.name}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {integration.description}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                  <Chip label={integration.status} sx={{ bgcolor: integration.statusColor, color: integration.statusText, fontWeight: 600 }} />
+                </Stack>
+              </Paper>
             ))}
-          </div>
-        </div>
+          </Stack>
+        </Paper>
 
-        {/* Summary of Changes */}
-        <div className="bg-white border border-gray-200 rounded-xl p-6 mb-6">
-          <h3 className="font-semibold text-gray-900 mb-6">Summary of Changes</h3>
-          <div className="grid grid-cols-4 gap-6">
-            {summaryStats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className={`text-4xl font-bold ${stat.color} mb-1`}>{stat.value}</div>
-                <div className="text-sm text-gray-600">{stat.label}</div>
-              </div>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, mb: 3 }}>
+          <Typography fontWeight={700} color="text.primary" sx={{ mb: 3 }}>
+            Summary of Changes
+          </Typography>
+          <Grid container spacing={2}>
+            {summaryStats.map((stat) => (
+              <Grid item xs={12} sm={6} md={3} key={stat.label}>
+                <Box sx={{ textAlign: "center" }}>
+                  <Typography variant="h4" fontWeight={700} sx={{ color: stat.color }}>
+                    {stat.value}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {stat.label}
+                  </Typography>
+                </Box>
+              </Grid>
             ))}
-          </div>
-        </div>
+          </Grid>
+        </Paper>
 
-        {/* Action Buttons */}
-        <div className="flex items-center justify-between bg-white border border-gray-200 rounded-xl p-6">
-          <Link to="/karnovate/products-apps/enable-product">
-            <Button variant="outline" className="text-gray-700">
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+            <Button component={RouterLink} to="/karnovate/products-apps/enable-product" variant="outlined" color="inherit">
               Back to Product
             </Button>
-          </Link>
-          <Link to="/karnovate/products-apps/product-enabled-success">
-            <Button className="bg-orange-500 hover:bg-orange-600 text-white">
+            <Button component={RouterLink} to="/karnovate/products-apps/product-enabled-success" variant="contained" color="warning">
               Acknowledge & Proceed
             </Button>
-          </Link>
-        </div>
-      </div>
-    </div>
+          </Stack>
+        </Paper>
+      </Box>
+    </Box>
   );
 }

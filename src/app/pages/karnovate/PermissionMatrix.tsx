@@ -1,4 +1,21 @@
-import React from 'react';
+import React from "react";
+import { Download, Save } from "lucide-react";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Checkbox,
+  Link,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+} from "@mui/material";
 
 export function PermissionMatrix() {
   const roles = ["Super Admin", "Admin", "Manager", "Editor", "Viewer"];
@@ -11,71 +28,95 @@ export function PermissionMatrix() {
   ];
 
   const hasPermission = (roleIndex: number, permissionIndex: number) => {
-    if (roleIndex === 0) return true; // Super Admin has all
-    if (roleIndex === 1 && permissionIndex < 12) return true; // Admin
-    if (roleIndex === 2 && permissionIndex < 8) return true; // Manager
-    if (roleIndex === 3 && permissionIndex < 4) return true; // Editor
-    return false; // Viewer has minimal
+    if (roleIndex === 0) return true;
+    if (roleIndex === 1 && permissionIndex < 12) return true;
+    if (roleIndex === 2 && permissionIndex < 8) return true;
+    if (roleIndex === 3 && permissionIndex < 4) return true;
+    return false;
   };
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Permission Matrix</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <span className="text-blue-600">Home</span> / <span className="text-blue-600">IAM</span> / <span className="text-blue-600">Roles</span> / <span className="text-gray-900">Permission Matrix</span>
-          </nav>
-        </div>
-        <div className="flex gap-2">
-          <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">📤 Export</button>
-          <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">💾 Save Changes</button>
-        </div>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 2, alignItems: "center", justifyContent: "space-between", mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700} color="#111827">
+            Permission Matrix
+          </Typography>
+          <Breadcrumbs sx={{ color: "#6B7280", mt: 0.5 }}>
+            <Link underline="hover" color="#2563EB">
+              Home
+            </Link>
+            <Link underline="hover" color="#2563EB">
+              IAM
+            </Link>
+            <Link underline="hover" color="#2563EB">
+              Roles
+            </Link>
+            <Typography color="#111827">Permission Matrix</Typography>
+          </Breadcrumbs>
+        </Box>
+        <Box sx={{ display: "flex", gap: 1 }}>
+          <Button variant="outlined" startIcon={<Download size={16} />}>
+            Export
+          </Button>
+          <Button variant="contained" startIcon={<Save size={16} />} sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }}>
+            Save Changes
+          </Button>
+        </Box>
+      </Box>
 
-      <div className="bg-white rounded-xl shadow-sm border overflow-x-auto">
-        <div className="p-6 border-b">
-          <h2 className="font-bold text-gray-900">Role Permissions</h2>
-          <p className="text-sm text-gray-600">Configure permissions for each role</p>
-        </div>
-
-        <table className="w-full">
-          <thead className="bg-gray-50 border-b">
-            <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase sticky left-0 bg-gray-50">Permission</th>
-              {roles.map(role => (
-                <th key={role} className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">{role}</th>
+      <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+        <CardContent sx={{ borderBottom: "1px solid #E5E7EB" }}>
+          <Typography fontWeight={700} color="#111827">
+            Role Permissions
+          </Typography>
+          <Typography variant="body2" color="#6B7280">
+            Configure permissions for each role
+          </Typography>
+        </CardContent>
+        <TableContainer>
+          <Table stickyHeader>
+            <TableHead>
+              <TableRow>
+                <TableCell sx={{ bgcolor: "#F9FAFB", fontWeight: 700, fontSize: 12, letterSpacing: 0.5, position: "sticky", left: 0, zIndex: 2 }}>
+                  PERMISSION
+                </TableCell>
+                {roles.map((role) => (
+                  <TableCell key={role} align="center" sx={{ bgcolor: "#F9FAFB", fontWeight: 700, fontSize: 12, letterSpacing: 0.5 }}>
+                    {role}
+                  </TableCell>
+                ))}
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {permissions.map((category, catIdx) => (
+                <React.Fragment key={`cat-${catIdx}`}>
+                  <TableRow sx={{ bgcolor: "#F3F4F6" }}>
+                    <TableCell colSpan={roles.length + 1} sx={{ fontWeight: 700, color: "#111827", position: "sticky", left: 0, zIndex: 1, bgcolor: "#F3F4F6" }}>
+                      {category.category}
+                    </TableCell>
+                  </TableRow>
+                  {category.items.map((perm, permIdx) => {
+                    const globalIdx = catIdx * 4 + permIdx;
+                    return (
+                      <TableRow key={`perm-${catIdx}-${permIdx}`} hover>
+                        <TableCell sx={{ position: "sticky", left: 0, bgcolor: "#FFFFFF", zIndex: 1 }}>
+                          {perm}
+                        </TableCell>
+                        {roles.map((role, roleIdx) => (
+                          <TableCell key={`${role}-${roleIdx}`} align="center">
+                            <Checkbox defaultChecked={hasPermission(roleIdx, globalIdx)} />
+                          </TableCell>
+                        ))}
+                      </TableRow>
+                    );
+                  })}
+                </React.Fragment>
               ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y">
-            {permissions.map((category, catIdx) => (
-              <React.Fragment key={`cat-${catIdx}`}>
-                <tr className="bg-gray-100">
-                  <td colSpan={6} className="px-6 py-3 font-bold text-gray-900 sticky left-0 bg-gray-100">{category.category}</td>
-                </tr>
-                {category.items.map((perm, permIdx) => {
-                  const globalIdx = catIdx * 4 + permIdx;
-                  return (
-                    <tr key={`perm-${catIdx}-${permIdx}`} className="hover:bg-gray-50">
-                      <td className="px-6 py-4 text-gray-900 sticky left-0 bg-white">{perm}</td>
-                      {roles.map((role, roleIdx) => (
-                        <td key={`${role}-${roleIdx}`} className="px-6 py-4 text-center">
-                          <input
-                            type="checkbox"
-                            defaultChecked={hasPermission(roleIdx, globalIdx)}
-                            className="w-5 h-5 text-blue-600 rounded"
-                          />
-                        </td>
-                      ))}
-                    </tr>
-                  );
-                })}
-              </React.Fragment>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
+            </TableBody>
+          </Table>
+        </TableContainer>
+      </Card>
+    </Box>
   );
 }

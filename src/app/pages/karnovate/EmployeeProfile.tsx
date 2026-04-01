@@ -1,7 +1,22 @@
+import { useState } from "react";
 import { Mail, Phone, Calendar, MapPin, Edit, UserX, MoreVertical } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import {
+  Avatar,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Grid,
+  IconButton,
+  Stack,
+  Tab,
+  Tabs,
+  Typography,
+} from "@mui/material";
 
 export function EmployeeProfile() {
+  const [tab, setTab] = useState(0);
   const directReports = [
     { name: "Emily Chen", role: "Software Engineer", avatar: "https://i.pravatar.cc/150?img=5" },
     { name: "Alex Johnson", role: "Junior Developer", avatar: "https://i.pravatar.cc/150?img=7" },
@@ -9,248 +24,235 @@ export function EmployeeProfile() {
   ];
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <nav className="flex items-center gap-2 text-sm text-gray-500">
-          <span>Home</span>
-          <span>/</span>
-          <span>Employee Directory</span>
-          <span>/</span>
-          <span className="text-gray-900">John Smith</span>
-        </nav>
-        <div className="flex gap-2">
-          <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 flex items-center gap-2">
-            <Edit className="w-4 h-4" />
+    <Box sx={{ p: 3 }}>
+      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 3 }}>
+        <Stack direction="row" spacing={1} color="text.secondary">
+          <Typography variant="body2">Home</Typography>
+          <Typography variant="body2">/</Typography>
+          <Typography variant="body2">Employee Directory</Typography>
+          <Typography variant="body2">/</Typography>
+          <Typography variant="body2" color="text.primary">
+            John Smith
+          </Typography>
+        </Stack>
+        <Stack direction="row" spacing={1}>
+          <Button variant="contained" startIcon={<Edit size={16} />}>
             Edit Profile
-          </button>
-          <button className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 flex items-center gap-2">
-            <UserX className="w-4 h-4" />
+          </Button>
+          <Button variant="contained" color="error" startIcon={<UserX size={16} />}>
             Deactivate
-          </button>
-        </div>
-      </div>
+          </Button>
+        </Stack>
+      </Stack>
 
-      {/* Profile Header */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-6">
-        <div className="flex items-start gap-6">
-          <Avatar className="w-24 h-24">
-            <AvatarImage src="https://i.pravatar.cc/150?img=3" />
-            <AvatarFallback>JS</AvatarFallback>
-          </Avatar>
-          
-          <div className="flex-1">
-            <div className="flex items-start justify-between mb-3">
-              <div>
-                <div className="flex items-center gap-3 mb-2">
-                  <h1 className="text-3xl font-bold text-gray-900">John Smith</h1>
-                  <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">
-                    Active
-                  </span>
-                </div>
-                <p className="text-xl text-blue-600 font-medium mb-2">Senior Software Engineer</p>
-                <div className="flex items-center gap-4 text-sm text-gray-600">
-                  <span>📋 Engineering Department</span>
-                  <span>•</span>
-                  <span>📅 Joined Jan 15, 2020</span>
-                  <span>•</span>
-                  <span>🆔 ID: EMP-2024-001</span>
-                </div>
-              </div>
-              
-              <div className="flex gap-2">
-                <button className="p-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-                  <Mail className="w-5 h-5 text-gray-600" />
-                </button>
-                <button className="p-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-                  <Phone className="w-5 h-5 text-gray-600" />
-                </button>
-                <button className="p-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-                  <MoreVertical className="w-5 h-5 text-gray-600" />
-                </button>
-              </div>
-            </div>
+      <Card variant="outlined" sx={{ borderRadius: 3, mb: 3 }}>
+        <CardContent>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
+            <Avatar sx={{ width: 96, height: 96 }} src="https://i.pravatar.cc/150?img=3" />
+            <Box sx={{ flex: 1 }}>
+              <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
+                <Box>
+                  <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1 }}>
+                    <Typography variant="h4" fontWeight={700}>
+                      John Smith
+                    </Typography>
+                    <Chip label="Active" color="success" />
+                  </Stack>
+                  <Typography variant="h6" color="primary.main" sx={{ mb: 1 }}>
+                    Senior Software Engineer
+                  </Typography>
+                  <Stack direction="row" spacing={2} color="text.secondary">
+                    <Typography variant="body2">Engineering Department</Typography>
+                    <Typography variant="body2">Joined Jan 15, 2020</Typography>
+                    <Typography variant="body2">ID: EMP-2024-001</Typography>
+                  </Stack>
+                </Box>
+                <Stack direction="row" spacing={1}>
+                  <IconButton>
+                    <Mail size={18} />
+                  </IconButton>
+                  <IconButton>
+                    <Phone size={18} />
+                  </IconButton>
+                  <IconButton>
+                    <MoreVertical size={18} />
+                  </IconButton>
+                </Stack>
+              </Stack>
 
-            {/* Tabs */}
-            <div className="flex items-center gap-1 border-b border-gray-200 mt-6">
-              <button className="px-4 py-2 border-b-2 border-blue-500 text-blue-600 font-medium">
-                Overview
-              </button>
-              <button className="px-4 py-2 text-gray-600 hover:text-gray-900">
-                Employment
-              </button>
-              <button className="px-4 py-2 text-gray-600 hover:text-gray-900">
-                Attendance
-              </button>
-              <button className="px-4 py-2 text-gray-600 hover:text-gray-900">
-                Leave
-              </button>
-              <button className="px-4 py-2 text-gray-600 hover:text-gray-900">
-                Performance
-              </button>
-              <button className="px-4 py-2 text-gray-600 hover:text-gray-900">
-                Documents
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+              <Tabs value={tab} onChange={(_, value) => setTab(value)}>
+                {["Overview", "Employment", "Attendance", "Leave", "Performance", "Documents"].map(
+                  (label, index) => (
+                    <Tab key={label} label={label} value={index} />
+                  )
+                )}
+              </Tabs>
+            </Box>
+          </Stack>
+        </CardContent>
+      </Card>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Main Content */}
-        <div className="lg:col-span-2 space-y-6">
-          {/* Personal Information */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-bold text-gray-900 mb-6">Personal Information</h2>
-            
-            <div className="grid grid-cols-2 gap-6">
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Full Name</p>
-                <p className="font-medium text-gray-900">John Michael Smith</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Date of Birth</p>
-                <p className="font-medium text-gray-900">March 15, 1990</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Gender</p>
-                <p className="font-medium text-gray-900">Male</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Marital Status</p>
-                <p className="font-medium text-gray-900">Married</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Nationality</p>
-                <p className="font-medium text-gray-900">United States</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Blood Group</p>
-                <p className="font-medium text-gray-900">O+</p>
-              </div>
-            </div>
-          </div>
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={8}>
+          <Stack spacing={3}>
+            <Card variant="outlined" sx={{ borderRadius: 3 }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={700} sx={{ mb: 3 }}>
+                  Personal Information
+                </Typography>
+                <Grid container spacing={2}>
+                  {[
+                    ["Full Name", "John Michael Smith"],
+                    ["Date of Birth", "March 15, 1990"],
+                    ["Gender", "Male"],
+                    ["Marital Status", "Married"],
+                    ["Nationality", "United States"],
+                    ["Blood Group", "O+"],
+                  ].map(([label, value]) => (
+                    <Grid item xs={12} md={6} key={label}>
+                      <Typography variant="caption" color="text.secondary">
+                        {label}
+                      </Typography>
+                      <Typography fontWeight={600}>{value}</Typography>
+                    </Grid>
+                  ))}
+                </Grid>
+              </CardContent>
+            </Card>
 
-          {/* Contact Information */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-bold text-gray-900 mb-6">Contact Information</h2>
-            
-            <div className="space-y-4">
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Email Address</p>
-                <p className="font-medium text-gray-900">john.smith@karnovate.com</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Phone Number</p>
-                <p className="font-medium text-gray-900">+1 (555) 123-4567</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Mobile Number</p>
-                <p className="font-medium text-gray-900">+1 (555) 987-6543</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Address</p>
-                <p className="font-medium text-gray-900">123 Main Street, Apt 4B</p>
-                <p className="font-medium text-gray-900">San Francisco, CA 94102</p>
-              </div>
-            </div>
-          </div>
+            <Card variant="outlined" sx={{ borderRadius: 3 }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={700} sx={{ mb: 3 }}>
+                  Contact Information
+                </Typography>
+                <Stack spacing={2}>
+                  <Box>
+                    <Typography variant="caption" color="text.secondary">
+                      Email Address
+                    </Typography>
+                    <Typography fontWeight={600}>john.smith@karnovate.com</Typography>
+                  </Box>
+                  <Box>
+                    <Typography variant="caption" color="text.secondary">
+                      Phone Number
+                    </Typography>
+                    <Typography fontWeight={600}>+1 (555) 123-4567</Typography>
+                  </Box>
+                  <Box>
+                    <Typography variant="caption" color="text.secondary">
+                      Mobile Number
+                    </Typography>
+                    <Typography fontWeight={600}>+1 (555) 987-6543</Typography>
+                  </Box>
+                  <Box>
+                    <Typography variant="caption" color="text.secondary">
+                      Address
+                    </Typography>
+                    <Typography fontWeight={600}>123 Main Street, Apt 4B</Typography>
+                    <Typography fontWeight={600}>San Francisco, CA 94102</Typography>
+                  </Box>
+                </Stack>
+              </CardContent>
+            </Card>
 
-          {/* Emergency Contact */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-bold text-gray-900 mb-6">Emergency Contact</h2>
-            
-            <div className="grid grid-cols-2 gap-6">
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Contact Name</p>
-                <p className="font-medium text-gray-900">Jane Smith</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Relationship</p>
-                <p className="font-medium text-gray-900">Spouse</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Phone Number</p>
-                <p className="font-medium text-gray-900">+1 (555) 234-5678</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Email</p>
-                <p className="font-medium text-gray-900">jane.smith@email.com</p>
-              </div>
-            </div>
-          </div>
-        </div>
+            <Card variant="outlined" sx={{ borderRadius: 3 }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={700} sx={{ mb: 3 }}>
+                  Emergency Contact
+                </Typography>
+                <Grid container spacing={2}>
+                  {[
+                    ["Contact Name", "Jane Smith"],
+                    ["Relationship", "Spouse"],
+                    ["Phone Number", "+1 (555) 234-5678"],
+                    ["Email", "jane.smith@email.com"],
+                  ].map(([label, value]) => (
+                    <Grid item xs={12} md={6} key={label}>
+                      <Typography variant="caption" color="text.secondary">
+                        {label}
+                      </Typography>
+                      <Typography fontWeight={600}>{value}</Typography>
+                    </Grid>
+                  ))}
+                </Grid>
+              </CardContent>
+            </Card>
+          </Stack>
+        </Grid>
 
-        {/* Sidebar */}
-        <div className="space-y-6">
-          {/* Quick Stats */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Quick Stats</h3>
-            
-            <div className="space-y-4">
-              <div className="bg-blue-50 rounded-lg p-4">
-                <div className="flex items-center gap-3 mb-2">
-                  <Calendar className="w-5 h-5 text-blue-600" />
-                  <span className="text-sm font-medium text-gray-700">Days Present</span>
-                </div>
-                <p className="text-2xl font-bold text-gray-900">245</p>
-              </div>
+        <Grid item xs={12} lg={4}>
+          <Stack spacing={3}>
+            <Card variant="outlined" sx={{ borderRadius: 3 }}>
+              <CardContent>
+                <Typography fontWeight={700} sx={{ mb: 2 }}>
+                  Quick Stats
+                </Typography>
+                <Stack spacing={2}>
+                  {[
+                    { label: "Days Present", value: "245", color: "info.main" },
+                    { label: "Projects", value: "8", color: "success.main" },
+                    { label: "Direct Reports", value: "3", color: "warning.main" },
+                  ].map((stat) => (
+                    <PaperStat key={stat.label} label={stat.label} value={stat.value} color={stat.color} />
+                  ))}
+                </Stack>
+              </CardContent>
+            </Card>
 
-              <div className="bg-green-50 rounded-lg p-4">
-                <div className="flex items-center gap-3 mb-2">
-                  <Calendar className="w-5 h-5 text-green-600" />
-                  <span className="text-sm font-medium text-gray-700">Leave Balance</span>
-                </div>
-                <p className="text-2xl font-bold text-gray-900">12 days</p>
-              </div>
+            <Card variant="outlined" sx={{ borderRadius: 3 }}>
+              <CardContent>
+                <Typography fontWeight={700} sx={{ mb: 2 }}>
+                  Work Details
+                </Typography>
+                <Stack spacing={2}>
+                  <Stack direction="row" spacing={1} alignItems="center" color="text.secondary">
+                    <Calendar size={16} />
+                    <Typography variant="body2">Joined Jan 15, 2020</Typography>
+                  </Stack>
+                  <Stack direction="row" spacing={1} alignItems="center" color="text.secondary">
+                    <MapPin size={16} />
+                    <Typography variant="body2">San Francisco, CA</Typography>
+                  </Stack>
+                </Stack>
+              </CardContent>
+            </Card>
 
-              <div className="bg-purple-50 rounded-lg p-4">
-                <div className="flex items-center gap-3 mb-2">
-                  <Calendar className="w-5 h-5 text-purple-600" />
-                  <span className="text-sm font-medium text-gray-700">Performance</span>
-                </div>
-                <p className="text-2xl font-bold text-gray-900">4.8/5.0</p>
-              </div>
-            </div>
-          </div>
+            <Card variant="outlined" sx={{ borderRadius: 3 }}>
+              <CardContent>
+                <Typography fontWeight={700} sx={{ mb: 2 }}>
+                  Direct Reports
+                </Typography>
+                <Stack spacing={2}>
+                  {directReports.map((report) => (
+                    <Stack key={report.name} direction="row" spacing={2} alignItems="center">
+                      <Avatar src={report.avatar} />
+                      <Box>
+                        <Typography fontWeight={600}>{report.name}</Typography>
+                        <Typography variant="body2" color="text.secondary">
+                          {report.role}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  ))}
+                </Stack>
+              </CardContent>
+            </Card>
+          </Stack>
+        </Grid>
+      </Grid>
+    </Box>
+  );
+}
 
-          {/* Reporting Structure */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Reporting Structure</h3>
-            
-            <div className="mb-6">
-              <p className="text-sm text-gray-600 mb-3">Reports To</p>
-              <div className="flex items-center gap-3">
-                <Avatar>
-                  <AvatarImage src="https://i.pravatar.cc/150?img=7" />
-                  <AvatarFallback>DP</AvatarFallback>
-                </Avatar>
-                <div>
-                  <p className="font-medium text-gray-900">David Park</p>
-                  <p className="text-sm text-gray-600">Engineering Manager</p>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <p className="text-sm text-gray-600 mb-3">Direct Reports (3)</p>
-              <div className="space-y-3">
-                {directReports.map((report) => (
-                  <div key={report.name} className="flex items-center gap-3">
-                    <Avatar className="w-8 h-8">
-                      <AvatarImage src={report.avatar} />
-                      <AvatarFallback>{report.name[0]}</AvatarFallback>
-                    </Avatar>
-                    <div>
-                      <p className="text-sm font-medium text-gray-900">{report.name}</p>
-                      <p className="text-xs text-gray-600">{report.role}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+function PaperStat({ label, value, color }: { label: string; value: string; color: string }) {
+  return (
+    <Box sx={{ p: 2, borderRadius: 2, bgcolor: "grey.50" }}>
+      <Typography variant="caption" color="text.secondary">
+        {label}
+      </Typography>
+      <Typography variant="h6" fontWeight={700} sx={{ color }}>
+        {value}
+      </Typography>
+    </Box>
   );
 }

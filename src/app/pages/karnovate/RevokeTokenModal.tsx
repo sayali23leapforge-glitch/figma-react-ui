@@ -1,6 +1,11 @@
 import { AlertTriangle, XCircle } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Typography,
+} from "@mui/material";
 
 export function RevokeTokenModal() {
   const tokenDetails = {
@@ -12,77 +17,93 @@ export function RevokeTokenModal() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900/50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-xl shadow-2xl max-w-lg w-full">
-        {/* Header */}
-        <div className="p-6 text-center border-b border-gray-200">
-          <div className="flex justify-center mb-4">
-            <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center">
-              <AlertTriangle className="w-8 h-8 text-red-600" />
-            </div>
-          </div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Revoke Token?</h2>
-          <p className="text-gray-600">
+    <Box sx={{ minHeight: "100vh", bgcolor: "rgba(15,23,42,0.6)", display: "flex", alignItems: "center", justifyContent: "center", p: 3 }}>
+      <Card sx={{ maxWidth: 520, width: "100%", borderRadius: 3, boxShadow: "0 24px 60px rgba(15,23,42,0.25)" }}>
+        <CardContent sx={{ textAlign: "center", borderBottom: "1px solid #E5E7EB" }}>
+          <Box sx={{ display: "flex", justifyContent: "center", mb: 2 }}>
+            <Box sx={{ width: 64, height: 64, bgcolor: "#FEE2E2", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <AlertTriangle size={28} color="#DC2626" />
+            </Box>
+          </Box>
+          <Typography variant="h5" fontWeight={700} color="#111827" sx={{ mb: 1 }}>
+            Revoke Token?
+          </Typography>
+          <Typography variant="body2" color="#6B7280">
             Are you sure you want to revoke this token? This action cannot be undone and will immediately invalidate all API requests using this token.
-          </p>
-        </div>
+          </Typography>
+        </CardContent>
 
-        {/* Token Details */}
-        <div className="p-6 border-b border-gray-200">
-          <div className="flex items-start gap-2 mb-4">
-            <AlertTriangle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
-            <h3 className="font-semibold text-gray-900">Token Details</h3>
-          </div>
+        <CardContent sx={{ borderBottom: "1px solid #E5E7EB" }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
+            <AlertTriangle size={18} color="#DC2626" />
+            <Typography fontWeight={700} color="#111827">
+              Token Details
+            </Typography>
+          </Box>
 
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <p className="text-xs text-gray-600 mb-1">Name:</p>
-                <p className="text-sm font-medium text-gray-900">{tokenDetails.name}</p>
-              </div>
-              <div>
-                <p className="text-xs text-gray-600 mb-1">ID:</p>
-                <p className="text-sm font-mono text-gray-900 truncate">{tokenDetails.id}</p>
-              </div>
-              <div>
-                <p className="text-xs text-gray-600 mb-1">Created:</p>
-                <p className="text-sm font-medium text-gray-900">{tokenDetails.created}</p>
-              </div>
-              <div>
-                <p className="text-xs text-gray-600 mb-1">Last Used:</p>
-                <p className="text-sm font-medium text-gray-900">{tokenDetails.lastUsed}</p>
-              </div>
-            </div>
-          </div>
-        </div>
+          <Box sx={{ bgcolor: "#FEF2F2", border: "1px solid #FECACA", borderRadius: 2, p: 2 }}>
+            <Box sx={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 2 }}>
+              <Box>
+                <Typography variant="caption" color="#6B7280">
+                  Name
+                </Typography>
+                <Typography variant="body2" fontWeight={600} color="#111827">
+                  {tokenDetails.name}
+                </Typography>
+              </Box>
+              <Box>
+                <Typography variant="caption" color="#6B7280">
+                  ID
+                </Typography>
+                <Typography variant="body2" fontFamily="monospace" color="#111827" noWrap>
+                  {tokenDetails.id}
+                </Typography>
+              </Box>
+              <Box>
+                <Typography variant="caption" color="#6B7280">
+                  Created
+                </Typography>
+                <Typography variant="body2" fontWeight={600} color="#111827">
+                  {tokenDetails.created}
+                </Typography>
+              </Box>
+              <Box>
+                <Typography variant="caption" color="#6B7280">
+                  Last Used
+                </Typography>
+                <Typography variant="body2" fontWeight={600} color="#111827">
+                  {tokenDetails.lastUsed}
+                </Typography>
+              </Box>
+            </Box>
+          </Box>
+        </CardContent>
 
-        {/* Warning */}
-        <div className="p-6 border-b border-gray-200">
-          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-            <div className="flex items-start gap-3">
-              <AlertTriangle className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
-              <div>
-                <h4 className="font-semibold text-yellow-900 mb-1">Warning</h4>
-                <p className="text-sm text-yellow-800">
-                  Revoking this token will affect{" "}
-                  <span className="font-bold">{tokenDetails.requests} API requests</span> that depend on this authentication. Make sure you have updated your applications before proceeding.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <CardContent sx={{ borderBottom: "1px solid #E5E7EB" }}>
+          <Box sx={{ bgcolor: "#FFFBEB", border: "1px solid #FDE68A", borderRadius: 2, p: 2, display: "flex", gap: 2 }}>
+            <AlertTriangle size={18} color="#D97706" />
+            <Box>
+              <Typography fontWeight={700} color="#92400E" sx={{ mb: 0.5 }}>
+                Warning
+              </Typography>
+              <Typography variant="body2" color="#7C2D12">
+                Revoking this token will affect <strong>{tokenDetails.requests} API requests</strong> that depend on this authentication. Make sure you have updated your applications before proceeding.
+              </Typography>
+            </Box>
+          </Box>
+        </CardContent>
 
-        {/* Actions */}
-        <div className="p-6 flex items-center gap-3">
-          <Button variant="outline" className="flex-1">
-            Cancel
-          </Button>
-          <Button className="flex-1 bg-red-600 hover:bg-red-700 text-white">
-            <XCircle className="w-4 h-4 mr-2" />
-            Revoke Token
-          </Button>
-        </div>
-      </div>
-    </div>
+        <CardContent>
+          <Box sx={{ display: "flex", gap: 2 }}>
+            <Button variant="outlined" fullWidth>
+              Cancel
+            </Button>
+            <Button variant="contained" fullWidth sx={{ bgcolor: "#DC2626", "&:hover": { bgcolor: "#B91C1C" } }} startIcon={<XCircle size={16} />}>
+              Revoke Token
+            </Button>
+          </Box>
+        </CardContent>
+      </Card>
+    </Box>
   );
 }

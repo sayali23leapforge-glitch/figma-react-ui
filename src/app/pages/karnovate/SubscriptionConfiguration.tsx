@@ -1,44 +1,28 @@
-import { Shield, Users, Monitor, TrendingUp, Database, CreditCard, CheckCircle, BarChart3, HeadphonesIcon, Zap, Crown, UserPlus, Package } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Progress } from "../../components/ui/progress";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Link } from "react-router";
+import { Shield, Users, Monitor, TrendingUp, Database, CreditCard, CheckCircle, BarChart3, Zap, Crown, UserPlus, Package, Bell } from "lucide-react";
+import { Link as RouterLink } from "react-router";
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  IconButton,
+  LinearProgress,
+  Link,
+  Stack,
+  Typography,
+} from "@mui/material";
 
 export function SubscriptionConfiguration() {
   const subscriptionData = {
-    tenant: {
-      name: "Acme Corporation",
-      id: "TNT-001",
-      domain: "acme.example.com",
-      initials: "AC",
-    },
-    plan: {
-      name: "Enterprise",
-      cost: "$2,499",
-      billing: "Monthly Cost",
-    },
-    users: {
-      current: 47,
-      total: 100,
-      percentage: 47,
-    },
-    storage: {
-      current: "2.3 TB",
-      total: "10 TB",
-      percentage: 23,
-    },
-    billing: {
-      status: "Current",
-      nextPayment: "Feb 15, 2024",
-      paymentMethod: "**** 4521",
-      autoRenewal: "Enabled",
-    },
-    usage: {
-      apiCalls: "847K / 1M",
-      dataTransfer: "1.2 TB / 5 TB",
-      supportTickets: "12 / Unlimited",
-    },
+    tenant: { name: "Acme Corporation", id: "TNT-001", domain: "acme.example.com", initials: "AC" },
+    plan: { name: "Enterprise", cost: "$2,499", billing: "Monthly Cost" },
+    users: { current: 47, total: 100, percentage: 47 },
+    storage: { current: "2.3 TB", total: "10 TB", percentage: 23 },
+    billing: { status: "Current", nextPayment: "Feb 15, 2024", paymentMethod: "**** 4521", autoRenewal: "Enabled" },
+    usage: { apiCalls: "847K / 1M", dataTransfer: "1.2 TB / 5 TB", supportTickets: "12 / Unlimited" },
   };
 
   const billingHistory = [
@@ -58,390 +42,229 @@ export function SubscriptionConfiguration() {
   const upgrades = [
     {
       icon: Crown,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      iconBg: "#EDE9FE",
+      iconColor: "#7C3AED",
       name: "Enterprise Plus",
       price: "$3,999/month",
-      features: [
-        "500 User Licenses",
-        "50 TB Storage",
-        "10M API Calls",
-        "Dedicated Support",
-      ],
+      features: ["500 User Licenses", "50 TB Storage", "10M API Calls", "Dedicated Support"],
       buttonText: "Upgrade to Plus",
-      buttonClass: "bg-purple-600 hover:bg-purple-700",
+      buttonColor: "#7C3AED",
     },
     {
       icon: UserPlus,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "#DBEAFE",
+      iconColor: "#2563EB",
       name: "Additional Users",
       price: "$25 per user/month",
-      features: [
-        "Add user licenses",
-        "No plan change needed",
-        "Instant activation",
-        "Prorated billing",
-      ],
+      features: ["Add user licenses", "No plan change needed", "Instant activation", "Prorated billing"],
       buttonText: "Add Users",
-      buttonClass: "bg-blue-600 hover:bg-blue-700",
+      buttonColor: "#2563EB",
     },
     {
       icon: Package,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "#DCFCE7",
+      iconColor: "#16A34A",
       name: "Extra Storage",
       price: "$199 per TB/month",
-      features: [
-        "Additional storage space",
-        "High-performance SSD",
-        "Automatic scaling",
-        "99.9% uptime SLA",
-      ],
+      features: ["Additional storage space", "High-performance SSD", "Automatic scaling", "99.9% uptime SLA"],
       buttonText: "Add Storage",
-      buttonClass: "bg-green-600 hover:bg-green-700",
+      buttonColor: "#16A34A",
     },
   ];
 
   return (
-    <div className="flex h-screen bg-gray-50">
-      {/* Sidebar */}
-      <div className="w-64 bg-slate-900 text-white flex flex-col">
-        <div className="p-4 border-b border-slate-800">
-          <div className="flex items-center gap-3">
-            <div className="bg-orange-500 p-2 rounded-lg">
-              <Shield className="w-5 h-5" />
-            </div>
-            <div>
-              <h1 className="font-bold">Karnovate</h1>
-              <p className="text-xs text-slate-400">Enterprise Suite</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 mt-3">
-            <div className="w-2 h-2 bg-green-500 rounded-full" />
-            <span className="text-xs text-green-400">Production</span>
-          </div>
-        </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F8FAFC" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h5" fontWeight={700} color="#111827">Subscription Configuration</Typography>
+            <Breadcrumbs sx={{ color: "#6B7280", mt: 0.5 }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="#2563EB">Home</Link>
+              <Link component={RouterLink} to="/karnovate/iam" underline="hover" color="#2563EB">IAM</Link>
+              <Link component={RouterLink} to="/karnovate/tenants" underline="hover" color="#2563EB">Tenants</Link>
+              <Typography color="#111827">Subscription</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Box sx={{ position: "relative" }}>
+              <Box sx={{ position: "absolute", top: -4, right: -4, bgcolor: "#EF4444", color: "#FFFFFF", width: 20, height: 20, borderRadius: "50%", fontSize: 12, display: "flex", alignItems: "center", justifyContent: "center" }}>3</Box>
+              <IconButton sx={{ bgcolor: "#F3F4F6" }}><Bell size={18} color="#475569" /></IconButton>
+            </Box>
+            <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
+              Upgrade Plan
+            </Button>
+          </Stack>
+        </Stack>
+      </Box>
 
-        <div className="p-4 border-b border-slate-800">
-          <div className="flex items-center gap-2">
-            <div className="bg-blue-600 p-2 rounded-full">
-              <Users className="w-4 h-4" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold">IAM Admin</p>
-              <p className="text-xs text-slate-400">Identity & Access</p>
-            </div>
-          </div>
-        </div>
+      <Box sx={{ maxWidth: 1200, mx: "auto", p: 4 }}>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems={{ md: "center" }}>
+              <Box sx={{ width: 72, height: 72, bgcolor: "#2563EB", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Typography variant="h4" fontWeight={800} color="#FFFFFF">{subscriptionData.tenant.initials}</Typography>
+              </Box>
+              <Box>
+                <Typography variant="h6" fontWeight={700} color="#111827">{subscriptionData.tenant.name}</Typography>
+                <Typography variant="body2" color="#6B7280">Tenant ID: {subscriptionData.tenant.id} - Domain: {subscriptionData.tenant.domain}</Typography>
+                <Stack direction="row" spacing={2} sx={{ mt: 1 }}>
+                  <Chip label={`${subscriptionData.plan.name} Plan`} size="small" sx={{ bgcolor: "#DBEAFE", color: "#1D4ED8", fontWeight: 600 }} />
+                  <Chip label="Active" size="small" sx={{ bgcolor: "#DCFCE7", color: "#166534", fontWeight: 600 }} />
+                  <Typography variant="body2" color="#6B7280">47 Users - Next billing: {subscriptionData.billing.nextPayment}</Typography>
+                </Stack>
+              </Box>
+            </Stack>
+          </CardContent>
+        </Card>
 
-        <nav className="flex-1 p-4 space-y-1">
-          <Link
-            to="/karnovate"
-            className="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"
-          >
-            <Monitor className="w-4 h-4" />
-            <span className="text-sm">Dashboard</span>
-            <Badge className="ml-auto bg-orange-500 text-white">12</Badge>
-          </Link>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3} sx={{ mb: 3 }}>
+          <Card sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+            <CardContent>
+              <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+                <Box sx={{ width: 40, height: 40, bgcolor: "#EDE9FE", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Crown size={18} color="#7C3AED" />
+                </Box>
+                <Typography fontWeight={700} color="#111827">{subscriptionData.plan.name} Plan</Typography>
+              </Stack>
+              <Stack spacing={1}>
+                <Stack direction="row" justifyContent="space-between"><Typography variant="body2" color="#6B7280">{subscriptionData.plan.billing}</Typography><Typography fontWeight={700} color="#111827">{subscriptionData.plan.cost}</Typography></Stack>
+                <Stack direction="row" justifyContent="space-between"><Typography variant="body2" color="#6B7280">User Licenses</Typography><Typography fontWeight={600} color="#111827">{subscriptionData.users.current} / {subscriptionData.users.total}</Typography></Stack>
+                <Stack direction="row" justifyContent="space-between"><Typography variant="body2" color="#6B7280">Storage Used</Typography><Typography fontWeight={600} color="#111827">{subscriptionData.storage.current} / {subscriptionData.storage.total}</Typography></Stack>
+              </Stack>
+            </CardContent>
+          </Card>
 
-          <div className="pt-4">
-            <p className="text-xs text-slate-500 uppercase px-3 mb-2">Core Management</p>
-            <Link
-              to="/karnovate/tenants"
-              className="flex items-center gap-3 px-3 py-2 rounded-lg bg-orange-500 text-white"
-            >
-              <Shield className="w-4 h-4" />
-              <span className="text-sm">Tenants</span>
-              <Badge className="ml-auto bg-orange-600 text-white">3</Badge>
-            </Link>
-            <Link
-              to="/karnovate/users"
-              className="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"
-            >
-              <Users className="w-4 h-4" />
-              <span className="text-sm">Users</span>
-              <Badge className="ml-auto bg-slate-700 text-white">247</Badge>
-            </Link>
-          </div>
-        </nav>
+          <Card sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+            <CardContent>
+              <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+                <Box sx={{ width: 40, height: 40, bgcolor: "#DCFCE7", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <CreditCard size={18} color="#16A34A" />
+                </Box>
+                <Typography fontWeight={700} color="#111827">Billing Status</Typography>
+              </Stack>
+              <Stack spacing={1}>
+                <Stack direction="row" justifyContent="space-between"><Typography variant="body2" color="#6B7280">Next Payment</Typography><Typography fontWeight={600} color="#111827">{subscriptionData.billing.nextPayment}</Typography></Stack>
+                <Stack direction="row" justifyContent="space-between"><Typography variant="body2" color="#6B7280">Payment Method</Typography><Typography fontWeight={600} color="#111827">{subscriptionData.billing.paymentMethod}</Typography></Stack>
+                <Stack direction="row" justifyContent="space-between"><Typography variant="body2" color="#6B7280">Auto-Renewal</Typography><Chip label={subscriptionData.billing.autoRenewal} size="small" sx={{ bgcolor: "#DCFCE7", color: "#166534", fontWeight: 600 }} /></Stack>
+              </Stack>
+            </CardContent>
+          </Card>
 
-        <div className="p-4 border-t border-slate-800">
-          <div className="flex items-center gap-3">
-            <Avatar className="w-10 h-10">
-              <AvatarImage src="https://i.pravatar.cc/150?img=33" />
-              <AvatarFallback>MC</AvatarFallback>
-            </Avatar>
-            <div>
-              <p className="text-sm font-semibold">Michael Chen</p>
-              <p className="text-xs text-slate-400">Super Admin</p>
-            </div>
-          </div>
-        </div>
-      </div>
+          <Card sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+            <CardContent>
+              <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+                <Box sx={{ width: 40, height: 40, bgcolor: "#DBEAFE", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <BarChart3 size={18} color="#2563EB" />
+                </Box>
+                <Typography fontWeight={700} color="#111827">Usage This Month</Typography>
+              </Stack>
+              <Stack spacing={1}>
+                <Stack direction="row" justifyContent="space-between"><Typography variant="body2" color="#6B7280">API Calls</Typography><Typography fontWeight={600} color="#111827">{subscriptionData.usage.apiCalls}</Typography></Stack>
+                <Stack direction="row" justifyContent="space-between"><Typography variant="body2" color="#6B7280">Data Transfer</Typography><Typography fontWeight={600} color="#111827">{subscriptionData.usage.dataTransfer}</Typography></Stack>
+                <Stack direction="row" justifyContent="space-between"><Typography variant="body2" color="#6B7280">Support Tickets</Typography><Typography fontWeight={600} color="#111827">{subscriptionData.usage.supportTickets}</Typography></Stack>
+              </Stack>
+            </CardContent>
+          </Card>
+        </Stack>
 
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Header */}
-        <div className="bg-white border-b border-gray-200 px-8 py-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">Subscription Configuration</h1>
-              <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-                <Link to="/karnovate" className="text-blue-600 hover:text-blue-700">Home</Link>
-                <span>/</span>
-                <Link to="/karnovate/iam" className="text-blue-600 hover:text-blue-700">IAM</Link>
-                <span>/</span>
-                <Link to="/karnovate/tenants" className="text-blue-600 hover:text-blue-700">Tenants</Link>
-                <span>/</span>
-                <span className="text-gray-900">Subscription</span>
-              </nav>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="relative">
-                <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
-                  <span className="text-white text-xs font-semibold">3</span>
-                </div>
-                <Button variant="outline" size="icon" className="w-10 h-10">
-                  <span className="text-xl">🔔</span>
-                </Button>
-              </div>
-              <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-                ↑ Upgrade Plan
-              </Button>
-            </div>
-          </div>
-        </div>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3}>
+          <Card sx={{ flex: 2, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+            <CardContent>
+              <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+                <Typography variant="h6" fontWeight={700} color="#111827">Plan Limits & Features</Typography>
+                <Link component={RouterLink} to="/karnovate/subscription-settings" underline="hover" color="#2563EB">View All</Link>
+              </Stack>
+              <Stack spacing={3}>
+                <Box>
+                  <Stack direction="row" justifyContent="space-between" sx={{ mb: 1 }}>
+                    <Stack direction="row" spacing={1} alignItems="center"><Users size={14} color="#6B7280" /><Typography variant="body2" color="#111827">User Licenses</Typography></Stack>
+                    <Typography variant="body2" fontWeight={700} color="#111827">{subscriptionData.users.current} / {subscriptionData.users.total}</Typography>
+                  </Stack>
+                  <LinearProgress variant="determinate" value={subscriptionData.users.percentage} sx={{ height: 6, borderRadius: 999, bgcolor: "#E5E7EB", "& .MuiLinearProgress-bar": { bgcolor: "#2563EB" } }} />
+                </Box>
+                <Box>
+                  <Stack direction="row" justifyContent="space-between" sx={{ mb: 1 }}>
+                    <Stack direction="row" spacing={1} alignItems="center"><Database size={14} color="#6B7280" /><Typography variant="body2" color="#111827">Storage</Typography></Stack>
+                    <Typography variant="body2" fontWeight={700} color="#111827">{subscriptionData.storage.current} / {subscriptionData.storage.total}</Typography>
+                  </Stack>
+                  <LinearProgress variant="determinate" value={subscriptionData.storage.percentage} sx={{ height: 6, borderRadius: 999, bgcolor: "#E5E7EB", "& .MuiLinearProgress-bar": { bgcolor: "#16A34A" } }} />
+                </Box>
+                <Box>
+                  <Stack direction="row" justifyContent="space-between" sx={{ mb: 1 }}>
+                    <Stack direction="row" spacing={1} alignItems="center"><Zap size={14} color="#6B7280" /><Typography variant="body2" color="#111827">API Calls</Typography></Stack>
+                    <Typography variant="body2" fontWeight={700} color="#111827">847K / 1M</Typography>
+                  </Stack>
+                  <LinearProgress variant="determinate" value={85} sx={{ height: 6, borderRadius: 999, bgcolor: "#E5E7EB", "& .MuiLinearProgress-bar": { bgcolor: "#CA8A04" } }} />
+                </Box>
+                <Box sx={{ pt: 2, borderTop: "1px solid #E5E7EB" }}>
+                  <Stack spacing={1}>
+                    {features.map((feature) => (
+                      <Stack key={feature.name} direction="row" justifyContent="space-between" alignItems="center">
+                        <Typography variant="body2" color="#374151">{feature.name}</Typography>
+                        <CheckCircle size={18} color="#16A34A" />
+                      </Stack>
+                    ))}
+                  </Stack>
+                </Box>
+              </Stack>
+            </CardContent>
+          </Card>
 
-        <div className="flex-1 overflow-auto p-8">
-          {/* Tenant Header */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-4">
-                <div className="bg-blue-600 w-16 h-16 rounded-xl flex items-center justify-center">
-                  <span className="text-white text-2xl font-bold">{subscriptionData.tenant.initials}</span>
-                </div>
-                <div>
-                  <h2 className="text-xl font-bold text-gray-900">{subscriptionData.tenant.name}</h2>
-                  <p className="text-gray-600">
-                    Tenant ID: {subscriptionData.tenant.id} • Domain: {subscriptionData.tenant.domain}
-                  </p>
-                  <div className="flex items-center gap-3 mt-2">
-                    <Badge className="bg-blue-100 text-blue-700">
-                      <Crown className="w-3 h-3 mr-1" />
-                      {subscriptionData.plan.name} Plan
-                    </Badge>
-                    <Badge className="bg-green-100 text-green-700">
-                      <CheckCircle className="w-3 h-3 mr-1" />
-                      Active
-                    </Badge>
-                    <span className="text-sm text-gray-600">
-                      47 Users • Next billing: {subscriptionData.billing.nextPayment}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-3 gap-6 mb-6">
-            {/* Current Plan */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="bg-purple-100 p-2 rounded-lg">
-                  <Crown className="w-5 h-5 text-purple-600" />
-                </div>
-                <h3 className="font-semibold text-gray-900">{subscriptionData.plan.name} Plan</h3>
-              </div>
-              <div className="space-y-3 mb-4">
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">{subscriptionData.plan.billing}</span>
-                  <span className="font-bold text-gray-900">{subscriptionData.plan.cost}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">User Licenses</span>
-                  <span className="font-medium text-gray-900">{subscriptionData.users.current} / {subscriptionData.users.total}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Storage Used</span>
-                  <span className="font-medium text-gray-900">{subscriptionData.storage.current} / {subscriptionData.storage.total}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Billing Status */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="bg-green-100 p-2 rounded-lg">
-                  <CreditCard className="w-5 h-5 text-green-600" />
-                </div>
-                <h3 className="font-semibold text-gray-900">Billing Status</h3>
-              </div>
-              <div className="space-y-3">
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Next Payment</span>
-                  <span className="font-medium text-gray-900">{subscriptionData.billing.nextPayment}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Payment Method</span>
-                  <span className="font-medium text-gray-900">{subscriptionData.billing.paymentMethod}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Auto-Renewal</span>
-                  <Badge className="bg-green-100 text-green-700">{subscriptionData.billing.autoRenewal}</Badge>
-                </div>
-              </div>
-            </div>
-
-            {/* Usage This Month */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="bg-blue-100 p-2 rounded-lg">
-                  <BarChart3 className="w-5 h-5 text-blue-600" />
-                </div>
-                <h3 className="font-semibold text-gray-900">Usage This Month</h3>
-              </div>
-              <div className="space-y-3 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-600">API Calls</span>
-                  <span className="font-medium text-gray-900">{subscriptionData.usage.apiCalls}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Data Transfer</span>
-                  <span className="font-medium text-gray-900">{subscriptionData.usage.dataTransfer}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Support Tickets</span>
-                  <span className="font-medium text-gray-900">{subscriptionData.usage.supportTickets}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-3 gap-6">
-            {/* Plan Limits & Features */}
-            <div className="col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-bold text-gray-900">Plan Limits & Features</h3>
-                <Link to="/karnovate/subscription-settings" className="text-sm text-blue-600 hover:text-blue-700">
-                  View All
-                </Link>
-              </div>
-
-              <div className="space-y-6">
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                      <Users className="w-4 h-4 text-gray-600" />
-                      <span className="font-medium text-gray-900">User Licenses</span>
-                    </div>
-                    <span className="text-sm font-semibold text-gray-900">
-                      {subscriptionData.users.current} / {subscriptionData.users.total}
-                    </span>
-                  </div>
-                  <Progress value={subscriptionData.users.percentage} className="bg-gray-200" />
-                  <style>{`.bg-gray-200 [data-slot="progress-indicator"] { background-color: #2563eb; }`}</style>
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                      <Database className="w-4 h-4 text-gray-600" />
-                      <span className="font-medium text-gray-900">Storage</span>
-                    </div>
-                    <span className="text-sm font-semibold text-gray-900">
-                      {subscriptionData.storage.current} / {subscriptionData.storage.total}
-                    </span>
-                  </div>
-                  <Progress value={subscriptionData.storage.percentage} className="bg-gray-200" />
-                  <style>{`.bg-gray-200:nth-of-type(2) [data-slot="progress-indicator"] { background-color: #16a34a; }`}</style>
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                      <Zap className="w-4 h-4 text-gray-600" />
-                      <span className="font-medium text-gray-900">API Calls</span>
-                    </div>
-                    <span className="text-sm font-semibold text-gray-900">847K / 1M</span>
-                  </div>
-                  <Progress value={85} className="bg-gray-200" />
-                  <style>{`.bg-gray-200:nth-of-type(3) [data-slot="progress-indicator"] { background-color: #ca8a04; }`}</style>
-                </div>
-
-                <div className="pt-4 border-t border-gray-200 space-y-2">
-                  {features.map((feature, index) => (
-                    <div key={index} className="flex items-center justify-between">
-                      <span className="text-sm text-gray-700">{feature.name}</span>
-                      <CheckCircle className="w-5 h-5 text-green-600" />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Billing History */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-bold text-gray-900">Billing History</h3>
-                <Link to="/karnovate/billing-history" className="text-sm text-blue-600 hover:text-blue-700">
-                  View All
-                </Link>
-              </div>
-
-              <div className="space-y-3">
-                {billingHistory.map((item, index) => (
-                  <div key={index} className="border-b border-gray-100 pb-3 last:border-0">
-                    <div className="flex justify-between items-start mb-1">
-                      <div>
-                        <p className="font-medium text-gray-900 text-sm">{item.month}</p>
-                        <p className="text-xs text-gray-600">{item.invoice}</p>
-                      </div>
-                      <Badge className="bg-green-100 text-green-700">
-                        <CheckCircle className="w-3 h-3 mr-1" />
-                        {item.status}
-                      </Badge>
-                    </div>
-                    <p className="font-semibold text-gray-900">{item.amount}</p>
-                  </div>
+          <Card sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+            <CardContent>
+              <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+                <Typography variant="h6" fontWeight={700} color="#111827">Billing History</Typography>
+                <Link component={RouterLink} to="/karnovate/billing-history" underline="hover" color="#2563EB">View All</Link>
+              </Stack>
+              <Stack spacing={2}>
+                {billingHistory.map((item) => (
+                  <Stack key={item.invoice} spacing={0.5} sx={{ pb: 2, borderBottom: "1px solid #F3F4F6" }}>
+                    <Stack direction="row" justifyContent="space-between" alignItems="center">
+                      <Box>
+                        <Typography fontWeight={600} color="#111827" variant="body2">{item.month}</Typography>
+                        <Typography variant="caption" color="#6B7280">{item.invoice}</Typography>
+                      </Box>
+                      <Chip label={item.status} size="small" sx={{ bgcolor: "#DCFCE7", color: "#166534", fontWeight: 600 }} />
+                    </Stack>
+                    <Typography fontWeight={700} color="#111827">{item.amount}</Typography>
+                  </Stack>
                 ))}
-              </div>
-            </div>
-          </div>
+              </Stack>
+            </CardContent>
+          </Card>
+        </Stack>
 
-          {/* Available Upgrades */}
-          <div className="mt-6 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="text-lg font-bold text-gray-900 mb-2">Available Upgrades</h3>
-            <p className="text-gray-600 mb-6">Enhance your subscription with additional features and capacity</p>
-
-            <div className="grid grid-cols-3 gap-6">
-              {upgrades.map((upgrade, index) => {
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mt: 3 }}>
+          <CardContent>
+            <Typography variant="h6" fontWeight={700} color="#111827" sx={{ mb: 1 }}>Available Upgrades</Typography>
+            <Typography variant="body2" color="#6B7280" sx={{ mb: 3 }}>Enhance your subscription with additional features and capacity</Typography>
+            <Stack direction={{ xs: "column", lg: "row" }} spacing={3}>
+              {upgrades.map((upgrade) => {
                 const Icon = upgrade.icon;
                 return (
-                  <div key={index} className="border border-gray-200 rounded-xl p-6">
-                    <div className={`${upgrade.iconBg} w-12 h-12 rounded-lg flex items-center justify-center mb-4`}>
-                      <Icon className={`w-6 h-6 ${upgrade.iconColor}`} />
-                    </div>
-                    <h4 className="font-bold text-gray-900 mb-1">{upgrade.name}</h4>
-                    <p className="text-sm text-gray-600 mb-4">{upgrade.price}</p>
-                    <ul className="space-y-2 mb-6">
-                      {upgrade.features.map((feature, idx) => (
-                        <li key={idx} className="text-sm text-gray-700 flex items-start gap-2">
-                          <span className="text-gray-400">•</span>
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <Button className={`w-full text-white ${upgrade.buttonClass}`}>
-                      {upgrade.buttonText}
-                    </Button>
-                  </div>
+                  <Card key={upgrade.name} variant="outlined" sx={{ flex: 1, borderRadius: 2 }}>
+                    <CardContent>
+                      <Box sx={{ width: 48, height: 48, bgcolor: upgrade.iconBg, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center", mb: 2 }}>
+                        <Icon size={20} color={upgrade.iconColor} />
+                      </Box>
+                      <Typography fontWeight={700} color="#111827" sx={{ mb: 1 }}>{upgrade.name}</Typography>
+                      <Typography variant="body2" color="#6B7280" sx={{ mb: 2 }}>{upgrade.price}</Typography>
+                      <Stack spacing={1} sx={{ mb: 2 }}>
+                        {upgrade.features.map((feature) => (
+                          <Typography key={feature} variant="body2" color="#374151">{feature}</Typography>
+                        ))}
+                      </Stack>
+                      <Button variant="contained" fullWidth sx={{ bgcolor: upgrade.buttonColor, "&:hover": { bgcolor: upgrade.buttonColor } }}>
+                        {upgrade.buttonText}
+                      </Button>
+                    </CardContent>
+                  </Card>
                 );
               })}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            </Stack>
+          </CardContent>
+        </Card>
+      </Box>
+    </Box>
   );
 }

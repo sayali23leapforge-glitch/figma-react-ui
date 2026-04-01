@@ -1,156 +1,164 @@
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Grid,
+  MenuItem,
+  Select,
+  Stack,
+  TextField,
+  Typography,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+} from "@mui/material";
+import { Shield, CheckCircle, AlertTriangle, Clock, Search, Zap, BarChart3, ArrowDown, Star, Archive } from "lucide-react";
+
 export function SLAManagementPage() {
   const slaPolicies = [
-    { icon: "⚠️", iconBg: "bg-red-100", name: "Critical Issues", desc: "System outages & critical bugs", priority: "Critical", priorityBadge: "bg-red-600 text-white", responseTime: "15 minutes", resolutionTime: "2 hours", compliance: 98, complianceColor: "bg-green-500", status: "Active", statusBadge: "bg-green-100 text-green-700" },
-    { icon: "🔺", iconBg: "bg-orange-100", name: "High Priority", desc: "Important functionality issues", priority: "High", priorityBadge: "bg-orange-500 text-white", responseTime: "1 hour", resolutionTime: "8 hours", compliance: 92, complianceColor: "bg-green-500", status: "Active", statusBadge: "bg-green-100 text-green-700" },
-    { icon: "📊", iconBg: "bg-blue-100", name: "Medium Priority", desc: "General support requests", priority: "Medium", priorityBadge: "bg-blue-500 text-white", responseTime: "4 hours", resolutionTime: "24 hours", compliance: 87, complianceColor: "bg-yellow-500", status: "Active", statusBadge: "bg-green-100 text-green-700" },
-    { icon: "⬇️", iconBg: "bg-green-100", name: "Low Priority", desc: "Feature requests & questions", priority: "Low", priorityBadge: "bg-green-500 text-white", responseTime: "8 hours", resolutionTime: "72 hours", compliance: 95, complianceColor: "bg-green-500", status: "Active", statusBadge: "bg-green-100 text-green-700" },
-    { icon: "⭐", iconBg: "bg-purple-100", name: "VIP Customer", desc: "Premium customer support", priority: "VIP", priorityBadge: "bg-purple-500 text-white", responseTime: "5 minutes", resolutionTime: "1 hour", compliance: 100, complianceColor: "bg-green-500", status: "Active", statusBadge: "bg-green-100 text-green-700" },
-    { icon: "⏸️", iconBg: "bg-gray-100", name: "Legacy Support", desc: "Discontinued product support", priority: "Low", priorityBadge: "bg-gray-500 text-white", responseTime: "24 hours", resolutionTime: "7 days", compliance: 65, complianceColor: "bg-red-500", status: "Inactive", statusBadge: "bg-gray-100 text-gray-700" },
+    { icon: AlertTriangle, name: "Critical Issues", desc: "System outages & critical bugs", priority: "Critical", responseTime: "15 minutes", resolutionTime: "2 hours", compliance: 98, status: "Active" },
+    { icon: Zap, name: "High Priority", desc: "Important functionality issues", priority: "High", responseTime: "1 hour", resolutionTime: "8 hours", compliance: 92, status: "Active" },
+    { icon: BarChart3, name: "Medium Priority", desc: "General support requests", priority: "Medium", responseTime: "4 hours", resolutionTime: "24 hours", compliance: 87, status: "Active" },
+    { icon: ArrowDown, name: "Low Priority", desc: "Feature requests & questions", priority: "Low", responseTime: "8 hours", resolutionTime: "72 hours", compliance: 95, status: "Active" },
+    { icon: Star, name: "VIP Customer", desc: "Premium customer support", priority: "VIP", responseTime: "5 minutes", resolutionTime: "1 hour", compliance: 100, status: "Active" },
+    { icon: Archive, name: "Legacy Support", desc: "Discontinued product support", priority: "Low", responseTime: "24 hours", resolutionTime: "7 days", compliance: 65, status: "Inactive" },
   ];
 
+  const priorityChip = (priority: string) => {
+    if (priority === "Critical") return { label: priority, color: "error" as const };
+    if (priority === "High") return { label: priority, color: "warning" as const };
+    if (priority === "Medium") return { label: priority, color: "info" as const };
+    if (priority === "VIP") return { label: priority, color: "secondary" as const };
+    return { label: priority, color: "default" as const };
+  };
+
+  const statusChip = (status: string) => (status === "Active" ? { label: status, color: "success" as const } : { label: status, color: "default" as const });
+
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">SLA Management</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <span className="text-blue-600">Home</span>
-            <span>/</span>
-            <span className="text-blue-600">Helpdesk</span>
-            <span>/</span>
-            <span className="text-gray-900">SLA</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">+ New SLA</button>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mb={3}>
+        <Box>
+          <Typography variant="h5" fontWeight={700}>SLA Management</Typography>
+          <Stack direction="row" spacing={1} mt={1}>
+            <Typography variant="body2" color="primary">Home</Typography>
+            <Typography variant="body2" color="text.secondary">/</Typography>
+            <Typography variant="body2" color="primary">Helpdesk</Typography>
+            <Typography variant="body2" color="text.secondary">/</Typography>
+            <Typography variant="body2" color="text.primary">SLA</Typography>
+          </Stack>
+        </Box>
+        <Button variant="contained">New SLA</Button>
+      </Stack>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-4 gap-6 mb-6">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-xl">🛡️</div>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">12</p>
-          <p className="text-sm text-gray-600">Active SLAs</p>
-        </div>
+      <Grid container spacing={3} mb={3}>
+        {[
+          { label: "Active SLAs", value: "12", icon: Shield, color: "#dbeafe" },
+          { label: "SLA Compliance", value: "94%", icon: CheckCircle, color: "#dcfce7" },
+          { label: "Breached SLAs", value: "8", icon: AlertTriangle, color: "#fee2e2" },
+          { label: "Avg Response Time", value: "2.3h", icon: Clock, color: "#ede9fe" },
+        ].map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Grid item xs={12} md={6} lg={3} key={stat.label}>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: stat.color, display: "flex", alignItems: "center", justifyContent: "center", mb: 2 }}>
+                    <Icon size={22} />
+                  </Box>
+                  <Typography variant="h4" fontWeight={700}>{stat.value}</Typography>
+                  <Typography variant="body2" color="text.secondary">{stat.label}</Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          );
+        })}
+      </Grid>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 text-xl">✅</div>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">94%</p>
-          <p className="text-sm text-gray-600">SLA Compliance</p>
-        </div>
+      <Card variant="outlined" sx={{ borderRadius: 2, p: 2, mb: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }}>
+          <Box sx={{ position: "relative", flex: 1 }}>
+            <TextField fullWidth size="small" placeholder="Search SLAs..." />
+            <Search size={16} style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: "#9ca3af" }} />
+          </Box>
+          <Select size="small" defaultValue="All Priorities">
+            <MenuItem value="All Priorities">All Priorities</MenuItem>
+            <MenuItem value="Critical">Critical</MenuItem>
+            <MenuItem value="High">High</MenuItem>
+            <MenuItem value="Medium">Medium</MenuItem>
+            <MenuItem value="Low">Low</MenuItem>
+          </Select>
+          <Select size="small" defaultValue="All Status">
+            <MenuItem value="All Status">All Status</MenuItem>
+            <MenuItem value="Active">Active</MenuItem>
+            <MenuItem value="Inactive">Inactive</MenuItem>
+          </Select>
+        </Stack>
+      </Card>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center text-red-600 text-xl">⚠️</div>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">8</p>
-          <p className="text-sm text-gray-600">Breached SLAs</p>
-        </div>
-
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 text-xl">⏱️</div>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">2.3h</p>
-          <p className="text-sm text-gray-600">Avg Response Time</p>
-        </div>
-      </div>
-
-      {/* Search & Filters */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6 flex items-center gap-4">
-        <div className="relative flex-1">
-          <input
-            type="text"
-            placeholder="Search SLAs..."
-            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg"
-          />
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
-        </div>
-        <select className="px-4 py-2 border border-gray-300 rounded-lg">
-          <option>All Priorities</option>
-          <option>Critical</option>
-          <option>High</option>
-          <option>Medium</option>
-          <option>Low</option>
-        </select>
-        <select className="px-4 py-2 border border-gray-300 rounded-lg">
-          <option>All Status</option>
-          <option>Active</option>
-          <option>Inactive</option>
-        </select>
-      </div>
-
-      {/* SLA Policies Table */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-        <div className="p-6 border-b border-gray-200">
-          <h2 className="text-lg font-bold text-gray-900">SLA Policies</h2>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">SLA Name</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Priority</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Response Time</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Resolution Time</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Compliance</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-200">
-              {slaPolicies.map((policy, i) => (
-                <tr key={i} className="hover:bg-gray-50">
-                  <td className="px-6 py-4">
-                    <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 ${policy.iconBg} rounded-lg flex items-center justify-center text-xl`}>
-                        {policy.icon}
-                      </div>
-                      <div>
-                        <p className="font-medium text-gray-900">{policy.name}</p>
-                        <p className="text-sm text-gray-500">{policy.desc}</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4">
-                    <span className={`px-3 py-1 rounded text-xs font-medium ${policy.priorityBadge}`}>
-                      {policy.priority}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 text-gray-900">{policy.responseTime}</td>
-                  <td className="px-6 py-4 text-gray-900">{policy.resolutionTime}</td>
-                  <td className="px-6 py-4">
-                    <div className="flex items-center gap-2">
-                      <div className="flex-1 bg-gray-200 rounded-full h-2 w-24">
-                        <div
-                          className={`h-2 rounded-full ${policy.complianceColor}`}
-                          style={{ width: `${policy.compliance}%` }}
-                        ></div>
-                      </div>
-                      <span className="font-medium text-gray-900">{policy.compliance}%</span>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4">
-                    <span className={`px-3 py-1 rounded text-xs font-medium ${policy.statusBadge}`}>
-                      {policy.status}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4">
-                    <div className="flex gap-2">
-                      <button className="text-blue-600 hover:underline text-sm">Edit</button>
-                      <button className="text-red-600 hover:underline text-sm">Delete</button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
+      <Card variant="outlined" sx={{ borderRadius: 2 }}>
+        <Box p={3} borderBottom="1px solid" borderColor="divider">
+          <Typography variant="h6" fontWeight={700}>SLA Policies</Typography>
+        </Box>
+        <Box sx={{ overflowX: "auto" }}>
+          <Table>
+            <TableHead>
+              <TableRow sx={{ backgroundColor: "#f8fafc" }}>
+                <TableCell>SLA Name</TableCell>
+                <TableCell>Priority</TableCell>
+                <TableCell>Response Time</TableCell>
+                <TableCell>Resolution Time</TableCell>
+                <TableCell>Compliance</TableCell>
+                <TableCell>Status</TableCell>
+                <TableCell>Actions</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {slaPolicies.map((policy) => {
+                const Icon = policy.icon;
+                const priority = priorityChip(policy.priority);
+                const status = statusChip(policy.status);
+                return (
+                  <TableRow key={policy.name} hover>
+                    <TableCell>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Box sx={{ width: 40, height: 40, borderRadius: 2, backgroundColor: "#f8fafc", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <Icon size={20} />
+                        </Box>
+                        <Box>
+                          <Typography fontWeight={600}>{policy.name}</Typography>
+                          <Typography variant="body2" color="text.secondary">{policy.desc}</Typography>
+                        </Box>
+                      </Stack>
+                    </TableCell>
+                    <TableCell><Chip label={priority.label} color={priority.color} size="small" /></TableCell>
+                    <TableCell>{policy.responseTime}</TableCell>
+                    <TableCell>{policy.resolutionTime}</TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Box sx={{ width: 100, height: 6, borderRadius: 999, backgroundColor: "#e5e7eb" }}>
+                          <Box sx={{ width: `${policy.compliance}%`, height: "100%", borderRadius: 999, backgroundColor: policy.compliance >= 90 ? "#22c55e" : policy.compliance >= 80 ? "#f59e0b" : "#ef4444" }} />
+                        </Box>
+                        <Typography variant="body2" fontWeight={600}>{policy.compliance}%</Typography>
+                      </Stack>
+                    </TableCell>
+                    <TableCell><Chip label={status.label} color={status.color} size="small" /></TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={1}>
+                        <Button variant="text" size="small">Edit</Button>
+                        <Button variant="text" size="small" color="error">Delete</Button>
+                      </Stack>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </Box>
+      </Card>
+    </Box>
   );
 }

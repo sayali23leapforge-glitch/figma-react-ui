@@ -1,504 +1,376 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { Link as RouterLink } from "react-router";
 import {
-  Bell, User, Plus, Shield, ChevronDown, Settings, Server, FileText,
-  Activity, HelpCircle, Headphones, Lock, Smartphone, Clock, Eye, UserCheck, MapPin
+  Bell,
+  Plus,
+  Shield,
+  ChevronDown,
+  Server,
+  FileText,
+  Activity,
+  Lock,
+  Smartphone,
+  Clock,
+  Eye,
+  UserCheck,
+  MapPin,
+  CheckCircle,
 } from "lucide-react";
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  IconButton,
+  Link,
+  Stack,
+  Typography,
+} from "@mui/material";
 
 export function SecurityPolicyCenter() {
+  const policyCards = [
+    {
+      name: "Password Policy",
+      description: "Enforce strong password requirements and expiration rules",
+      color: "#7C3AED",
+      bg: "#F5F3FF",
+      icon: Lock,
+      status: "ACTIVE",
+      details: [
+        { label: "Minimum Length", value: "12 characters" },
+        { label: "Complexity", value: "High" },
+        { label: "Rotation Period", value: "90 days" },
+        { label: "History Check", value: "Last 5" },
+      ],
+      compliance: 100,
+      complianceColor: "#7C3AED",
+    },
+    {
+      name: "MFA Policy",
+      description: "Multi-factor authentication requirements and trusted device management",
+      color: "#2563EB",
+      bg: "#EFF6FF",
+      icon: Smartphone,
+      status: "ACTIVE",
+      details: [
+        { label: "Enforcement", value: "Mandatory" },
+        { label: "Methods Allowed", value: "3 types" },
+        { label: "Remember Device", value: "30 days" },
+        { label: "Grace Period", value: "7 days" },
+      ],
+      compliance: 98,
+      complianceColor: "#2563EB",
+    },
+    {
+      name: "Session Policy",
+      description: "Session timeout, idle detection, and concurrent session limits",
+      color: "#EA580C",
+      bg: "#FFEDD5",
+      icon: Clock,
+      status: "REVIEW",
+      details: [
+        { label: "Max Duration", value: "8 hours" },
+        { label: "Idle Timeout", value: "30 minutes" },
+        { label: "Concurrent Max", value: "3 max" },
+        { label: "Refresh Token", value: "7 days" },
+      ],
+      compliance: 85,
+      complianceColor: "#EA580C",
+    },
+  ];
+
+  const additionalControls = [
+    {
+      icon: UserCheck,
+      title: "Account Lockout Policy",
+      description: "Define thresholds for failed login attempts and lockout duration",
+      color: "#06B6D4",
+    },
+    {
+      icon: Eye,
+      title: "Biometric Policy",
+      description: "Configure biometric authentication options and fallbacks",
+      color: "#EC4899",
+    },
+    {
+      icon: Shield,
+      title: "IP Whitelist Policy",
+      description: "Restrict access to trusted IP addresses and networks",
+      color: "#14B8A6",
+    },
+    {
+      icon: MapPin,
+      title: "Geo-Location Policy",
+      description: "Control access based on geographic location and travel patterns",
+      color: "#EAB308",
+    },
+  ];
+
+  const changes = [
+    {
+      icon: Lock,
+      color: "#7C3AED",
+      title: "Password Policy Updated",
+      description: "Minimum password length increased from 10 to 12 characters",
+      time: "2 hours ago",
+      user: "Michael Chen",
+      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=20&h=20&fit=crop",
+    },
+    {
+      icon: Smartphone,
+      color: "#2563EB",
+      title: "MFA Policy Enforcement Extended",
+      description: "Grace period extended to 7 days for new user onboarding",
+      time: "1 day ago",
+      user: "Sarah Williams",
+      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=20&h=20&fit=crop",
+    },
+    {
+      icon: Clock,
+      color: "#EA580C",
+      title: "Session Policy Review Scheduled",
+      description: "Quarterly review flagged for compliance optimization",
+      time: "3 days ago",
+      user: "System Automation",
+    },
+  ];
+
   return (
-    <div className="flex min-h-screen bg-gray-50">
-      {/* Sidebar */}
-      <div className="w-64 bg-slate-800 text-white flex flex-col">
-        <div className="p-4 border-b border-slate-700">
-          <div className="flex items-center gap-2 mb-4">
-            <div className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
-              <span className="text-xl">K</span>
-            </div>
-            <div>
-              <h1 className="font-semibold">Karnovate</h1>
-              <p className="text-xs text-gray-400">Enterprise Suite</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 px-3 py-2 bg-green-500/20 rounded-md">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span className="text-sm text-green-400">Production</span>
-          </div>
-        </div>
+    <Box sx={{ display: "flex", minHeight: "100vh", bgcolor: "#F8FAFC" }}>
+      <Box sx={{ width: 280, bgcolor: "#0F172A", color: "#E2E8F0", display: "flex", flexDirection: "column" }}>
+        <Box sx={{ p: 3, borderBottom: "1px solid #1E293B" }}>
+          <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+            <Box sx={{ width: 40, height: 40, bgcolor: "#F97316", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Typography fontWeight={700} color="#FFFFFF">K</Typography>
+            </Box>
+            <Box>
+              <Typography fontWeight={700} color="#FFFFFF">Karnovate</Typography>
+              <Typography variant="caption" color="#94A3B8">Enterprise Suite</Typography>
+            </Box>
+          </Stack>
+          <Stack direction="row" spacing={1} alignItems="center" sx={{ px: 2, py: 1, bgcolor: "rgba(34,197,94,0.15)", borderRadius: 2 }}>
+            <Box sx={{ width: 8, height: 8, bgcolor: "#22C55E", borderRadius: "50%" }} />
+            <Typography variant="body2" color="#86EFAC">Production</Typography>
+          </Stack>
+        </Box>
 
-        <div className="p-4 border-b border-slate-700">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center">
-              <span className="text-sm">IA</span>
-            </div>
-            <div className="flex-1">
-              <p className="text-sm font-medium">IAM Admin</p>
-              <p className="text-xs text-gray-400">Identity & Access</p>
-            </div>
-            <ChevronDown className="w-4 h-4" />
-          </div>
-        </div>
+        <Box sx={{ p: 3, borderBottom: "1px solid #1E293B" }}>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Avatar sx={{ bgcolor: "#F97316", width: 32, height: 32, fontSize: 14 }}>IA</Avatar>
+            <Box sx={{ flex: 1 }}>
+              <Typography fontWeight={600} color="#FFFFFF" variant="body2">IAM Admin</Typography>
+              <Typography variant="caption" color="#94A3B8">Identity & Access</Typography>
+            </Box>
+            <ChevronDown size={16} />
+          </Stack>
+        </Box>
 
-        <nav className="flex-1 py-4">
-          <Link to="/karnovate" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Activity className="w-5 h-5" />
-            <span>Dashboard</span>
-          </Link>
+        <Box sx={{ flex: 1, py: 2 }}>
+          <Box component={RouterLink} to="/karnovate" sx={{ px: 3, py: 1.5, color: "#E2E8F0", display: "flex", alignItems: "center", gap: 1.5, textDecoration: "none", "&:hover": { bgcolor: "#1E293B" } }}>
+            <Activity size={18} />
+            <Typography variant="body2">Dashboard</Typography>
+          </Box>
 
-          <div className="mt-6 px-4 text-xs font-semibold text-gray-500 mb-2">CORE MANAGEMENT</div>
-          <Link to="/karnovate/tenants" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Server className="w-5 h-5" />
-            <span>Tenants</span>
-          </Link>
+          <Typography variant="caption" color="#64748B" fontWeight={700} sx={{ px: 3, pt: 3, pb: 1, letterSpacing: 1 }}>
+            CORE MANAGEMENT
+          </Typography>
+          <Box component={RouterLink} to="/karnovate/tenants" sx={{ px: 3, py: 1.5, color: "#E2E8F0", display: "flex", alignItems: "center", gap: 1.5, textDecoration: "none", "&:hover": { bgcolor: "#1E293B" } }}>
+            <Server size={18} />
+            <Typography variant="body2">Tenants</Typography>
+          </Box>
 
-          <div className="mt-6 px-4 text-xs font-semibold text-gray-500 mb-2">SECURITY</div>
-          <Link to="/karnovate/security" className="flex items-center gap-3 px-4 py-2.5 bg-slate-700 text-white border-l-4 border-orange-500">
-            <Shield className="w-5 h-5" />
-            <span>Security Policies</span>
-            <span className="ml-auto text-xs bg-yellow-600 px-2 py-0.5 rounded-full">⚠</span>
-          </Link>
-        </nav>
+          <Typography variant="caption" color="#64748B" fontWeight={700} sx={{ px: 3, pt: 3, pb: 1, letterSpacing: 1 }}>
+            SECURITY
+          </Typography>
+          <Box component={RouterLink} to="/karnovate/security" sx={{ px: 3, py: 1.5, color: "#FFFFFF", display: "flex", alignItems: "center", gap: 1.5, textDecoration: "none", bgcolor: "#1E293B", borderLeft: "3px solid #F97316" }}>
+            <Shield size={18} />
+            <Typography variant="body2">Security Policies</Typography>
+            <Chip label="!" size="small" sx={{ ml: "auto", bgcolor: "#EAB308", color: "#FFFFFF", fontWeight: 700 }} />
+          </Box>
+        </Box>
 
-        <div className="p-4 border-t border-slate-700">
-          <div className="flex items-center gap-3">
-            <img
-              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop"
-              alt="User"
-              className="w-10 h-10 rounded-full"
-            />
-            <div className="flex-1">
-              <p className="text-sm font-medium">Michael Chen</p>
-              <p className="text-xs text-gray-400">Super Admin</p>
-            </div>
-          </div>
-        </div>
-      </div>
+        <Divider sx={{ borderColor: "#1E293B" }} />
+        <Box sx={{ p: 3 }}>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Avatar src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" sx={{ width: 40, height: 40 }} />
+            <Box sx={{ flex: 1 }}>
+              <Typography fontWeight={600} color="#FFFFFF" variant="body2">Michael Chen</Typography>
+              <Typography variant="caption" color="#94A3B8">Super Admin</Typography>
+            </Box>
+          </Stack>
+        </Box>
+      </Box>
 
-      {/* Main Content */}
-      <div className="flex-1">
-        <div className="bg-white border-b px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-semibold text-gray-900">Security Policies</h1>
-              <div className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-                <Link to="/" className="hover:text-gray-700">Home</Link>
-                <span>/</span>
-                <Link to="/karnovate" className="hover:text-gray-700">IAM</Link>
-                <span>/</span>
-                <span className="text-gray-900">Security Policies</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <button className="p-2 hover:bg-gray-100 rounded-lg relative">
-                <Bell className="w-5 h-5 text-gray-600" />
-                <span className="absolute top-1 right-1 w-2 h-2 bg-orange-500 rounded-full"></span>
-              </button>
-              <button className="flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
-                <Plus className="w-4 h-4" />
-                <span>Create Policy</span>
-              </button>
-            </div>
-          </div>
-        </div>
+      <Box sx={{ flex: 1 }}>
+        <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+            <Box>
+              <Typography variant="h5" fontWeight={700} color="#111827">Security Policies</Typography>
+              <Breadcrumbs sx={{ color: "#6B7280", mt: 0.5 }}>
+                <Link component={RouterLink} to="/" underline="hover" color="#2563EB">Home</Link>
+                <Link component={RouterLink} to="/karnovate" underline="hover" color="#2563EB">IAM</Link>
+                <Typography color="#111827">Security Policies</Typography>
+              </Breadcrumbs>
+            </Box>
+            <Stack direction="row" spacing={2} alignItems="center">
+              <IconButton sx={{ bgcolor: "#F3F4F6" }}>
+                <Bell size={18} color="#475569" />
+              </IconButton>
+              <Button variant="contained" startIcon={<Plus size={16} />} sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
+                Create Policy
+              </Button>
+            </Stack>
+          </Stack>
+        </Box>
 
-        <div className="p-8">
-          {/* Policy Configuration Center */}
-          <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl p-8 text-white mb-8">
-            <div className="flex items-start justify-between">
-              <div className="flex-1">
-                <h2 className="text-2xl font-semibold mb-2">Policy Configuration Center</h2>
-                <p className="text-blue-100 mb-4">
-                  Manage authentication, authorization, and session policies to ensure enterprise-grade security across your organization
-                </p>
-                <div className="flex items-center gap-6">
-                  <div className="flex items-center gap-2">
-                    <Shield className="w-5 h-5" />
-                    <span className="text-sm">3 Active Policies</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Activity className="w-5 h-5" />
-                    <span className="text-sm">2 Require Review</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle className="w-5 h-5" />
-                    <span className="text-sm">98% Compliance Score</span>
-                  </div>
-                </div>
-              </div>
-              <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-                <Shield className="w-10 h-10" />
-              </div>
-            </div>
-          </div>
+        <Box sx={{ p: 4 }}>
+          <Card sx={{ borderRadius: 3, bgcolor: "linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)", color: "#FFFFFF", mb: 3 }}>
+            <CardContent>
+              <Stack direction={{ xs: "column", lg: "row" }} spacing={3} alignItems={{ lg: "center" }} justifyContent="space-between">
+                <Box sx={{ flex: 1 }}>
+                  <Typography variant="h5" fontWeight={700} sx={{ mb: 1 }}>Policy Configuration Center</Typography>
+                  <Typography variant="body2" color="rgba(255,255,255,0.8)">
+                    Manage authentication, authorization, and session policies to ensure enterprise-grade security across your organization
+                  </Typography>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ mt: 2 }}>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Shield size={16} />
+                      <Typography variant="body2">3 Active Policies</Typography>
+                    </Stack>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Activity size={16} />
+                      <Typography variant="body2">2 Require Review</Typography>
+                    </Stack>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <CheckCircle size={16} />
+                      <Typography variant="body2">98% Compliance Score</Typography>
+                    </Stack>
+                  </Stack>
+                </Box>
+                <Box sx={{ width: 72, height: 72, bgcolor: "rgba(255,255,255,0.2)", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Shield size={32} />
+                </Box>
+              </Stack>
+            </CardContent>
+          </Card>
 
-          {/* Compliance Status */}
-          <div className="bg-white border border-gray-200 rounded-lg p-6 mb-8">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-                <svg className="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="font-semibold text-gray-900">Compliance Status: Excellent</h3>
-                <p className="text-sm text-gray-500">All critical policies are active and meet industry standards (ISO 2, ISO 27001)</p>
-              </div>
-            </div>
-            <button className="text-sm text-blue-600 hover:text-blue-700 flex items-center gap-1">
-              View Full Report
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
+          <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+            <CardContent>
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Box sx={{ width: 40, height: 40, bgcolor: "#DCFCE7", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <CheckCircle size={20} color="#16A34A" />
+                </Box>
+                <Box>
+                  <Typography fontWeight={700} color="#111827">Compliance Status: Excellent</Typography>
+                  <Typography variant="body2" color="#6B7280">All critical policies are active and meet industry standards (ISO 2, ISO 27001)</Typography>
+                </Box>
+              </Stack>
+              <Button variant="text" endIcon={<ChevronDown size={16} />} sx={{ mt: 2 }}>
+                View Full Report
+              </Button>
+            </CardContent>
+          </Card>
 
-          {/* Policy Cards */}
-          <div className="grid grid-cols-3 gap-6 mb-8">
-            {/* Password Policy */}
-            <div className="bg-gradient-to-br from-purple-50 to-purple-100 border border-purple-200 rounded-xl p-6 relative overflow-hidden">
-              <div className="absolute top-4 right-4">
-                <span className="px-3 py-1 bg-green-500 text-white text-xs font-semibold rounded-full flex items-center gap-1">
-                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v3.586L7.707 9.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 10.586V7z" />
-                  </svg>
-                  ACTIVE
-                </span>
-              </div>
+          <Stack direction={{ xs: "column", lg: "row" }} spacing={3} sx={{ mb: 3 }}>
+            {policyCards.map((policy) => {
+              const Icon = policy.icon;
+              return (
+                <Card key={policy.name} sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB", bgcolor: policy.bg }}>
+                  <CardContent>
+                    <Stack direction="row" justifyContent="space-between" sx={{ mb: 2 }}>
+                      <Box sx={{ width: 48, height: 48, bgcolor: policy.color, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <Icon size={20} color="#FFFFFF" />
+                      </Box>
+                      <Chip label={policy.status} size="small" sx={{ bgcolor: policy.status === "REVIEW" ? "#FDE68A" : "#22C55E", color: "#FFFFFF", fontWeight: 700 }} />
+                    </Stack>
+                    <Typography fontWeight={700} color="#111827" sx={{ mb: 1 }}>{policy.name}</Typography>
+                    <Typography variant="body2" color="#6B7280" sx={{ mb: 2 }}>{policy.description}</Typography>
+                    <Stack spacing={1} sx={{ mb: 2 }}>
+                      {policy.details.map((detail) => (
+                        <Stack key={detail.label} direction="row" justifyContent="space-between">
+                          <Typography variant="caption" color="#6B7280">{detail.label}</Typography>
+                          <Typography variant="caption" fontWeight={700} color="#111827">{detail.value}</Typography>
+                        </Stack>
+                      ))}
+                    </Stack>
+                    <Box sx={{ mb: 2 }}>
+                      <Typography variant="caption" color="#6B7280">Compliance Score</Typography>
+                      <Box sx={{ height: 6, bgcolor: "rgba(15,23,42,0.08)", borderRadius: 999, mt: 1 }}>
+                        <Box sx={{ width: `${policy.compliance}%`, height: 6, bgcolor: policy.complianceColor, borderRadius: 999 }} />
+                      </Box>
+                    </Box>
+                    <Stack direction="row" spacing={1} sx={{ mb: 2 }}>
+                      <Chip label="SOC 2" size="small" sx={{ bgcolor: "#DCFCE7", color: "#166534" }} />
+                      <Chip label="NIST" size="small" sx={{ bgcolor: "#DCFCE7", color: "#166534" }} />
+                    </Stack>
+                    <Button variant="contained" fullWidth sx={{ bgcolor: policy.color, "&:hover": { bgcolor: policy.color } }}>
+                      Configure
+                    </Button>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </Stack>
 
-              <div className="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center mb-4">
-                <Lock className="w-6 h-6 text-white" />
-              </div>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+            <Typography variant="h6" fontWeight={700} color="#111827">Additional Policy Controls</Typography>
+            <Button variant="text">Add Policy</Button>
+          </Stack>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ mb: 3 }}>
+            {additionalControls.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Card key={item.title} sx={{ flex: 1, borderRadius: 2, border: "1px solid #E5E7EB" }}>
+                  <CardContent>
+                    <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1 }}>
+                      <Box sx={{ width: 40, height: 40, bgcolor: "#F3F4F6", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <Icon size={18} color={item.color} />
+                      </Box>
+                      <Box sx={{ flex: 1 }}>
+                        <Typography fontWeight={700} color="#111827">{item.title}</Typography>
+                        <Typography variant="caption" color="#6B7280">{item.description}</Typography>
+                      </Box>
+                    </Stack>
+                    <Chip label="Not Configured" size="small" sx={{ bgcolor: "#F3F4F6", color: "#6B7280" }} />
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </Stack>
 
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Password Policy</h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Enforce strong password requirements and expiration rules
-              </p>
-
-              <div className="space-y-3 mb-4">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Minimum Length</span>
-                  <span className="font-semibold text-gray-900">12 characters</span>
-                </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Complexity</span>
-                  <span className="font-semibold text-gray-900">High</span>
-                </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Rotation Period</span>
-                  <span className="font-semibold text-gray-900">90 days</span>
-                </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">History Check</span>
-                  <span className="font-semibold text-gray-900">Last 5</span>
-                </div>
-              </div>
-
-              <div className="mb-4">
-                <div className="text-xs text-gray-600 mb-1">Compliance Score</div>
-                <div className="w-full bg-purple-200 rounded-full h-2">
-                  <div className="bg-purple-600 h-2 rounded-full" style={{ width: "100%" }}></div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 mb-4">
-                <div className="flex items-center gap-1 text-xs">
-                  <svg className="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                  </svg>
-                  <span className="text-green-700 font-medium">SOC 2</span>
-                </div>
-                <div className="flex items-center gap-1 text-xs">
-                  <svg className="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                  </svg>
-                  <span className="text-green-700 font-medium">NIST</span>
-                </div>
-              </div>
-
-              <button className="w-full px-4 py-2.5 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-medium">
-                Configure
-              </button>
-            </div>
-
-            {/* MFA Policy */}
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-xl p-6 relative overflow-hidden">
-              <div className="absolute top-4 right-4">
-                <span className="px-3 py-1 bg-green-500 text-white text-xs font-semibold rounded-full flex items-center gap-1">
-                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v3.586L7.707 9.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 10.586V7z" />
-                  </svg>
-                  ACTIVE
-                </span>
-              </div>
-
-              <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mb-4">
-                <Smartphone className="w-6 h-6 text-white" />
-              </div>
-
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">MFA Policy</h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Multi-factor authentication requirements and trusted device management
-              </p>
-
-              <div className="space-y-3 mb-4">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Enforcement</span>
-                  <span className="font-semibold text-gray-900">Mandatory</span>
-                </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Methods Allowed</span>
-                  <span className="font-semibold text-gray-900">3 types</span>
-                </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Remember Device</span>
-                  <span className="font-semibold text-gray-900">30 days</span>
-                </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Grace Period</span>
-                  <span className="font-semibold text-gray-900">7 days</span>
-                </div>
-              </div>
-
-              <div className="mb-4">
-                <div className="text-xs text-gray-600 mb-1">Compliance Score</div>
-                <div className="w-full bg-blue-200 rounded-full h-2">
-                  <div className="bg-blue-600 h-2 rounded-full" style={{ width: "98%" }}></div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 mb-4">
-                <div className="flex items-center gap-1 text-xs">
-                  <svg className="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                  </svg>
-                  <span className="text-green-700 font-medium">SOC 2</span>
-                </div>
-                <div className="flex items-center gap-1 text-xs">
-                  <svg className="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                  </svg>
-                  <span className="text-green-700 font-medium">NIST</span>
-                </div>
-              </div>
-
-              <button className="w-full px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium">
-                Configure
-              </button>
-            </div>
-
-            {/* Session Policy */}
-            <div className="bg-gradient-to-br from-orange-50 to-orange-100 border border-orange-200 rounded-xl p-6 relative overflow-hidden">
-              <div className="absolute top-4 right-4">
-                <span className="px-3 py-1 bg-yellow-500 text-white text-xs font-semibold rounded-full flex items-center gap-1">
-                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-                  </svg>
-                  REVIEW
-                </span>
-              </div>
-
-              <div className="w-12 h-12 bg-orange-500 rounded-xl flex items-center justify-center mb-4">
-                <Clock className="w-6 h-6 text-white" />
-              </div>
-
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Session Policy</h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Session timeout, idle detection, and concurrent session limits
-              </p>
-
-              <div className="space-y-3 mb-4">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Max Duration</span>
-                  <span className="font-semibold text-gray-900">8 hours</span>
-                </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Idle Timeout</span>
-                  <span className="font-semibold text-gray-900">30 minutes</span>
-                </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Concurrent Max</span>
-                  <span className="font-semibold text-gray-900">3 max</span>
-                </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Refresh Token</span>
-                  <span className="font-semibold text-gray-900">7 days</span>
-                </div>
-              </div>
-
-              <div className="mb-4">
-                <div className="text-xs text-gray-600 mb-1">Compliance Score</div>
-                <div className="w-full bg-orange-200 rounded-full h-2">
-                  <div className="bg-orange-600 h-2 rounded-full" style={{ width: "85%" }}></div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 mb-4">
-                <div className="flex items-center gap-1 text-xs">
-                  <svg className="w-3 h-3 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v3.586L7.707 9.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 10.586V7z" clipRule="evenodd" />
-                  </svg>
-                  <span className="text-yellow-700 font-medium">ANSI 2</span>
-                </div>
-                <div className="flex items-center gap-1 text-xs">
-                  <svg className="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                  </svg>
-                  <span className="text-green-700 font-medium">ISO 27001</span>
-                </div>
-              </div>
-
-              <button className="w-full px-4 py-2.5 bg-orange-600 text-white rounded-lg hover:bg-orange-700 font-medium">
-                Configure
-              </button>
-            </div>
-          </div>
-
-          {/* Additional Policy Controls */}
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-gray-900">Additional Policy Controls</h3>
-              <button className="text-sm text-blue-600 hover:text-blue-700 flex items-center gap-1">
-                + Add Policy
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 bg-cyan-100 rounded-lg flex items-center justify-center">
-                    <UserCheck className="w-5 h-5 text-cyan-600" />
-                  </div>
-                  <div className="flex-1">
-                    <h4 className="font-semibold text-gray-900">Account Lockout Policy</h4>
-                    <p className="text-xs text-gray-500">Define thresholds for failed login attempts and lockout duration</p>
-                  </div>
-                </div>
-                <div className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded inline-block">
-                  Not Configured
-                </div>
-              </div>
-
-              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 bg-pink-100 rounded-lg flex items-center justify-center">
-                    <Eye className="w-5 h-5 text-pink-600" />
-                  </div>
-                  <div className="flex-1">
-                    <h4 className="font-semibold text-gray-900">Biometric Policy</h4>
-                    <p className="text-xs text-gray-500">Configure biometric authentication options and fallbacks</p>
-                  </div>
-                </div>
-                <div className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded inline-block">
-                  Not Configured
-                </div>
-              </div>
-
-              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center">
-                    <Shield className="w-5 h-5 text-teal-600" />
-                  </div>
-                  <div className="flex-1">
-                    <h4 className="font-semibold text-gray-900">IP Whitelist Policy</h4>
-                    <p className="text-xs text-gray-500">Restrict access to trusted IP addresses and networks</p>
-                  </div>
-                </div>
-                <div className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded inline-block">
-                  Not Configured
-                </div>
-              </div>
-
-              <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center">
-                    <MapPin className="w-5 h-5 text-yellow-600" />
-                  </div>
-                  <div className="flex-1">
-                    <h4 className="font-semibold text-gray-900">Geo-Location Policy</h4>
-                    <p className="text-xs text-gray-500">Control access based on geographic location and travel patterns</p>
-                  </div>
-                </div>
-                <div className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded inline-block">
-                  Not Configured
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Recent Policy Changes */}
-          <div className="mt-8">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Policy Changes</h3>
-            <div className="bg-white border border-gray-200 rounded-lg divide-y">
-              <div className="p-4 flex items-center gap-4">
-                <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
-                  <Lock className="w-4 h-4 text-purple-600" />
-                </div>
-                <div className="flex-1">
-                  <h4 className="font-semibold text-gray-900 text-sm">Password Policy Updated</h4>
-                  <p className="text-xs text-gray-500">Minimum password length increased from 10 to 12 characters</p>
-                </div>
-                <div className="text-right">
-                  <p className="text-xs text-gray-500">2 hours ago</p>
-                  <div className="flex items-center gap-1 text-xs">
-                    <img
-                      src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=20&h=20&fit=crop"
-                      alt="User"
-                      className="w-4 h-4 rounded-full"
-                    />
-                    <span className="text-gray-600">by Michael Chen</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-4 flex items-center gap-4">
-                <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-                  <Smartphone className="w-4 h-4 text-blue-600" />
-                </div>
-                <div className="flex-1">
-                  <h4 className="font-semibold text-gray-900 text-sm">MFA Policy Enforcement Extended</h4>
-                  <p className="text-xs text-gray-500">Grace period extended to 7 days for new user onboarding</p>
-                </div>
-                <div className="text-right">
-                  <p className="text-xs text-gray-500">1 day ago</p>
-                  <div className="flex items-center gap-1 text-xs">
-                    <img
-                      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=20&h=20&fit=crop"
-                      alt="User"
-                      className="w-4 h-4 rounded-full"
-                    />
-                    <span className="text-gray-600">by Sarah Williams</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-4 flex items-center gap-4">
-                <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
-                  <Clock className="w-4 h-4 text-orange-600" />
-                </div>
-                <div className="flex-1">
-                  <h4 className="font-semibold text-gray-900 text-sm">Session Policy Review Scheduled</h4>
-                  <p className="text-xs text-gray-500">Quarterly review flagged for compliance optimization</p>
-                </div>
-                <div className="text-right">
-                  <p className="text-xs text-gray-500">3 days ago</p>
-                  <div className="flex items-center gap-1 text-xs">
-                    <div className="w-4 h-4 bg-gray-300 rounded-full flex items-center justify-center text-[8px] text-gray-600">
-                      SA
-                    </div>
-                    <span className="text-gray-600">by System Automation</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+          <Typography variant="h6" fontWeight={700} color="#111827" sx={{ mb: 2 }}>Recent Policy Changes</Typography>
+          <Card sx={{ borderRadius: 2, border: "1px solid #E5E7EB" }}>
+            <CardContent>
+              <Stack spacing={2}>
+                {changes.map((change) => {
+                  const Icon = change.icon;
+                  return (
+                    <Stack key={change.title} direction="row" spacing={2} alignItems="center" sx={{ p: 2, bgcolor: "#F9FAFB", borderRadius: 2 }}>
+                      <Box sx={{ width: 32, height: 32, bgcolor: "#F3F4F6", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <Icon size={16} color={change.color} />
+                      </Box>
+                      <Box sx={{ flex: 1 }}>
+                        <Typography fontWeight={600} color="#111827">{change.title}</Typography>
+                        <Typography variant="caption" color="#6B7280">{change.description}</Typography>
+                      </Box>
+                      <Box sx={{ textAlign: "right" }}>
+                        <Typography variant="caption" color="#6B7280">{change.time}</Typography>
+                        <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 0.5 }}>
+                          {change.avatar ? <Avatar src={change.avatar} sx={{ width: 20, height: 20 }} /> : <Avatar sx={{ width: 20, height: 20, bgcolor: "#E5E7EB", color: "#6B7280", fontSize: 10 }}>SA</Avatar>}
+                          <Typography variant="caption" color="#6B7280">by {change.user}</Typography>
+                        </Stack>
+                      </Box>
+                    </Stack>
+                  );
+                })}
+              </Stack>
+            </CardContent>
+          </Card>
+        </Box>
+      </Box>
+    </Box>
   );
 }
-
-const CheckCircle = ({ className }: { className?: string }) => (
-  <svg className={className} fill="currentColor" viewBox="0 0 20 20">
-    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-  </svg>
-);

@@ -1,348 +1,375 @@
-import { Link } from "react-router";
+import {
+  Shield,
+  Users,
+  Search,
+  Settings,
+  UserCog,
+  BarChart3,
+  DollarSign,
+  Check,
+  Minus,
+  X,
+  Plus,
+  Edit3,
+} from "lucide-react";
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Link,
+  Stack,
+  Tab,
+  Tabs,
+  TextField,
+  Typography,
+  Select,
+  MenuItem,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
 
 export function ProductAccessDetail() {
+  const assignedRoles = [
+    { icon: UserCog, name: "Administrator", desc: "Full system management access", perms: 42, color: "#7C3AED" },
+    { icon: Users, name: "Team Lead", desc: "Project management features", perms: 22, color: "#EA580C" },
+    { icon: Shield, name: "Finance Viewer", desc: "Read-only financial data", perms: 8, color: "#2563EB" },
+  ];
+
+  const detailedSections = [
+    {
+      title: "User Management",
+      description: "Create, update, delete, and manage user accounts",
+      color: "#22C55E",
+      perms: ["Create Users", "Edit Users", "Delete Users", "View Users"],
+      source: "Administrator / Team Lead",
+    },
+    {
+      title: "Project Management",
+      description: "Manage projects, tasks, and team workflows",
+      color: "#3B82F6",
+      perms: ["Create Projects", "Edit Projects", "Delete Projects", "Assign Tasks"],
+      source: "Team Lead",
+    },
+    {
+      title: "Analytics & Reporting",
+      description: "View and generate system analytics and reports",
+      color: "#8B5CF6",
+      perms: ["View Reports", "Create Reports", "Export Data", "Schedule Reports"],
+      source: "Administrator",
+    },
+    {
+      title: "Financial Data",
+      description: "Access to financial reports and transactions",
+      color: "#EAB308",
+      perms: [
+        "View Reports",
+        "View Transactions",
+        "Edit Financial Data",
+        "Delete Records",
+      ],
+      restricted: true,
+      source: "Finance Viewer",
+    },
+    {
+      title: "System Settings",
+      description: "Configure global settings and preferences",
+      color: "#EF4444",
+      perms: ["View Settings", "Edit Settings", "Manage Integrations", "Security Config"],
+      source: "Administrator",
+    },
+  ];
+
+  const recentChanges = [
+    { action: "Role Added: Team Lead", by: "Michael Chen", time: "2 days ago", icon: Plus },
+    { action: "Permission Modified", by: "System", time: "5 days ago", icon: Edit3 },
+    { action: "Security Review Completed", by: "Security Team", time: "1 week ago", icon: Check },
+  ];
+
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Product Access Management</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <Link to="/karnovate" className="text-blue-600 hover:underline">Home</Link>
-            <span>/</span>
-            <Link to="/karnovate/product-access-management" className="text-blue-600 hover:underline">Products</Link>
-            <span>/</span>
-            <span className="text-gray-900">Access Management</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
-          + New Product
-        </button>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700} color="#111827">
+            Product Access Management
+          </Typography>
+          <Breadcrumbs sx={{ color: "#6B7280", mt: 0.5 }}>
+            <Link component={RouterLink} to="/karnovate" underline="hover" color="#2563EB">
+              Home
+            </Link>
+            <Link component={RouterLink} to="/karnovate/product-access-management" underline="hover" color="#2563EB">
+              Products
+            </Link>
+            <Typography color="#111827">Access Management</Typography>
+          </Breadcrumbs>
+        </Box>
+        <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
+          New Product
+        </Button>
+      </Stack>
 
-      {/* Product Header */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <div className="flex items-center gap-4">
-          <div className="w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center text-white text-2xl">
-            🔒
-          </div>
-          <div className="flex-1">
-            <h2 className="text-xl font-bold text-gray-900">IAM Security Suite</h2>
-            <p className="text-gray-600">Identity and Access Management Platform</p>
-            <div className="flex items-center gap-4 mt-2 text-sm">
-              <span className="px-2 py-1 bg-green-100 text-green-700 rounded">● Active</span>
-              <span className="text-gray-600">Version 3.1.0</span>
-              <span className="text-gray-600">247 Users</span>
-            </div>
-          </div>
-        </div>
+      <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+        <CardContent>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems={{ md: "center" }}>
+            <Box sx={{ width: 64, height: 64, bgcolor: "#2563EB", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Shield size={28} color="#FFFFFF" />
+            </Box>
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="h6" fontWeight={700} color="#111827">
+                IAM Security Suite
+              </Typography>
+              <Typography variant="body2" color="#6B7280">
+                Identity and Access Management Platform
+              </Typography>
+              <Stack direction="row" spacing={2} sx={{ mt: 1 }}>
+                <Chip label="Active" size="small" sx={{ bgcolor: "#DCFCE7", color: "#166534", fontWeight: 600 }} />
+                <Typography variant="body2" color="#6B7280">
+                  Version 3.1.0
+                </Typography>
+                <Typography variant="body2" color="#6B7280">
+                  247 Users
+                </Typography>
+              </Stack>
+            </Box>
+          </Stack>
 
-        {/* Tabs */}
-        <div className="flex gap-6 mt-6 border-b border-gray-200">
-          {["Overview", "Users", "Roles", "Features", "Access"].map((tab, i) => (
-            <button
-              key={tab}
-              className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px ${
-                i === 4 ? "text-blue-600 border-blue-600" : "text-gray-600 border-transparent hover:text-gray-900"
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Effective Access Analysis */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="font-bold text-gray-900">Effective Access Analysis</h3>
-          <button className="px-3 py-1.5 text-blue-600 hover:bg-blue-50 rounded-lg text-sm flex items-center gap-2">
-            📊 Export Report
-          </button>
-        </div>
-
-        <div className="grid grid-cols-2 gap-6 mb-6">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Select User</label>
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Sarah Johnson - sarah.johnson@company.com"
-                defaultValue="Sarah Johnson - sarah.johnson@company.com"
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg"
-              />
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Filter by Permission Type</label>
-            <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-              <option>All Permissions</option>
-              <option>Read Only</option>
-              <option>Write Access</option>
-              <option>Admin Access</option>
-            </select>
-          </div>
-        </div>
-
-        {/* User Access Card */}
-        <div className="p-6 bg-blue-50 border border-blue-200 rounded-lg">
-          <div className="flex items-center gap-4 mb-6">
-            <img
-              src="https://i.pravatar.cc/150?img=5"
-              alt="Sarah Johnson"
-              className="w-16 h-16 rounded-full"
-            />
-            <div className="flex-1">
-              <div className="flex items-center gap-2 mb-1">
-                <h4 className="font-bold text-gray-900">Sarah Johnson</h4>
-                <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Active User</span>
-                <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">Verified</span>
-              </div>
-              <p className="text-gray-600">sarah.johnson@company.com</p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-4 gap-4">
-            <div>
-              <p className="text-sm text-gray-600 mb-1">Assigned Roles</p>
-              <p className="text-2xl font-bold text-gray-900">3</p>
-            </div>
-            <div>
-              <p className="text-sm text-gray-600 mb-1">Total Permissions</p>
-              <p className="text-2xl font-bold text-blue-600">47</p>
-            </div>
-            <div>
-              <p className="text-sm text-gray-600 mb-1">Access Level</p>
-              <p className="text-2xl font-bold text-purple-600">12</p>
-            </div>
-            <div>
-              <p className="text-sm text-gray-600 mb-1">Last Login</p>
-              <p className="text-sm font-bold text-gray-900">2 hours ago</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Assigned Roles Summary */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <h3 className="font-bold text-gray-900 mb-4">Assigned Roles Summary</h3>
-
-        <div className="grid grid-cols-3 gap-4">
-          {[
-            { icon: "👤", name: "Administrator", desc: "Full system management access", perms: 42, color: "purple" },
-            { icon: "👨‍💼", name: "Team Lead", desc: "Project management features", perms: 22, color: "orange" },
-            { icon: "👁️", name: "Finance Viewer", desc: "Read-only financial data", perms: 8, color: "blue" },
-          ].map((role, i) => (
-            <div key={i} className={`p-4 bg-${role.color}-50 border border-${role.color}-200 rounded-lg`}>
-              <div className="flex items-center gap-3 mb-3">
-                <div className={`w-10 h-10 bg-${role.color}-500 rounded-lg flex items-center justify-center text-white text-xl`}>
-                  {role.icon}
-                </div>
-                <div className="flex-1">
-                  <h4 className="font-bold text-gray-900">{role.name}</h4>
-                  <p className="text-xs text-gray-600">{role.desc}</p>
-                </div>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Permissions:</span>
-                <span className="font-bold text-gray-900">{role.perms}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Detailed Permissions Breakdown */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="font-bold text-gray-900">Detailed Permissions Breakdown</h3>
-          <div className="flex gap-2">
-            <button className="px-3 py-1.5 text-gray-600 hover:bg-gray-50 rounded-lg text-sm">All</button>
-            <button className="px-3 py-1.5 text-gray-600 hover:bg-gray-50 rounded-lg text-sm">Read</button>
-            <button className="px-3 py-1.5 text-gray-600 hover:bg-gray-50 rounded-lg text-sm">Write</button>
-            <button className="px-3 py-1.5 text-gray-600 hover:bg-gray-50 rounded-lg text-sm">Admin</button>
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          {/* User Management */}
-          <div className="border border-gray-200 rounded-lg">
-            <div className="p-4 bg-green-50 border-b border-green-200">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center text-white text-xl">
-                    👥
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-gray-900">User Management</h4>
-                    <p className="text-sm text-gray-600">Create, update, delete, and manage user accounts</p>
-                  </div>
-                </div>
-                <span className="px-2 py-1 bg-green-600 text-white rounded text-xs font-medium">Full Access</span>
-              </div>
-            </div>
-            <div className="p-4">
-              <div className="grid grid-cols-2 gap-3">
-                {["Create Users", "Edit Users", "Delete Users", "View Users"].map((perm, i) => (
-                  <div key={i} className="flex items-center gap-2 text-sm">
-                    <span className="text-green-600">✓</span>
-                    <span className="text-gray-700">{perm}</span>
-                    <span className="text-xs text-gray-500">Source: Administrator / Team Lead</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Project Management */}
-          <div className="border border-gray-200 rounded-lg">
-            <div className="p-4 bg-blue-50 border-b border-blue-200">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center text-white text-xl">
-                    📊
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-gray-900">Project Management</h4>
-                    <p className="text-sm text-gray-600">Manage projects, tasks, and team workflows</p>
-                  </div>
-                </div>
-                <span className="px-2 py-1 bg-blue-600 text-white rounded text-xs font-medium">Full Access</span>
-              </div>
-            </div>
-            <div className="p-4">
-              <div className="grid grid-cols-2 gap-3">
-                {["Create Projects", "Edit Projects", "Delete Projects", "Assign Tasks"].map((perm, i) => (
-                  <div key={i} className="flex items-center gap-2 text-sm">
-                    <span className="text-green-600">✓</span>
-                    <span className="text-gray-700">{perm}</span>
-                    <span className="text-xs text-gray-500">Source: Team Lead</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Analytics & Reporting */}
-          <div className="border border-gray-200 rounded-lg">
-            <div className="p-4 bg-purple-50 border-b border-purple-200">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center text-white text-xl">
-                    📈
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-gray-900">Analytics & Reporting</h4>
-                    <p className="text-sm text-gray-600">View and generate system analytics and reports</p>
-                  </div>
-                </div>
-                <span className="px-2 py-1 bg-purple-600 text-white rounded text-xs font-medium">Full Access</span>
-              </div>
-            </div>
-            <div className="p-4">
-              <div className="grid grid-cols-2 gap-3">
-                {["View Reports", "Create Reports", "Export Data", "Schedule Reports"].map((perm, i) => (
-                  <div key={i} className="flex items-center gap-2 text-sm">
-                    <span className="text-green-600">✓</span>
-                    <span className="text-gray-700">{perm}</span>
-                    <span className="text-xs text-gray-500">Source: Administrator</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Financial Data */}
-          <div className="border border-gray-200 rounded-lg">
-            <div className="p-4 bg-yellow-50 border-b border-yellow-200">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-yellow-500 rounded-lg flex items-center justify-center text-white text-xl">
-                    💰
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-gray-900">Financial Data</h4>
-                    <p className="text-sm text-gray-600">Access to financial reports and transactions</p>
-                  </div>
-                </div>
-                <span className="px-2 py-1 bg-yellow-600 text-white rounded text-xs font-medium">Read Only</span>
-              </div>
-            </div>
-            <div className="p-4">
-              <div className="grid grid-cols-2 gap-3">
-                {[
-                  { name: "View Reports", allowed: true },
-                  { name: "View Transactions", allowed: true },
-                  { name: "Edit Financial Data", allowed: false },
-                  { name: "Delete Records", allowed: false },
-                ].map((perm, i) => (
-                  <div key={i} className="flex items-center gap-2 text-sm">
-                    <span className={perm.allowed ? "text-green-600" : "text-gray-400"}>
-                      {perm.allowed ? "✓" : "○"}
-                    </span>
-                    <span className={perm.allowed ? "text-gray-700" : "text-gray-400"}>{perm.name}</span>
-                    {perm.allowed && <span className="text-xs text-gray-500">Source: Finance Viewer</span>}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* System Settings */}
-          <div className="border border-gray-200 rounded-lg">
-            <div className="p-4 bg-red-50 border-b border-red-200">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center text-white text-xl">
-                    ⚙️
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-gray-900">System Settings</h4>
-                    <p className="text-sm text-gray-600">Configure global settings and preferences</p>
-                  </div>
-                </div>
-                <span className="px-2 py-1 bg-red-600 text-white rounded text-xs font-medium">Full Access</span>
-              </div>
-            </div>
-            <div className="p-4">
-              <div className="grid grid-cols-2 gap-3">
-                {["View Settings", "Edit Settings", "Manage Integrations", "Security Config"].map((perm, i) => (
-                  <div key={i} className="flex items-center gap-2 text-sm">
-                    <span className="text-green-600">✓</span>
-                    <span className="text-gray-700">{perm}</span>
-                    <span className="text-xs text-gray-500">Source: Administrator</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Recent Access Changes */}
-        <div className="mt-6 pt-6 border-t border-gray-200">
-          <h4 className="font-bold text-gray-900 mb-4">Recent Access Changes</h4>
-
-          <div className="space-y-2">
-            {[
-              { action: "Role Added: Team Lead", by: "Michael Chen", time: "2 days ago", icon: "➕" },
-              { action: "Permission Modified", by: "System", time: "5 days ago", icon: "✏️" },
-              { action: "Security Review Completed", by: "Security Team", time: "1 week ago", icon: "✓" },
-            ].map((change, i) => (
-              <div key={i} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                <div className="flex items-center gap-3">
-                  <span className="text-xl">{change.icon}</span>
-                  <div>
-                    <p className="text-sm font-medium text-gray-900">{change.action}</p>
-                    <p className="text-xs text-gray-600">Added by {change.by}</p>
-                  </div>
-                </div>
-                <span className="text-xs text-gray-500">{change.time}</span>
-              </div>
+          <Tabs value={4} sx={{ mt: 3, borderBottom: "1px solid #E5E7EB" }}>
+            {["Overview", "Users", "Roles", "Features", "Access"].map((tab, i) => (
+              <Tab key={tab} label={tab} value={i} />
             ))}
-          </div>
-        </div>
-      </div>
-    </div>
+          </Tabs>
+        </CardContent>
+      </Card>
+
+      <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+        <CardContent>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+            <Typography fontWeight={700} color="#111827">
+              Effective Access Analysis
+            </Typography>
+            <Button variant="text" startIcon={<BarChart3 size={16} />} sx={{ color: "#2563EB" }}>
+              Export Report
+            </Button>
+          </Stack>
+
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ mb: 3 }}>
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="body2" fontWeight={600} color="#374151" sx={{ mb: 1 }}>
+                Select User
+              </Typography>
+              <TextField fullWidth defaultValue="Sarah Johnson - sarah.johnson@company.com" />
+            </Box>
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="body2" fontWeight={600} color="#374151" sx={{ mb: 1 }}>
+                Filter by Permission Type
+              </Typography>
+              <Select fullWidth defaultValue="All Permissions">
+                <MenuItem value="All Permissions">All Permissions</MenuItem>
+                <MenuItem value="Read Only">Read Only</MenuItem>
+                <MenuItem value="Write Access">Write Access</MenuItem>
+                <MenuItem value="Admin Access">Admin Access</MenuItem>
+              </Select>
+            </Box>
+          </Stack>
+
+          <Card sx={{ bgcolor: "#EFF6FF", border: "1px solid #BFDBFE" }}>
+            <CardContent>
+              <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems={{ md: "center" }}>
+                <Avatar src="https://i.pravatar.cc/150?img=5" sx={{ width: 64, height: 64 }} />
+                <Box sx={{ flex: 1 }}>
+                  <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
+                    <Typography fontWeight={700} color="#111827">
+                      Sarah Johnson
+                    </Typography>
+                    <Chip label="Active User" size="small" sx={{ bgcolor: "#DCFCE7", color: "#166534", fontWeight: 600 }} />
+                    <Chip label="Verified" size="small" sx={{ bgcolor: "#DBEAFE", color: "#1D4ED8", fontWeight: 600 }} />
+                  </Stack>
+                  <Typography variant="body2" color="#6B7280">
+                    sarah.johnson@company.com
+                  </Typography>
+                </Box>
+              </Stack>
+              <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ mt: 3 }}>
+                <Box>
+                  <Typography variant="body2" color="#6B7280">
+                    Assigned Roles
+                  </Typography>
+                  <Typography variant="h5" fontWeight={700} color="#111827">
+                    3
+                  </Typography>
+                </Box>
+                <Box>
+                  <Typography variant="body2" color="#6B7280">
+                    Total Permissions
+                  </Typography>
+                  <Typography variant="h5" fontWeight={700} color="#2563EB">
+                    47
+                  </Typography>
+                </Box>
+                <Box>
+                  <Typography variant="body2" color="#6B7280">
+                    Access Level
+                  </Typography>
+                  <Typography variant="h5" fontWeight={700} color="#7C3AED">
+                    12
+                  </Typography>
+                </Box>
+                <Box>
+                  <Typography variant="body2" color="#6B7280">
+                    Last Login
+                  </Typography>
+                  <Typography variant="body2" fontWeight={700} color="#111827">
+                    2 hours ago
+                  </Typography>
+                </Box>
+              </Stack>
+            </CardContent>
+          </Card>
+        </CardContent>
+      </Card>
+
+      <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+        <CardContent>
+          <Typography fontWeight={700} color="#111827" sx={{ mb: 2 }}>
+            Assigned Roles Summary
+          </Typography>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
+            {assignedRoles.map((role) => {
+              const Icon = role.icon;
+              return (
+                <Card key={role.name} variant="outlined" sx={{ flex: 1, borderRadius: 2, borderColor: role.color }}>
+                  <CardContent>
+                    <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+                      <Box sx={{ width: 40, height: 40, bgcolor: role.color, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <Icon size={18} color="#FFFFFF" />
+                      </Box>
+                      <Box sx={{ flex: 1 }}>
+                        <Typography fontWeight={700} color="#111827">
+                          {role.name}
+                        </Typography>
+                        <Typography variant="caption" color="#6B7280">
+                          {role.desc}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                    <Stack direction="row" justifyContent="space-between" alignItems="center">
+                      <Typography variant="body2" color="#6B7280">
+                        Permissions:
+                      </Typography>
+                      <Typography fontWeight={700} color="#111827">
+                        {role.perms}
+                      </Typography>
+                    </Stack>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </Stack>
+        </CardContent>
+      </Card>
+
+      <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+        <CardContent>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+            <Typography fontWeight={700} color="#111827">
+              Detailed Permissions Breakdown
+            </Typography>
+            <Stack direction="row" spacing={1}>
+              {["All", "Read", "Write", "Admin"].map((filter) => (
+                <Button key={filter} size="small" variant="outlined">
+                  {filter}
+                </Button>
+              ))}
+            </Stack>
+          </Stack>
+
+          <Stack spacing={2}>
+            {detailedSections.map((section) => (
+              <Card key={section.title} variant="outlined" sx={{ borderRadius: 2, borderColor: section.color }}>
+                <CardContent>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 2 }}>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Box sx={{ width: 40, height: 40, bgcolor: section.color, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        {section.title === "Financial Data" ? (
+                          <DollarSign size={18} color="#FFFFFF" />
+                        ) : section.title === "System Settings" ? (
+                          <Settings size={18} color="#FFFFFF" />
+                        ) : section.title === "Project Management" ? (
+                          <BarChart3 size={18} color="#FFFFFF" />
+                        ) : (
+                          <Users size={18} color="#FFFFFF" />
+                        )}
+                      </Box>
+                      <Box>
+                        <Typography fontWeight={700} color="#111827">
+                          {section.title}
+                        </Typography>
+                        <Typography variant="body2" color="#6B7280">
+                          {section.description}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                    <Chip
+                      label={section.restricted ? "Read Only" : "Full Access"}
+                      size="small"
+                      sx={{ bgcolor: section.color, color: "#FFFFFF", fontWeight: 600 }}
+                    />
+                  </Stack>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
+                    {section.perms.map((perm) => {
+                      const allowed = !section.restricted || perm.startsWith("View");
+                      return (
+                        <Stack key={perm} direction="row" spacing={1} alignItems="center" sx={{ flex: 1 }}>
+                          {allowed ? <Check size={16} color="#16A34A" /> : <Minus size={16} color="#9CA3AF" />}
+                          <Typography variant="body2" color={allowed ? "#374151" : "#9CA3AF"}>
+                            {perm}
+                          </Typography>
+                          {allowed && (
+                            <Typography variant="caption" color="#6B7280">
+                              Source: {section.source}
+                            </Typography>
+                          )}
+                        </Stack>
+                      );
+                    })}
+                  </Stack>
+                </CardContent>
+              </Card>
+            ))}
+          </Stack>
+
+          <Box sx={{ mt: 3, pt: 3, borderTop: "1px solid #E5E7EB" }}>
+            <Typography fontWeight={700} color="#111827" sx={{ mb: 2 }}>
+              Recent Access Changes
+            </Typography>
+            <Stack spacing={1.5}>
+              {recentChanges.map((change) => {
+                const Icon = change.icon;
+                return (
+                  <Box key={change.action} sx={{ p: 2, bgcolor: "#F9FAFB", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Icon size={18} color="#2563EB" />
+                      <Box>
+                        <Typography variant="body2" fontWeight={600} color="#111827">
+                          {change.action}
+                        </Typography>
+                        <Typography variant="caption" color="#6B7280">
+                          Added by {change.by}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                    <Typography variant="caption" color="#6B7280">
+                      {change.time}
+                    </Typography>
+                  </Box>
+                );
+              })}
+            </Stack>
+          </Box>
+        </CardContent>
+      </Card>
+    </Box>
   );
 }

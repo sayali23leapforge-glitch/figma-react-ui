@@ -1,92 +1,72 @@
+import { Shield, MoreHorizontal } from "lucide-react";
+import { Box, Button, Card, CardContent, Stack, TextField, Typography } from "@mui/material";
+
 export function SeniorDeveloperRole() {
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Role Management</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <span className="text-blue-600">Home</span>
-            <span>/</span>
-            <span className="text-blue-600">IAM</span>
-            <span>/</span>
-            <span className="text-blue-600">Roles</span>
-            <span>/</span>
-            <span className="text-gray-900">Edit Role</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
-          + New Role
-        </button>
-      </div>
+    <Box sx={{ p: 3, bgcolor: "#F8FAFC", minHeight: "100vh" }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700} color="#111827">Role Management</Typography>
+          <Typography variant="body2" color="#6B7280" sx={{ mt: 0.5 }}>Home / IAM / Roles / Edit Role</Typography>
+        </Box>
+        <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>New Role</Button>
+      </Stack>
 
-      <div className="grid grid-cols-3 gap-6">
-        {/* Main Content */}
-        <div className="col-span-2">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center text-white text-2xl">
-                🛡️
-              </div>
-              <div>
-                <h2 className="text-xl font-bold text-gray-900">Senior Developer Role</h2>
-                <p className="text-sm text-gray-600">Modify permissions and access controls</p>
-              </div>
-              <div className="ml-auto flex items-center gap-2">
-                <span className="px-3 py-1 bg-green-100 text-green-700 rounded font-medium text-sm">
+      <Stack direction={{ xs: "column", lg: "row" }} spacing={3}>
+        <Card sx={{ flex: 2, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <CardContent>
+            <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 3 }}>
+              <Box sx={{ width: 56, height: 56, bgcolor: "#2563EB", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Shield size={24} color="#FFFFFF" />
+              </Box>
+              <Box>
+                <Typography variant="h6" fontWeight={700} color="#111827">Senior Developer Role</Typography>
+                <Typography variant="body2" color="#6B7280">Modify permissions and access controls</Typography>
+              </Box>
+              <Stack direction="row" spacing={1} alignItems="center" sx={{ ml: "auto" }}>
+                <Box sx={{ px: 1.5, py: 0.5, bgcolor: "#DCFCE7", color: "#166534", borderRadius: 999, fontSize: 12, fontWeight: 700 }}>
                   Active
-                </span>
-                <button className="text-gray-400 hover:text-gray-600">⋯</button>
-              </div>
-            </div>
+                </Box>
+                <Button variant="text" sx={{ minWidth: 32, px: 1 }}><MoreHorizontal size={16} /></Button>
+              </Stack>
+            </Stack>
 
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Role Name</label>
-                <input
-                  type="text"
-                  defaultValue="Senior Developer"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
+            <Stack spacing={2}>
+              <TextField label="Role Name" defaultValue="Senior Developer" fullWidth />
+              <TextField
+                label="Description"
+                defaultValue="Senior development role with elevated permissions for code review, deployment, and team leadership responsibilities."
+                multiline
+                rows={3}
+                fullWidth
+              />
+            </Stack>
+          </CardContent>
+        </Card>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Description</label>
-                <textarea
-                  rows={3}
-                  defaultValue="Senior development role with elevated permissions for code review, deployment, and team leadership responsibilities."
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Role Statistics Sidebar */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h3 className="font-bold text-gray-900 mb-4">Role Statistics</h3>
-
-          <div className="space-y-4">
-            <div>
-              <label className="block text-sm text-gray-600 mb-1">Assigned Users</label>
-              <p className="text-3xl font-bold text-gray-900">24</p>
-            </div>
-
-            <div>
-              <label className="block text-sm text-gray-600 mb-1">Permissions</label>
-              <p className="text-3xl font-bold text-gray-900">18</p>
-            </div>
-
-            <div>
-              <label className="block text-sm text-gray-600 mb-1">Last Modified</label>
-              <p className="font-medium text-gray-900">2 days ago</p>
-            </div>
-          </div>
-
-          <button className="w-full mt-6 px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium">
-            Modify Permissions
-          </button>
-        </div>
-      </div>
-    </div>
+        <Card sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <CardContent>
+            <Typography fontWeight={700} color="#111827" sx={{ mb: 2 }}>Role Statistics</Typography>
+            <Stack spacing={2}>
+              <Box>
+                <Typography variant="caption" color="#6B7280">Assigned Users</Typography>
+                <Typography variant="h4" fontWeight={700} color="#111827">24</Typography>
+              </Box>
+              <Box>
+                <Typography variant="caption" color="#6B7280">Permissions</Typography>
+                <Typography variant="h4" fontWeight={700} color="#111827">18</Typography>
+              </Box>
+              <Box>
+                <Typography variant="caption" color="#6B7280">Last Modified</Typography>
+                <Typography fontWeight={600} color="#111827">2 days ago</Typography>
+              </Box>
+            </Stack>
+            <Button variant="contained" sx={{ mt: 3, bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }} fullWidth>
+              Modify Permissions
+            </Button>
+          </CardContent>
+        </Card>
+      </Stack>
+    </Box>
   );
 }

@@ -1,6 +1,19 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { Download, Bell, LogIn, UserPlus, Shield, Trash2, FileDown, Filter } from "lucide-react";
+import {
+  Box,
+  Button,
+  Checkbox,
+  Chip,
+  IconButton,
+  MenuItem,
+  Paper,
+  Select,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { Download, Bell, LogIn, UserPlus, Shield, Trash2, FileDown } from "lucide-react";
 
 interface AuditEvent {
   id: string;
@@ -13,9 +26,70 @@ interface AuditEvent {
   ip: string;
   severity: "Info" | "Warning" | "Critical";
   icon: any;
-  iconColor: string;
-  iconBg: string;
 }
+
+const events: AuditEvent[] = [
+  {
+    id: "1",
+    type: "User Login",
+    title: "User Login",
+    description: "Sarah Johnson successfully logged in to IAM Admin",
+    user: "Sarah Johnson",
+    email: "sarah.j@acmecorp.co",
+    time: "2 minutes ago",
+    ip: "192.168.1.45",
+    severity: "Info",
+    icon: LogIn,
+  },
+  {
+    id: "2",
+    type: "User Created",
+    title: "User Created",
+    description: "New user account created for Alex Rivera",
+    user: "Admin",
+    email: "m.chen@techstart.io",
+    time: "15 minutes ago",
+    ip: "10.0.1.23",
+    severity: "Info",
+    icon: UserPlus,
+  },
+  {
+    id: "3",
+    type: "Permission Modified",
+    title: "Permission Modified",
+    description: "Admin permissions granted to Marcus Chen",
+    user: "Super Admin",
+    email: "admin@karnovate.com",
+    time: "1 hour ago",
+    ip: "192.168.1.100",
+    severity: "Warning",
+    icon: Shield,
+  },
+  {
+    id: "4",
+    type: "User Deleted",
+    title: "User Deleted",
+    description: "User account removed from system",
+    user: "Admin",
+    email: "admin@karnovate.com",
+    time: "3 hours ago",
+    ip: "192.168.1.100",
+    severity: "Critical",
+    icon: Trash2,
+  },
+];
+
+const severityCounts = {
+  Info: 324,
+  Warning: 56,
+  Critical: 12,
+};
+
+const severityColor = (severity: AuditEvent["severity"]) => {
+  if (severity === "Info") return "info";
+  if (severity === "Warning") return "warning";
+  return "error";
+};
 
 export function AuditLogsTimeline() {
   const [selectedUser, setSelectedUser] = useState("");
@@ -27,291 +101,200 @@ export function AuditLogsTimeline() {
   const [severityWarning, setSeverityWarning] = useState(false);
   const [severityCritical, setSeverityCritical] = useState(false);
 
-  const events: AuditEvent[] = [
-    {
-      id: "1",
-      type: "User Login",
-      title: "User Login",
-      description: "Sarah Johnson successfully logged in to IAM Admin",
-      user: "Sarah Johnson",
-      email: "sarah.j@acmecorp.co",
-      time: "2 minutes ago",
-      ip: "192.168.1.45",
-      severity: "Info",
-      icon: LogIn,
-      iconColor: "text-green-600",
-      iconBg: "bg-green-50",
-    },
-    {
-      id: "2",
-      type: "User Created",
-      title: "User Created",
-      description: "New user account created for Alex Rivera",
-      user: "Admin",
-      email: "m.chen@techstart.io",
-      time: "15 minutes ago",
-      ip: "10.0.1.23",
-      severity: "Info",
-      icon: UserPlus,
-      iconColor: "text-blue-600",
-      iconBg: "bg-blue-50",
-    },
-    {
-      id: "3",
-      type: "Permission Modified",
-      title: "Permission Modified",
-      description: "Admin permissions granted to Marcus Chen",
-      user: "Super Admin",
-      email: "admin@karnovate.com",
-      time: "1 hour ago",
-      ip: "192.168.1.100",
-      severity: "Warning",
-      icon: Shield,
-      iconColor: "text-yellow-600",
-      iconBg: "bg-yellow-50",
-    },
-    {
-      id: "4",
-      type: "User Deleted",
-      title: "User Deleted",
-      description: "User account removed from system",
-      user: "Admin",
-      email: "admin@karnovate.com",
-      time: "3 hours ago",
-      ip: "192.168.1.100",
-      severity: "Critical",
-      icon: Trash2,
-      iconColor: "text-red-600",
-      iconBg: "bg-red-50",
-    },
-  ];
-
-  const severityCounts = {
-    Info: 324,
-    Warning: 56,
-    Critical: 12,
-  };
-
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold text-gray-900 mb-2">Audit Logs</h1>
-            <div className="flex items-center gap-2 text-sm text-gray-500">
-              <Link to="/karnovate" className="hover:text-blue-600">Home</Link>
-              <span>/</span>
-              <span>IAM</span>
-              <span>/</span>
-              <span className="text-gray-900">Audit Logs</span>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <button className="p-2 relative">
-              <Bell className="w-5 h-5 text-gray-600" />
-              <span className="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-              <Download className="w-4 h-4" />
+    <Box sx={{ minHeight: "100vh", bgcolor: "grey.50" }}>
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "grey.200", px: 4, py: 3 }}>
+        <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <Box>
+            <Typography variant="h5" fontWeight={700} sx={{ mb: 0.5 }}>
+              Audit Logs
+            </Typography>
+            <Stack direction="row" spacing={1} alignItems="center">
+              <Typography component={Link} to="/karnovate" style={{ textDecoration: "none", color: "#64748b" }}>
+                Home
+              </Typography>
+              <Typography color="text.secondary">/</Typography>
+              <Typography color="text.secondary">IAM</Typography>
+              <Typography color="text.secondary">/</Typography>
+              <Typography color="text.primary">Audit Logs</Typography>
+            </Stack>
+          </Box>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <IconButton size="small">
+              <Bell size={18} />
+            </IconButton>
+            <Button variant="contained" startIcon={<Download size={16} />}>
               Export
-            </button>
-          </div>
-        </div>
-      </div>
+            </Button>
+          </Stack>
+        </Stack>
+      </Box>
 
-      <div className="flex">
-        {/* Filters Sidebar */}
-        <div className="w-96 bg-white border-r border-gray-200 p-6">
-          <div className="mb-6">
-            <h3 className="font-semibold text-gray-900 mb-2">Filters</h3>
-            <p className="text-sm text-gray-600">Refine your audit log search</p>
-          </div>
+      <Box sx={{ display: "flex" }}>
+        <Box sx={{ width: 360, bgcolor: "common.white", borderRight: "1px solid", borderColor: "grey.200", p: 3 }}>
+          <Typography variant="subtitle2" fontWeight={700}>
+            Filters
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            Refine your audit log search
+          </Typography>
 
-          <div className="space-y-6">
-            {/* User Filter */}
-            <div>
-              <label className="text-sm font-medium text-gray-900 block mb-2">User</label>
-              <div className="relative">
-                <input
-                  type="text"
-                  placeholder="Search users..."
-                  value={selectedUser}
-                  onChange={(e) => setSelectedUser(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
-            </div>
+          <Stack spacing={3}>
+            <Box>
+              <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                User
+              </Typography>
+              <TextField
+                fullWidth
+                placeholder="Search users..."
+                value={selectedUser}
+                onChange={(e) => setSelectedUser(e.target.value)}
+              />
+            </Box>
 
-            {/* Action Type Filter */}
-            <div>
-              <label className="text-sm font-medium text-gray-900 block mb-2">Action Type</label>
-              <select
-                value={selectedAction}
-                onChange={(e) => setSelectedAction(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              >
-                <option>All Actions</option>
-                <option>User Login</option>
-                <option>User Created</option>
-                <option>Permission Modified</option>
-                <option>User Deleted</option>
-              </select>
-            </div>
+            <Box>
+              <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                Action Type
+              </Typography>
+              <Select fullWidth value={selectedAction} onChange={(e) => setSelectedAction(e.target.value)}>
+                <MenuItem value="All Actions">All Actions</MenuItem>
+                <MenuItem value="User Login">User Login</MenuItem>
+                <MenuItem value="User Created">User Created</MenuItem>
+                <MenuItem value="Permission Modified">Permission Modified</MenuItem>
+                <MenuItem value="User Deleted">User Deleted</MenuItem>
+              </Select>
+            </Box>
 
-            {/* Product Filter */}
-            <div>
-              <label className="text-sm font-medium text-gray-900 block mb-2">Product</label>
-              <select
-                value={selectedProduct}
-                onChange={(e) => setSelectedProduct(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              >
-                <option>All Products</option>
-                <option>IAM System</option>
-                <option>HRM Suite</option>
-                <option>Analytics</option>
-              </select>
-            </div>
+            <Box>
+              <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                Product
+              </Typography>
+              <Select fullWidth value={selectedProduct} onChange={(e) => setSelectedProduct(e.target.value)}>
+                <MenuItem value="All Products">All Products</MenuItem>
+                <MenuItem value="IAM System">IAM System</MenuItem>
+                <MenuItem value="HRM Suite">HRM Suite</MenuItem>
+                <MenuItem value="Analytics">Analytics</MenuItem>
+              </Select>
+            </Box>
 
-            {/* Date Range Filter */}
-            <div>
-              <label className="text-sm font-medium text-gray-900 block mb-2">Date Range</label>
-              <div className="grid grid-cols-2 gap-2 mb-2">
-                <input
-                  type="text"
-                  placeholder="dd-mm-yyyy"
-                  value={dateFrom}
-                  onChange={(e) => setDateFrom(e.target.value)}
-                  className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                <input
-                  type="text"
-                  placeholder="dd-mm-yyyy"
-                  value={dateTo}
-                  onChange={(e) => setDateTo(e.target.value)}
-                  className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
-              <div className="flex gap-2">
-                <button className="px-3 py-1 text-xs border border-gray-300 rounded hover:bg-gray-50">Today</button>
-                <button className="px-3 py-1 text-xs border border-gray-300 rounded hover:bg-gray-50">Last 7 days</button>
-                <button className="px-3 py-1 text-xs border border-gray-300 rounded hover:bg-gray-50">Last 30 days</button>
-              </div>
-            </div>
+            <Box>
+              <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                Date Range
+              </Typography>
+              <Stack direction="row" spacing={1}>
+                <TextField placeholder="dd-mm-yyyy" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} />
+                <TextField placeholder="dd-mm-yyyy" value={dateTo} onChange={(e) => setDateTo(e.target.value)} />
+              </Stack>
+              <Stack direction="row" spacing={1} sx={{ mt: 1.5 }}>
+                <Chip label="Today" size="small" />
+                <Chip label="Last 7 days" size="small" />
+                <Chip label="Last 30 days" size="small" />
+              </Stack>
+            </Box>
 
-            {/* Severity Filter */}
-            <div>
-              <label className="text-sm font-medium text-gray-900 block mb-3">Severity</label>
-              <div className="space-y-2">
-                <label className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={severityInfo}
-                      onChange={(e) => setSeverityInfo(e.target.checked)}
-                      className="w-4 h-4 rounded border-gray-300"
-                    />
-                    <span className="text-sm text-gray-700">Info</span>
-                  </div>
-                  <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded">{severityCounts.Info}</span>
-                </label>
-                <label className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={severityWarning}
-                      onChange={(e) => setSeverityWarning(e.target.checked)}
-                      className="w-4 h-4 rounded border-gray-300"
-                    />
-                    <span className="text-sm text-gray-700">Warning</span>
-                  </div>
-                  <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded">{severityCounts.Warning}</span>
-                </label>
-                <label className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={severityCritical}
-                      onChange={(e) => setSeverityCritical(e.target.checked)}
-                      className="w-4 h-4 rounded border-gray-300"
-                    />
-                    <span className="text-sm text-gray-700">Critical</span>
-                  </div>
-                  <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded">{severityCounts.Critical}</span>
-                </label>
-              </div>
-            </div>
+            <Box>
+              <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                Severity
+              </Typography>
+              <Stack spacing={1}>
+                <Stack direction="row" justifyContent="space-between" alignItems="center">
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <Checkbox checked={severityInfo} onChange={(e) => setSeverityInfo(e.target.checked)} />
+                    <Typography variant="body2">Info</Typography>
+                  </Stack>
+                  <Chip label={severityCounts.Info} size="small" color="info" />
+                </Stack>
+                <Stack direction="row" justifyContent="space-between" alignItems="center">
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <Checkbox checked={severityWarning} onChange={(e) => setSeverityWarning(e.target.checked)} />
+                    <Typography variant="body2">Warning</Typography>
+                  </Stack>
+                  <Chip label={severityCounts.Warning} size="small" color="warning" />
+                </Stack>
+                <Stack direction="row" justifyContent="space-between" alignItems="center">
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <Checkbox checked={severityCritical} onChange={(e) => setSeverityCritical(e.target.checked)} />
+                    <Typography variant="body2">Critical</Typography>
+                  </Stack>
+                  <Chip label={severityCounts.Critical} size="small" color="error" />
+                </Stack>
+              </Stack>
+            </Box>
 
-            {/* Action Buttons */}
-            <div className="pt-4 border-t border-gray-200">
-              <button className="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 mb-2">
-                Apply Filters
-              </button>
-              <button className="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-                Reset
-              </button>
-            </div>
-          </div>
-        </div>
+            <Stack spacing={1}>
+              <Button variant="contained">Apply Filters</Button>
+              <Button variant="outlined">Reset</Button>
+            </Stack>
+          </Stack>
+        </Box>
 
-        {/* Activity Timeline */}
-        <div className="flex-1 p-8">
-          <div className="mb-6 flex items-center justify-between">
-            <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-1">Activity Timeline</h2>
-              <p className="text-sm text-gray-600">Real-time audit trail of system events</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-                <Download className="w-4 h-4" />
+        <Box sx={{ flex: 1, p: 4 }}>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 3 }}>
+            <Box>
+              <Typography variant="h6" fontWeight={700}>
+                Activity Timeline
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Real-time audit trail of system events
+              </Typography>
+            </Box>
+            <Stack direction="row" spacing={1.5}>
+              <Button variant="outlined" size="small" startIcon={<Download size={14} />}>
                 Export CSV
-              </button>
-              <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-                <FileDown className="w-4 h-4" />
+              </Button>
+              <Button variant="outlined" size="small" startIcon={<FileDown size={14} />}>
                 Export PDF
-              </button>
-            </div>
-          </div>
+              </Button>
+            </Stack>
+          </Stack>
 
-          <div className="space-y-4">
-            {events.map((event) => (
-              <div key={event.id} className="bg-white rounded-lg border border-gray-200 p-6">
-                <div className="flex items-start gap-4">
-                  <div className={`w-12 h-12 rounded-full ${event.iconBg} flex items-center justify-center flex-shrink-0`}>
-                    <event.icon className={`w-6 h-6 ${event.iconColor}`} />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-start justify-between mb-2">
-                      <div>
-                        <h3 className="font-semibold text-gray-900 mb-1">{event.title}</h3>
-                        <p className="text-sm text-gray-600">{event.description}</p>
-                      </div>
-                      <button className="px-3 py-1 text-sm text-blue-600 bg-blue-50 rounded hover:bg-blue-100">
-                        Info
-                      </button>
-                    </div>
-                    <div className="flex items-center gap-4 text-sm text-gray-500">
-                      <span className="flex items-center gap-1">
-                        <span className="text-gray-400">👤</span>
-                        {event.email}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <span className="text-gray-400">🕐</span>
-                        {event.time}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <span className="text-gray-400">🌐</span>
-                        {event.ip}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
+          <Stack spacing={2}>
+            {events.map((event) => {
+              const Icon = event.icon;
+              return (
+                <Paper key={event.id} variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
+                  <Stack direction="row" spacing={2} alignItems="flex-start">
+                    <Box
+                      sx={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: "50%",
+                        bgcolor: "grey.100",
+                        display: "grid",
+                        placeItems: "center",
+                      }}
+                    >
+                      <Icon size={20} />
+                    </Box>
+                    <Box sx={{ flex: 1 }}>
+                      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1 }}>
+                        <Box>
+                          <Typography fontWeight={700}>{event.title}</Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            {event.description}
+                          </Typography>
+                        </Box>
+                        <Chip label={event.severity} size="small" color={severityColor(event.severity) as any} />
+                      </Stack>
+                      <Stack direction="row" spacing={3} alignItems="center">
+                        <Typography variant="caption" color="text.secondary">
+                          {event.email}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {event.time}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {event.ip}
+                        </Typography>
+                      </Stack>
+                    </Box>
+                  </Stack>
+                </Paper>
+              );
+            })}
+          </Stack>
+        </Box>
+      </Box>
+    </Box>
   );
 }

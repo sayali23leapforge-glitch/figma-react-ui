@@ -1,8 +1,36 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import {
-  Settings, Mail, Webhook, Key, Palette, Server, ChevronDown,
-  HelpCircle, FileText, Headphones, Upload, X, Eye, RotateCw
+  Avatar,
+  Box,
+  Button,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  Grid,
+  IconButton,
+  MenuItem,
+  Paper,
+  Select,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
+import {
+  Settings,
+  Mail,
+  Webhook,
+  Key,
+  Palette,
+  Server,
+  ChevronDown,
+  HelpCircle,
+  FileText,
+  Headphones,
+  Upload,
+  Eye,
+  RotateCw,
+  X,
 } from "lucide-react";
 
 export function BrandingConfigurationMain() {
@@ -12,397 +40,385 @@ export function BrandingConfigurationMain() {
   const [showPreview, setShowPreview] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
-      {/* Sidebar */}
-      <div className="w-64 bg-slate-800 text-white flex flex-col">
-        {/* Header */}
-        <div className="p-4 border-b border-slate-700">
-          <div className="flex items-center gap-2 mb-4">
-            <div className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
-              <span className="text-xl">K</span>
-            </div>
-            <div>
-              <h1 className="font-semibold">Karnovate</h1>
-              <p className="text-xs text-gray-400">Enterprise Suite</p>
-            </div>
-          </div>
+    <Box sx={{ display: "flex", minHeight: "100vh", bgcolor: "grey.50" }}>
+      <Box sx={{ width: 260, bgcolor: "grey.900", color: "common.white", display: { xs: "none", md: "flex" }, flexDirection: "column" }}>
+        <Box sx={{ p: 3, borderBottom: "1px solid", borderColor: "grey.800" }}>
+          <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
+            <Box sx={{ width: 40, height: 40, bgcolor: "warning.main", borderRadius: 2, display: "grid", placeItems: "center" }}>
+              K
+            </Box>
+            <Box>
+              <Typography fontWeight={600}>Karnovate</Typography>
+              <Typography variant="caption" color="grey.400">
+                Enterprise Suite
+              </Typography>
+            </Box>
+          </Stack>
+          <Stack direction="row" spacing={1} alignItems="center" sx={{ bgcolor: "success.dark", px: 1.5, py: 0.8, borderRadius: 2 }}>
+            <Box sx={{ width: 8, height: 8, bgcolor: "success.light", borderRadius: "50%" }} />
+            <Typography variant="caption" color="success.light">
+              Production
+            </Typography>
+          </Stack>
+        </Box>
 
-          <div className="flex items-center gap-2 px-3 py-2 bg-green-500/20 rounded-md">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span className="text-sm text-green-400">Production</span>
-          </div>
-        </div>
+        <Box sx={{ p: 3, borderBottom: "1px solid", borderColor: "grey.800" }}>
+          <Stack direction="row" spacing={1.5} alignItems="center">
+            <Box sx={{ width: 32, height: 32, bgcolor: "warning.main", borderRadius: "50%", display: "grid", placeItems: "center" }}>
+              IA
+            </Box>
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="body2" fontWeight={600}>
+                IAM Admin
+              </Typography>
+              <Typography variant="caption" color="grey.400">
+                Identity & Access
+              </Typography>
+            </Box>
+            <ChevronDown size={16} />
+          </Stack>
+        </Box>
 
-        {/* User Section */}
-        <div className="p-4 border-b border-slate-700">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center">
-              <span className="text-sm">IA</span>
-            </div>
-            <div className="flex-1">
-              <p className="text-sm font-medium">IAM Admin</p>
-              <p className="text-xs text-gray-400">Identity & Access</p>
-            </div>
-            <ChevronDown className="w-4 h-4 text-gray-400" />
-          </div>
-        </div>
+        <Box sx={{ px: 2, py: 3, flex: 1 }}>
+          <Stack spacing={1}>
+            <Button component={Link} to="/karnovate" color="inherit" sx={{ justifyContent: "space-between" }}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Settings size={16} />
+                <Typography variant="body2">Dashboard</Typography>
+              </Stack>
+              <Box sx={{ bgcolor: "primary.main", px: 1, borderRadius: 999, fontSize: 12, color: "common.white" }}>12</Box>
+            </Button>
 
-        {/* Navigation */}
-        <nav className="flex-1 py-4">
-          <Link to="/karnovate" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Settings className="w-5 h-5" />
-            <span>Dashboard</span>
-            <span className="ml-auto text-xs bg-blue-600 px-2 py-0.5 rounded-full">12</span>
-          </Link>
+            <Typography variant="caption" color="grey.500" sx={{ px: 2, pt: 2 }}>
+              CORE MANAGEMENT
+            </Typography>
 
-          <div className="mt-6 px-4 text-xs font-semibold text-gray-500 mb-2">CORE MANAGEMENT</div>
+            <Button component={Link} to="/karnovate/tenants" color="inherit" sx={{ justifyContent: "space-between" }}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Server size={16} />
+                <Typography variant="body2">Tenants</Typography>
+              </Stack>
+              <Box sx={{ bgcolor: "grey.800", px: 1, borderRadius: 999, fontSize: 12 }}>8</Box>
+            </Button>
+            <Button component={Link} to="/karnovate/users" color="inherit" sx={{ justifyContent: "space-between" }}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Settings size={16} />
+                <Typography variant="body2">Users</Typography>
+              </Stack>
+              <Box sx={{ bgcolor: "grey.800", px: 1, borderRadius: 999, fontSize: 12 }}>247</Box>
+            </Button>
 
-          <Link to="/karnovate/tenants" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Server className="w-5 h-5" />
-            <span>Tenants</span>
-            <span className="ml-auto text-xs bg-gray-700 px-2 py-0.5 rounded-full">8</span>
-          </Link>
+            <Typography variant="caption" color="grey.500" sx={{ px: 2, pt: 2 }}>
+              SECURITY
+            </Typography>
 
-          <Link to="/karnovate/users" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Settings className="w-5 h-5" />
-            <span>Users</span>
-            <span className="ml-auto text-xs bg-gray-700 px-2 py-0.5 rounded-full">247</span>
-          </Link>
+            <Button component={Link} to="/karnovate/security/policies" color="inherit" sx={{ justifyContent: "flex-start" }}>
+              <Settings size={16} />
+              <Typography variant="body2" sx={{ ml: 1 }}>
+                Security Policies
+              </Typography>
+            </Button>
+            <Button component={Link} to="/karnovate/security/sessions" color="inherit" sx={{ justifyContent: "flex-start" }}>
+              <Settings size={16} />
+              <Typography variant="body2" sx={{ ml: 1 }}>
+                Sessions & Tokens
+              </Typography>
+            </Button>
+            <Button component={Link} to="/karnovate/audit-logs" color="inherit" sx={{ justifyContent: "space-between" }}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Settings size={16} />
+                <Typography variant="body2">Audit Logs</Typography>
+              </Stack>
+              <Box sx={{ width: 8, height: 8, bgcolor: "error.main", borderRadius: "50%" }} />
+            </Button>
 
-          <div className="mt-6 px-4 text-xs font-semibold text-gray-500 mb-2">SECURITY</div>
+            <Typography variant="caption" color="grey.500" sx={{ px: 2, pt: 2 }}>
+              ANALYTICS
+            </Typography>
 
-          <Link to="/karnovate/security/policies" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Settings className="w-5 h-5" />
-            <span>Security Policies</span>
-          </Link>
+            <Button component={Link} to="/karnovate/reports" color="inherit" sx={{ justifyContent: "flex-start" }}>
+              <Settings size={16} />
+              <Typography variant="body2" sx={{ ml: 1 }}>
+                Reports
+              </Typography>
+            </Button>
+            <Button component={Link} to="/karnovate/alerts" color="inherit" sx={{ justifyContent: "space-between" }}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Settings size={16} />
+                <Typography variant="body2">Alerts</Typography>
+              </Stack>
+              <Box sx={{ bgcolor: "error.main", px: 1, borderRadius: 999, fontSize: 12, color: "common.white" }}>3</Box>
+            </Button>
+            <Button component={Link} to="/karnovate/settings" color="inherit" sx={{ justifyContent: "flex-start", bgcolor: "grey.800" }}>
+              <Settings size={16} />
+              <Typography variant="body2" sx={{ ml: 1 }}>
+                Advanced Settings
+              </Typography>
+            </Button>
+          </Stack>
+        </Box>
 
-          <Link to="/karnovate/security/sessions" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Settings className="w-5 h-5" />
-            <span>Sessions & Tokens</span>
-          </Link>
+        <Box sx={{ borderTop: "1px solid", borderColor: "grey.800", py: 2 }}>
+          <Button component={Link} to="/help" color="inherit" sx={{ justifyContent: "flex-start", px: 2 }}>
+            <HelpCircle size={16} />
+            <Typography variant="body2" sx={{ ml: 1 }}>
+              Help Center
+            </Typography>
+          </Button>
+          <Button component={Link} to="/docs" color="inherit" sx={{ justifyContent: "flex-start", px: 2 }}>
+            <FileText size={16} />
+            <Typography variant="body2" sx={{ ml: 1 }}>
+              Documentation
+            </Typography>
+          </Button>
+          <Button component={Link} to="/support" color="inherit" sx={{ justifyContent: "flex-start", px: 2 }}>
+            <Headphones size={16} />
+            <Typography variant="body2" sx={{ ml: 1 }}>
+              Support
+            </Typography>
+          </Button>
+        </Box>
 
-          <Link to="/karnovate/audit-logs" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Settings className="w-5 h-5" />
-            <span>Audit Logs</span>
-            <div className="w-2 h-2 bg-red-500 rounded-full ml-auto"></div>
-          </Link>
+        <Box sx={{ p: 2, borderTop: "1px solid", borderColor: "grey.800" }}>
+          <Stack direction="row" spacing={1.5} alignItems="center">
+            <Avatar src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" sx={{ width: 40, height: 40 }} />
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="body2" fontWeight={600}>
+                Michael Chen
+              </Typography>
+              <Typography variant="caption" color="grey.400">
+                Super Admin
+              </Typography>
+            </Box>
+            <IconButton size="small" sx={{ color: "grey.400" }}>
+              <Settings size={14} />
+            </IconButton>
+          </Stack>
+        </Box>
+      </Box>
 
-          <div className="mt-6 px-4 text-xs font-semibold text-gray-500 mb-2">ANALYTICS</div>
+      <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
+        <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "grey.200", px: 4, py: 2.5 }}>
+          <Stack direction="row" justifyContent="space-between" alignItems="center">
+            <Box>
+              <Typography variant="h5" fontWeight={700}>
+                System Settings
+              </Typography>
+              <Stack direction="row" spacing={1} sx={{ mt: 0.5 }} alignItems="center">
+                <Typography component={Link} to="/karnovate" style={{ textDecoration: "none", color: "#64748b" }}>
+                  Home
+                </Typography>
+                <Typography color="text.secondary">/</Typography>
+                <Typography component={Link} to="/karnovate/settings" style={{ textDecoration: "none", color: "#64748b" }}>
+                  IAM
+                </Typography>
+                <Typography color="text.secondary">/</Typography>
+                <Typography color="text.primary">System Settings</Typography>
+              </Stack>
+            </Box>
+            <Stack direction="row" spacing={1.5}>
+              <Button variant="outlined" startIcon={<RotateCw size={16} />}>
+                Change History
+              </Button>
+              <Button variant="contained">Save All Changes</Button>
+            </Stack>
+          </Stack>
+        </Box>
 
-          <Link to="/karnovate/reports" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Settings className="w-5 h-5" />
-            <span>Reports</span>
-          </Link>
+        <Box sx={{ display: "flex", flex: 1 }}>
+          <Box sx={{ width: 320, bgcolor: "common.white", borderRight: "1px solid", borderColor: "grey.200", p: 3 }}>
+            <Typography variant="subtitle2" fontWeight={700}>
+              Configuration
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+              Manage system-wide settings
+            </Typography>
 
-          <Link to="/karnovate/alerts" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Settings className="w-5 h-5" />
-            <span>Alerts</span>
-            <span className="ml-auto text-xs bg-red-600 px-2 py-0.5 rounded-full">3</span>
-          </Link>
+            <Stack spacing={1}>
+              <Button component={Link} to="/karnovate/settings/general" color="inherit" sx={{ justifyContent: "flex-start" }}>
+                <Settings size={16} />
+                <Typography variant="body2" sx={{ ml: 1 }}>
+                  General Settings
+                </Typography>
+              </Button>
+              <Button component={Link} to="/karnovate/settings/email" color="inherit" sx={{ justifyContent: "flex-start" }}>
+                <Mail size={16} />
+                <Typography variant="body2" sx={{ ml: 1 }}>
+                  Email Configuration
+                </Typography>
+              </Button>
+              <Button component={Link} to="/karnovate/settings/webhooks" color="inherit" sx={{ justifyContent: "flex-start" }}>
+                <Webhook size={16} />
+                <Typography variant="body2" sx={{ ml: 1 }}>
+                  Webhooks
+                </Typography>
+              </Button>
+              <Button component={Link} to="/karnovate/settings/api-keys" color="inherit" sx={{ justifyContent: "flex-start" }}>
+                <Key size={16} />
+                <Typography variant="body2" sx={{ ml: 1 }}>
+                  API Keys
+                </Typography>
+              </Button>
+              <Button component={Link} to="/karnovate/settings/branding" sx={{ justifyContent: "flex-start", bgcolor: "primary.light", color: "primary.dark" }}>
+                <Palette size={16} />
+                <Typography variant="body2" sx={{ ml: 1, fontWeight: 600 }}>
+                  Branding Settings
+                </Typography>
+              </Button>
+              <Button component={Link} to="/karnovate/settings/environment" color="inherit" sx={{ justifyContent: "flex-start" }}>
+                <Server size={16} />
+                <Typography variant="body2" sx={{ ml: 1 }}>
+                  Environment
+                </Typography>
+              </Button>
+            </Stack>
+          </Box>
 
-          <Link to="/karnovate/settings" className="flex items-center gap-3 px-4 py-2.5 bg-slate-700 text-white border-l-4 border-orange-500">
-            <Settings className="w-5 h-5" />
-            <span>Advanced Settings</span>
-          </Link>
-        </nav>
-
-        {/* Footer Links */}
-        <div className="border-t border-slate-700 py-4">
-          <Link to="/help" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <HelpCircle className="w-5 h-5" />
-            <span>Help Center</span>
-          </Link>
-          <Link to="/docs" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <FileText className="w-5 h-5" />
-            <span>Documentation</span>
-          </Link>
-          <Link to="/support" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Headphones className="w-5 h-5" />
-            <span>Support</span>
-          </Link>
-        </div>
-
-        {/* User Profile */}
-        <div className="p-4 border-t border-slate-700">
-          <div className="flex items-center gap-3">
-            <img
-              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop"
-              alt="Michael Chen"
-              className="w-10 h-10 rounded-full"
-            />
-            <div className="flex-1">
-              <p className="text-sm font-medium">Michael Chen</p>
-              <p className="text-xs text-gray-400">Super Admin</p>
-            </div>
-            <button className="p-1 hover:bg-slate-700 rounded">
-              <Settings className="w-4 h-4 text-gray-400" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col">
-        {/* Top Bar */}
-        <div className="bg-white border-b px-8 py-4 flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold text-gray-900">System Settings</h1>
-            <div className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/settings" className="hover:text-gray-700">IAM</Link>
-              <span>/</span>
-              <span className="text-gray-900">System Settings</span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-              <RotateCw className="w-4 h-4" />
-              <span>Change History</span>
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-              <span>Save All Changes</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Content */}
-        <div className="flex flex-1">
-          {/* Left Panel - Settings Menu */}
-          <div className="w-80 bg-white border-r p-6">
-            <div className="mb-6">
-              <h2 className="text-sm font-semibold text-gray-900 mb-1">Configuration</h2>
-              <p className="text-sm text-gray-500">Manage system-wide settings</p>
-            </div>
-
-            <nav className="space-y-1">
-              <Link to="/karnovate/settings/general" className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
-                <Settings className="w-5 h-5 text-gray-500" />
-                <span>General Settings</span>
-              </Link>
-
-              <Link to="/karnovate/settings/email" className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
-                <Mail className="w-5 h-5 text-gray-500" />
-                <span>Email Configuration</span>
-              </Link>
-
-              <Link to="/karnovate/settings/webhooks" className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
-                <Webhook className="w-5 h-5 text-gray-500" />
-                <span>Webhooks</span>
-              </Link>
-
-              <Link to="/karnovate/settings/api-keys" className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
-                <Key className="w-5 h-5 text-gray-500" />
-                <span>API Keys</span>
-              </Link>
-
-              <Link to="/karnovate/settings/branding" className="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-700 rounded-lg border-l-4 border-blue-600">
-                <Palette className="w-5 h-5 text-blue-600" />
-                <span className="font-medium">Branding Settings</span>
-              </Link>
-
-              <Link to="/karnovate/settings/environment" className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
-                <Server className="w-5 h-5 text-gray-500" />
-                <span>Environment</span>
-              </Link>
-            </nav>
-          </div>
-
-          {/* Right Panel - Branding Configuration */}
-          <div className="flex-1 p-8">
-            <div className="max-w-5xl">
-              <div className="flex items-start justify-between mb-6">
-                <div>
-                  <h2 className="text-xl font-semibold text-gray-900 mb-1">
-                    Branding <span className="font-normal">Configuration</span>
-                  </h2>
-                  <p className="text-sm text-gray-500">
+          <Box sx={{ flex: 1, p: 4 }}>
+            <Box sx={{ maxWidth: 980 }}>
+              <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" sx={{ mb: 2 }}>
+                <Box>
+                  <Typography variant="h6" fontWeight={700}>
+                    Branding <Typography component="span" fontWeight={400}>Configuration</Typography>
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
                     Customize your organization's brand identity across all applications
-                  </p>
-                </div>
-                <div className="text-right">
-                  <p className="text-xs text-gray-500">Last updated: Dec 28, 2024 at 4:15 PM</p>
-                </div>
-              </div>
+                  </Typography>
+                </Box>
+                <Typography variant="caption" color="text.secondary">
+                  Last updated: Dec 28, 2024 at 4:15 PM
+                </Typography>
+              </Stack>
 
-              <div className="flex justify-end mb-6">
-                <button 
-                  onClick={() => setShowPreview(true)}
-                  className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
-                >
-                  <Eye className="w-4 h-4" />
-                  <span>Preview</span>
-                </button>
-              </div>
+              <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 3 }}>
+                <Button variant="outlined" startIcon={<Eye size={16} />} onClick={() => setShowPreview(true)}>
+                  Preview
+                </Button>
+              </Box>
 
-              {/* Logo & Icons Section */}
-              <div className="bg-white border border-gray-200 rounded-lg p-6 mb-6">
-                <h3 className="font-semibold text-gray-900 mb-6">Logo & Icons</h3>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, mb: 3 }}>
+                <Typography fontWeight={700} sx={{ mb: 2 }}>
+                  Logo & Icons
+                </Typography>
+                <Grid container spacing={3}>
+                  {["Primary Logo", "Favicon"].map((label) => (
+                    <Grid item xs={12} md={6} key={label}>
+                      <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                        {label}
+                      </Typography>
+                      <Paper variant="outlined" sx={{ p: 3, borderStyle: "dashed", borderRadius: 2, bgcolor: "grey.50" }}>
+                        <Box sx={{ width: 48, height: 48, bgcolor: "grey.200", borderRadius: 2, display: "grid", placeItems: "center", mx: "auto", mb: 2 }}>
+                          <Upload size={20} />
+                        </Box>
+                        <Stack direction="row" spacing={1.5} justifyContent="center">
+                          <Button variant="outlined" size="small">
+                            Upload New
+                          </Button>
+                          <Button variant="text" size="small">
+                            Remove
+                          </Button>
+                        </Stack>
+                      </Paper>
+                    </Grid>
+                  ))}
+                </Grid>
+              </Paper>
 
-                <div className="grid grid-cols-2 gap-6">
-                  {/* Primary Logo */}
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-3">Primary Logo</label>
-                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 flex flex-col items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors cursor-pointer">
-                      <div className="mb-4">
-                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                          <path d="M24 8L28 16H20L24 8Z" fill="currentColor"/>
-                          <path d="M16 20L20 28H12L16 20Z" fill="currentColor"/>
-                          <path d="M32 20L36 28H28L32 20Z" fill="currentColor"/>
-                          <path d="M24 32L28 40H20L24 32Z" fill="currentColor"/>
-                        </svg>
-                      </div>
-                      <div className="flex gap-2">
-                        <button className="px-4 py-2 text-sm border border-blue-600 text-blue-600 rounded hover:bg-blue-50">
-                          Upload New
-                        </button>
-                        <button className="px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded">
-                          Remove
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Favicon */}
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-3">Favicon</label>
-                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 flex flex-col items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors cursor-pointer">
-                      <div className="w-12 h-12 bg-gray-200 rounded mb-4 flex items-center justify-center">
-                        <Upload className="w-6 h-6 text-gray-400" />
-                      </div>
-                      <div className="flex gap-2">
-                        <button className="px-4 py-2 text-sm border border-blue-600 text-blue-600 rounded hover:bg-blue-50">
-                          Upload New
-                        </button>
-                        <button className="px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded">
-                          Remove
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Brand Colors Section */}
-              <div className="bg-white border border-gray-200 rounded-lg p-6 mb-6">
-                <h3 className="font-semibold text-gray-900 mb-6">Brand Colors</h3>
-
-                <div className="grid grid-cols-3 gap-6">
-                  {/* Primary Color */}
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-3">Primary Color</label>
-                    <div className="flex items-center gap-3">
-                      <div 
-                        className="w-14 h-14 rounded-lg border border-gray-300 cursor-pointer"
-                        style={{ backgroundColor: primaryColor }}
-                        onClick={() => document.getElementById('primary-color-input')?.click()}
-                      ></div>
-                      <div className="flex-1">
-                        <input
-                          id="primary-color-input"
-                          type="color"
-                          value={primaryColor}
-                          onChange={(e) => setPrimaryColor(e.target.value)}
-                          className="sr-only"
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, mb: 3 }}>
+                <Typography fontWeight={700} sx={{ mb: 2 }}>
+                  Brand Colors
+                </Typography>
+                <Grid container spacing={3}>
+                  {[
+                    { label: "Primary Color", value: primaryColor, set: setPrimaryColor, id: "primary-color-input" },
+                    { label: "Secondary Color", value: secondaryColor, set: setSecondaryColor, id: "secondary-color-input" },
+                    { label: "Accent Color", value: accentColor, set: setAccentColor, id: "accent-color-input" },
+                  ].map((item) => (
+                    <Grid item xs={12} md={4} key={item.label}>
+                      <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                        {item.label}
+                      </Typography>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Box
+                          component="label"
+                          htmlFor={item.id}
+                          sx={{
+                            width: 56,
+                            height: 56,
+                            borderRadius: 2,
+                            border: "1px solid",
+                            borderColor: "grey.300",
+                            bgcolor: item.value,
+                            cursor: "pointer",
+                          }}
                         />
-                        <input
-                          type="text"
-                          value={primaryColor}
-                          onChange={(e) => setPrimaryColor(e.target.value)}
-                          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm"
-                        />
-                      </div>
-                    </div>
-                  </div>
+                        <input id={item.id} type="color" value={item.value} onChange={(e) => item.set(e.target.value)} style={{ display: "none" }} />
+                        <TextField fullWidth value={item.value} onChange={(e) => item.set(e.target.value)} />
+                      </Stack>
+                    </Grid>
+                  ))}
+                </Grid>
+              </Paper>
 
-                  {/* Secondary Color */}
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-3">Secondary Color</label>
-                    <div className="flex items-center gap-3">
-                      <div 
-                        className="w-14 h-14 rounded-lg border border-gray-300 cursor-pointer"
-                        style={{ backgroundColor: secondaryColor }}
-                        onClick={() => document.getElementById('secondary-color-input')?.click()}
-                      ></div>
-                      <div className="flex-1">
-                        <input
-                          id="secondary-color-input"
-                          type="color"
-                          value={secondaryColor}
-                          onChange={(e) => setSecondaryColor(e.target.value)}
-                          className="sr-only"
-                        />
-                        <input
-                          type="text"
-                          value={secondaryColor}
-                          onChange={(e) => setSecondaryColor(e.target.value)}
-                          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm"
-                        />
-                      </div>
-                    </div>
-                  </div>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} sx={{ mb: 2 }}>
+                  Typography
+                </Typography>
+                <Grid container spacing={3}>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                      Primary Font
+                    </Typography>
+                    <Select fullWidth defaultValue="Inter">
+                      {["Inter", "Roboto", "Open Sans", "Lato", "Montserrat"].map((font) => (
+                        <MenuItem key={font} value={font}>
+                          {font}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                      Secondary Font
+                    </Typography>
+                    <Select fullWidth defaultValue="System UI">
+                      {["System UI", "Inter", "Roboto", "Open Sans"].map((font) => (
+                        <MenuItem key={font} value={font}>
+                          {font}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </Grid>
+                </Grid>
+              </Paper>
+            </Box>
+          </Box>
+        </Box>
+      </Box>
 
-                  {/* Accent Color */}
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-3">Accent Color</label>
-                    <div className="flex items-center gap-3">
-                      <div 
-                        className="w-14 h-14 rounded-lg border border-gray-300 cursor-pointer"
-                        style={{ backgroundColor: accentColor }}
-                        onClick={() => document.getElementById('accent-color-input')?.click()}
-                      ></div>
-                      <div className="flex-1">
-                        <input
-                          id="accent-color-input"
-                          type="color"
-                          value={accentColor}
-                          onChange={(e) => setAccentColor(e.target.value)}
-                          className="sr-only"
-                        />
-                        <input
-                          type="text"
-                          value={accentColor}
-                          onChange={(e) => setAccentColor(e.target.value)}
-                          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Typography Section */}
-              <div className="bg-white border border-gray-200 rounded-lg p-6">
-                <h3 className="font-semibold text-gray-900 mb-6">Typography</h3>
-
-                <div className="grid grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-3">Primary Font</label>
-                    <select className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                      <option>Inter</option>
-                      <option>Roboto</option>
-                      <option>Open Sans</option>
-                      <option>Lato</option>
-                      <option>Montserrat</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-3">Secondary Font</label>
-                    <select className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                      <option>System UI</option>
-                      <option>Inter</option>
-                      <option>Roboto</option>
-                      <option>Open Sans</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+      <Dialog open={showPreview} onClose={() => setShowPreview(false)} maxWidth="sm" fullWidth>
+        <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          Preview
+          <IconButton onClick={() => setShowPreview(false)}>
+            <X size={16} />
+          </IconButton>
+        </DialogTitle>
+        <DialogContent>
+          <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>
+              Brand Preview
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+              Sample UI using selected colors and typography.
+            </Typography>
+            <Stack direction="row" spacing={1}>
+              <Box sx={{ width: 32, height: 32, bgcolor: primaryColor, borderRadius: 1 }} />
+              <Box sx={{ width: 32, height: 32, bgcolor: secondaryColor, borderRadius: 1 }} />
+              <Box sx={{ width: 32, height: 32, bgcolor: accentColor, borderRadius: 1 }} />
+            </Stack>
+          </Paper>
+        </DialogContent>
+      </Dialog>
+    </Box>
   );
 }

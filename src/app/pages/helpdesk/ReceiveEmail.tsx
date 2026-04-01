@@ -1,225 +1,201 @@
-import { Reply, CheckCircle, UserPlus, Tag, Archive, Download } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Grid,
+  Stack,
+  Typography,
+  Avatar,
+} from "@mui/material";
+import { Reply, CheckCircle, UserPlus, Tag, Archive, Download, RefreshCw, Mail, Clock } from "lucide-react";
 
 export function ReceiveEmail() {
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Receive Email</h1>
-          <p className="text-sm text-gray-600">Email processing and inbox management</p>
-        </div>
-        <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">🔄 Sync Emails</button>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mb={3}>
+        <Box>
+          <Typography variant="h5" fontWeight={700}>Receive Email</Typography>
+          <Typography variant="body2" color="text.secondary">Email processing and inbox management</Typography>
+        </Box>
+        <Button variant="contained" startIcon={<RefreshCw size={16} />}>Sync Emails</Button>
+      </Stack>
 
-      {/* Success Banner */}
-      <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white">✉️</div>
-          <div className="flex-1">
-            <p className="font-bold text-gray-900">Email Received Successfully</p>
-            <p className="text-sm text-gray-600">New message processed and added to inbox</p>
-          </div>
-          <span className="text-sm text-gray-500">⏰ Just now</span>
-        </div>
-      </div>
+      <Box sx={{ backgroundColor: "#ecfdf3", border: "1px solid #bbf7d0", borderRadius: 2, p: 2, mb: 2 }}>
+        <Stack direction="row" spacing={2} alignItems="center">
+          <Box sx={{ width: 40, height: 40, borderRadius: "50%", backgroundColor: "#22c55e", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff" }}>
+            <Mail size={18} />
+          </Box>
+          <Box flex={1}>
+            <Typography fontWeight={700}>Email Received Successfully</Typography>
+            <Typography variant="body2" color="text.secondary">New message processed and added to inbox</Typography>
+          </Box>
+          <Stack direction="row" spacing={0.5} alignItems="center" color="text.secondary">
+            <Clock size={14} />
+            <Typography variant="caption">Just now</Typography>
+          </Stack>
+        </Stack>
+      </Box>
 
-      <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-6">
-        <div className="flex items-center gap-2">
-          <CheckCircle className="w-5 h-5 text-green-600" />
-          <p className="text-sm text-green-900"><strong>Processing Complete:</strong> Email has been successfully received, classified, and routed to the appropriate team</p>
-        </div>
-      </div>
+      <Box sx={{ backgroundColor: "#ecfdf3", border: "1px solid #bbf7d0", borderRadius: 2, p: 2, mb: 3 }}>
+        <Stack direction="row" spacing={2} alignItems="center">
+          <CheckCircle size={18} color="#16a34a" />
+          <Typography variant="body2" color="#14532d">
+            <strong>Processing Complete:</strong> Email has been successfully received, classified, and routed to the appropriate team
+          </Typography>
+        </Stack>
+      </Box>
 
-      <div className="grid grid-cols-3 gap-6">
-        {/* Email Information */}
-        <div className="col-span-2 space-y-6">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-6">
-              <Avatar>
-                <AvatarImage src="https://i.pravatar.cc/150?img=5" />
-                <AvatarFallback>SJ</AvatarFallback>
-              </Avatar>
-              <div className="flex-1">
-                <h3 className="font-bold text-gray-900">Sarah Johnson</h3>
-                <p className="text-sm text-gray-600">sarah.johnson@email.com</p>
-                <p className="text-sm text-gray-500">Premium Customer • Account #CX-4478</p>
-              </div>
-            </div>
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={8}>
+          <Stack spacing={3}>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Stack direction="row" spacing={2} alignItems="center" mb={3}>
+                  <Avatar src="https://i.pravatar.cc/150?img=5" />
+                  <Box>
+                    <Typography fontWeight={700}>Sarah Johnson</Typography>
+                    <Typography variant="body2" color="text.secondary">sarah.johnson@email.com</Typography>
+                    <Typography variant="caption" color="text.secondary">Premium Customer � Account #CX-4478</Typography>
+                  </Box>
+                </Stack>
 
-            <div className="grid grid-cols-2 gap-4 mb-6">
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Subject:</p>
-                <p className="font-medium text-gray-900">Urgent: Product Exchange Request - Order #12345</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Size:</p>
-                <p className="font-medium text-gray-900">24.5 KB</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Received:</p>
-                <p className="font-medium text-gray-900">2 min ago</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Category:</p>
-                <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium">Order Issue</span>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Priority:</p>
-                <span className="px-2 py-1 bg-red-100 text-red-700 rounded text-xs font-medium">High</span>
-              </div>
-            </div>
+                <Grid container spacing={2} mb={3}>
+                  {[
+                    { label: "Subject", value: "Urgent: Product Exchange Request - Order #12345" },
+                    { label: "Size", value: "24.5 KB" },
+                    { label: "Received", value: "2 min ago" },
+                  ].map((item) => (
+                    <Grid item xs={12} md={6} key={item.label}>
+                      <Typography variant="body2" color="text.secondary">{item.label}:</Typography>
+                      <Typography fontWeight={600}>{item.value}</Typography>
+                    </Grid>
+                  ))}
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" color="text.secondary">Category:</Typography>
+                    <Chip label="Order Issue" color="info" size="small" />
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" color="text.secondary">Priority:</Typography>
+                    <Chip label="High" color="error" size="small" />
+                  </Grid>
+                </Grid>
 
-            {/* AI Analysis */}
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-              <h4 className="font-bold text-gray-900 mb-3">AI Analysis</h4>
-              <div className="grid grid-cols-2 gap-4 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Sentiment:</span>
-                  <span className="px-2 py-0.5 bg-yellow-100 text-yellow-700 rounded font-medium">Frustrated</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Language:</span>
-                  <span className="px-2 py-0.5 bg-green-100 text-green-700 rounded font-medium">English</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Urgency:</span>
-                  <span className="px-2 py-0.5 bg-red-100 text-red-700 rounded font-medium">High</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Auto-Assigned:</span>
-                  <span className="px-2 py-0.5 bg-blue-100 text-blue-700 rounded font-medium">Order Support</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Confidence:</span>
-                  <span className="px-2 py-0.5 bg-green-100 text-green-700 rounded font-medium">94%</span>
-                </div>
-              </div>
-            </div>
+                <Box sx={{ backgroundColor: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 2, p: 2, mb: 3 }}>
+                  <Typography fontWeight={700} mb={2}>AI Analysis</Typography>
+                  <Grid container spacing={2}>
+                    {[
+                      { label: "Sentiment", value: "Frustrated", color: "warning" as const },
+                      { label: "Language", value: "English", color: "success" as const },
+                      { label: "Urgency", value: "High", color: "error" as const },
+                      { label: "Auto-Assigned", value: "Order Support", color: "info" as const },
+                      { label: "Confidence", value: "94%", color: "success" as const },
+                    ].map((item) => (
+                      <Grid item xs={12} md={6} key={item.label}>
+                        <Stack direction="row" justifyContent="space-between" alignItems="center">
+                          <Typography variant="body2" color="text.secondary">{item.label}:</Typography>
+                          <Chip label={item.value} color={item.color} size="small" />
+                        </Stack>
+                      </Grid>
+                    ))}
+                  </Grid>
+                </Box>
 
-            {/* Processing Details */}
-            <div className="bg-gray-50 rounded-lg p-4">
-              <h4 className="font-bold text-gray-900 mb-3">Processing Details</h4>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-green-600" />
-                  <span className="text-sm text-gray-700"><strong>Spam Filter Passed:</strong> Clean email, no threats detected</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-green-600" />
-                  <span className="text-sm text-gray-700"><strong>Attachments Scanned:</strong> 2 files processed and secured</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-green-600" />
-                  <span className="text-sm text-gray-700"><strong>Customer Profile Matched:</strong> Existing customer record found</span>
-                </div>
-              </div>
-            </div>
-          </div>
+                <Box sx={{ backgroundColor: "#f8fafc", borderRadius: 2, p: 2 }}>
+                  <Typography fontWeight={700} mb={2}>Processing Details</Typography>
+                  <Stack spacing={1}>
+                    {[
+                      "Spam Filter Passed: Clean email, no threats detected",
+                      "Attachments Scanned: 2 files processed and secured",
+                      "Customer Profile Matched: Existing customer record found",
+                    ].map((line) => (
+                      <Stack direction="row" spacing={1} alignItems="center" key={line}>
+                        <CheckCircle size={16} color="#16a34a" />
+                        <Typography variant="body2" color="text.secondary">{line}</Typography>
+                      </Stack>
+                    ))}
+                  </Stack>
+                </Box>
+              </CardContent>
+            </Card>
 
-          {/* Message Content */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Message Content</h3>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Typography fontWeight={700} mb={2}>Message Content</Typography>
+                <Stack spacing={2} mb={3}>
+                  {[
+                    { label: "From", value: "Sarah Johnson <sarah.johnson@email.com>" },
+                    { label: "To", value: "support@helpdesk.com" },
+                    { label: "Subject", value: "Urgent: Product Exchange Request - Order #12345" },
+                  ].map((item) => (
+                    <Box key={item.label}>
+                      <Typography variant="body2" color="text.secondary">{item.label}:</Typography>
+                      <Typography fontWeight={600}>{item.value}</Typography>
+                    </Box>
+                  ))}
+                </Stack>
 
-            <div className="mb-4">
-              <p className="text-sm text-gray-600 mb-1">From:</p>
-              <p className="text-gray-900">Sarah Johnson &lt;sarah.johnson@email.com&gt;</p>
-            </div>
+                <Box mb={3}>
+                  <Typography variant="body2" color="text.secondary" mb={1}>Message Body:</Typography>
+                  <Box sx={{ backgroundColor: "#f8fafc", borderRadius: 2, p: 2 }}>
+                    <Typography variant="body2" mb={2}>Hi Support Team,</Typography>
+                    <Typography variant="body2" mb={2}>
+                      I hope this message finds you well. I'm writing regarding my recent order #12345 that I received earlier today.
+                    </Typography>
+                    <Typography variant="body2" mb={2}>
+                      Unfortunately, there seems to have been a mix-up with my order. I specifically ordered the blue wireless headphones (SKU: WH-BLU-001), but I received the black version instead (SKU: WH-BLK-001).
+                    </Typography>
+                    <Typography variant="body2" mb={2}>
+                      While I appreciate the quick delivery, this is quite urgent for me as the headphones were intended as a gift for my daughter's birthday tomorrow. Could you please help me arrange for an exchange for the correct item as soon as possible?
+                    </Typography>
+                    <Typography variant="body2" mb={2}>
+                      I've attached images showing the received product and the order confirmation for your reference.
+                    </Typography>
+                    <Typography variant="body2">Thank you for your assistance.</Typography>
+                  </Box>
+                </Box>
 
-            <div className="mb-4">
-              <p className="text-sm text-gray-600 mb-1">To:</p>
-              <p className="text-gray-900">support@helpdesk.com</p>
-            </div>
+                <Box>
+                  <Typography variant="body2" color="text.secondary" mb={1}>Attachments (2):</Typography>
+                  <Stack spacing={2}>
+                    {[
+                      { name: "order_receipt_12345.pdf", size: "245 KB", color: "#fee2e2", label: "PDF" },
+                      { name: "received_product.jpg", size: "1.2 MB", color: "#dbeafe", label: "JPG" },
+                    ].map((file) => (
+                      <Stack key={file.name} direction="row" justifyContent="space-between" alignItems="center" sx={{ p: 2, borderRadius: 2, backgroundColor: file.color }}>
+                        <Stack direction="row" spacing={2} alignItems="center">
+                          <Box sx={{ width: 40, height: 40, borderRadius: 1, backgroundColor: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700 }}>
+                            {file.label}
+                          </Box>
+                          <Box>
+                            <Typography fontWeight={600} fontSize={14}>{file.name}</Typography>
+                            <Typography variant="caption" color="text.secondary">{file.size} � Scanned</Typography>
+                          </Box>
+                        </Stack>
+                        <Button variant="text"><Download size={16} /></Button>
+                      </Stack>
+                    ))}
+                  </Stack>
+                </Box>
+              </CardContent>
+            </Card>
+          </Stack>
+        </Grid>
 
-            <div className="mb-4">
-              <p className="text-sm text-gray-600 mb-1">Subject:</p>
-              <p className="font-medium text-gray-900">Urgent: Product Exchange Request - Order #12345</p>
-            </div>
-
-            <div className="mb-6">
-              <p className="text-sm text-gray-600 mb-2">Message Body:</p>
-              <div className="bg-gray-50 rounded-lg p-4 text-sm text-gray-900">
-                <p className="mb-3">Hi Support Team,</p>
-                <p className="mb-3">
-                  I hope this message finds you well. I'm writing regarding my recent order #12345 that I received earlier today.
-                </p>
-                <p className="mb-3">
-                  Unfortunately, there seems to have been a mix-up with my order. I specifically ordered the blue wireless headphones (SKU: WH-BLU-001), but I received the black version instead (SKU: WH-BLK-001).
-                </p>
-                <p className="mb-3">
-                  While I appreciate the quick delivery, this is quite urgent for me as the headphones were intended as a gift for my daughter's birthday tomorrow. Could you please help me arrange for an exchange for the correct item as soon as possible?
-                </p>
-                <p className="mb-3">I've attached images showing the received product and the order confirmation for your reference.</p>
-                <p>Thank you for your assistance.</p>
-              </div>
-            </div>
-
-            <div>
-              <p className="text-sm text-gray-600 mb-2">Attachments (2):</p>
-              <div className="space-y-2">
-                <div className="flex items-center justify-between p-3 bg-red-50 border border-red-200 rounded-lg">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-red-100 rounded flex items-center justify-center">
-                      <span className="text-red-600 font-bold">PDF</span>
-                    </div>
-                    <div>
-                      <p className="font-medium text-gray-900 text-sm">order_receipt_12345.pdf</p>
-                      <p className="text-xs text-gray-600">245 KB • Scanned ✓</p>
-                    </div>
-                  </div>
-                  <button className="p-2 hover:bg-red-100 rounded">
-                    <Download className="w-4 h-4 text-red-600" />
-                  </button>
-                </div>
-
-                <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-blue-100 rounded flex items-center justify-center">
-                      <span className="text-blue-600 font-bold">JPG</span>
-                    </div>
-                    <div>
-                      <p className="font-medium text-gray-900 text-sm">received_product.jpg</p>
-                      <p className="text-xs text-gray-600">1.2 MB • Scanned ✓</p>
-                    </div>
-                  </div>
-                  <button className="p-2 hover:bg-blue-100 rounded">
-                    <Download className="w-4 h-4 text-blue-600" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Actions Sidebar */}
-        <div className="space-y-6">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Quick Actions</h3>
-            <div className="space-y-2">
-              <button className="w-full px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 flex items-center gap-2">
-                <Reply className="w-4 h-4" />
-                Reply
-              </button>
-              <button className="w-full px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 flex items-center gap-2">
-                <CheckCircle className="w-4 h-4" />
-                Mark as Read
-              </button>
-              <button className="w-full px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 flex items-center gap-2">
-                <UserPlus className="w-4 h-4" />
-                Assign
-              </button>
-              <button className="w-full px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 flex items-center gap-2">
-                <Tag className="w-4 h-4" />
-                Tags
-              </button>
-              <button className="w-full px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 flex items-center gap-2">
-                <Archive className="w-4 h-4" />
-                Archive
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+        <Grid item xs={12} lg={4}>
+          <Card variant="outlined" sx={{ borderRadius: 2, p: 3 }}>
+            <Typography fontWeight={700} mb={2}>Quick Actions</Typography>
+            <Stack spacing={2}>
+              <Button variant="contained" startIcon={<Reply size={16} />}>Reply</Button>
+              <Button variant="contained" color="success" startIcon={<CheckCircle size={16} />}>Mark as Read</Button>
+              <Button variant="contained" color="warning" startIcon={<UserPlus size={16} />}>Assign</Button>
+              <Button variant="contained" color="secondary" startIcon={<Tag size={16} />}>Tags</Button>
+              <Button variant="outlined" startIcon={<Archive size={16} />}>Archive</Button>
+            </Stack>
+          </Card>
+        </Grid>
+      </Grid>
+    </Box>
   );
 }

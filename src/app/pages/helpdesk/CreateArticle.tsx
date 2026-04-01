@@ -1,313 +1,337 @@
-import { Save, Eye, Bold, Italic, Underline, List, Link as LinkIcon, Image, Code, Plus } from "lucide-react";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  FormControlLabel,
+  Grid,
+  MenuItem,
+  Select,
+  Stack,
+  Switch,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { Save, Eye, Bold, Italic, Underline, List, Link as LinkIcon, Image, Code, Plus, Lightbulb } from "lucide-react";
 
 export function CreateArticle() {
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Create New Article</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-            <span>Home</span>
-            <span>/</span>
-            <span>Knowledge Base</span>
-            <span>/</span>
-            <span className="text-gray-900">Create Article</span>
-          </nav>
-        </div>
-        <div className="flex gap-2">
-          <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2">
-            <Eye className="w-4 h-4" />
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mb={3}>
+        <Box>
+          <Typography variant="h4" fontWeight={700}>
+            Create New Article
+          </Typography>
+          <Breadcrumbs sx={{ mt: 1 }}>
+            <Typography variant="body2">Home</Typography>
+            <Typography variant="body2">Knowledge Base</Typography>
+            <Typography variant="body2" color="text.primary">
+              Create Article
+            </Typography>
+          </Breadcrumbs>
+        </Box>
+        <Stack direction="row" spacing={2}>
+          <Button variant="outlined" startIcon={<Eye size={16} />}>
             Preview
-          </button>
-          <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 flex items-center gap-2">
-            <Save className="w-4 h-4" />
+          </Button>
+          <Button variant="contained" startIcon={<Save size={16} />}>
             Save Draft
-          </button>
-        </div>
-      </div>
+          </Button>
+        </Stack>
+      </Stack>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Main Content */}
-        <div className="lg:col-span-2 space-y-6">
-          {/* Article Details */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-bold text-gray-900 mb-6">Article Details</h2>
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={8}>
+          <Stack spacing={3}>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={700} mb={3}>
+                  Article Details
+                </Typography>
 
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Article Title</label>
-                <input
-                  type="text"
-                  placeholder="Enter a clear, descriptive title..."
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
+                <Stack spacing={2.5}>
+                  <Box>
+                    <Typography variant="body2" fontWeight={600} mb={1}>
+                      Article Title
+                    </Typography>
+                    <TextField fullWidth placeholder="Enter a clear, descriptive title..." size="small" />
+                  </Box>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Article URL Slug</label>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm text-gray-500">helpdesk.com/kb/</span>
-                  <input
-                    type="text"
-                    placeholder="article-url-slug"
-                    className="flex-1 px-4 py-2 border border-gray-300 rounded-lg"
+                  <Box>
+                    <Typography variant="body2" fontWeight={600} mb={1}>
+                      Article URL Slug
+                    </Typography>
+                    <Stack direction={{ xs: "column", md: "row" }} spacing={1} alignItems="center">
+                      <Typography variant="body2" color="text.secondary">
+                        helpdesk.com/kb/
+                      </Typography>
+                      <TextField fullWidth placeholder="article-url-slug" size="small" />
+                    </Stack>
+                  </Box>
+
+                  <Box>
+                    <Typography variant="body2" fontWeight={600} mb={1}>
+                      Short Description
+                    </Typography>
+                    <TextField
+                      fullWidth
+                      placeholder="Brief summary that appears in search results and article lists..."
+                      size="small"
+                      multiline
+                      rows={2}
+                    />
+                  </Box>
+
+                  <Grid container spacing={2}>
+                    <Grid item xs={12} md={6}>
+                      <Typography variant="body2" fontWeight={600} mb={1}>
+                        Category
+                      </Typography>
+                      <Select fullWidth size="small" defaultValue="Select category...">
+                        <MenuItem value="Select category...">Select category...</MenuItem>
+                        <MenuItem value="Getting Started">Getting Started</MenuItem>
+                        <MenuItem value="Troubleshooting">Troubleshooting</MenuItem>
+                        <MenuItem value="Best Practices">Best Practices</MenuItem>
+                      </Select>
+                    </Grid>
+                    <Grid item xs={12} md={6}>
+                      <Typography variant="body2" fontWeight={600} mb={1}>
+                        Priority Level
+                      </Typography>
+                      <Select fullWidth size="small" defaultValue="Normal">
+                        <MenuItem value="Normal">Normal</MenuItem>
+                        <MenuItem value="High">High</MenuItem>
+                        <MenuItem value="Low">Low</MenuItem>
+                      </Select>
+                    </Grid>
+                  </Grid>
+
+                  <Box>
+                    <Typography variant="body2" fontWeight={600} mb={1}>
+                      Tags
+                    </Typography>
+                    <TextField
+                      fullWidth
+                      placeholder="Add tags separated by commas (e.g., password, security, login)"
+                      size="small"
+                    />
+                    <Typography variant="caption" color="text.secondary" mt={0.5} display="block">
+                      Tags help users find your article through search
+                    </Typography>
+                  </Box>
+                </Stack>
+              </CardContent>
+            </Card>
+
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={700} mb={2}>
+                  Article Content
+                </Typography>
+                <Box sx={{ border: "1px solid #d1d5db", borderRadius: 2, overflow: "hidden" }}>
+                  <Stack direction="row" spacing={0.5} alignItems="center" sx={{ backgroundColor: "#f8fafc", borderBottom: "1px solid #d1d5db", p: 1 }}>
+                    {[Bold, Italic, Underline].map((Icon, index) => (
+                      <Button key={index} size="small" variant="text">
+                        <Icon size={16} />
+                      </Button>
+                    ))}
+                    <Divider orientation="vertical" flexItem />
+                    {[List, LinkIcon, Image, Code].map((Icon, index) => (
+                      <Button key={index} size="small" variant="text">
+                        <Icon size={16} />
+                      </Button>
+                    ))}
+                  </Stack>
+                  <TextField
+                    fullWidth
+                    multiline
+                    rows={12}
+                    placeholder="Write your article content here... Use the formatting tools above to style your text."
+                    sx={{
+                      "& fieldset": { border: "none" },
+                    }}
                   />
-                </div>
-              </div>
+                </Box>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Short Description</label>
-                <textarea
-                  rows={2}
-                  placeholder="Brief summary that appears in search results and article lists..."
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg resize-none"
-                />
-              </div>
+                <Box sx={{ mt: 2, backgroundColor: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 2, p: 2 }}>
+                  <Stack direction="row" spacing={1} alignItems="center" mb={1}>
+                    <Lightbulb size={16} color="#2563eb" />
+                    <Typography fontWeight={700}>Writing Tips</Typography>
+                  </Stack>
+                  <Stack spacing={0.5}>
+                    {[
+                      "Use clear headings to organize your content",
+                      "Include step-by-step instructions when applicable",
+                      "Add screenshots or images to illustrate steps",
+                      "Keep paragraphs short and easy to scan",
+                    ].map((tip) => (
+                      <Typography key={tip} variant="body2" color="#1e3a8a">
+                        � {tip}
+                      </Typography>
+                    ))}
+                  </Stack>
+                </Box>
+              </CardContent>
+            </Card>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Category</label>
-                  <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-                    <option>Select category...</option>
-                    <option>Getting Started</option>
-                    <option>Troubleshooting</option>
-                    <option>Best Practices</option>
-                  </select>
-                </div>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={700} mb={2}>
+                  Article Settings
+                </Typography>
+                <Stack spacing={2}>
+                  {[
+                    {
+                      title: "Save as Draft",
+                      description: "Keep this article in draft (or later editing)",
+                      defaultChecked: true,
+                    },
+                    {
+                      title: "Featured Article",
+                      description: "Show in featured articles section",
+                      defaultChecked: false,
+                    },
+                    {
+                      title: "Allow Comments",
+                      description: "Let users comment on this article",
+                      defaultChecked: true,
+                    },
+                  ].map((setting, index) => (
+                    <Stack key={setting.title} spacing={1}>
+                      <Stack direction="row" justifyContent="space-between" alignItems="center">
+                        <Box>
+                          <Typography fontWeight={600}>{setting.title}</Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            {setting.description}
+                          </Typography>
+                        </Box>
+                        <FormControlLabel control={<Switch defaultChecked={setting.defaultChecked} />} label="" />
+                      </Stack>
+                      {index < 2 && <Divider />}
+                    </Stack>
+                  ))}
+                  <Box>
+                    <Typography variant="body2" fontWeight={600} mb={1}>
+                      Scheduled Publish Date
+                    </Typography>
+                    <TextField type="datetime-local" fullWidth size="small" />
+                    <Typography variant="caption" color="text.secondary" mt={0.5} display="block">
+                      Available when publishing the article
+                    </Typography>
+                  </Box>
+                </Stack>
+              </CardContent>
+            </Card>
+          </Stack>
+        </Grid>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Priority Level</label>
-                  <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-                    <option>Normal</option>
-                    <option>High</option>
-                    <option>Low</option>
-                  </select>
-                </div>
-              </div>
+        <Grid item xs={12} lg={4}>
+          <Stack spacing={3}>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Typography fontWeight={700} mb={2}>
+                  Publication Status
+                </Typography>
+                <Stack spacing={1.5}>
+                  <Box>
+                    <Typography variant="body2" color="text.secondary">Status</Typography>
+                    <Chip label="Draft" size="small" />
+                  </Box>
+                  <Box>
+                    <Typography variant="body2" color="text.secondary">Author</Typography>
+                    <Typography fontWeight={600}>Alex Morgan</Typography>
+                  </Box>
+                  <Box>
+                    <Typography variant="body2" color="text.secondary">Created</Typography>
+                    <Typography variant="body2">Today, 2:30 PM</Typography>
+                  </Box>
+                  <Box>
+                    <Typography variant="body2" color="text.secondary">Last Modified</Typography>
+                    <Typography variant="body2">Just now</Typography>
+                  </Box>
+                  <Box>
+                    <Typography variant="body2" color="text.secondary">Word Count</Typography>
+                    <Typography variant="body2">0 words</Typography>
+                  </Box>
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <Box sx={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "#22c55e" }} />
+                    <Typography variant="body2" color="#15803d">Auto-save Enabled</Typography>
+                  </Stack>
+                </Stack>
+              </CardContent>
+            </Card>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Tags</label>
-                <input
-                  type="text"
-                  placeholder="Add tags separated by commas (e.g., password, security, login)"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-                <p className="text-xs text-gray-500 mt-1">Tags help users find your article through search</p>
-              </div>
-            </div>
-          </div>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Typography fontWeight={700} mb={2}>
+                  SEO Settings
+                </Typography>
+                <Stack spacing={2}>
+                  <Box>
+                    <Typography variant="body2" fontWeight={600} mb={1}>
+                      Meta Title
+                    </Typography>
+                    <TextField fullWidth size="small" placeholder="SEO optimized title..." />
+                    <Typography variant="caption" color="text.secondary">60 characters recommended</Typography>
+                  </Box>
+                  <Box>
+                    <Typography variant="body2" fontWeight={600} mb={1}>
+                      Meta Description
+                    </Typography>
+                    <TextField fullWidth size="small" multiline rows={3} placeholder="Brief description for search engines..." />
+                    <Typography variant="caption" color="text.secondary">160 characters recommended</Typography>
+                  </Box>
+                  <Box>
+                    <Typography variant="body2" fontWeight={600} mb={1}>
+                      Focus Keyword
+                    </Typography>
+                    <TextField fullWidth size="small" placeholder="Primary keyword..." />
+                  </Box>
+                </Stack>
+              </CardContent>
+            </Card>
 
-          {/* Article Content */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-bold text-gray-900 mb-4">Article Content</h2>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Typography fontWeight={700} mb={2}>
+                  Related Articles
+                </Typography>
+                <Stack spacing={1.5} mb={2}>
+                  {[
+                    { title: "Password Reset Guide", subtitle: "Step-by-step password recovery" },
+                    { title: "Account Security Tips", subtitle: "Best practices for security" },
+                  ].map((article) => (
+                    <Box key={article.title} sx={{ p: 2, backgroundColor: "#f8fafc", borderRadius: 2 }}>
+                      <Typography variant="body2" fontWeight={600}>{article.title}</Typography>
+                      <Typography variant="caption" color="text.secondary">{article.subtitle}</Typography>
+                    </Box>
+                  ))}
+                </Stack>
+                <Button variant="outlined" fullWidth startIcon={<Plus size={16} />}>
+                  Add Related Article
+                </Button>
+              </CardContent>
+            </Card>
 
-            <div className="border border-gray-300 rounded-lg overflow-hidden">
-              <div className="bg-gray-50 border-b border-gray-300 p-2 flex items-center gap-1">
-                <button className="p-2 hover:bg-gray-200 rounded" title="Bold">
-                  <Bold className="w-4 h-4" />
-                </button>
-                <button className="p-2 hover:bg-gray-200 rounded" title="Italic">
-                  <Italic className="w-4 h-4" />
-                </button>
-                <button className="p-2 hover:bg-gray-200 rounded" title="Underline">
-                  <Underline className="w-4 h-4" />
-                </button>
-                <div className="w-px h-6 bg-gray-300 mx-1"></div>
-                <button className="p-2 hover:bg-gray-200 rounded" title="Bullet List">
-                  <List className="w-4 h-4" />
-                </button>
-                <button className="p-2 hover:bg-gray-200 rounded" title="Link">
-                  <LinkIcon className="w-4 h-4" />
-                </button>
-                <button className="p-2 hover:bg-gray-200 rounded" title="Image">
-                  <Image className="w-4 h-4" />
-                </button>
-                <button className="p-2 hover:bg-gray-200 rounded" title="Code">
-                  <Code className="w-4 h-4" />
-                </button>
-              </div>
-              <textarea
-                rows={12}
-                placeholder="Write your article content here... Use the formatting tools above to style your text."
-                className="w-full px-4 py-3 resize-none border-0 focus:ring-0"
-              />
-            </div>
-
-            <div className="mt-4 bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <p className="text-sm font-medium text-gray-900 mb-2">💡 Writing Tips</p>
-              <ul className="space-y-1 text-sm text-blue-900">
-                <li>• Use clear headings to organize your content</li>
-                <li>• Include step-by-step instructions when applicable</li>
-                <li>• Add screenshots or images to illustrate steps</li>
-                <li>• Keep paragraphs short and easy to scan</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Article Settings */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-bold text-gray-900 mb-4">Article Settings</h2>
-
-            <div className="space-y-4">
-              <div className="flex items-center justify-between py-3 border-b border-gray-100">
-                <div>
-                  <p className="font-medium text-gray-900">Save as Draft</p>
-                  <p className="text-sm text-gray-600">Keep this article in draft (or later editing)</p>
-                </div>
-                <label className="relative inline-block w-11 h-6">
-                  <input type="checkbox" defaultChecked className="sr-only peer" />
-                  <div className="w-11 h-6 bg-blue-500 rounded-full peer transition-colors">
-                    <div className="absolute top-0.5 right-0.5 bg-white w-5 h-5 rounded-full transition-transform"></div>
-                  </div>
-                </label>
-              </div>
-
-              <div className="flex items-center justify-between py-3 border-b border-gray-100">
-                <div>
-                  <p className="font-medium text-gray-900">Featured Article</p>
-                  <p className="text-sm text-gray-600">Show in featured articles section</p>
-                </div>
-                <label className="relative inline-block w-11 h-6">
-                  <input type="checkbox" className="sr-only peer" />
-                  <div className="w-11 h-6 bg-gray-300 rounded-full peer transition-colors">
-                    <div className="absolute top-0.5 left-0.5 bg-white w-5 h-5 rounded-full transition-transform"></div>
-                  </div>
-                </label>
-              </div>
-
-              <div className="flex items-center justify-between py-3 border-b border-gray-100">
-                <div>
-                  <p className="font-medium text-gray-900">Allow Comments</p>
-                  <p className="text-sm text-gray-600">Let users comment on this article</p>
-                </div>
-                <label className="relative inline-block w-11 h-6">
-                  <input type="checkbox" defaultChecked className="sr-only peer" />
-                  <div className="w-11 h-6 bg-blue-500 rounded-full peer transition-colors">
-                    <div className="absolute top-0.5 right-0.5 bg-white w-5 h-5 rounded-full transition-transform"></div>
-                  </div>
-                </label>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Scheduled Publish Date</label>
-                <input
-                  type="datetime-local"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-                <p className="text-xs text-gray-500 mt-1">Available when publishing the article</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Sidebar */}
-        <div className="space-y-6">
-          {/* Publication Status */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Publication Status</h3>
-            
-            <div className="space-y-3">
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Status</p>
-                <span className="px-2 py-1 bg-gray-100 text-gray-700 rounded text-sm font-medium">
-                  Draft
-                </span>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Author</p>
-                <p className="font-medium text-gray-900">Alex Morgan</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Created</p>
-                <p className="text-sm text-gray-900">Today, 2:30 PM</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Last Modified</p>
-                <p className="text-sm text-gray-900">Just now</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Word Count</p>
-                <p className="text-sm text-gray-900">0 words</p>
-              </div>
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Auto-save</p>
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                  <span className="text-sm text-green-700">Enabled</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* SEO Settings */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">SEO Settings</h3>
-            
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Meta Title</label>
-                <input
-                  type="text"
-                  placeholder="SEO optimized title..."
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
-                />
-                <p className="text-xs text-gray-500 mt-1">60 characters recommended</p>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Meta Description</label>
-                <textarea
-                  rows={3}
-                  placeholder="Brief description for search engines..."
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm resize-none"
-                />
-                <p className="text-xs text-gray-500 mt-1">160 characters recommended</p>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Focus Keyword</label>
-                <input
-                  type="text"
-                  placeholder="Primary keyword..."
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Related Articles */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Related Articles</h3>
-            
-            <div className="space-y-3 mb-4">
-              <div className="p-3 bg-gray-50 rounded-lg">
-                <p className="font-medium text-gray-900 text-sm mb-1">Password Reset Guide</p>
-                <p className="text-xs text-gray-600">Step-by-step password recovery</p>
-              </div>
-              <div className="p-3 bg-gray-50 rounded-lg">
-                <p className="font-medium text-gray-900 text-sm mb-1">Account Security Tips</p>
-                <p className="text-xs text-gray-600">Best practices for security</p>
-              </div>
-            </div>
-
-            <button className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50 flex items-center justify-center gap-2">
-              <Plus className="w-4 h-4" />
-              Add Related Article
-            </button>
-          </div>
-
-          {/* Draft Mode */}
-          <div className="bg-orange-50 border border-orange-200 rounded-xl p-4">
-            <p className="font-medium text-gray-900 mb-2">📝 Draft Mode</p>
-            <ul className="space-y-1 text-sm text-gray-700">
-              <li>• Auto-save enabled</li>
-              <li>• Not visible to users</li>
-              <li>• Edit anytime</li>
-              <li>• Publish when ready</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
+            <Box sx={{ p: 2, borderRadius: 2, border: "1px solid #fed7aa", backgroundColor: "#fff7ed" }}>
+              <Typography fontWeight={700} mb={1}>Draft Mode</Typography>
+              <Stack spacing={0.5}>
+                {[
+                  "Auto-save enabled",
+                  "Not visible to users",
+                  "Edit anytime",
+                  "Publish when ready",
+                ].map((item) => (
+                  <Typography key={item} variant="body2" color="text.secondary">� {item}</Typography>
+                ))}
+              </Stack>
+            </Box>
+          </Stack>
+        </Grid>
+      </Grid>
+    </Box>
   );
 }

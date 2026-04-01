@@ -1,319 +1,252 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Search, Grid, List, Download, Plus, Phone, Mail, MapPin, MoreVertical } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import {
+  Avatar,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  FormControl,
+  Grid as MuiGrid,
+  IconButton,
+  InputAdornment,
+  MenuItem,
+  Select,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+  TextField,
+  ToggleButton,
+  ToggleButtonGroup,
+  Typography,
+} from "@mui/material";
 import { employeeService, type Employee } from "../../../services/mockData";
 
 export function EmployeeDirectory() {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
-  const [showAddModal, setShowAddModal] = useState(false);
   const [employees, setEmployees] = useState<Employee[]>([]);
 
-  // Load employees on mount
-  useState(() => {
+  useEffect(() => {
     employeeService.getAll().then(setEmployees);
-  });
+  }, []);
 
   const stats = [
-    { label: "Total Employees", value: "247", color: "text-blue-600" },
-    { label: "New Hires", value: "42", color: "text-green-600" },
-    { label: "Managers", value: "15", color: "text-purple-600" },
-    { label: "Departments", value: "8", color: "text-orange-600" },
-    { label: "On Leave", value: "12", color: "text-yellow-600" },
-    { label: "Remote", value: "3", color: "text-red-600" },
+    { label: "Total Employees", value: "247", color: "primary.main" },
+    { label: "New Hires", value: "42", color: "success.main" },
+    { label: "Managers", value: "15", color: "secondary.main" },
+    { label: "Departments", value: "8", color: "warning.main" },
+    { label: "On Leave", value: "12", color: "info.main" },
+    { label: "Remote", value: "3", color: "error.main" },
   ];
 
   return (
-    <div className="p-6">
-      {/* Header */}
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Employee Directory</h1>
-        <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-          <span className="hover:text-gray-700">Home</span>
-          <span>/</span>
-          <span className="hover:text-gray-700">HRM</span>
-          <span>/</span>
-          <span className="text-gray-900">Employee Directory</span>
-        </nav>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Box sx={{ mb: 3 }}>
+        <Typography variant="h4" fontWeight={700} color="text.primary">
+          Employee Directory
+        </Typography>
+        <Stack direction="row" spacing={1} sx={{ mt: 1 }} color="text.secondary">
+          <Typography variant="body2">Home</Typography>
+          <Typography variant="body2">/</Typography>
+          <Typography variant="body2">HRM</Typography>
+          <Typography variant="body2">/</Typography>
+          <Typography variant="body2" color="text.primary">
+            Employee Directory
+          </Typography>
+        </Stack>
+      </Box>
 
-      {/* Toolbar */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex-1 flex items-center gap-3">
-            <div className="flex-1 max-w-md relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <input
-                type="text"
+      <Card variant="outlined" sx={{ borderRadius: 3, mb: 3 }}>
+        <CardContent>
+          <Stack direction={{ xs: "column", lg: "row" }} spacing={2} alignItems={{ lg: "center" }}>
+            <Box sx={{ flex: 1 }}>
+              <TextField
+                fullWidth
                 placeholder="Search employees..."
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Search size={18} />
+                    </InputAdornment>
+                  ),
+                }}
               />
-            </div>
-            <select className="px-4 py-2 border border-gray-300 rounded-lg">
-              <option>All Departments</option>
-              <option>Engineering</option>
-              <option>Marketing</option>
-              <option>Sales</option>
-            </select>
-            <select className="px-4 py-2 border border-gray-300 rounded-lg">
-              <option>All Roles</option>
-              <option>Manager</option>
-              <option>Engineer</option>
-              <option>Designer</option>
-            </select>
-          </div>
-          
-          <div className="flex items-center gap-2">
-            <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2">
-              <Download className="w-4 h-4" />
-              Export
-            </button>
-            <div className="flex border border-gray-300 rounded-lg">
-              <button
-                onClick={() => setViewMode("grid")}
-                className={`px-3 py-2 ${viewMode === "grid" ? "bg-blue-500 text-white" : "bg-white text-gray-700"} rounded-l-lg`}
+            </Box>
+            <FormControl sx={{ minWidth: 200 }}>
+              <Select value="All Departments">
+                <MenuItem value="All Departments">All Departments</MenuItem>
+                <MenuItem value="Engineering">Engineering</MenuItem>
+                <MenuItem value="Marketing">Marketing</MenuItem>
+                <MenuItem value="Sales">Sales</MenuItem>
+              </Select>
+            </FormControl>
+            <FormControl sx={{ minWidth: 160 }}>
+              <Select value="All Roles">
+                <MenuItem value="All Roles">All Roles</MenuItem>
+                <MenuItem value="Manager">Manager</MenuItem>
+                <MenuItem value="Engineer">Engineer</MenuItem>
+                <MenuItem value="Designer">Designer</MenuItem>
+              </Select>
+            </FormControl>
+            <Stack direction="row" spacing={1} alignItems="center">
+              <Button variant="outlined" startIcon={<Download size={16} />}>
+                Export
+              </Button>
+              <ToggleButtonGroup
+                value={viewMode}
+                exclusive
+                onChange={(_, value) => value && setViewMode(value)}
+                size="small"
               >
-                <Grid className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => setViewMode("list")}
-                className={`px-3 py-2 ${viewMode === "list" ? "bg-blue-500 text-white" : "bg-white text-gray-700"} rounded-r-lg`}
-              >
-                <List className="w-4 h-4" />
-              </button>
-            </div>
-            <button 
-              onClick={() => setShowAddModal(true)}
-              className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 flex items-center gap-2"
-            >
-              <Plus className="w-4 h-4" />
-              New Employee
-            </button>
-          </div>
-        </div>
-      </div>
+                <ToggleButton value="grid">
+                  <Grid size={16} />
+                </ToggleButton>
+                <ToggleButton value="list">
+                  <List size={16} />
+                </ToggleButton>
+              </ToggleButtonGroup>
+              <Button variant="contained" color="warning" startIcon={<Plus size={16} />}>
+                New Employee
+              </Button>
+            </Stack>
+          </Stack>
+        </CardContent>
+      </Card>
 
-      {/* Stats */}
-      <div className="grid grid-cols-6 gap-4 mb-6">
+      <MuiGrid container spacing={2} sx={{ mb: 3 }}>
         {stats.map((stat) => (
-          <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 text-center">
-            <p className={`text-2xl font-bold ${stat.color}`}>{stat.value}</p>
-            <p className="text-sm text-gray-600 mt-1">{stat.label}</p>
-          </div>
+          <MuiGrid item xs={6} md={4} lg={2} key={stat.label}>
+            <Card variant="outlined" sx={{ borderRadius: 3, textAlign: "center" }}>
+              <CardContent>
+                <Typography variant="h5" fontWeight={700} sx={{ color: stat.color }}>
+                  {stat.value}
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                  {stat.label}
+                </Typography>
+              </CardContent>
+            </Card>
+          </MuiGrid>
         ))}
-      </div>
+      </MuiGrid>
 
-      {/* Grid View */}
       {viewMode === "grid" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <MuiGrid container spacing={3}>
           {employees.map((employee) => (
-            <div key={employee.id} className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
-              <div className="p-6 text-center">
-                <Avatar className="w-20 h-20 mx-auto mb-4">
-                  <AvatarImage src={employee.avatar} />
-                  <AvatarFallback>{employee.firstName[0]}{employee.lastName[0]}</AvatarFallback>
-                </Avatar>
-                <h3 className="font-bold text-gray-900">{employee.firstName} {employee.lastName}</h3>
-                <p className="text-sm text-blue-600 mb-1">{employee.role}</p>
-                <p className="text-sm text-gray-500">{employee.department}</p>
-              </div>
-              
-              <div className="px-6 py-4 bg-gray-50 border-t border-gray-200 space-y-2 text-sm">
-                <div className="flex items-center gap-2 text-gray-600">
-                  <Mail className="w-4 h-4" />
-                  <span className="truncate">{employee.email}</span>
-                </div>
-                <div className="flex items-center gap-2 text-gray-600">
-                  <Phone className="w-4 h-4" />
-                  <span>{employee.phone}</span>
-                </div>
-                <div className="flex items-center gap-2 text-gray-600">
-                  <MapPin className="w-4 h-4" />
-                  <span>{employee.location}</span>
-                </div>
-              </div>
-
-              <div className="px-6 py-3 border-t border-gray-200">
-                <button className="w-full py-2 bg-blue-500 text-white rounded-lg text-sm font-medium hover:bg-blue-600">
-                  View Profile
-                </button>
-              </div>
-            </div>
+            <MuiGrid item xs={12} md={6} lg={3} key={employee.id}>
+              <Card variant="outlined" sx={{ borderRadius: 3, height: "100%" }}>
+                <CardContent sx={{ textAlign: "center" }}>
+                  <Avatar sx={{ width: 80, height: 80, mx: "auto", mb: 2 }} src={employee.avatar} />
+                  <Typography fontWeight={700}>
+                    {employee.firstName} {employee.lastName}
+                  </Typography>
+                  <Typography variant="body2" color="primary.main">
+                    {employee.role}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {employee.department}
+                  </Typography>
+                </CardContent>
+                <Divider />
+                <Box sx={{ px: 2, py: 2, bgcolor: "grey.50" }}>
+                  <Stack spacing={1}>
+                    <Stack direction="row" spacing={1} alignItems="center" color="text.secondary">
+                      <Mail size={16} />
+                      <Typography variant="body2" noWrap>
+                        {employee.email}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" spacing={1} alignItems="center" color="text.secondary">
+                      <Phone size={16} />
+                      <Typography variant="body2">{employee.phone}</Typography>
+                    </Stack>
+                    <Stack direction="row" spacing={1} alignItems="center" color="text.secondary">
+                      <MapPin size={16} />
+                      <Typography variant="body2">{employee.location}</Typography>
+                    </Stack>
+                  </Stack>
+                </Box>
+                <Divider />
+                <Box sx={{ p: 2 }}>
+                  <Button fullWidth variant="contained">
+                    View Profile
+                  </Button>
+                </Box>
+              </Card>
+            </MuiGrid>
           ))}
-        </div>
+        </MuiGrid>
       )}
 
-      {/* List View */}
       {viewMode === "list" && (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-4 border-b border-gray-200">
-            <h2 className="font-bold text-gray-900">Showing 1-8 of 247 employees</h2>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
-                <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Employee</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Role</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Department</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Contact</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Location</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
+        <Card variant="outlined" sx={{ borderRadius: 3 }}>
+          <CardContent>
+            <Typography fontWeight={700}>Showing 1-8 of 247 employees</Typography>
+          </CardContent>
+          <Divider />
+          <Box sx={{ overflowX: "auto" }}>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell>Employee</TableCell>
+                  <TableCell>Role</TableCell>
+                  <TableCell>Department</TableCell>
+                  <TableCell>Contact</TableCell>
+                  <TableCell>Location</TableCell>
+                  <TableCell>Status</TableCell>
+                  <TableCell align="right">Actions</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
                 {employees.map((employee) => (
-                  <tr key={employee.id} className="hover:bg-gray-50">
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <Avatar>
-                          <AvatarImage src={employee.avatar} />
-                          <AvatarFallback>{employee.firstName[0]}{employee.lastName[0]}</AvatarFallback>
-                        </Avatar>
-                        <div>
-                          <p className="font-medium text-gray-900">{employee.firstName} {employee.lastName}</p>
-                          <p className="text-sm text-gray-500">{employee.email}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 text-sm text-gray-900">{employee.role}</td>
-                    <td className="px-6 py-4 text-sm text-gray-900">{employee.department}</td>
-                    <td className="px-6 py-4 text-sm text-gray-600">{employee.phone}</td>
-                    <td className="px-6 py-4 text-sm text-gray-600">{employee.location}</td>
-                    <td className="px-6 py-4">
-                      <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                        employee.status === "active" ? "bg-green-100 text-green-700" :
-                        employee.status === "pending" ? "bg-yellow-100 text-yellow-700" :
-                        "bg-red-100 text-red-700"
-                      }`}>
-                        {employee.status}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      <button className="p-2 hover:bg-gray-100 rounded">
-                        <MoreVertical className="w-4 h-4 text-gray-600" />
-                      </button>
-                    </td>
-                  </tr>
+                  <TableRow key={employee.id} hover>
+                    <TableCell>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Avatar src={employee.avatar} />
+                        <Box>
+                          <Typography fontWeight={600}>
+                            {employee.firstName} {employee.lastName}
+                          </Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            {employee.email}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    </TableCell>
+                    <TableCell>{employee.role}</TableCell>
+                    <TableCell>{employee.department}</TableCell>
+                    <TableCell>{employee.phone}</TableCell>
+                    <TableCell>{employee.location}</TableCell>
+                    <TableCell>
+                      <Chip
+                        size="small"
+                        label={employee.status}
+                        color={
+                          employee.status === "active"
+                            ? "success"
+                            : employee.status === "pending"
+                              ? "warning"
+                              : "error"
+                        }
+                      />
+                    </TableCell>
+                    <TableCell align="right">
+                      <IconButton>
+                        <MoreVertical size={16} />
+                      </IconButton>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
-          </div>
-          
-          {/* Pagination */}
-          <div className="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
-            <span className="text-sm text-gray-600">Showing 1-8 of 247 employees</span>
-            <div className="flex items-center gap-2">
-              {[1, 2, 3, "...", 31].map((page, i) => (
-                <button
-                  key={i}
-                  className={`px-3 py-1 rounded ${
-                    page === 1
-                      ? "bg-blue-500 text-white"
-                      : "border border-gray-300 text-gray-700 hover:bg-gray-50"
-                  }`}
-                >
-                  {page}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
+              </TableBody>
+            </Table>
+          </Box>
+        </Card>
       )}
-
-      {/* Add Employee Modal */}
-      {showAddModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="p-6 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white">
-              <h2 className="text-xl font-bold text-gray-900">Add New Employee</h2>
-              <button 
-                onClick={() => setShowAddModal(false)}
-                className="text-gray-400 hover:text-gray-600"
-              >
-                ✕
-              </button>
-            </div>
-            
-            <div className="p-6">
-              <form className="space-y-6">
-                <div>
-                  <h3 className="font-bold text-gray-900 mb-4">Personal Information</h3>
-                  <div className="grid grid-cols-3 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
-                      <input type="text" className="w-full px-4 py-2 border border-gray-300 rounded-lg" />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
-                      <input type="text" className="w-full px-4 py-2 border border-gray-300 rounded-lg" />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Email *</label>
-                      <input type="email" className="w-full px-4 py-2 border border-gray-300 rounded-lg" />
-                    </div>
-                  </div>
-                  
-                  <div className="grid grid-cols-3 gap-4 mt-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
-                      <input type="tel" className="w-full px-4 py-2 border border-gray-300 rounded-lg" />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Date of Birth</label>
-                      <input type="date" className="w-full px-4 py-2 border border-gray-300 rounded-lg" />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Gender</label>
-                      <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-                        <option>Select Gender</option>
-                        <option>Male</option>
-                        <option>Female</option>
-                        <option>Other</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="font-bold text-gray-900 mb-4">Work Information</h3>
-                  <div className="grid grid-cols-3 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Employee ID</label>
-                      <input type="text" placeholder="Auto-generated" disabled className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50" />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Job Title *</label>
-                      <input type="text" className="w-full px-4 py-2 border border-gray-300 rounded-lg" />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Department *</label>
-                      <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-                        <option>Select Department</option>
-                        <option>Engineering</option>
-                        <option>Marketing</option>
-                        <option>Sales</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex gap-3 pt-4">
-                  <button type="button" onClick={() => setShowAddModal(false)} className="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
-                    Cancel
-                  </button>
-                  <button type="button" className="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
-                    Save as Draft
-                  </button>
-                  <button type="submit" className="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
-                    Add Employee
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+    </Box>
   );
 }

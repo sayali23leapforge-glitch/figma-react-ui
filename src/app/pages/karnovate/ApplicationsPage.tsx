@@ -1,116 +1,202 @@
+import {
+  Box,
+  Button,
+  Chip,
+  Grid,
+  MenuItem,
+  Paper,
+  Select,
+  Stack,
+  TextField,
+  Typography,
+  IconButton,
+} from "@mui/material";
 import { Link } from "react-router";
+import { Smartphone, CheckCircle2, Wrench, Users, MoreHorizontal } from "lucide-react";
+
+const applications = [
+  {
+    name: "E-Commerce Dashboard",
+    desc: "Customer-facing shopping platform",
+    status: "Active",
+    users: 1234,
+    environment: "Production",
+    lastDeployed: "2 hours ago",
+    color: "primary.light",
+  },
+  {
+    name: "Internal Admin Portal",
+    desc: "Employee management system",
+    status: "Active",
+    users: 247,
+    environment: "Production",
+    lastDeployed: "1 day ago",
+    color: "secondary.light",
+  },
+  {
+    name: "Analytics Platform",
+    desc: "Business intelligence dashboard",
+    status: "Development",
+    users: 12,
+    environment: "Staging",
+    lastDeployed: "3 days ago",
+    color: "success.light",
+  },
+  {
+    name: "Mobile App API",
+    desc: "REST API for mobile applications",
+    status: "Active",
+    users: 5678,
+    environment: "Production",
+    lastDeployed: "5 hours ago",
+    color: "warning.light",
+  },
+];
+
+const stats = [
+  { label: "Total Applications", value: "24", icon: Smartphone, color: "primary.light" },
+  { label: "Active Apps", value: "18", icon: CheckCircle2, color: "success.light" },
+  { label: "In Development", value: "6", icon: Wrench, color: "warning.light" },
+  { label: "Total Users", value: "7.2K", icon: Users, color: "secondary.light" },
+];
 
 export function ApplicationsPage() {
-  const applications = [
-    { name: "E-Commerce Dashboard", desc: "Customer-facing shopping platform", status: "Active", users: 1234, environment: "Production", lastDeployed: "2 hours ago", color: "bg-blue-100" },
-    { name: "Internal Admin Portal", desc: "Employee management system", status: "Active", users: 247, environment: "Production", lastDeployed: "1 day ago", color: "bg-purple-100" },
-    { name: "Analytics Platform", desc: "Business intelligence dashboard", status: "Development", users: 12, environment: "Staging", lastDeployed: "3 days ago", color: "bg-green-100" },
-    { name: "Mobile App API", desc: "REST API for mobile applications", status: "Active", users: 5678, environment: "Production", lastDeployed: "5 hours ago", color: "bg-orange-100" },
-  ];
-
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Products & Applications</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <Link to="/karnovate" className="text-blue-600 hover:underline">Home</Link>
-            <span>/</span>
-            <span className="text-gray-900">Applications</span>
-          </nav>
-        </div>
-        <Link
-          to="/karnovate/enable-product"
-          className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 flex items-center gap-2"
-        >
+    <Box sx={{ p: 4 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700}>
+            Products & Applications
+          </Typography>
+          <Stack direction="row" spacing={1} sx={{ mt: 1 }} alignItems="center">
+            <Typography component={Link} to="/karnovate" style={{ color: "#1976d2", textDecoration: "none" }}>
+              Home
+            </Typography>
+            <Typography color="text.secondary">/</Typography>
+            <Typography color="text.primary">Applications</Typography>
+          </Stack>
+        </Box>
+        <Button variant="contained" color="warning" component={Link} to="/karnovate/enable-product">
           + Add Product
-        </Link>
-      </div>
+        </Button>
+      </Stack>
 
-      {/* Stats */}
-      <div className="grid grid-cols-4 gap-6 mb-6">
-        {[
-          { label: "Total Applications", value: "24", icon: "📱", color: "bg-blue-100" },
-          { label: "Active Apps", value: "18", icon: "✅", color: "bg-green-100" },
-          { label: "In Development", value: "6", icon: "🔧", color: "bg-orange-100" },
-          { label: "Total Users", value: "7.2K", icon: "👥", color: "bg-purple-100" },
-        ].map((stat, i) => (
-          <div key={i} className="bg-white rounded-xl shadow-sm border p-6">
-            <div className={`w-12 h-12 ${stat.color} rounded-lg flex items-center justify-center text-2xl mb-2`}>
-              {stat.icon}
-            </div>
-            <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
-            <p className="text-sm text-gray-600">{stat.label}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* Applications Grid */}
-      <div className="bg-white rounded-xl shadow-sm border">
-        <div className="p-6 border-b flex items-center justify-between">
-          <div>
-            <h2 className="font-bold text-gray-900">Applications</h2>
-            <p className="text-sm text-gray-600">Manage your OAuth2/OIDC applications</p>
-          </div>
-          <div className="flex gap-2">
-            <input
-              type="text"
-              placeholder="Search applications..."
-              className="px-4 py-2 border rounded-lg"
-            />
-            <select className="px-4 py-2 border rounded-lg">
-              <option>All Status</option>
-              <option>Active</option>
-              <option>Development</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-6 p-6">
-          {applications.map((app, i) => (
-            <div key={i} className="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
-              <div className="flex items-start justify-between mb-4">
-                <div className={`w-12 h-12 ${app.color} rounded-lg flex items-center justify-center text-2xl`}>
-                  📱
-                </div>
-                <span className={`px-3 py-1 rounded text-xs font-medium ${app.status === "Active" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"}`}>
-                  {app.status}
-                </span>
-              </div>
-
-              <h3 className="font-bold text-gray-900 mb-1">{app.name}</h3>
-              <p className="text-sm text-gray-600 mb-4">{app.desc}</p>
-
-              <div className="space-y-2 mb-4">
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Users</span>
-                  <span className="font-bold text-gray-900">{app.users.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Environment</span>
-                  <span className="font-bold text-gray-900">{app.environment}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Last Deployed</span>
-                  <span className="font-bold text-gray-900">{app.lastDeployed}</span>
-                </div>
-              </div>
-
-              <div className="flex gap-2">
-                <Link
-                  to={`/karnovate/applications/${i + 1}`}
-                  className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium text-center"
+      <Grid container spacing={3} sx={{ mb: 3 }}>
+        {stats.map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Grid item xs={12} md={3} key={stat.label}>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Box
+                  sx={{
+                    width: 48,
+                    height: 48,
+                    bgcolor: stat.color,
+                    borderRadius: 2,
+                    display: "grid",
+                    placeItems: "center",
+                    mb: 1.5,
+                  }}
                 >
-                  Manage
-                </Link>
-                <button className="p-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
-                  ⋯
-                </button>
-              </div>
-            </div>
+                  <Icon size={20} />
+                </Box>
+                <Typography variant="h4" fontWeight={700}>
+                  {stat.value}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {stat.label}
+                </Typography>
+              </Paper>
+            </Grid>
+          );
+        })}
+      </Grid>
+
+      <Paper variant="outlined" sx={{ borderRadius: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" sx={{ p: 3, borderBottom: "1px solid", borderColor: "grey.200" }}>
+          <Box>
+            <Typography fontWeight={700}>Applications</Typography>
+            <Typography variant="body2" color="text.secondary">
+              Manage your OAuth2/OIDC applications
+            </Typography>
+          </Box>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={1.5}>
+            <TextField placeholder="Search applications..." size="small" />
+            <Select size="small" defaultValue="All Status">
+              <MenuItem value="All Status">All Status</MenuItem>
+              <MenuItem value="Active">Active</MenuItem>
+              <MenuItem value="Development">Development</MenuItem>
+            </Select>
+          </Stack>
+        </Stack>
+
+        <Grid container spacing={3} sx={{ p: 3 }}>
+          {applications.map((app, i) => (
+            <Grid item xs={12} md={6} key={app.name}>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
+                <Stack direction="row" justifyContent="space-between" sx={{ mb: 2 }}>
+                  <Box
+                    sx={{
+                      width: 48,
+                      height: 48,
+                      bgcolor: app.color,
+                      borderRadius: 2,
+                      display: "grid",
+                      placeItems: "center",
+                    }}
+                  >
+                    <Smartphone size={20} />
+                  </Box>
+                  <Chip
+                    label={app.status}
+                    size="small"
+                    color={app.status === "Active" ? "success" : "warning"}
+                  />
+                </Stack>
+
+                <Typography fontWeight={700} sx={{ mb: 0.5 }}>
+                  {app.name}
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                  {app.desc}
+                </Typography>
+
+                <Stack spacing={1} sx={{ mb: 2 }}>
+                  {[
+                    { label: "Users", value: app.users.toLocaleString() },
+                    { label: "Environment", value: app.environment },
+                    { label: "Last Deployed", value: app.lastDeployed },
+                  ].map((row) => (
+                    <Stack key={row.label} direction="row" justifyContent="space-between">
+                      <Typography variant="body2" color="text.secondary">
+                        {row.label}
+                      </Typography>
+                      <Typography variant="body2" fontWeight={700}>
+                        {row.value}
+                      </Typography>
+                    </Stack>
+                  ))}
+                </Stack>
+
+                <Stack direction="row" spacing={1}>
+                  <Button
+                    component={Link}
+                    to={`/karnovate/applications/${i + 1}`}
+                    variant="contained"
+                    fullWidth
+                    size="small"
+                  >
+                    Manage
+                  </Button>
+                  <IconButton size="small" sx={{ border: "1px solid", borderColor: "grey.300" }}>
+                    <MoreHorizontal size={16} />
+                  </IconButton>
+                </Stack>
+              </Paper>
+            </Grid>
           ))}
-        </div>
-      </div>
-    </div>
+        </Grid>
+      </Paper>
+    </Box>
   );
 }

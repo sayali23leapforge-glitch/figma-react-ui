@@ -1,61 +1,84 @@
+import { Box, Stack, Typography, Card } from "@mui/material";
 import { ArrowRight, UserPlus, Mail, ShieldCheck, CheckCircle } from "lucide-react";
 
 export function UserManagementFlowDiagram() {
   const steps = [
-    { icon: UserPlus, label: "Create User", description: "Admin initiates user creation", color: "bg-blue-500" },
-    { icon: Mail, label: "Send Invitation", description: "Email sent to user", color: "bg-purple-500" },
-    { icon: ShieldCheck, label: "Set Permissions", description: "Assign roles & access", color: "bg-orange-500" },
-    { icon: CheckCircle, label: "Activation", description: "User account activated", color: "bg-green-500" },
+    { icon: UserPlus, label: "Create User", description: "Admin initiates user creation", color: "primary.main" },
+    { icon: Mail, label: "Send Invitation", description: "Email sent to user", color: "secondary.main" },
+    { icon: ShieldCheck, label: "Set Permissions", description: "Assign roles & access", color: "warning.main" },
+    { icon: CheckCircle, label: "Activation", description: "User account activated", color: "success.main" },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 flex items-center justify-center p-8">
-      <div className="max-w-6xl w-full">
-        {/* Title */}
-        <div className="text-center mb-16">
-          <h1 className="text-6xl font-bold text-gray-900 mb-4 tracking-tight">USER</h1>
-          <h1 className="text-6xl font-bold text-gray-900 mb-4 tracking-tight">MANAGEMENT</h1>
-          <h1 className="text-6xl font-bold text-gray-900 tracking-tight">FLOW</h1>
-        </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f5f7fb", display: "flex", alignItems: "center", justifyContent: "center", p: { xs: 3, md: 6 } }}>
+      <Box sx={{ maxWidth: 1200, width: "100%" }}>
+        <Box sx={{ textAlign: "center", mb: 6 }}>
+          <Typography variant="h2" fontWeight={800} color="text.primary">
+            User Management Flow
+          </Typography>
+        </Box>
 
-        {/* Flow Diagram */}
-        <div className="bg-white rounded-2xl shadow-xl p-12">
-          <div className="flex items-center justify-between">
-            {steps.map((step, index) => (
-              <div key={index} className="flex items-center">
-                <div className="flex flex-col items-center">
-                  <div className={`w-20 h-20 ${step.color} rounded-xl flex items-center justify-center mb-4 shadow-lg`}>
-                    <step.icon className="w-10 h-10 text-white" />
-                  </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">{step.label}</h3>
-                  <p className="text-sm text-gray-600 text-center max-w-[150px]">{step.description}</p>
-                </div>
-                {index < steps.length - 1 && (
-                  <ArrowRight className="w-8 h-8 text-gray-400 mx-8 flex-shrink-0" />
-                )}
-              </div>
+        <Card sx={{ p: { xs: 3, md: 5 } }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems="center" justifyContent="space-between">
+            {steps.map((step, index) => {
+              const Icon = step.icon;
+              return (
+                <Stack key={step.label} direction="row" spacing={3} alignItems="center" sx={{ flex: 1 }}>
+                  <Stack alignItems="center" spacing={1} sx={{ minWidth: 160 }}>
+                    <Box
+                      sx={{
+                        width: 72,
+                        height: 72,
+                        borderRadius: 3,
+                        bgcolor: step.color,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        color: "common.white",
+                      }}
+                    >
+                      <Icon size={28} />
+                    </Box>
+                    <Typography variant="subtitle1" fontWeight={700} color="text.primary">
+                      {step.label}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary" align="center">
+                      {step.description}
+                    </Typography>
+                  </Stack>
+                  {index < steps.length - 1 && <ArrowRight size={28} color="#9ca3af" />}
+                </Stack>
+              );
+            })}
+          </Stack>
+
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ mt: 5, pt: 3, borderTop: "1px solid", borderColor: "divider" }}>
+            {[
+              {
+                title: "User Creation",
+                text: "Admin creates new user account with basic information and initial role assignment.",
+              },
+              {
+                title: "Permission Setup",
+                text: "Configure access levels, product permissions, and security policies for the user.",
+              },
+              {
+                title: "Activation & Access",
+                text: "User receives credentials and gains access to assigned products and features.",
+              },
+            ].map((item) => (
+              <Box key={item.title} sx={{ flex: 1 }}>
+                <Typography variant="subtitle1" fontWeight={700} color="text.primary" sx={{ mb: 1 }}>
+                  {item.title}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {item.text}
+                </Typography>
+              </Box>
             ))}
-          </div>
-
-          {/* Additional Info */}
-          <div className="mt-12 pt-8 border-t border-gray-200">
-            <div className="grid grid-cols-3 gap-8">
-              <div>
-                <h4 className="font-semibold text-gray-900 mb-2">User Creation</h4>
-                <p className="text-sm text-gray-600">Admin creates new user account with basic information and initial role assignment.</p>
-              </div>
-              <div>
-                <h4 className="font-semibold text-gray-900 mb-2">Permission Setup</h4>
-                <p className="text-sm text-gray-600">Configure access levels, product permissions, and security policies for the user.</p>
-              </div>
-              <div>
-                <h4 className="font-semibold text-gray-900 mb-2">Activation & Access</h4>
-                <p className="text-sm text-gray-600">User receives credentials and gains access to assigned products and features.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+          </Stack>
+        </Card>
+      </Box>
+    </Box>
   );
 }

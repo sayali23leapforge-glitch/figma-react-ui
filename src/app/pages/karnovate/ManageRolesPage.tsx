@@ -1,62 +1,91 @@
-import { Shield, Users, Key, AlertCircle, Search, Settings, Download, Eye, Edit, Trash2 } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Link } from "react-router";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "../../components/ui/dropdown-menu";
+  Shield,
+  Users,
+  User,
+  Key,
+  AlertCircle,
+  Search,
+  Settings,
+  Download,
+  Eye,
+  Edit,
+  Trash2,
+  CreditCard,
+} from "lucide-react";
 import {
+  Avatar,
+  AvatarGroup,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Checkbox,
+  Chip,
+  FormControl,
+  IconButton,
+  InputAdornment,
+  Link,
+  MenuItem,
+  Paper,
   Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../components/ui/select";
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
 
 export function ManageRolesPage() {
   const stats = [
-    { 
-      label: "Total Roles", 
-      value: "156", 
-      icon: Shield, 
+    {
+      label: "Total Roles",
+      value: "156",
+      icon: Shield,
       badge: "Active",
-      badgeColor: "bg-green-100 text-green-700",
-      color: "text-blue-600", 
-      bg: "bg-blue-50",
-      iconBg: "bg-blue-100"
+      color: "#2563EB",
+      bg: "#EFF6FF",
+      iconBg: "#DBEAFE",
+      badgeBg: "#DCFCE7",
+      badgeColor: "#166534",
     },
-    { 
-      label: "Assigned Users", 
+    {
+      label: "Assigned Users",
       value: "1,247",
       change: "+12",
-      icon: Users, 
-      color: "text-purple-600", 
-      bg: "bg-purple-50",
-      iconBg: "bg-purple-100"
+      icon: Users,
+      color: "#7C3AED",
+      bg: "#F5F3FF",
+      iconBg: "#EDE9FE",
+      badgeBg: "#DBEAFE",
+      badgeColor: "#1D4ED8",
     },
-    { 
-      label: "Custom Roles", 
-      value: "42", 
-      icon: Key, 
+    {
+      label: "Custom Roles",
+      value: "42",
+      icon: Key,
       badge: "Custom",
-      badgeColor: "bg-yellow-100 text-yellow-700",
-      color: "text-orange-600", 
-      bg: "bg-orange-50",
-      iconBg: "bg-orange-100"
+      color: "#EA580C",
+      bg: "#FFF7ED",
+      iconBg: "#FFEDD5",
+      badgeBg: "#FEF9C3",
+      badgeColor: "#854D0E",
     },
-    { 
-      label: "Pending Reviews", 
-      value: "8", 
-      icon: AlertCircle, 
+    {
+      label: "Pending Reviews",
+      value: "8",
+      icon: AlertCircle,
       badge: "Review",
-      badgeColor: "bg-red-100 text-red-700",
-      color: "text-red-600", 
-      bg: "bg-red-50",
-      iconBg: "bg-red-100"
+      color: "#DC2626",
+      bg: "#FEF2F2",
+      iconBg: "#FEE2E2",
+      badgeBg: "#FEE2E2",
+      badgeColor: "#B91C1C",
     },
   ];
 
@@ -65,12 +94,14 @@ export function ManageRolesPage() {
       id: 1,
       name: "Super Admin",
       description: "Full system access",
-      icon: "👑",
-      iconBg: "bg-red-100",
+      icon: Shield,
+      iconBg: "#FEE2E2",
       type: "System",
-      typeColor: "bg-red-100 text-red-700",
+      typeBg: "#FEE2E2",
+      typeColor: "#B91C1C",
       category: "All",
-      categoryColor: "bg-gray-100 text-gray-700",
+      categoryBg: "#F3F4F6",
+      categoryColor: "#374151",
       permissions: "247 permissions",
       users: 3,
       userAvatars: [
@@ -80,18 +111,21 @@ export function ManageRolesPage() {
       ],
       created: "System Default",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusBg: "#DCFCE7",
+      statusColor: "#166534",
     },
     {
       id: 2,
       name: "Tenant Admin",
       description: "Tenant-level administration",
-      icon: "👤",
-      iconBg: "bg-blue-100",
+      icon: User,
+      iconBg: "#DBEAFE",
       type: "System",
-      typeColor: "bg-blue-100 text-blue-700",
+      typeBg: "#DBEAFE",
+      typeColor: "#1D4ED8",
       category: "Admin",
-      categoryColor: "bg-blue-100 text-blue-700",
+      categoryBg: "#DBEAFE",
+      categoryColor: "#1D4ED8",
       permissions: "156 permissions",
       users: 24,
       userAvatars: [
@@ -101,18 +135,21 @@ export function ManageRolesPage() {
       moreUsers: "+22",
       created: "System Default",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusBg: "#DCFCE7",
+      statusColor: "#166534",
     },
     {
       id: 3,
       name: "User Manager",
       description: "User management capabilities",
-      icon: "👥",
-      iconBg: "bg-green-100",
+      icon: Users,
+      iconBg: "#DCFCE7",
       type: "Custom",
-      typeColor: "bg-purple-100 text-purple-700",
+      typeBg: "#EDE9FE",
+      typeColor: "#6D28D9",
       category: "Users",
-      categoryColor: "bg-green-100 text-green-700",
+      categoryBg: "#DCFCE7",
+      categoryColor: "#166534",
       permissions: "42 permissions",
       users: 89,
       userAvatars: [
@@ -123,18 +160,21 @@ export function ManageRolesPage() {
       moreUsers: "+87",
       created: "Jan 15, 2024",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusBg: "#DCFCE7",
+      statusColor: "#166534",
     },
     {
       id: 4,
       name: "Viewer",
       description: "Read-only access",
-      icon: "👁️",
-      iconBg: "bg-yellow-100",
+      icon: Eye,
+      iconBg: "#FEF9C3",
       type: "System",
-      typeColor: "bg-blue-100 text-blue-700",
+      typeBg: "#DBEAFE",
+      typeColor: "#1D4ED8",
       category: "Read",
-      categoryColor: "bg-yellow-100 text-yellow-700",
+      categoryBg: "#FEF9C3",
+      categoryColor: "#854D0E",
       permissions: "18 permissions",
       users: 342,
       userAvatars: [
@@ -145,18 +185,21 @@ export function ManageRolesPage() {
       moreUsers: "+340",
       created: "System Default",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusBg: "#DCFCE7",
+      statusColor: "#166534",
     },
     {
       id: 5,
       name: "Billing Manager",
       description: "Financial operations",
-      icon: "💳",
-      iconBg: "bg-orange-100",
+      icon: CreditCard,
+      iconBg: "#FFEDD5",
       type: "Custom",
-      typeColor: "bg-purple-100 text-purple-700",
+      typeBg: "#EDE9FE",
+      typeColor: "#6D28D9",
       category: "Billing",
-      categoryColor: "bg-orange-100 text-orange-700",
+      categoryBg: "#FFEDD5",
+      categoryColor: "#9A3412",
       permissions: "28 permissions",
       users: 12,
       userAvatars: [
@@ -166,222 +209,258 @@ export function ManageRolesPage() {
       moreUsers: "+10",
       created: "Feb 3, 2024",
       status: "Pending",
-      statusColor: "bg-yellow-100 text-yellow-700",
+      statusBg: "#FEF9C3",
+      statusColor: "#854D0E",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Manage Roles</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/iam" className="hover:text-gray-700">IAM</Link>
-              <span>/</span>
-              <span className="text-gray-900">Manage Roles</span>
-            </nav>
-          </div>
-          <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-            + Create Role
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F9FAFB" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h4" fontWeight={700} color="#111827">
+              Manage Roles
+            </Typography>
+            <Breadcrumbs sx={{ mt: 1, color: "#6B7280" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Link component={RouterLink} to="/karnovate/iam" underline="hover" color="inherit">
+                IAM
+              </Link>
+              <Typography color="#111827">Manage Roles</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
+            Create Role
           </Button>
-        </div>
-      </div>
+        </Stack>
+      </Box>
 
-      <div className="p-8">
-        {/* Stats Cards */}
-        <div className="grid grid-cols-4 gap-6 mb-6">
-          {stats.map((stat, index) => {
-            const Icon = stat.icon;
+      <Box sx={{ px: 4, py: 4 }}>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3} sx={{ mb: 3 }}>
+          {stats.map((stat) => {
+            const StatIcon = stat.icon;
             return (
-              <div key={index} className={`${stat.bg} rounded-xl shadow-sm border border-gray-200 p-6`}>
-                <div className="flex items-start justify-between mb-3">
-                  <div className={`${stat.iconBg} p-3 rounded-lg`}>
-                    <Icon className={`w-6 h-6 ${stat.color}`} />
-                  </div>
-                  {stat.badge && (
-                    <Badge className={stat.badgeColor}>{stat.badge}</Badge>
-                  )}
-                  {stat.change && (
-                    <Badge className="bg-blue-100 text-blue-700">{stat.change}</Badge>
-                  )}
-                </div>
-                <h3 className="text-3xl font-bold text-gray-900 mb-1">{stat.value}</h3>
-                <p className="text-sm text-gray-600">{stat.label}</p>
-              </div>
+              <Card key={stat.label} sx={{ flex: 1, bgcolor: stat.bg, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+                <CardContent>
+                  <Stack direction="row" alignItems="flex-start" justifyContent="space-between" sx={{ mb: 2 }}>
+                    <Box sx={{ bgcolor: stat.iconBg, p: 1.5, borderRadius: 2 }}>
+                      <StatIcon size={24} color={stat.color} />
+                    </Box>
+                    {(stat.badge || stat.change) && (
+                      <Chip
+                        label={stat.badge ?? stat.change}
+                        size="small"
+                        sx={{ bgcolor: stat.badgeBg, color: stat.badgeColor, fontWeight: 600 }}
+                      />
+                    )}
+                  </Stack>
+                  <Typography variant="h4" fontWeight={700} color="#111827">
+                    {stat.value}
+                  </Typography>
+                  <Typography variant="body2" color="#6B7280">
+                    {stat.label}
+                  </Typography>
+                </CardContent>
+              </Card>
             );
           })}
-        </div>
+        </Stack>
 
-        {/* Filters & Search */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
-          <div className="flex items-center gap-4">
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <input
-                type="text"
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }}>
+              <TextField
+                fullWidth
                 placeholder="Search roles..."
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Search size={18} color="#9CA3AF" />
+                    </InputAdornment>
+                  ),
+                }}
               />
-            </div>
-            <Select defaultValue="all-roles">
-              <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="All Roles" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all-roles">All Roles</SelectItem>
-                <SelectItem value="system">System</SelectItem>
-                <SelectItem value="custom">Custom</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select defaultValue="all-permissions">
-              <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="All Permissions" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all-permissions">All Permissions</SelectItem>
-                <SelectItem value="admin">Admin</SelectItem>
-                <SelectItem value="users">Users</SelectItem>
-                <SelectItem value="billing">Billing</SelectItem>
-              </SelectContent>
-            </Select>
-            <Button variant="outline" size="icon">
-              <Settings className="w-4 h-4" />
-            </Button>
-          </div>
-        </div>
+              <FormControl sx={{ minWidth: 180 }}>
+                <Select defaultValue="all-roles">
+                  <MenuItem value="all-roles">All Roles</MenuItem>
+                  <MenuItem value="system">System</MenuItem>
+                  <MenuItem value="custom">Custom</MenuItem>
+                </Select>
+              </FormControl>
+              <FormControl sx={{ minWidth: 180 }}>
+                <Select defaultValue="all-permissions">
+                  <MenuItem value="all-permissions">All Permissions</MenuItem>
+                  <MenuItem value="admin">Admin</MenuItem>
+                  <MenuItem value="users">Users</MenuItem>
+                  <MenuItem value="billing">Billing</MenuItem>
+                </Select>
+              </FormControl>
+              <IconButton sx={{ border: "1px solid #E5E7EB", borderRadius: 2 }}>
+                <Settings size={18} />
+              </IconButton>
+            </Stack>
+          </CardContent>
+        </Card>
 
-        {/* Roles Table */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-          <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-gray-900">Role Management</h2>
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm">
-                <Download className="w-4 h-4 mr-2" />
-                Export
-              </Button>
-              <Button variant="outline" size="sm">
-                <Settings className="w-4 h-4 mr-2" />
-                Settings
-              </Button>
-            </div>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
-                <tr>
-                  <th className="px-6 py-3 text-left">
-                    <input type="checkbox" className="rounded border-gray-300" />
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Role Name
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Type
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Permissions
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Users
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Created
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Status
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
-                {roles.map((role) => (
-                  <tr key={role.id} className="hover:bg-gray-50 transition-colors">
-                    <td className="px-6 py-4">
-                      <input type="checkbox" className="rounded border-gray-300" />
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 ${role.iconBg} rounded-lg flex items-center justify-center text-xl`}>
-                          {role.icon}
-                        </div>
-                        <div>
-                          <div className="font-medium text-gray-900">{role.name}</div>
-                          <div className="text-sm text-gray-500">{role.description}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <Badge className={role.typeColor}>{role.type}</Badge>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center gap-2">
-                        <Badge className={role.categoryColor}>{role.category}</Badge>
-                        <span className="text-sm text-gray-600">{role.permissions}</span>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center gap-2">
-                        <div className="flex -space-x-2">
-                          {role.userAvatars.map((avatar, idx) => (
-                            <Avatar key={idx} className="w-8 h-8 border-2 border-white">
-                              <AvatarImage src={avatar} />
-                              <AvatarFallback>U</AvatarFallback>
-                            </Avatar>
-                          ))}
-                        </div>
-                        {role.moreUsers && (
-                          <span className="text-sm text-gray-600">{role.moreUsers}</span>
-                        )}
-                        <span className="font-medium text-gray-900">{role.users}</span>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
-                      {role.created}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <Badge className={role.statusColor}>{role.status}</Badge>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center gap-2">
-                        <Button variant="ghost" size="icon" className="h-8 w-8">
-                          <Eye className="w-4 h-4 text-blue-600" />
-                        </Button>
-                        <Button variant="ghost" size="icon" className="h-8 w-8">
-                          <Edit className="w-4 h-4 text-gray-600" />
-                        </Button>
-                        <Button variant="ghost" size="icon" className="h-8 w-8">
-                          <Trash2 className="w-4 h-4 text-red-600" />
-                        </Button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Pagination */}
-          <div className="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
-            <p className="text-sm text-gray-600">Showing 1-5 of 156 roles</p>
-            <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" disabled>Previous</Button>
-              <Button variant="default" size="sm" className="bg-blue-600 hover:bg-blue-700">1</Button>
-              <Button variant="outline" size="sm">2</Button>
-              <Button variant="outline" size="sm">3</Button>
-              <span className="text-sm text-gray-600">...</span>
-              <Button variant="outline" size="sm">32</Button>
-              <Button variant="outline" size="sm">Next</Button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <CardContent sx={{ borderBottom: "1px solid #E5E7EB" }}>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+              <Typography variant="h6" fontWeight={600} color="#111827">
+                Role Management
+              </Typography>
+              <Stack direction="row" spacing={1}>
+                <Button variant="outlined" startIcon={<Download size={16} />}>
+                  Export
+                </Button>
+                <Button variant="outlined" startIcon={<Settings size={16} />}>
+                  Settings
+                </Button>
+              </Stack>
+            </Stack>
+          </CardContent>
+          <TableContainer component={Paper} elevation={0} sx={{ borderRadius: 0 }}>
+            <Table>
+              <TableHead sx={{ bgcolor: "#F9FAFB" }}>
+                <TableRow>
+                  <TableCell padding="checkbox">
+                    <Checkbox />
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 700, fontSize: 12, letterSpacing: 0.5, color: "#6B7280" }}>
+                    ROLE NAME
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 700, fontSize: 12, letterSpacing: 0.5, color: "#6B7280" }}>
+                    TYPE
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 700, fontSize: 12, letterSpacing: 0.5, color: "#6B7280" }}>
+                    PERMISSIONS
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 700, fontSize: 12, letterSpacing: 0.5, color: "#6B7280" }}>
+                    USERS
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 700, fontSize: 12, letterSpacing: 0.5, color: "#6B7280" }}>
+                    CREATED
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 700, fontSize: 12, letterSpacing: 0.5, color: "#6B7280" }}>
+                    STATUS
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 700, fontSize: 12, letterSpacing: 0.5, color: "#6B7280" }}>
+                    ACTIONS
+                  </TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {roles.map((role) => {
+                  const RoleIcon = role.icon;
+                  return (
+                    <TableRow key={role.id} hover>
+                      <TableCell padding="checkbox">
+                        <Checkbox />
+                      </TableCell>
+                      <TableCell>
+                        <Stack direction="row" spacing={2} alignItems="center">
+                          <Box sx={{ width: 40, height: 40, bgcolor: role.iconBg, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                            <RoleIcon size={20} color="#374151" />
+                          </Box>
+                          <Box>
+                            <Typography fontWeight={600} color="#111827">
+                              {role.name}
+                            </Typography>
+                            <Typography variant="body2" color="#6B7280">
+                              {role.description}
+                            </Typography>
+                          </Box>
+                        </Stack>
+                      </TableCell>
+                      <TableCell>
+                        <Chip label={role.type} size="small" sx={{ bgcolor: role.typeBg, color: role.typeColor, fontWeight: 600 }} />
+                      </TableCell>
+                      <TableCell>
+                        <Stack direction="row" spacing={1} alignItems="center">
+                          <Chip label={role.category} size="small" sx={{ bgcolor: role.categoryBg, color: role.categoryColor, fontWeight: 600 }} />
+                          <Typography variant="body2" color="#6B7280">
+                            {role.permissions}
+                          </Typography>
+                        </Stack>
+                      </TableCell>
+                      <TableCell>
+                        <Stack direction="row" spacing={1} alignItems="center">
+                          <AvatarGroup max={4} sx={{ "& .MuiAvatar-root": { width: 28, height: 28, fontSize: 12 } }}>
+                            {role.userAvatars.map((avatar) => (
+                              <Avatar key={avatar} src={avatar} />
+                            ))}
+                          </AvatarGroup>
+                          {role.moreUsers && (
+                            <Typography variant="body2" color="#6B7280">
+                              {role.moreUsers}
+                            </Typography>
+                          )}
+                          <Typography fontWeight={600} color="#111827">
+                            {role.users}
+                          </Typography>
+                        </Stack>
+                      </TableCell>
+                      <TableCell>
+                        <Typography variant="body2" color="#6B7280">
+                          {role.created}
+                        </Typography>
+                      </TableCell>
+                      <TableCell>
+                        <Chip label={role.status} size="small" sx={{ bgcolor: role.statusBg, color: role.statusColor, fontWeight: 600 }} />
+                      </TableCell>
+                      <TableCell>
+                        <Stack direction="row" spacing={1}>
+                          <IconButton size="small" sx={{ bgcolor: "#EFF6FF" }}>
+                            <Eye size={16} color="#2563EB" />
+                          </IconButton>
+                          <IconButton size="small" sx={{ bgcolor: "#F3F4F6" }}>
+                            <Edit size={16} color="#4B5563" />
+                          </IconButton>
+                          <IconButton size="small" sx={{ bgcolor: "#FEE2E2" }}>
+                            <Trash2 size={16} color="#DC2626" />
+                          </IconButton>
+                        </Stack>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </TableContainer>
+          <Box sx={{ px: 3, py: 2, borderTop: "1px solid #E5E7EB" }}>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+              <Typography variant="body2" color="#6B7280">
+                Showing 1-5 of 156 roles
+              </Typography>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Button variant="outlined" size="small" disabled>
+                  Previous
+                </Button>
+                <Button variant="contained" size="small" sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }}>
+                  1
+                </Button>
+                <Button variant="outlined" size="small">
+                  2
+                </Button>
+                <Button variant="outlined" size="small">
+                  3
+                </Button>
+                <Typography variant="body2" color="#6B7280">
+                  ...
+                </Typography>
+                <Button variant="outlined" size="small">
+                  32
+                </Button>
+                <Button variant="outlined" size="small">
+                  Next
+                </Button>
+              </Stack>
+            </Stack>
+          </Box>
+        </Card>
+      </Box>
+    </Box>
   );
 }

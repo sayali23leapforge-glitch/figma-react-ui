@@ -1,259 +1,207 @@
-import { Link } from "react-router";
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Checkbox,
+  FormControl,
+  FormControlLabel,
+  Grid,
+  Link as MuiLink,
+  MenuItem,
+  Paper,
+  Radio,
+  RadioGroup,
+  Select,
+  Stack,
+  Switch,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
 
 export function EditUserProfile() {
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Edit Profile</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <Link to="/karnovate" className="text-blue-600 hover:underline">Home</Link>
-            <span>/</span>
-            <Link to="/karnovate" className="text-blue-600 hover:underline">IAM</Link>
-            <span>/</span>
-            <Link to="/karnovate/users" className="text-blue-600 hover:underline">Users</Link>
-            <span>/</span>
-            <Link to="/karnovate/user-profile-page" className="text-blue-600 hover:underline">Sarah Johnson</Link>
-            <span>/</span>
-            <span className="text-gray-900">Edit</span>
-          </nav>
-        </div>
-        <Link
-          to="/karnovate/user-profile-page"
-          className="px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg flex items-center gap-2"
-        >
-          ← Back to Profile
-        </Link>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700} color="text.primary">
+            Edit Profile
+          </Typography>
+          <Breadcrumbs sx={{ mt: 0.5 }}>
+            <MuiLink component={RouterLink} to="/karnovate" underline="hover" color="primary">
+              Home
+            </MuiLink>
+            <MuiLink component={RouterLink} to="/karnovate" underline="hover" color="primary">
+              IAM
+            </MuiLink>
+            <MuiLink component={RouterLink} to="/karnovate/users" underline="hover" color="primary">
+              Users
+            </MuiLink>
+            <MuiLink component={RouterLink} to="/karnovate/user-profile-page" underline="hover" color="primary">
+              Sarah Johnson
+            </MuiLink>
+            <Typography color="text.primary">Edit</Typography>
+          </Breadcrumbs>
+        </Box>
+        <Button component={RouterLink} to="/karnovate/user-profile-page" variant="text" color="inherit">
+          Back to Profile
+        </Button>
+      </Stack>
 
-      <div className="max-w-4xl">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 space-y-8">
-          {/* Profile Photo */}
-          <div>
-            <h3 className="font-bold text-gray-900 mb-4">Profile Photo</h3>
-            <div className="flex items-center gap-6">
-              <img
-                src="https://i.pravatar.cc/150?img=5"
-                alt="Sarah Johnson"
-                className="w-24 h-24 rounded-full"
+      <Box sx={{ maxWidth: 920 }}>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
+          <Stack spacing={4}>
+            <Box>
+              <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                Profile Photo
+              </Typography>
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={3} alignItems={{ sm: "center" }}>
+                <Avatar src="https://i.pravatar.cc/150?img=5" alt="Sarah Johnson" sx={{ width: 96, height: 96 }} />
+                <Box>
+                  <Stack direction="row" spacing={1.5} sx={{ mb: 1 }}>
+                    <Button variant="contained">Choose File</Button>
+                    <Button variant="outlined" color="inherit">
+                      Remove
+                    </Button>
+                  </Stack>
+                  <Typography variant="body2" color="text.secondary">
+                    JPG, GIF or PNG. Max size of 5MB
+                  </Typography>
+                </Box>
+              </Stack>
+            </Box>
+
+            <Box sx={{ borderTop: "1px solid", borderColor: "divider", pt: 3 }}>
+              <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                Personal Information
+              </Typography>
+              <Grid container spacing={2}>
+                <Grid item xs={12} md={6}>
+                  <TextField label="First Name" required defaultValue="Sarah" fullWidth />
+                </Grid>
+                <Grid item xs={12} md={6}>
+                  <TextField label="Last Name" required defaultValue="Johnson" fullWidth />
+                </Grid>
+                <Grid item xs={12}>
+                  <TextField label="Email Address" required type="email" defaultValue="sarah.johnson@company.com" fullWidth />
+                </Grid>
+                <Grid item xs={12} md={6}>
+                  <TextField label="Phone Number" type="tel" defaultValue="+1 (555) 123-4567" fullWidth />
+                </Grid>
+                <Grid item xs={12} md={6}>
+                  <TextField label="Employee ID" defaultValue="EMP-2023-0158" fullWidth />
+                </Grid>
+                <Grid item xs={12} md={6}>
+                  <TextField label="Department" defaultValue="Product Development" fullWidth />
+                </Grid>
+                <Grid item xs={12} md={6}>
+                  <TextField label="Office Location" defaultValue="San Francisco, CA" fullWidth />
+                </Grid>
+                <Grid item xs={12} md={6}>
+                  <TextField label="Reports To" defaultValue="John Doe - VP Product" fullWidth />
+                </Grid>
+                <Grid item xs={12} md={6}>
+                  <TextField label="Start Date" type="date" defaultValue="2023-01-15" fullWidth InputLabelProps={{ shrink: true }} />
+                </Grid>
+              </Grid>
+            </Box>
+
+            <Box sx={{ borderTop: "1px solid", borderColor: "divider", pt: 3 }}>
+              <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                Role & Access Settings
+              </Typography>
+              <Stack spacing={3}>
+                <FormControl fullWidth>
+                  <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                    Primary Role
+                  </Typography>
+                  <Select defaultValue="Manager">
+                    <MenuItem value="Manager">Manager</MenuItem>
+                    <MenuItem value="Senior Developer">Senior Developer</MenuItem>
+                    <MenuItem value="Team Lead">Team Lead</MenuItem>
+                    <MenuItem value="Administrator">Administrator</MenuItem>
+                  </Select>
+                </FormControl>
+
+                <Box>
+                  <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                    Account Status
+                  </Typography>
+                  <RadioGroup defaultValue="Active">
+                    <FormControlLabel value="Active" control={<Radio />} label="Active" />
+                    <FormControlLabel value="Suspended" control={<Radio />} label="Suspended" />
+                    <FormControlLabel value="Inactive" control={<Radio />} label="Inactive" />
+                  </RadioGroup>
+                </Box>
+
+                <Box>
+                  <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                    Permissions
+                  </Typography>
+                  <Stack>
+                    <FormControlLabel control={<Checkbox defaultChecked />} label="User Management" />
+                    <FormControlLabel control={<Checkbox defaultChecked />} label="Product Access" />
+                    <FormControlLabel control={<Checkbox defaultChecked />} label="Reports & Analytics" />
+                    <FormControlLabel control={<Checkbox />} label="System Administration" />
+                  </Stack>
+                </Box>
+              </Stack>
+            </Box>
+
+            <Box sx={{ borderTop: "1px solid", borderColor: "divider", pt: 3 }}>
+              <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                Security Preferences
+              </Typography>
+              <Stack spacing={2}>
+                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
+                  <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2}>
+                    <Box>
+                      <Typography fontWeight={600} color="text.primary">
+                        Require Multi-Factor Authentication
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        User must use MFA to access the system
+                      </Typography>
+                    </Box>
+                    <Switch defaultChecked />
+                  </Stack>
+                </Paper>
+
+                <TextField label="Session Timeout (hours)" type="number" defaultValue="8" fullWidth />
+
+                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
+                  <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2}>
+                    <Box>
+                      <Typography fontWeight={600} color="text.primary">
+                        Force Password Reset
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        User will be required to change password on next login
+                      </Typography>
+                    </Box>
+                    <Switch />
+                  </Stack>
+                </Paper>
+              </Stack>
+            </Box>
+
+            <Box sx={{ borderTop: "1px solid", borderColor: "divider", pt: 3 }}>
+              <FormControlLabel
+                control={<Checkbox />}
+                label="Changes will be applied immediately"
+                sx={{ mb: 2 }}
               />
-              <div className="flex-1">
-                <div className="flex gap-2 mb-2">
-                  <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-                    📁 Choose File
-                  </button>
-                  <button className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
-                    Remove
-                  </button>
-                </div>
-                <p className="text-sm text-gray-600">JPG, GIF or PNG. Max size of 5MB</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Personal Information */}
-          <div className="pt-6 border-t border-gray-200">
-            <h3 className="font-bold text-gray-900 mb-4">Personal Information</h3>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  First Name <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  defaultValue="Sarah"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Last Name <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  defaultValue="Johnson"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-
-              <div className="col-span-2">
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Email Address <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="email"
-                  defaultValue="sarah.johnson@company.com"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
-                <input
-                  type="tel"
-                  defaultValue="+1 (555) 123-4567"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Employee ID</label>
-                <input
-                  type="text"
-                  defaultValue="EMP-2023-0158"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Department</label>
-                <input
-                  type="text"
-                  defaultValue="Product Development"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Office Location</label>
-                <input
-                  type="text"
-                  defaultValue="San Francisco, CA"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Reports To</label>
-                <input
-                  type="text"
-                  defaultValue="John Doe - VP Product"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Start Date</label>
-                <input
-                  type="date"
-                  defaultValue="2023-01-15"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Role & Access Settings */}
-          <div className="pt-6 border-t border-gray-200">
-            <h3 className="font-bold text-gray-900 mb-4">Role & Access Settings</h3>
-
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Primary Role</label>
-                <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-                  <option>Manager</option>
-                  <option>Senior Developer</option>
-                  <option>Team Lead</option>
-                  <option>Administrator</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-3">Account Status</label>
-                <div className="space-y-2">
-                  <label className="flex items-center gap-2">
-                    <input type="radio" name="status" defaultChecked />
-                    <span className="text-sm text-gray-700">Active</span>
-                  </label>
-                  <label className="flex items-center gap-2">
-                    <input type="radio" name="status" />
-                    <span className="text-sm text-gray-700">Suspended</span>
-                  </label>
-                  <label className="flex items-center gap-2">
-                    <input type="radio" name="status" />
-                    <span className="text-sm text-gray-700">Inactive</span>
-                  </label>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-3">Permissions</label>
-                <div className="space-y-2">
-                  <label className="flex items-center gap-2">
-                    <input type="checkbox" defaultChecked />
-                    <span className="text-sm text-gray-700">User Management</span>
-                  </label>
-                  <label className="flex items-center gap-2">
-                    <input type="checkbox" defaultChecked />
-                    <span className="text-sm text-gray-700">Product Access</span>
-                  </label>
-                  <label className="flex items-center gap-2">
-                    <input type="checkbox" defaultChecked />
-                    <span className="text-sm text-gray-700">Reports & Analytics</span>
-                  </label>
-                  <label className="flex items-center gap-2">
-                    <input type="checkbox" />
-                    <span className="text-sm text-gray-700">System Administration</span>
-                  </label>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Security Preferences */}
-          <div className="pt-6 border-t border-gray-200">
-            <h3 className="font-bold text-gray-900 mb-4">Security Preferences</h3>
-
-            <div className="space-y-4">
-              <label className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
-                <div>
-                  <p className="font-medium text-gray-900">Require Multi-Factor Authentication</p>
-                  <p className="text-sm text-gray-600">User must use MFA to access the system</p>
-                </div>
-                <input type="checkbox" defaultChecked className="w-12 h-6" />
-              </label>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Session Timeout (hours)</label>
-                <input
-                  type="number"
-                  defaultValue="8"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-
-              <label className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
-                <div>
-                  <p className="font-medium text-gray-900">Force Password Reset</p>
-                  <p className="text-sm text-gray-600">User will be required to change password on next login</p>
-                </div>
-                <input type="checkbox" className="w-12 h-6" />
-              </label>
-            </div>
-          </div>
-
-          {/* Submit */}
-          <div className="pt-6 border-t border-gray-200">
-            <div className="flex items-center gap-2 mb-6">
-              <input type="checkbox" id="confirm-changes" />
-              <label htmlFor="confirm-changes" className="text-sm text-gray-700">
-                Changes will be applied immediately
-              </label>
-            </div>
-
-            <div className="flex justify-end gap-3">
-              <button className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium">
-                Cancel
-              </button>
-              <button className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium flex items-center gap-2">
-                💾 Save Changes
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+              <Stack direction="row" spacing={2} justifyContent="flex-end">
+                <Button variant="outlined" color="inherit">
+                  Cancel
+                </Button>
+                <Button variant="contained">Save Changes</Button>
+              </Stack>
+            </Box>
+          </Stack>
+        </Paper>
+      </Box>
+    </Box>
   );
 }

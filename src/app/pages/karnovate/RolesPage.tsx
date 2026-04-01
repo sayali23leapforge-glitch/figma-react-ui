@@ -1,108 +1,120 @@
-import { Link } from "react-router";
+import { Link as RouterLink } from "react-router";
+import { Shield, Users, Key } from "lucide-react";
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Link,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
 
 export function RolesPage() {
   const roles = [
-    { icon: "👑", name: "Super Admin", desc: "Full system access", users: 3, permissions: 24, color: "bg-purple-100" },
-    { icon: "👤", name: "Admin", desc: "Administrative access", users: 12, permissions: 18, color: "bg-blue-100" },
-    { icon: "👥", name: "Manager", desc: "Team management", users: 45, permissions: 12, color: "bg-green-100" },
-    { icon: "📝", name: "Editor", desc: "Content management", users: 89, permissions: 8, color: "bg-orange-100" },
-    { icon: "👁️", name: "Viewer", desc: "Read-only access", users: 157, permissions: 4, color: "bg-gray-100" },
+    { icon: Shield, name: "Super Admin", desc: "Full system access", users: 3, permissions: 24, color: "#EDE9FE" },
+    { icon: Users, name: "Admin", desc: "Administrative access", users: 12, permissions: 18, color: "#DBEAFE" },
+    { icon: Users, name: "Manager", desc: "Team management", users: 45, permissions: 12, color: "#DCFCE7" },
+    { icon: Key, name: "Editor", desc: "Content management", users: 89, permissions: 8, color: "#FFEDD5" },
+    { icon: Shield, name: "Viewer", desc: "Read-only access", users: 157, permissions: 4, color: "#F3F4F6" },
+  ];
+
+  const stats = [
+    { label: "Total Roles", value: "5", icon: Shield, color: "#2563EB", bg: "#EFF6FF" },
+    { label: "Assigned Users", value: "306", icon: Users, color: "#16A34A", bg: "#ECFDF3" },
+    { label: "Total Permissions", value: "66", icon: Key, color: "#7C3AED", bg: "#F5F3FF" },
   ];
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Roles & Permissions</h1>
-          <p className="text-gray-600">Manage user roles and access controls</p>
-        </div>
-        <Link
-          to="/karnovate/create-new-role"
-          className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 flex items-center gap-2"
-        >
-          + Create New Role
-        </Link>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700} color="#111827">
+            Roles & Permissions
+          </Typography>
+          <Typography variant="body2" color="#6B7280">
+            Manage user roles and access controls
+          </Typography>
+        </Box>
+        <Button component={RouterLink} to="/karnovate/create-new-role" variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
+          Create New Role
+        </Button>
+      </Stack>
 
-      {/* Stats */}
-      <div className="grid grid-cols-3 gap-6 mb-6">
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-2xl mb-2">
-            🎭
-          </div>
-          <p className="text-3xl font-bold text-gray-900">5</p>
-          <p className="text-sm text-gray-600">Total Roles</p>
-        </div>
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 text-2xl mb-2">
-            👥
-          </div>
-          <p className="text-3xl font-bold text-gray-900">306</p>
-          <p className="text-sm text-gray-600">Assigned Users</p>
-        </div>
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 text-2xl mb-2">
-            🔐
-          </div>
-          <p className="text-3xl font-bold text-gray-900">66</p>
-          <p className="text-sm text-gray-600">Total Permissions</p>
-        </div>
-      </div>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ mb: 3 }}>
+        {stats.map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Card key={stat.label} sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB", bgcolor: stat.bg }}>
+              <CardContent>
+                <Box sx={{ width: 48, height: 48, bgcolor: "#FFFFFF", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center", mb: 2 }}>
+                  <Icon size={22} color={stat.color} />
+                </Box>
+                <Typography variant="h4" fontWeight={700} color="#111827">
+                  {stat.value}
+                </Typography>
+                <Typography variant="body2" color="#6B7280">
+                  {stat.label}
+                </Typography>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </Stack>
 
-      {/* Roles Grid */}
-      <div className="bg-white rounded-xl shadow-sm border">
-        <div className="p-6 border-b">
-          <div className="flex items-center justify-between">
-            <h2 className="font-bold text-gray-900">Roles</h2>
-            <div className="flex gap-2">
-              <input
-                type="text"
-                placeholder="Search roles..."
-                className="px-4 py-2 border rounded-lg"
-              />
-              <Link
-                to="/karnovate/permission-matrix"
-                className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm"
-              >
+      <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+        <CardContent sx={{ borderBottom: "1px solid #E5E7EB" }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+            <Typography fontWeight={700} color="#111827">
+              Roles
+            </Typography>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }}>
+              <TextField placeholder="Search roles..." size="small" />
+              <Button component={RouterLink} to="/karnovate/permission-matrix" variant="outlined">
                 View Permission Matrix
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        <div className="divide-y">
-          {roles.map((role, i) => (
-            <div key={i} className="p-6 hover:bg-gray-50">
-              <div className="flex items-center gap-4">
-                <div className={`w-14 h-14 ${role.color} rounded-xl flex items-center justify-center text-3xl`}>
-                  {role.icon}
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-1">
-                    <h3 className="font-bold text-gray-900">{role.name}</h3>
-                    <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium">
-                      {role.users} users
-                    </span>
-                  </div>
-                  <p className="text-sm text-gray-600">{role.desc}</p>
-                  <p className="text-sm text-gray-500 mt-2">{role.permissions} permissions granted</p>
-                </div>
-                <div className="flex gap-2">
-                  <Link
-                    to="/karnovate/edit-role-page"
-                    className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
-                  >
-                    Edit
-                  </Link>
-                  <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-                    View
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+              </Button>
+            </Stack>
+          </Stack>
+        </CardContent>
+        <Box>
+          {roles.map((role) => {
+            const Icon = role.icon;
+            return (
+              <Box key={role.name} sx={{ p: 3, borderTop: "1px solid #F3F4F6", "&:hover": { bgcolor: "#F9FAFB" } }}>
+                <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <Box sx={{ width: 56, height: 56, bgcolor: role.color, borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <Icon size={22} color="#111827" />
+                    </Box>
+                    <Box>
+                      <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
+                        <Typography fontWeight={700} color="#111827">
+                          {role.name}
+                        </Typography>
+                        <Chip label={`${role.users} users`} size="small" sx={{ bgcolor: "#DBEAFE", color: "#1D4ED8", fontWeight: 600 }} />
+                      </Stack>
+                      <Typography variant="body2" color="#6B7280">
+                        {role.desc}
+                      </Typography>
+                      <Typography variant="caption" color="#6B7280" sx={{ mt: 0.5, display: "block" }}>
+                        {role.permissions} permissions granted
+                      </Typography>
+                    </Box>
+                  </Stack>
+                  <Stack direction="row" spacing={2}>
+                    <Button component={RouterLink} to="/karnovate/edit-role-page" variant="outlined">
+                      Edit
+                    </Button>
+                    <Button variant="outlined">View</Button>
+                  </Stack>
+                </Stack>
+              </Box>
+            );
+          })}
+        </Box>
+      </Card>
+    </Box>
   );
 }

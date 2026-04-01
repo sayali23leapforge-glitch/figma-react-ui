@@ -1,140 +1,154 @@
-import { Settings } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Grid,
+  MenuItem,
+  Select,
+  Stack,
+  TextField,
+  Typography,
+  Avatar,
+} from "@mui/material";
+import { Settings, Wrench, CreditCard, Briefcase, MessageSquare, AlertTriangle, Lock, User, Archive, ClipboardList, Ticket, Clock, Users } from "lucide-react";
 
 export function SupportQueues() {
   const queues = [
-    { name: "Technical Support", desc: "Hardware & Software Issues", icon: "🔧", color: "bg-blue-100", open: 23, pending: 8, avgTime: "1.2h", agents: 4, status: "Active", statusBadge: "bg-green-100 text-green-700" },
-    { name: "Billing Support", desc: "Payment, Invoices & Account Issues", icon: "💳", color: "bg-green-100", open: 15, pending: 5, avgTime: "2.1h", agents: 3, status: "Active", statusBadge: "bg-green-100 text-green-700" },
-    { name: "Sales Support", desc: "Pre-sales & Product Info", icon: "💼", color: "bg-purple-100", open: 12, pending: 3, avgTime: "45m", agents: 2, status: "Active", statusBadge: "bg-green-100 text-green-700" },
-    { name: "General Inquiries", desc: "General Questions & Info", icon: "💬", color: "bg-orange-100", open: 31, pending: 12, avgTime: "3.2h", agents: 3, status: "Active", statusBadge: "bg-green-100 text-green-700" },
-    { name: "Urgent Issues", desc: "Critical & High Priority", icon: "⚠️", color: "bg-red-100", open: 7, pending: 2, avgTime: "30m", agents: 5, status: "Active", statusBadge: "bg-green-100 text-green-700" },
-    { name: "Security Issues", desc: "Account & Security", icon: "🔒", color: "bg-blue-100", open: 9, pending: 4, avgTime: "1.8h", agents: 3, status: "Active", statusBadge: "bg-green-100 text-green-700" },
-    { name: "Onboarding", desc: "New Customer Setup", icon: "👤", color: "bg-pink-100", open: 18, pending: 6, avgTime: "2.5h", agents: 2, status: "Active", statusBadge: "bg-green-100 text-green-700" },
-    { name: "Archived Queue", desc: "Legacy Support", icon: "📦", color: "bg-gray-100", open: 0, pending: 0, avgTime: "-", agents: 0, status: "Inactive", statusBadge: "bg-gray-100 text-gray-700" },
+    { name: "Technical Support", desc: "Hardware & Software Issues", icon: Wrench, color: "#dbeafe", open: 23, pending: 8, avgTime: "1.2h", agents: 4, status: "Active" },
+    { name: "Billing Support", desc: "Payment, Invoices & Account Issues", icon: CreditCard, color: "#dcfce7", open: 15, pending: 5, avgTime: "2.1h", agents: 3, status: "Active" },
+    { name: "Sales Support", desc: "Pre-sales & Product Info", icon: Briefcase, color: "#ede9fe", open: 12, pending: 3, avgTime: "45m", agents: 2, status: "Active" },
+    { name: "General Inquiries", desc: "General Questions & Info", icon: MessageSquare, color: "#ffedd5", open: 31, pending: 12, avgTime: "3.2h", agents: 3, status: "Active" },
+    { name: "Urgent Issues", desc: "Critical & High Priority", icon: AlertTriangle, color: "#fee2e2", open: 7, pending: 2, avgTime: "30m", agents: 5, status: "Active" },
+    { name: "Security Issues", desc: "Account & Security", icon: Lock, color: "#dbeafe", open: 9, pending: 4, avgTime: "1.8h", agents: 3, status: "Active" },
+    { name: "Onboarding", desc: "New Customer Setup", icon: User, color: "#fce7f3", open: 18, pending: 6, avgTime: "2.5h", agents: 2, status: "Active" },
+    { name: "Archived Queue", desc: "Legacy Support", icon: Archive, color: "#f3f4f6", open: 0, pending: 0, avgTime: "-", agents: 0, status: "Inactive" },
   ];
 
+  const statusChip = (status: string) => (status === "Active" ? { label: status, color: "success" as const } : { label: status, color: "default" as const });
+
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Support Queues</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <span className="text-blue-600">Home</span>
-            <span>/</span>
-            <span className="text-blue-600">Helpdesk</span>
-            <span>/</span>
-            <span className="text-gray-900">Queues</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">+ New Queue</button>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mb={3}>
+        <Box>
+          <Typography variant="h5" fontWeight={700}>Support Queues</Typography>
+          <Stack direction="row" spacing={1} mt={1}>
+            <Typography variant="body2" color="primary">Home</Typography>
+            <Typography variant="body2" color="text.secondary">/</Typography>
+            <Typography variant="body2" color="primary">Helpdesk</Typography>
+            <Typography variant="body2" color="text.secondary">/</Typography>
+            <Typography variant="body2" color="text.primary">Queues</Typography>
+          </Stack>
+        </Box>
+        <Button variant="contained">New Queue</Button>
+      </Stack>
 
-      {/* Stats */}
-      <div className="grid grid-cols-4 gap-6 mb-8">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 text-center">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <span className="text-2xl">📋</span>
-          </div>
-          <p className="text-3xl font-bold text-blue-600">8</p>
-          <p className="text-sm text-gray-600">Total Queues</p>
-        </div>
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 text-center">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <span className="text-2xl">🎫</span>
-          </div>
-          <p className="text-3xl font-bold text-orange-600">156</p>
-          <p className="text-sm text-gray-600">Active Tickets</p>
-        </div>
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 text-center">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <span className="text-2xl">⏱️</span>
-          </div>
-          <p className="text-3xl font-bold text-green-600">2.5h</p>
-          <p className="text-sm text-gray-600">Avg Response Time</p>
-        </div>
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 text-center">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <span className="text-2xl">👥</span>
-          </div>
-          <p className="text-3xl font-bold text-purple-600">12</p>
-          <p className="text-sm text-gray-600">Agents Online</p>
-        </div>
-      </div>
+      <Grid container spacing={3} mb={3}>
+        {[
+          { label: "Total Queues", value: "8", icon: ClipboardList, color: "#3b82f6" },
+          { label: "Active Tickets", value: "156", icon: Ticket, color: "#f97316" },
+          { label: "Avg Response Time", value: "2.5h", icon: Clock, color: "#22c55e" },
+          { label: "Agents Online", value: "12", icon: Users, color: "#8b5cf6" },
+        ].map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Grid item xs={12} md={6} lg={3} key={stat.label}>
+              <Card variant="outlined" sx={{ borderRadius: 2, textAlign: "center" }}>
+                <CardContent>
+                  <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#f8fafc", display: "flex", alignItems: "center", justifyContent: "center", mx: "auto", mb: 2, color: stat.color }}>
+                    <Icon size={22} />
+                  </Box>
+                  <Typography variant="h4" fontWeight={700} color={stat.color}>{stat.value}</Typography>
+                  <Typography variant="body2" color="text.secondary">{stat.label}</Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          );
+        })}
+      </Grid>
 
-      {/* Search and Filters */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6 flex items-center gap-4">
-        <input type="text" placeholder="Search queues..." className="flex-1 px-4 py-2 border border-gray-300 rounded-lg" />
-        <select className="px-4 py-2 border border-gray-300 rounded-lg">
-          <option>All Departments</option>
-          <option>Support</option>
-          <option>Sales</option>
-        </select>
-        <select className="px-4 py-2 border border-gray-300 rounded-lg">
-          <option>All Status</option>
-          <option>Active</option>
-          <option>Inactive</option>
-        </select>
-      </div>
+      <Card variant="outlined" sx={{ borderRadius: 2, p: 2, mb: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }}>
+          <TextField fullWidth size="small" placeholder="Search queues..." />
+          <Select size="small" defaultValue="All Departments">
+            <MenuItem value="All Departments">All Departments</MenuItem>
+            <MenuItem value="Support">Support</MenuItem>
+            <MenuItem value="Sales">Sales</MenuItem>
+          </Select>
+          <Select size="small" defaultValue="All Status">
+            <MenuItem value="All Status">All Status</MenuItem>
+            <MenuItem value="Active">Active</MenuItem>
+            <MenuItem value="Inactive">Inactive</MenuItem>
+          </Select>
+        </Stack>
+      </Card>
 
-      {/* Queue Cards */}
-      <div className="grid grid-cols-2 gap-6">
-        {queues.map((queue, i) => (
-          <div key={i} className="bg-white rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
-            <div className={`${queue.color} border-b border-gray-200 p-4 rounded-t-xl`}>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-2xl shadow-sm">{queue.icon}</div>
-                  <div>
-                    <h3 className="font-bold text-gray-900">{queue.name}</h3>
-                    <p className="text-sm text-gray-600">{queue.desc}</p>
-                  </div>
-                </div>
-                <span className={`px-2 py-1 rounded text-xs font-medium ${queue.statusBadge}`}>{queue.status}</span>
-              </div>
-            </div>
+      <Grid container spacing={3}>
+        {queues.map((queue, index) => {
+          const Icon = queue.icon;
+          const status = statusChip(queue.status);
+          return (
+            <Grid item xs={12} md={6} key={queue.name}>
+              <Card variant="outlined" sx={{ borderRadius: 2, height: "100%" }}>
+                <Box sx={{ backgroundColor: queue.color, p: 2, borderBottom: "1px solid #e5e7eb" }}>
+                  <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <Icon size={22} />
+                      </Box>
+                      <Box>
+                        <Typography fontWeight={700}>{queue.name}</Typography>
+                        <Typography variant="body2" color="text.secondary">{queue.desc}</Typography>
+                      </Box>
+                    </Stack>
+                    <Chip label={status.label} color={status.color} size="small" />
+                  </Stack>
+                </Box>
+                <CardContent>
+                  <Grid container spacing={2} mb={2}>
+                    {[
+                      { label: "Open", value: queue.open },
+                      { label: "Pending", value: queue.pending },
+                      { label: "Avg Time", value: queue.avgTime },
+                    ].map((item) => (
+                      <Grid item xs={4} key={item.label}>
+                        <Typography variant="h6" fontWeight={700} textAlign="center">{item.value}</Typography>
+                        <Typography variant="caption" color="text.secondary" display="block" textAlign="center">{item.label}</Typography>
+                      </Grid>
+                    ))}
+                  </Grid>
 
-            <div className="p-4">
-              <div className="grid grid-cols-3 gap-4 mb-4">
-                <div className="text-center">
-                  <p className="text-2xl font-bold text-gray-900">{queue.open}</p>
-                  <p className="text-xs text-gray-600">Open</p>
-                </div>
-                <div className="text-center">
-                  <p className="text-2xl font-bold text-gray-900">{queue.pending}</p>
-                  <p className="text-xs text-gray-600">Pending</p>
-                </div>
-                <div className="text-center">
-                  <p className="text-2xl font-bold text-gray-900">{queue.avgTime}</p>
-                  <p className="text-xs text-gray-600">Avg Time</p>
-                </div>
-              </div>
+                  <Box mb={2}>
+                    <Typography variant="body2" color="text.secondary" mb={1}>
+                      Assigned Agents <strong>{queue.agents}</strong>
+                    </Typography>
+                    {queue.agents > 0 ? (
+                      <Stack direction="row" spacing={-0.5}>
+                        {[...Array(Math.min(queue.agents, 3))].map((_, j) => (
+                          <Avatar key={j} src={`https://i.pravatar.cc/150?img=${j + index + 5}`} sx={{ width: 32, height: 32, border: "2px solid #fff" }} />
+                        ))}
+                        {queue.agents > 3 && (
+                          <Box sx={{ width: 32, height: 32, borderRadius: "50%", backgroundColor: "#e5e7eb", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, color: "#6b7280", border: "2px solid #fff" }}>
+                            +{queue.agents - 3}
+                          </Box>
+                        )}
+                      </Stack>
+                    ) : (
+                      <Typography variant="body2" color="text.secondary">No agents assigned</Typography>
+                    )}
+                  </Box>
 
-              <div className="mb-4">
-                <p className="text-sm text-gray-600 mb-2">Assigned Agents <span className="font-bold">{queue.agents}</span></p>
-                <div className="flex -space-x-2">
-                  {queue.agents > 0 && [...Array(Math.min(queue.agents, 3))].map((_, j) => (
-                    <Avatar key={j} className="w-8 h-8 border-2 border-white">
-                      <AvatarImage src={`https://i.pravatar.cc/150?img=${j + i + 5}`} />
-                      <AvatarFallback>A</AvatarFallback>
-                    </Avatar>
-                  ))}
-                  {queue.agents > 3 && (
-                    <div className="w-8 h-8 bg-gray-200 rounded-full border-2 border-white flex items-center justify-center text-xs font-bold text-gray-600">+{queue.agents - 3}</div>
-                  )}
-                  {queue.agents === 0 && <p className="text-sm text-gray-500">No agents assigned</p>}
-                </div>
-              </div>
-
-              <div className="flex gap-2">
-                <button className="flex-1 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">View Tickets</button>
-                <button className="p-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-                  <Settings className="w-4 h-4 text-gray-600" />
-                </button>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+                  <Stack direction="row" spacing={2}>
+                    <Button variant="contained" fullWidth>View Tickets</Button>
+                    <Button variant="outlined"><Settings size={16} /></Button>
+                  </Stack>
+                </CardContent>
+              </Card>
+            </Grid>
+          );
+        })}
+      </Grid>
+    </Box>
   );
 }

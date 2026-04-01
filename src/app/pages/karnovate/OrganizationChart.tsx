@@ -1,416 +1,328 @@
 import { useState } from "react";
-import { Users, ChevronDown, ChevronRight, Mail, Phone, Building2, Search, Download, ZoomIn, ZoomOut } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Link } from "react-router";
 import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Chip,
+  Grid,
+  IconButton,
+  Link as MuiLink,
+  MenuItem,
+  Paper,
   Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../components/ui/select";
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import MailIcon from "@mui/icons-material/Mail";
+import PhoneIcon from "@mui/icons-material/Phone";
+import BusinessIcon from "@mui/icons-material/Business";
+import SearchIcon from "@mui/icons-material/Search";
+import DownloadIcon from "@mui/icons-material/Download";
+import ZoomInIcon from "@mui/icons-material/ZoomIn";
+import ZoomOutIcon from "@mui/icons-material/ZoomOut";
+import PeopleIcon from "@mui/icons-material/People";
 
 export function OrganizationChart() {
   const [expandedDepts, setExpandedDepts] = useState<string[]>(["engineering", "sales"]);
   const [zoomLevel, setZoomLevel] = useState(100);
 
   const ceo = {
-    id: "ceo-1",
     name: "Robert Anderson",
     title: "Chief Executive Officer",
     email: "robert.a@company.com",
     phone: "+1 (555) 100-0001",
     avatar: "https://i.pravatar.cc/150?img=15",
-    department: "Executive",
   };
 
   const executiveTeam = [
     {
-      id: "cto-1",
+      id: "engineering",
       name: "Michael Chen",
       title: "Chief Technology Officer",
       email: "michael.c@company.com",
       phone: "+1 (555) 100-0002",
       avatar: "https://i.pravatar.cc/150?img=8",
       department: "Engineering",
-      deptId: "engineering",
       teamSize: 82,
-      color: "bg-blue-500",
+      color: "#3b82f6",
       teams: [
-        {
-          name: "Frontend Team",
-          lead: "Sarah Johnson",
-          avatar: "https://i.pravatar.cc/150?img=1",
-          members: 24,
-        },
-        {
-          name: "Backend Team",
-          lead: "David Park",
-          avatar: "https://i.pravatar.cc/150?img=16",
-          members: 28,
-        },
-        {
-          name: "DevOps Team",
-          lead: "Alex Morgan",
-          avatar: "https://i.pravatar.cc/150?img=11",
-          members: 12,
-        },
-        {
-          name: "QA Team",
-          lead: "Emma Wilson",
-          avatar: "https://i.pravatar.cc/150?img=17",
-          members: 18,
-        },
+        { name: "Frontend Team", lead: "Sarah Johnson", avatar: "https://i.pravatar.cc/150?img=1", members: 24 },
+        { name: "Backend Team", lead: "David Park", avatar: "https://i.pravatar.cc/150?img=16", members: 28 },
+        { name: "DevOps Team", lead: "Alex Morgan", avatar: "https://i.pravatar.cc/150?img=11", members: 12 },
+        { name: "QA Team", lead: "Emma Wilson", avatar: "https://i.pravatar.cc/150?img=17", members: 18 },
       ],
     },
     {
-      id: "cso-1",
+      id: "sales",
       name: "Jennifer Martinez",
       title: "Chief Sales Officer",
       email: "jennifer.m@company.com",
       phone: "+1 (555) 100-0003",
       avatar: "https://i.pravatar.cc/150?img=9",
       department: "Sales",
-      deptId: "sales",
       teamSize: 45,
-      color: "bg-green-500",
+      color: "#22c55e",
       teams: [
-        {
-          name: "Enterprise Sales",
-          lead: "Lisa Chen",
-          avatar: "https://i.pravatar.cc/150?img=5",
-          members: 18,
-        },
-        {
-          name: "SMB Sales",
-          lead: "Tom Rodriguez",
-          avatar: "https://i.pravatar.cc/150?img=18",
-          members: 15,
-        },
-        {
-          name: "Sales Operations",
-          lead: "Kate Williams",
-          avatar: "https://i.pravatar.cc/150?img=19",
-          members: 12,
-        },
+        { name: "Enterprise Sales", lead: "Lisa Chen", avatar: "https://i.pravatar.cc/150?img=5", members: 18 },
+        { name: "SMB Sales", lead: "Tom Rodriguez", avatar: "https://i.pravatar.cc/150?img=18", members: 15 },
+        { name: "Sales Operations", lead: "Kate Williams", avatar: "https://i.pravatar.cc/150?img=19", members: 12 },
       ],
     },
     {
-      id: "cmo-1",
+      id: "marketing",
       name: "David Rodriguez",
       title: "Chief Marketing Officer",
       email: "david.r@company.com",
       phone: "+1 (555) 100-0004",
       avatar: "https://i.pravatar.cc/150?img=4",
       department: "Marketing",
-      deptId: "marketing",
       teamSize: 35,
-      color: "bg-yellow-500",
+      color: "#f59e0b",
       teams: [
-        {
-          name: "Content Marketing",
-          lead: "Sophie Turner",
-          avatar: "https://i.pravatar.cc/150?img=20",
-          members: 12,
-        },
-        {
-          name: "Digital Marketing",
-          lead: "Chris Anderson",
-          avatar: "https://i.pravatar.cc/150?img=21",
-          members: 15,
-        },
-        {
-          name: "Brand & Creative",
-          lead: "Maya Patel",
-          avatar: "https://i.pravatar.cc/150?img=22",
-          members: 8,
-        },
+        { name: "Content Marketing", lead: "Sophie Turner", avatar: "https://i.pravatar.cc/150?img=20", members: 12 },
+        { name: "Digital Marketing", lead: "Chris Anderson", avatar: "https://i.pravatar.cc/150?img=21", members: 15 },
+        { name: "Brand & Creative", lead: "Maya Patel", avatar: "https://i.pravatar.cc/150?img=22", members: 8 },
       ],
     },
     {
-      id: "cpo-1",
+      id: "product",
       name: "Amanda Taylor",
       title: "Chief Product Officer",
       email: "amanda.t@company.com",
       phone: "+1 (555) 100-0005",
       avatar: "https://i.pravatar.cc/150?img=23",
       department: "Product",
-      deptId: "product",
       teamSize: 32,
-      color: "bg-purple-500",
+      color: "#8b5cf6",
       teams: [
-        {
-          name: "Product Management",
-          lead: "Mark Wilson",
-          avatar: "https://i.pravatar.cc/150?img=2",
-          members: 18,
-        },
-        {
-          name: "Product Design",
-          lead: "Emily Davis",
-          avatar: "https://i.pravatar.cc/150?img=3",
-          members: 14,
-        },
+        { name: "Product Management", lead: "Mark Wilson", avatar: "https://i.pravatar.cc/150?img=2", members: 18 },
+        { name: "Product Design", lead: "Emily Davis", avatar: "https://i.pravatar.cc/150?img=3", members: 14 },
       ],
     },
     {
-      id: "chro-1",
+      id: "hr",
       name: "Patricia Lee",
       title: "Chief Human Resources Officer",
       email: "patricia.l@company.com",
       phone: "+1 (555) 100-0006",
       avatar: "https://i.pravatar.cc/150?img=24",
       department: "HR & Admin",
-      deptId: "hr",
       teamSize: 25,
-      color: "bg-pink-500",
+      color: "#ec4899",
       teams: [
-        {
-          name: "Recruitment",
-          lead: "James Wilson",
-          avatar: "https://i.pravatar.cc/150?img=25",
-          members: 8,
-        },
-        {
-          name: "HR Operations",
-          lead: "Rachel Green",
-          avatar: "https://i.pravatar.cc/150?img=26",
-          members: 10,
-        },
-        {
-          name: "L&D",
-          lead: "Oliver Brown",
-          avatar: "https://i.pravatar.cc/150?img=27",
-          members: 7,
-        },
+        { name: "Recruitment", lead: "James Wilson", avatar: "https://i.pravatar.cc/150?img=25", members: 8 },
+        { name: "HR Operations", lead: "Rachel Green", avatar: "https://i.pravatar.cc/150?img=26", members: 10 },
+        { name: "L&D", lead: "Oliver Brown", avatar: "https://i.pravatar.cc/150?img=27", members: 7 },
       ],
     },
   ];
 
   const toggleDepartment = (deptId: string) => {
-    setExpandedDepts(prev =>
-      prev.includes(deptId)
-        ? prev.filter(id => id !== deptId)
-        : [...prev, deptId]
+    setExpandedDepts((prev) =>
+      prev.includes(deptId) ? prev.filter((id) => id !== deptId) : [...prev, deptId]
     );
   };
 
-  const handleZoomIn = () => setZoomLevel(prev => Math.min(prev + 10, 150));
-  const handleZoomOut = () => setZoomLevel(prev => Math.max(prev - 10, 50));
+  const handleZoomIn = () => setZoomLevel((prev) => Math.min(prev + 10, 150));
+  const handleZoomOut = () => setZoomLevel((prev) => Math.max(prev - 10, 50));
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Organization Chart</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <span className="hover:text-gray-700">HRM</span>
-              <span>/</span>
-              <span className="text-gray-900">Organization</span>
-            </nav>
-          </div>
-          <div className="flex gap-3">
-            <div className="flex items-center gap-2 bg-gray-100 rounded-lg p-1">
-              <Button variant="ghost" size="icon" onClick={handleZoomOut}>
-                <ZoomOut className="w-4 h-4" />
-              </Button>
-              <span className="text-sm font-medium px-2">{zoomLevel}%</span>
-              <Button variant="ghost" size="icon" onClick={handleZoomIn}>
-                <ZoomIn className="w-4 h-4" />
-              </Button>
-            </div>
-            <Select defaultValue="all">
-              <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="Department" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Departments</SelectItem>
-                <SelectItem value="engineering">Engineering</SelectItem>
-                <SelectItem value="sales">Sales</SelectItem>
-                <SelectItem value="marketing">Marketing</SelectItem>
-                <SelectItem value="product">Product</SelectItem>
-                <SelectItem value="hr">HR & Admin</SelectItem>
-              </SelectContent>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f8fafc" }}>
+      <Box sx={{ bgcolor: "#fff", borderBottom: "1px solid", borderColor: "divider", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={2} alignItems={{ lg: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h4" fontWeight={700} color="text.primary">
+              Organization Chart
+            </Typography>
+            <Breadcrumbs sx={{ mt: 1 }}>
+              <MuiLink component={RouterLink} to="/karnovate" underline="hover" color="text.secondary">
+                Home
+              </MuiLink>
+              <Typography color="text.secondary">HRM</Typography>
+              <Typography color="text.primary">Organization</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Paper variant="outlined" sx={{ display: "flex", alignItems: "center", px: 1 }}>
+              <IconButton size="small" onClick={handleZoomOut}>
+                <ZoomOutIcon fontSize="small" />
+              </IconButton>
+              <Typography variant="body2" sx={{ px: 1 }}>
+                {zoomLevel}%
+              </Typography>
+              <IconButton size="small" onClick={handleZoomIn}>
+                <ZoomInIcon fontSize="small" />
+              </IconButton>
+            </Paper>
+            <Select defaultValue="all" size="small" sx={{ minWidth: 180 }}>
+              <MenuItem value="all">All Departments</MenuItem>
+              <MenuItem value="engineering">Engineering</MenuItem>
+              <MenuItem value="sales">Sales</MenuItem>
+              <MenuItem value="marketing">Marketing</MenuItem>
+              <MenuItem value="product">Product</MenuItem>
+              <MenuItem value="hr">HR & Admin</MenuItem>
             </Select>
-            <Button variant="outline">
-              <Download className="w-4 h-4 mr-2" />
+            <Button variant="outlined" startIcon={<DownloadIcon />}>
               Export
             </Button>
-          </div>
-        </div>
-      </div>
+          </Stack>
+        </Stack>
+      </Box>
 
-      <div className="p-8">
-        {/* Search Bar */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
-          <div className="relative max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-            <input
-              type="text"
-              placeholder="Search employees..."
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-            />
-          </div>
-        </div>
+      <Box sx={{ p: 4 }}>
+        <Paper variant="outlined" sx={{ p: 2, borderRadius: 3, mb: 3 }}>
+          <TextField
+            placeholder="Search employees..."
+            fullWidth
+            InputProps={{
+              startAdornment: <SearchIcon fontSize="small" />,
+            }}
+          />
+        </Paper>
 
-        {/* Organization Chart */}
-        <div 
-          className="overflow-x-auto pb-8"
-          style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: 'top center', transition: 'transform 0.2s' }}
-        >
-          <div className="inline-flex flex-col items-center min-w-full">
-            {/* CEO */}
-            <div className="bg-white rounded-xl shadow-lg border-2 border-orange-500 p-6 mb-8 w-80">
-              <div className="flex items-start gap-4">
-                <Avatar className="w-16 h-16">
-                  <AvatarImage src={ceo.avatar} />
-                  <AvatarFallback>{ceo.name.charAt(0)}</AvatarFallback>
-                </Avatar>
-                <div className="flex-1">
-                  <h3 className="font-bold text-gray-900 text-lg">{ceo.name}</h3>
-                  <p className="text-sm text-orange-600 font-medium">{ceo.title}</p>
-                  <div className="mt-3 space-y-1">
-                    <div className="flex items-center gap-2 text-xs text-gray-600">
-                      <Mail className="w-3 h-3" />
-                      <span>{ceo.email}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-xs text-gray-600">
-                      <Phone className="w-3 h-3" />
-                      <span>{ceo.phone}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <Box sx={{ overflowX: "auto", pb: 4, transform: `scale(${zoomLevel / 100})`, transformOrigin: "top center", transition: "transform 0.2s" }}>
+          <Box sx={{ display: "inline-flex", flexDirection: "column", alignItems: "center", minWidth: "100%" }}>
+            <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, borderColor: "#f97316", borderWidth: 2, mb: 4, width: 320 }}>
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Avatar src={ceo.avatar} sx={{ width: 64, height: 64 }} />
+                <Box>
+                  <Typography fontWeight={700} color="text.primary">
+                    {ceo.name}
+                  </Typography>
+                  <Typography color="warning.main" fontWeight={600}>
+                    {ceo.title}
+                  </Typography>
+                  <Stack spacing={0.5} sx={{ mt: 1 }}>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <MailIcon fontSize="small" />
+                      <Typography variant="caption" color="text.secondary">
+                        {ceo.email}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <PhoneIcon fontSize="small" />
+                      <Typography variant="caption" color="text.secondary">
+                        {ceo.phone}
+                      </Typography>
+                    </Stack>
+                  </Stack>
+                </Box>
+              </Stack>
+            </Paper>
 
-            {/* Connector Line */}
-            <div className="w-0.5 h-12 bg-gray-300" />
+            <Box sx={{ width: 2, height: 40, bgcolor: "#d1d5db" }} />
 
-            {/* Executive Team */}
-            <div className="relative">
-              {/* Horizontal Line */}
-              <div className="absolute top-0 left-0 right-0 h-0.5 bg-gray-300" />
-              
-              <div className="flex gap-8 pt-12">
-                {executiveTeam.map((exec, index) => (
-                  <div key={exec.id} className="relative">
-                    {/* Vertical Connector */}
-                    <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-0.5 h-12 bg-gray-300" />
-                    
-                    {/* Executive Card */}
-                    <div className="bg-white rounded-xl shadow-md border border-gray-200 p-5 w-72 mb-4">
-                      <div className="flex items-start gap-3 mb-3">
-                        <Avatar className="w-14 h-14">
-                          <AvatarImage src={exec.avatar} />
-                          <AvatarFallback>{exec.name.charAt(0)}</AvatarFallback>
-                        </Avatar>
-                        <div className="flex-1">
-                          <h4 className="font-semibold text-gray-900">{exec.name}</h4>
-                          <p className="text-xs text-gray-600 mb-1">{exec.title}</p>
-                          <Badge className={`${exec.color} text-white text-xs`}>
-                            {exec.department}
-                          </Badge>
-                        </div>
-                      </div>
-                      <div className="space-y-1 mb-3">
-                        <div className="flex items-center gap-2 text-xs text-gray-600">
-                          <Mail className="w-3 h-3" />
-                          <span className="truncate">{exec.email}</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs text-gray-600">
-                          <Users className="w-3 h-3" />
-                          <span>{exec.teamSize} team members</span>
-                        </div>
-                      </div>
-                      <button
-                        onClick={() => toggleDepartment(exec.deptId)}
-                        className="w-full flex items-center justify-center gap-2 text-sm text-orange-600 hover:text-orange-700 font-medium"
-                      >
-                        {expandedDepts.includes(exec.deptId) ? (
-                          <>
-                            <ChevronDown className="w-4 h-4" />
-                            Hide Teams
-                          </>
-                        ) : (
-                          <>
-                            <ChevronRight className="w-4 h-4" />
-                            Show Teams
-                          </>
+            <Box sx={{ position: "relative" }}>
+              <Box sx={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, bgcolor: "#d1d5db" }} />
+              <Box sx={{ display: "flex", gap: 4, pt: 6 }}>
+                {executiveTeam.map((exec) => (
+                  <Box key={exec.id} sx={{ position: "relative" }}>
+                    <Box sx={{ position: "absolute", top: -48, left: "50%", transform: "translateX(-50%)", width: 2, height: 48, bgcolor: "#d1d5db" }} />
+                    <Paper variant="outlined" sx={{ p: 2.5, borderRadius: 3, width: 280, mb: 2 }}>
+                      <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+                        <Avatar src={exec.avatar} sx={{ width: 56, height: 56 }} />
+                        <Box>
+                          <Typography fontWeight={700} color="text.primary">
+                            {exec.name}
+                          </Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            {exec.title}
+                          </Typography>
+                          <Chip label={exec.department} size="small" sx={{ bgcolor: exec.color, color: "#fff", mt: 0.5 }} />
+                        </Box>
+                      </Stack>
+                      <Stack spacing={0.5} sx={{ mb: 2 }}>
+                        <Stack direction="row" spacing={1} alignItems="center">
+                          <MailIcon fontSize="small" />
+                          <Typography variant="caption" color="text.secondary" noWrap>
+                            {exec.email}
+                          </Typography>
+                        </Stack>
+                        <Stack direction="row" spacing={1} alignItems="center">
+                          <PeopleIcon fontSize="small" />
+                          <Typography variant="caption" color="text.secondary">
+                            {exec.teamSize} team members
+                          </Typography>
+                        </Stack>
+                      </Stack>
+                      <Button size="small" onClick={() => toggleDepartment(exec.id)} fullWidth>
+                        {expandedDepts.includes(exec.id) ? "Hide Teams" : "Show Teams"}
+                        {expandedDepts.includes(exec.id) ? <ExpandMoreIcon /> : <ChevronRightIcon />}
+                      </Button>
+                    </Paper>
+
+                    {expandedDepts.includes(exec.id) && exec.teams && (
+                      <Box sx={{ position: "relative" }}>
+                        <Box sx={{ position: "absolute", top: -16, left: "50%", transform: "translateX(-50%)", width: 2, height: 32, bgcolor: "#d1d5db" }} />
+                        {exec.teams.length > 1 && (
+                          <Box sx={{ position: "absolute", top: 16, left: 0, right: 0, height: 2, bgcolor: "#d1d5db" }} />
                         )}
-                      </button>
-                    </div>
-
-                    {/* Department Teams */}
-                    {expandedDepts.includes(exec.deptId) && exec.teams && (
-                      <div className="relative">
-                        {/* Connector Line */}
-                        <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-0.5 h-8 bg-gray-300" />
-                        
-                        <div className="relative pt-4">
-                          {/* Horizontal Line for Teams */}
-                          {exec.teams.length > 1 && (
-                            <div className="absolute top-4 left-0 right-0 h-0.5 bg-gray-300" />
-                          )}
-                          
-                          <div className="flex gap-4 pt-8">
-                            {exec.teams.map((team, teamIndex) => (
-                              <div key={teamIndex} className="relative">
-                                {/* Vertical Connector */}
-                                <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-0.5 h-8 bg-gray-300" />
-                                
-                                {/* Team Card */}
-                                <div className="bg-gray-50 rounded-lg border border-gray-200 p-3 w-56">
-                                  <div className="flex items-center gap-2 mb-2">
-                                    <Avatar className="w-8 h-8">
-                                      <AvatarImage src={team.avatar} />
-                                      <AvatarFallback>{team.lead.charAt(0)}</AvatarFallback>
-                                    </Avatar>
-                                    <div className="flex-1">
-                                      <h5 className="text-sm font-medium text-gray-900">{team.name}</h5>
-                                      <p className="text-xs text-gray-600">{team.lead}</p>
-                                    </div>
-                                  </div>
-                                  <div className="flex items-center gap-1 text-xs text-gray-600">
-                                    <Users className="w-3 h-3" />
-                                    <span>{team.members} members</span>
-                                  </div>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
+                        <Box sx={{ display: "flex", gap: 2, pt: 4 }}>
+                          {exec.teams.map((team) => (
+                            <Box key={team.name} sx={{ position: "relative" }}>
+                              <Box sx={{ position: "absolute", top: -32, left: "50%", transform: "translateX(-50%)", width: 2, height: 32, bgcolor: "#d1d5db" }} />
+                              <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, width: 220, bgcolor: "#f8fafc" }}>
+                                <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1 }}>
+                                  <Avatar src={team.avatar} sx={{ width: 32, height: 32 }} />
+                                  <Box>
+                                    <Typography fontWeight={600} color="text.primary" sx={{ fontSize: 14 }}>
+                                      {team.name}
+                                    </Typography>
+                                    <Typography variant="caption" color="text.secondary">
+                                      {team.lead}
+                                    </Typography>
+                                  </Box>
+                                </Stack>
+                                <Stack direction="row" spacing={1} alignItems="center">
+                                  <PeopleIcon fontSize="small" />
+                                  <Typography variant="caption" color="text.secondary">
+                                    {team.members} members
+                                  </Typography>
+                                </Stack>
+                              </Paper>
+                            </Box>
+                          ))}
+                        </Box>
+                      </Box>
                     )}
-                  </div>
+                  </Box>
                 ))}
-              </div>
-            </div>
-          </div>
-        </div>
+              </Box>
+            </Box>
+          </Box>
+        </Box>
 
-        {/* Department Summary */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mt-8">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Department Overview</h2>
-          <div className="grid grid-cols-5 gap-4">
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+          <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+            Department Overview
+          </Typography>
+          <Grid container spacing={2}>
             {executiveTeam.map((dept) => (
-              <div key={dept.id} className="border border-gray-200 rounded-lg p-4 text-center">
-                <div className={`w-12 h-12 ${dept.color} rounded-full mx-auto mb-3 flex items-center justify-center`}>
-                  <Building2 className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="font-semibold text-gray-900 mb-1">{dept.department}</h3>
-                <p className="text-2xl font-bold text-gray-900 mb-1">{dept.teamSize}</p>
-                <p className="text-xs text-gray-600">Employees</p>
-              </div>
+              <Grid item xs={12} sm={6} md={2.4} key={dept.id}>
+                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, textAlign: "center" }}>
+                  <Box sx={{ width: 48, height: 48, bgcolor: dept.color, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", mx: "auto", mb: 1 }}>
+                    <BusinessIcon sx={{ color: "#fff" }} />
+                  </Box>
+                  <Typography fontWeight={700} color="text.primary">
+                    {dept.department}
+                  </Typography>
+                  <Typography variant="h5" fontWeight={700} color="text.primary">
+                    {dept.teamSize}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    Employees
+                  </Typography>
+                </Paper>
+              </Grid>
             ))}
-          </div>
-        </div>
-      </div>
-    </div>
+          </Grid>
+        </Paper>
+      </Box>
+    </Box>
   );
 }

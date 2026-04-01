@@ -1,5 +1,18 @@
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  Grid,
+  MenuItem,
+  Select,
+  Stack,
+  Typography,
+  Avatar,
+} from "@mui/material";
 import { Shield, UserX, Key, FileText, AlertTriangle } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
 
 export function AuditTrail() {
   const auditEntries = [
@@ -66,135 +79,162 @@ export function AuditTrail() {
   ];
 
   const stats = [
-    { label: "Total Events", value: "42", color: "text-red-500" },
-    { label: "Pending Review", value: "12", color: "text-orange-500" },
-    { label: "Completed", value: "187", color: "text-green-500" },
-    { label: "Compliance Score", value: "98%", color: "text-purple-500" },
+    { label: "Total Events", value: "42", color: "#ef4444" },
+    { label: "Pending Review", value: "12", color: "#f97316" },
+    { label: "Completed", value: "187", color: "#22c55e" },
+    { label: "Compliance Score", value: "98%", color: "#8b5cf6" },
   ];
 
+  const statusChip = (status: string) => {
+    if (status === "completed") {
+      return { label: status, color: "success" as const };
+    }
+    if (status === "pending") {
+      return { label: status, color: "warning" as const };
+    }
+    return { label: status, color: "error" as const };
+  };
+
+  const riskChip = (risk: string) => {
+    if (risk === "high") {
+      return { label: risk.toUpperCase(), color: "error" as const };
+    }
+    if (risk === "medium") {
+      return { label: risk.toUpperCase(), color: "warning" as const };
+    }
+    return { label: risk.toUpperCase(), color: "default" as const };
+  };
+
+  const iconBg = (risk: string) => {
+    if (risk === "high") {
+      return { bg: "#fee2e2", color: "#dc2626" };
+    }
+    if (risk === "medium") {
+      return { bg: "#fef3c7", color: "#d97706" };
+    }
+    return { bg: "#f3f4f6", color: "#4b5563" };
+  };
+
   return (
-    <div className="p-6">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Audit Trail</h1>
-        <p className="text-gray-500">Track all security and sensitive actions</p>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Box mb={3}>
+        <Typography variant="h4" fontWeight={700} color="text.primary">
+          Audit Trail
+        </Typography>
+        <Typography color="text.secondary">Track all security and sensitive actions</Typography>
+      </Box>
 
-      {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <Grid container spacing={3} mb={4}>
         {stats.map((stat) => (
-          <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <p className={`text-3xl font-bold ${stat.color}`}>{stat.value}</p>
-            <p className="text-sm text-gray-600 mt-1">{stat.label}</p>
-          </div>
+          <Grid item xs={12} md={6} lg={3} key={stat.label}>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Typography variant="h4" fontWeight={700} sx={{ color: stat.color }}>
+                  {stat.value}
+                </Typography>
+                <Typography variant="body2" color="text.secondary" mt={0.5}>
+                  {stat.label}
+                </Typography>
+              </CardContent>
+            </Card>
+          </Grid>
         ))}
-      </div>
+      </Grid>
 
-      {/* Audit Entries */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-        <div className="p-6 border-b border-gray-200 flex items-center justify-between">
-          <div>
-            <h2 className="text-xl font-bold text-gray-900">Recent Audit Entries</h2>
-            <p className="text-sm text-gray-500 mt-1">All security-sensitive actions are logged</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <select className="px-3 py-2 border border-gray-300 rounded-lg text-sm">
-              <option>All Actions</option>
-              <option>User Management</option>
-              <option>Data Access</option>
-              <option>Security Events</option>
-            </select>
-            <button className="px-4 py-2 bg-blue-500 text-white rounded-lg text-sm font-medium hover:bg-blue-600">
-              Export Report
-            </button>
-          </div>
-        </div>
+      <Card variant="outlined" sx={{ borderRadius: 2 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" p={3}>
+          <Box>
+            <Typography variant="h6" fontWeight={700}>
+              Recent Audit Entries
+            </Typography>
+            <Typography variant="body2" color="text.secondary" mt={0.5}>
+              All security-sensitive actions are logged
+            </Typography>
+          </Box>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Select size="small" defaultValue="All Actions">
+              <MenuItem value="All Actions">All Actions</MenuItem>
+              <MenuItem value="User Management">User Management</MenuItem>
+              <MenuItem value="Data Access">Data Access</MenuItem>
+              <MenuItem value="Security Events">Security Events</MenuItem>
+            </Select>
+            <Button variant="contained">Export Report</Button>
+          </Stack>
+        </Stack>
+        <Divider />
+        <Stack divider={<Divider />}>
+          {auditEntries.map((entry) => {
+            const status = statusChip(entry.status);
+            const risk = riskChip(entry.riskLevel);
+            const iconStyle = iconBg(entry.riskLevel);
+            const Icon = entry.icon;
+            return (
+              <Box key={entry.id} sx={{ p: 3, transition: "background-color 0.2s" }}>
+                <Stack direction="row" spacing={2} alignItems="flex-start">
+                  <Box
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: 2,
+                      backgroundColor: iconStyle.bg,
+                      color: iconStyle.color,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Icon size={20} />
+                  </Box>
 
-        <div className="divide-y divide-gray-200">
-          {auditEntries.map((entry) => (
-            <div key={entry.id} className="p-6 hover:bg-gray-50 transition-colors">
-              <div className="flex items-start gap-4">
-                {/* Icon */}
-                <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                  entry.riskLevel === "high" ? "bg-red-100" :
-                  entry.riskLevel === "medium" ? "bg-yellow-100" :
-                  "bg-gray-100"
-                }`}>
-                  <entry.icon className={`w-5 h-5 ${
-                    entry.riskLevel === "high" ? "text-red-600" :
-                    entry.riskLevel === "medium" ? "text-yellow-600" :
-                    "text-gray-600"
-                  }`} />
-                </div>
+                  <Box flex={1} minWidth={0}>
+                    <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mb={1}>
+                      <Box>
+                        <Typography fontWeight={600} color="text.primary">
+                          {entry.action}
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary" mt={0.5}>
+                          {entry.details}
+                        </Typography>
+                      </Box>
+                      <Chip label={status.label} color={status.color} size="small" />
+                    </Stack>
 
-                {/* Content */}
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between mb-2">
-                    <div>
-                      <h3 className="font-medium text-gray-900">{entry.action}</h3>
-                      <p className="text-sm text-gray-600 mt-1">{entry.details}</p>
-                    </div>
-                    <span className={`px-2 py-1 rounded text-xs font-medium ml-4 ${
-                      entry.status === "completed" ? "bg-green-100 text-green-700" :
-                      entry.status === "pending" ? "bg-orange-100 text-orange-700" :
-                      "bg-red-100 text-red-700"
-                    }`}>
-                      {entry.status}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-6 mt-3">
-                    <div className="flex items-center gap-2">
-                      <Avatar className="w-6 h-6">
-                        <AvatarImage src={entry.userAvatar} />
-                        <AvatarFallback>{entry.user[0]}</AvatarFallback>
-                      </Avatar>
-                      <span className="text-sm text-gray-600">{entry.user}</span>
-                    </div>
-                    
-                    <span className={`px-2 py-0.5 rounded text-xs font-medium ${
-                      entry.riskLevel === "high" ? "bg-red-100 text-red-700" :
-                      entry.riskLevel === "medium" ? "bg-yellow-100 text-yellow-700" :
-                      "bg-gray-100 text-gray-700"
-                    }`}>
-                      {entry.riskLevel.toUpperCase()}
-                    </span>
-                    
-                    <span className="text-xs text-gray-500">
-                      IP: {entry.ipAddress}
-                    </span>
-                    
-                    <span className="text-xs text-gray-500">
-                      {entry.timestamp}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Pagination */}
-        <div className="p-4 border-t border-gray-200 flex items-center justify-between">
-          <span className="text-sm text-gray-600">Showing 1-5 of 42 entries</span>
-          <div className="flex items-center gap-2">
-            <button className="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">
-              Previous
-            </button>
-            <button className="px-3 py-1 bg-blue-500 text-white rounded text-sm">
-              1
-            </button>
-            <button className="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">
-              2
-            </button>
-            <button className="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">
-              3
-            </button>
-            <button className="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">
-              Next
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+                    <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} mt={2}>
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Avatar src={entry.userAvatar} sx={{ width: 24, height: 24 }} />
+                        <Typography variant="body2" color="text.secondary">
+                          {entry.user}
+                        </Typography>
+                      </Stack>
+                      <Chip label={risk.label} color={risk.color} size="small" />
+                      <Typography variant="caption" color="text.secondary">
+                        IP: {entry.ipAddress}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {entry.timestamp}
+                      </Typography>
+                    </Stack>
+                  </Box>
+                </Stack>
+              </Box>
+            );
+          })}
+        </Stack>
+        <Divider />
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" p={2}>
+          <Typography variant="body2" color="text.secondary">
+            Showing 1-5 of 42 entries
+          </Typography>
+          <Stack direction="row" spacing={1}>
+            <Button size="small" variant="outlined">Previous</Button>
+            <Button size="small" variant="contained">1</Button>
+            <Button size="small" variant="outlined">2</Button>
+            <Button size="small" variant="outlined">3</Button>
+            <Button size="small" variant="outlined">Next</Button>
+          </Stack>
+        </Stack>
+      </Card>
+    </Box>
   );
 }

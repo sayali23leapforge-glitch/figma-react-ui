@@ -1,9 +1,28 @@
-import { Briefcase, MapPin, DollarSign, Clock, Users, Send, Eye, BookmarkPlus, Share2, TrendingUp, Calendar } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Progress } from "../../components/ui/progress";
-import { Link } from "react-router";
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Chip,
+  Grid,
+  LinearProgress,
+  Link as MuiLink,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
+import WorkOutlineIcon from "@mui/icons-material/WorkOutline";
+import PlaceIcon from "@mui/icons-material/Place";
+import PaymentsIcon from "@mui/icons-material/Payments";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import PeopleIcon from "@mui/icons-material/People";
+import SendIcon from "@mui/icons-material/Send";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import BookmarkAddIcon from "@mui/icons-material/BookmarkAdd";
+import ShareIcon from "@mui/icons-material/Share";
+import TrendingUpIcon from "@mui/icons-material/TrendingUp";
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 
 export function JobPostingDetail() {
   const jobPosting = {
@@ -23,14 +42,15 @@ export function JobPostingDetail() {
   };
 
   const stats = [
-    { label: "Total Applicants", value: "42", icon: Users, color: "text-blue-600", bg: "bg-blue-50", iconBg: "bg-blue-100" },
-    { label: "Views", value: "387", icon: Eye, color: "text-green-600", bg: "bg-green-50", iconBg: "bg-green-100" },
-    { label: "Shortlisted", value: "8", icon: BookmarkPlus, color: "text-orange-600", bg: "bg-orange-50", iconBg: "bg-orange-100" },
-    { label: "Days Remaining", value: "23", icon: Clock, color: "text-purple-600", bg: "bg-purple-50", iconBg: "bg-purple-100" },
+    { label: "Total Applicants", value: "42", icon: <PeopleIcon />, color: "#1d4ed8", bg: "#eff6ff", iconBg: "#dbeafe" },
+    { label: "Views", value: "387", icon: <VisibilityIcon />, color: "#15803d", bg: "#ecfdf3", iconBg: "#dcfce7" },
+    { label: "Shortlisted", value: "8", icon: <BookmarkAddIcon />, color: "#c2410c", bg: "#fff7ed", iconBg: "#fed7aa" },
+    { label: "Days Remaining", value: "23", icon: <AccessTimeIcon />, color: "#6b21a8", bg: "#f3e8ff", iconBg: "#e9d5ff" },
   ];
 
   const jobDescription = {
-    overview: "We're looking for an experienced Senior Frontend Developer to join our growing Engineering team. You'll be responsible for building high-quality, scalable web applications using modern JavaScript frameworks.",
+    overview:
+      "We're looking for an experienced Senior Frontend Developer to join our growing Engineering team. You'll be responsible for building high-quality, scalable web applications using modern JavaScript frameworks.",
     responsibilities: [
       "Lead frontend development for our core product features",
       "Mentor junior developers and conduct code reviews",
@@ -121,264 +141,290 @@ export function JobPostingDetail() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="flex items-center gap-3 mb-2">
-              <h1 className="text-3xl font-bold text-gray-900">{jobPosting.title}</h1>
-              <Badge className="bg-green-100 text-green-700">Active</Badge>
-            </div>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/hrm/recruitment" className="hover:text-gray-700">Recruitment</Link>
-              <span>/</span>
-              <span className="text-gray-900">{jobPosting.id}</span>
-            </nav>
-          </div>
-          <div className="flex gap-3">
-            <Button variant="outline">
-              <Share2 className="w-4 h-4 mr-2" />
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f8fafc" }}>
+      <Box sx={{ bgcolor: "#fff", borderBottom: "1px solid", borderColor: "divider", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1 }}>
+              <Typography variant="h4" fontWeight={700} color="text.primary">
+                {jobPosting.title}
+              </Typography>
+              <Chip label="Active" sx={{ bgcolor: "#dcfce7", color: "#15803d", fontWeight: 600 }} />
+            </Stack>
+            <Breadcrumbs>
+              <MuiLink component={RouterLink} to="/karnovate" underline="hover" color="text.secondary">
+                Home
+              </MuiLink>
+              <MuiLink component={RouterLink} to="/karnovate/hrm/recruitment" underline="hover" color="text.secondary">
+                Recruitment
+              </MuiLink>
+              <Typography color="text.primary">{jobPosting.id}</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Button variant="outlined" startIcon={<ShareIcon />}>
               Share Job
             </Button>
-            <Link to="/karnovate/hrm/recruitment/edit-job">
-              <Button variant="outline">Edit Job</Button>
-            </Link>
-            <Button className="bg-red-600 hover:bg-red-700 text-white">
+            <Button component={RouterLink} to="/karnovate/hrm/recruitment/edit-job" variant="outlined">
+              Edit Job
+            </Button>
+            <Button variant="contained" color="error">
               Close Posting
             </Button>
-          </div>
-        </div>
-      </div>
+          </Stack>
+        </Stack>
+      </Box>
 
-      <div className="p-8">
-        {/* Stats Cards */}
-        <div className="grid grid-cols-4 gap-6 mb-6">
-          {stats.map((stat, index) => {
-            const Icon = stat.icon;
-            return (
-              <div key={index} className={`${stat.bg} rounded-xl shadow-sm border border-gray-200 p-6`}>
-                <div className="flex items-start justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600 mb-1">{stat.label}</p>
-                    <h3 className="text-3xl font-bold text-gray-900">{stat.value}</h3>
-                  </div>
-                  <div className={`${stat.iconBg} p-3 rounded-lg`}>
-                    <Icon className={`w-6 h-6 ${stat.color}`} />
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+      <Box sx={{ p: 4 }}>
+        <Grid container spacing={3} sx={{ mb: 3 }}>
+          {stats.map((stat) => (
+            <Grid item xs={12} sm={6} lg={3} key={stat.label}>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, bgcolor: stat.bg }}>
+                <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
+                  <Box>
+                    <Typography variant="body2" color="text.secondary">
+                      {stat.label}
+                    </Typography>
+                    <Typography variant="h4" fontWeight={700} color="text.primary">
+                      {stat.value}
+                    </Typography>
+                  </Box>
+                  <Box sx={{ bgcolor: stat.iconBg, p: 1.5, borderRadius: 2, color: stat.color }}>
+                    {stat.icon}
+                  </Box>
+                </Stack>
+              </Paper>
+            </Grid>
+          ))}
+        </Grid>
 
-        <div className="grid grid-cols-3 gap-6">
-          {/* Main Content */}
-          <div className="col-span-2 space-y-6">
-            {/* Job Details */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">Job Details</h2>
-              <div className="grid grid-cols-2 gap-6">
-                <div className="flex items-center gap-3">
-                  <Briefcase className="w-5 h-5 text-gray-400" />
-                  <div>
-                    <p className="text-sm text-gray-600">Department</p>
-                    <p className="font-medium text-gray-900">{jobPosting.department}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <MapPin className="w-5 h-5 text-gray-400" />
-                  <div>
-                    <p className="text-sm text-gray-600">Location</p>
-                    <p className="font-medium text-gray-900">{jobPosting.location}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <DollarSign className="w-5 h-5 text-gray-400" />
-                  <div>
-                    <p className="text-sm text-gray-600">Salary Range</p>
-                    <p className="font-medium text-gray-900">{jobPosting.salary}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Clock className="w-5 h-5 text-gray-400" />
-                  <div>
-                    <p className="text-sm text-gray-600">Employment Type</p>
-                    <p className="font-medium text-gray-900">{jobPosting.type}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Calendar className="w-5 h-5 text-gray-400" />
-                  <div>
-                    <p className="text-sm text-gray-600">Posted On</p>
-                    <p className="font-medium text-gray-900">{jobPosting.posted}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Calendar className="w-5 h-5 text-gray-400" />
-                  <div>
-                    <p className="text-sm text-gray-600">Application Deadline</p>
-                    <p className="font-medium text-gray-900">{jobPosting.deadline}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <Grid container spacing={3}>
+          <Grid item xs={12} lg={8}>
+            <Stack spacing={3}>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                  Job Details
+                </Typography>
+                <Grid container spacing={2}>
+                  {[
+                    { label: "Department", value: jobPosting.department, icon: <WorkOutlineIcon /> },
+                    { label: "Location", value: jobPosting.location, icon: <PlaceIcon /> },
+                    { label: "Salary Range", value: jobPosting.salary, icon: <PaymentsIcon /> },
+                    { label: "Employment Type", value: jobPosting.type, icon: <AccessTimeIcon /> },
+                    { label: "Posted On", value: jobPosting.posted, icon: <CalendarMonthIcon /> },
+                    { label: "Application Deadline", value: jobPosting.deadline, icon: <CalendarMonthIcon /> },
+                  ].map((detail) => (
+                    <Grid item xs={12} md={6} key={detail.label}>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Box sx={{ color: "#94a3b8" }}>{detail.icon}</Box>
+                        <Box>
+                          <Typography variant="body2" color="text.secondary">
+                            {detail.label}
+                          </Typography>
+                          <Typography fontWeight={600} color="text.primary">
+                            {detail.value}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    </Grid>
+                  ))}
+                </Grid>
+              </Paper>
 
-            {/* Job Description */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">Job Description</h2>
-              <p className="text-gray-700 leading-relaxed mb-6">{jobDescription.overview}</p>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                  Job Description
+                </Typography>
+                <Typography color="text.secondary" sx={{ mb: 3 }}>
+                  {jobDescription.overview}
+                </Typography>
 
-              <h3 className="font-semibold text-gray-900 mb-3">Responsibilities</h3>
-              <ul className="space-y-2 mb-6">
-                {jobDescription.responsibilities.map((item, index) => (
-                  <li key={index} className="flex items-start gap-2 text-gray-700">
-                    <div className="w-1.5 h-1.5 bg-orange-500 rounded-full flex-shrink-0 mt-2" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 1 }}>
+                  Responsibilities
+                </Typography>
+                <Stack spacing={1} sx={{ mb: 3 }}>
+                  {jobDescription.responsibilities.map((item) => (
+                    <Stack key={item} direction="row" spacing={1.5} alignItems="flex-start">
+                      <Box sx={{ width: 6, height: 6, bgcolor: "#f97316", borderRadius: "50%", mt: 1 }} />
+                      <Typography color="text.secondary">{item}</Typography>
+                    </Stack>
+                  ))}
+                </Stack>
 
-              <h3 className="font-semibold text-gray-900 mb-3">Requirements</h3>
-              <ul className="space-y-2 mb-6">
-                {jobDescription.requirements.map((item, index) => (
-                  <li key={index} className="flex items-start gap-2 text-gray-700">
-                    <div className="w-1.5 h-1.5 bg-orange-500 rounded-full flex-shrink-0 mt-2" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 1 }}>
+                  Requirements
+                </Typography>
+                <Stack spacing={1} sx={{ mb: 3 }}>
+                  {jobDescription.requirements.map((item) => (
+                    <Stack key={item} direction="row" spacing={1.5} alignItems="flex-start">
+                      <Box sx={{ width: 6, height: 6, bgcolor: "#f97316", borderRadius: "50%", mt: 1 }} />
+                      <Typography color="text.secondary">{item}</Typography>
+                    </Stack>
+                  ))}
+                </Stack>
 
-              <h3 className="font-semibold text-gray-900 mb-3">Preferred Qualifications</h3>
-              <ul className="space-y-2">
-                {jobDescription.preferred.map((item, index) => (
-                  <li key={index} className="flex items-start gap-2 text-gray-700">
-                    <div className="w-1.5 h-1.5 bg-blue-500 rounded-full flex-shrink-0 mt-2" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 1 }}>
+                  Preferred Qualifications
+                </Typography>
+                <Stack spacing={1}>
+                  {jobDescription.preferred.map((item) => (
+                    <Stack key={item} direction="row" spacing={1.5} alignItems="flex-start">
+                      <Box sx={{ width: 6, height: 6, bgcolor: "#3b82f6", borderRadius: "50%", mt: 1 }} />
+                      <Typography color="text.secondary">{item}</Typography>
+                    </Stack>
+                  ))}
+                </Stack>
+              </Paper>
 
-            {/* Benefits */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">Benefits & Perks</h2>
-              <div className="grid grid-cols-2 gap-3">
-                {benefits.map((benefit, index) => (
-                  <div key={index} className="flex items-center gap-2 text-gray-700">
-                    <div className="w-2 h-2 bg-green-500 rounded-full" />
-                    <span className="text-sm">{benefit}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                  Benefits & Perks
+                </Typography>
+                <Grid container spacing={1}>
+                  {benefits.map((benefit) => (
+                    <Grid item xs={12} md={6} key={benefit}>
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Box sx={{ width: 8, height: 8, bgcolor: "#22c55e", borderRadius: "50%" }} />
+                        <Typography variant="body2" color="text.secondary">
+                          {benefit}
+                        </Typography>
+                      </Stack>
+                    </Grid>
+                  ))}
+                </Grid>
+              </Paper>
 
-            {/* Recent Applicants */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-semibold text-gray-900">Recent Applicants</h2>
-                <Link to="/karnovate/hrm/recruitment/applicants">
-                  <Button variant="outline" size="sm">View All</Button>
-                </Link>
-              </div>
-              <div className="space-y-3">
-                {recentApplicants.map((applicant, index) => (
-                  <div key={index} className="flex items-center gap-4 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-                    <Avatar className="w-12 h-12">
-                      <AvatarImage src={applicant.avatar} />
-                      <AvatarFallback>{applicant.name.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <div className="flex-1">
-                      <h3 className="font-medium text-gray-900">{applicant.name}</h3>
-                      <p className="text-sm text-gray-600">{applicant.email}</p>
-                      <div className="flex items-center gap-2 mt-1">
-                        <span className="text-xs text-gray-500">{applicant.experience}</span>
-                        <span className="text-gray-300">â€¢</span>
-                        <span className="text-xs text-gray-500">Applied {applicant.appliedDate}</span>
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap gap-1">
-                      {applicant.skills.slice(0, 3).map((skill, idx) => (
-                        <Badge key={idx} className="bg-blue-100 text-blue-700 text-xs">{skill}</Badge>
-                      ))}
-                    </div>
-                    {applicant.status === "shortlisted" ? (
-                      <Badge className="bg-green-100 text-green-700">Shortlisted</Badge>
-                    ) : (
-                      <Badge className="bg-gray-100 text-gray-700">Reviewing</Badge>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
+                  <Typography fontWeight={700} color="text.primary">
+                    Recent Applicants
+                  </Typography>
+                  <Button component={RouterLink} to="/karnovate/hrm/recruitment/applicants" size="small" variant="outlined">
+                    View All
+                  </Button>
+                </Stack>
+                <Stack spacing={2}>
+                  {recentApplicants.map((applicant) => (
+                    <Paper key={applicant.email} variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
+                      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }}>
+                        <Avatar src={applicant.avatar} sx={{ width: 48, height: 48 }} />
+                        <Box sx={{ flex: 1 }}>
+                          <Typography fontWeight={600} color="text.primary">
+                            {applicant.name}
+                          </Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            {applicant.email}
+                          </Typography>
+                          <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 0.5 }}>
+                            <Typography variant="caption" color="text.secondary">
+                              {applicant.experience}
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              •
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              Applied {applicant.appliedDate}
+                            </Typography>
+                          </Stack>
+                        </Box>
+                        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                          {applicant.skills.slice(0, 3).map((skill) => (
+                            <Chip key={skill} label={skill} size="small" sx={{ bgcolor: "#e3f2fd", color: "#1d4ed8" }} />
+                          ))}
+                        </Stack>
+                        <Chip
+                          label={applicant.status === "shortlisted" ? "Shortlisted" : "Reviewing"}
+                          sx={{ bgcolor: applicant.status === "shortlisted" ? "#dcfce7" : "#f1f5f9", color: applicant.status === "shortlisted" ? "#15803d" : "#475569" }}
+                        />
+                      </Stack>
+                    </Paper>
+                  ))}
+                </Stack>
+              </Paper>
+            </Stack>
+          </Grid>
 
-          {/* Sidebar */}
-          <div className="space-y-6">
-            {/* Hiring Process */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Hiring Process</h3>
-              <div className="space-y-3">
-                {hiringProcess.map((step, index) => (
-                  <div key={index} className="flex gap-3">
-                    <div className="flex flex-col items-center">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                        step.status === "active" ? "bg-orange-100 text-orange-600" : "bg-gray-100 text-gray-400"
-                      }`}>
-                        {index + 1}
-                      </div>
-                      {index < hiringProcess.length - 1 && (
-                        <div className="w-0.5 h-8 bg-gray-200" />
-                      )}
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-medium text-gray-900 text-sm">{step.step}</h4>
-                      <p className="text-xs text-gray-500">{step.duration}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <Grid item xs={12} lg={4}>
+            <Stack spacing={3}>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                  Hiring Process
+                </Typography>
+                <Stack spacing={2}>
+                  {hiringProcess.map((step, index) => (
+                    <Stack key={step.step} direction="row" spacing={2} alignItems="flex-start">
+                      <Stack alignItems="center" spacing={1}>
+                        <Box
+                          sx={{
+                            width: 32,
+                            height: 32,
+                            borderRadius: "50%",
+                            bgcolor: step.status === "active" ? "#ffedd5" : "#f1f5f9",
+                            color: step.status === "active" ? "#c2410c" : "#94a3b8",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            fontWeight: 700,
+                          }}
+                        >
+                          {index + 1}
+                        </Box>
+                        {index < hiringProcess.length - 1 && <Box sx={{ width: 2, height: 28, bgcolor: "#e2e8f0" }} />}
+                      </Stack>
+                      <Box>
+                        <Typography fontWeight={600} color="text.primary" sx={{ fontSize: 14 }}>
+                          {step.step}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {step.duration}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  ))}
+                </Stack>
+              </Paper>
 
-            {/* Application Sources */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Application Sources</h3>
-              <div className="space-y-3">
-                {sourceMetrics.map((source, index) => (
-                  <div key={index}>
-                    <div className="flex items-center justify-between text-sm mb-1">
-                      <span className="text-gray-700">{source.source}</span>
-                      <span className="font-medium text-gray-900">{source.applicants}</span>
-                    </div>
-                    <Progress value={source.percentage} className="h-2" />
-                  </div>
-                ))}
-              </div>
-            </div>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                  Application Sources
+                </Typography>
+                <Stack spacing={2}>
+                  {sourceMetrics.map((source) => (
+                    <Box key={source.source}>
+                      <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ mb: 0.5 }}>
+                        <Typography variant="body2" color="text.primary">
+                          {source.source}
+                        </Typography>
+                        <Typography variant="body2" fontWeight={600} color="text.primary">
+                          {source.applicants}
+                        </Typography>
+                      </Stack>
+                      <LinearProgress variant="determinate" value={source.percentage} sx={{ height: 6, borderRadius: 2 }} />
+                    </Box>
+                  ))}
+                </Stack>
+              </Paper>
 
-            {/* Quick Actions */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
-              <div className="space-y-2">
-                <Button variant="outline" className="w-full justify-start">
-                  <Send className="w-4 h-4 mr-2" />
-                  Send to Job Board
-                </Button>
-                <Button variant="outline" className="w-full justify-start">
-                  <Users className="w-4 h-4 mr-2" />
-                  Share with Team
-                </Button>
-                <Button variant="outline" className="w-full justify-start">
-                  <TrendingUp className="w-4 h-4 mr-2" />
-                  View Analytics
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                  Quick Actions
+                </Typography>
+                <Stack spacing={1.5}>
+                  <Button variant="outlined" startIcon={<SendIcon />} sx={{ justifyContent: "flex-start" }}>
+                    Send to Job Board
+                  </Button>
+                  <Button variant="outlined" startIcon={<PeopleIcon />} sx={{ justifyContent: "flex-start" }}>
+                    Share with Team
+                  </Button>
+                  <Button variant="outlined" startIcon={<TrendingUpIcon />} sx={{ justifyContent: "flex-start" }}>
+                    View Analytics
+                  </Button>
+                </Stack>
+              </Paper>
+            </Stack>
+          </Grid>
+        </Grid>
+      </Box>
+    </Box>
   );
 }

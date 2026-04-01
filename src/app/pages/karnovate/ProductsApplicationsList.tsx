@@ -1,21 +1,26 @@
-import { Shield, Users, BarChart3, DollarSign, Calendar, MessageSquare, FileText, Settings, Search, Filter } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Link } from "react-router";
+import { Shield, Users, BarChart3, DollarSign, Calendar, MessageSquare, FileText, Settings, Search, Filter, ArrowRight } from "lucide-react";
 import {
+  Badge,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Link,
+  MenuItem,
   Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../components/ui/select";
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
 
 export function ProductsApplicationsList() {
   const stats = [
-    { label: "Total Products", value: "8", color: "text-blue-600", bg: "bg-blue-50" },
-    { label: "Active", value: "6", color: "text-green-600", bg: "bg-green-50" },
-    { label: "Total Users", value: "1,247", color: "text-purple-600", bg: "bg-purple-50" },
-    { label: "License Cost", value: "$45K", color: "text-orange-600", bg: "bg-orange-50" },
+    { label: "Total Products", value: "8", color: "#2563EB", bg: "#EFF6FF" },
+    { label: "Active", value: "6", color: "#16A34A", bg: "#ECFDF3" },
+    { label: "Total Users", value: "1,247", color: "#7C3AED", bg: "#F5F3FF" },
+    { label: "License Cost", value: "$45K", color: "#EA580C", bg: "#FFF7ED" },
   ];
 
   const products = [
@@ -24,10 +29,11 @@ export function ProductsApplicationsList() {
       name: "IAM Security Suite",
       description: "Identity and Access Management Platform",
       icon: Shield,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "#DBEAFE",
+      iconColor: "#2563EB",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#16A34A",
+      statusBg: "#DCFCE7",
       version: "2.1.0",
       users: 247,
       lastUpdated: "2 days ago",
@@ -38,10 +44,11 @@ export function ProductsApplicationsList() {
       name: "Human Resource Management",
       description: "Comprehensive HRM solution",
       icon: Users,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "#DCFCE7",
+      iconColor: "#16A34A",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#16A34A",
+      statusBg: "#DCFCE7",
       version: "2.4.1",
       users: 247,
       lastUpdated: "2 days ago",
@@ -52,10 +59,11 @@ export function ProductsApplicationsList() {
       name: "Analytics Suite",
       description: "Advanced data analytics and reporting",
       icon: BarChart3,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      iconBg: "#EDE9FE",
+      iconColor: "#7C3AED",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#16A34A",
+      statusBg: "#DCFCE7",
       version: "3.0.2",
       users: 189,
       lastUpdated: "1 week ago",
@@ -66,10 +74,11 @@ export function ProductsApplicationsList() {
       name: "Payroll Management",
       description: "Automated payroll processing",
       icon: DollarSign,
-      iconBg: "bg-yellow-100",
-      iconColor: "text-yellow-600",
+      iconBg: "#FEF9C3",
+      iconColor: "#CA8A04",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#16A34A",
+      statusBg: "#DCFCE7",
       version: "1.8.5",
       users: 156,
       lastUpdated: "3 days ago",
@@ -80,10 +89,11 @@ export function ProductsApplicationsList() {
       name: "Employee Scheduling",
       description: "Workforce scheduling and management",
       icon: Calendar,
-      iconBg: "bg-orange-100",
-      iconColor: "text-orange-600",
+      iconBg: "#FFEDD5",
+      iconColor: "#EA580C",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#16A34A",
+      statusBg: "#DCFCE7",
       version: "2.2.0",
       users: 198,
       lastUpdated: "5 days ago",
@@ -94,10 +104,11 @@ export function ProductsApplicationsList() {
       name: "HelpDesk Pro",
       description: "Customer support and ticketing",
       icon: MessageSquare,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "#DBEAFE",
+      iconColor: "#2563EB",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#16A34A",
+      statusBg: "#DCFCE7",
       version: "4.1.2",
       users: 134,
       lastUpdated: "1 day ago",
@@ -108,10 +119,11 @@ export function ProductsApplicationsList() {
       name: "Compliance Manager",
       description: "Regulatory compliance tracking",
       icon: FileText,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      iconBg: "#FEE2E2",
+      iconColor: "#DC2626",
       status: "Inactive",
-      statusColor: "bg-gray-100 text-gray-700",
+      statusColor: "#374151",
+      statusBg: "#F3F4F6",
       version: "1.5.0",
       users: 0,
       lastUpdated: "2 months ago",
@@ -122,10 +134,11 @@ export function ProductsApplicationsList() {
       name: "System Settings",
       description: "Global system configuration",
       icon: Settings,
-      iconBg: "bg-gray-100",
-      iconColor: "text-gray-600",
+      iconBg: "#F3F4F6",
+      iconColor: "#6B7280",
       status: "System",
-      statusColor: "bg-blue-100 text-blue-700",
+      statusColor: "#1D4ED8",
+      statusBg: "#DBEAFE",
       version: "1.0.0",
       users: 8,
       lastUpdated: "Always active",
@@ -134,123 +147,129 @@ export function ProductsApplicationsList() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Products & Applications</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <span className="text-gray-900">Products & Apps</span>
-            </nav>
-          </div>
-          <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-            + Add Product
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F9FAFB" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h4" fontWeight={700} color="#111827">
+              Products & Applications
+            </Typography>
+            <Breadcrumbs sx={{ mt: 1, color: "#6B7280" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Typography color="#111827">Products & Apps</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
+            Add Product
           </Button>
-        </div>
-      </div>
+        </Stack>
+      </Box>
 
-      <div className="p-8">
-        {/* Stats Cards */}
-        <div className="grid grid-cols-4 gap-6 mb-6">
-          {stats.map((stat, index) => (
-            <div key={index} className={`${stat.bg} rounded-xl shadow-sm border border-gray-200 p-6`}>
-              <h3 className="text-3xl font-bold text-gray-900 mb-1">{stat.value}</h3>
-              <p className="text-sm text-gray-600">{stat.label}</p>
-            </div>
+      <Box sx={{ px: 4, py: 4 }}>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3} sx={{ mb: 3 }}>
+          {stats.map((stat) => (
+            <Card key={stat.label} sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB", bgcolor: stat.bg }}>
+              <CardContent>
+                <Typography variant="h4" fontWeight={700} color="#111827">
+                  {stat.value}
+                </Typography>
+                <Typography variant="body2" color="#6B7280">
+                  {stat.label}
+                </Typography>
+              </CardContent>
+            </Card>
           ))}
-        </div>
+        </Stack>
 
-        {/* Filters */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
-          <div className="flex items-center gap-4">
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <input
-                type="text"
-                placeholder="Search products..."
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              />
-            </div>
-            <Select defaultValue="all-status">
-              <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="All Status" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all-status">All Status</SelectItem>
-                <SelectItem value="active">Active</SelectItem>
-                <SelectItem value="inactive">Inactive</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select defaultValue="all-categories">
-              <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="All Categories" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all-categories">All Categories</SelectItem>
-                <SelectItem value="security">Security</SelectItem>
-                <SelectItem value="hr">HR</SelectItem>
-                <SelectItem value="finance">Finance</SelectItem>
-              </SelectContent>
-            </Select>
-            <Button variant="outline">
-              <Filter className="w-4 h-4 mr-2" />
-              Filter
-            </Button>
-          </div>
-        </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }}>
+              <TextField fullWidth placeholder="Search products..." InputProps={{ startAdornment: <Search size={18} color="#9CA3AF" /> }} />
+              <Select defaultValue="all-status" sx={{ minWidth: 180 }}>
+                <MenuItem value="all-status">All Status</MenuItem>
+                <MenuItem value="active">Active</MenuItem>
+                <MenuItem value="inactive">Inactive</MenuItem>
+              </Select>
+              <Select defaultValue="all-categories" sx={{ minWidth: 180 }}>
+                <MenuItem value="all-categories">All Categories</MenuItem>
+                <MenuItem value="security">Security</MenuItem>
+                <MenuItem value="hr">HR</MenuItem>
+                <MenuItem value="finance">Finance</MenuItem>
+              </Select>
+              <Button variant="outlined" startIcon={<Filter size={16} />}>
+                Filter
+              </Button>
+            </Stack>
+          </CardContent>
+        </Card>
 
-        {/* Products Grid */}
-        <div className="grid grid-cols-2 gap-6">
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3} flexWrap="wrap">
           {products.map((product) => {
             const Icon = product.icon;
             return (
-              <Link
+              <Card
                 key={product.id}
+                component={RouterLink}
                 to={`/karnovate/products/${product.id}`}
-                className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md hover:border-blue-300 transition-all"
+                sx={{
+                  flex: "1 1 calc(50% - 12px)",
+                  borderRadius: 3,
+                  border: "1px solid #E5E7EB",
+                  textDecoration: "none",
+                  color: "inherit",
+                }}
               >
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center gap-4">
-                    <div className={`${product.iconBg} p-4 rounded-xl`}>
-                      <Icon className={`w-8 h-8 ${product.iconColor}`} />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-gray-900">{product.name}</h3>
-                      <p className="text-sm text-gray-600">{product.description}</p>
-                    </div>
-                  </div>
-                  <Badge className={product.statusColor}>{product.status}</Badge>
-                </div>
+                <CardContent>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ md: "center" }}>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Box sx={{ bgcolor: product.iconBg, p: 2, borderRadius: 3 }}>
+                        <Icon size={24} color={product.iconColor} />
+                      </Box>
+                      <Box>
+                        <Typography fontWeight={700} color="#111827">
+                          {product.name}
+                        </Typography>
+                        <Typography variant="body2" color="#6B7280">
+                          {product.description}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                    <Chip label={product.status} sx={{ bgcolor: product.statusBg, color: product.statusColor, fontWeight: 600 }} />
+                  </Stack>
 
-                <div className="grid grid-cols-3 gap-4 pt-4 border-t border-gray-200">
-                  <div>
-                    <p className="text-xs text-gray-600 mb-1">Version</p>
-                    <p className="text-sm font-medium text-gray-900">{product.version}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-gray-600 mb-1">Users</p>
-                    <p className="text-sm font-medium text-gray-900">{product.users}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-gray-600 mb-1">Category</p>
-                    <p className="text-sm font-medium text-gray-900">{product.category}</p>
-                  </div>
-                </div>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ mt: 3 }}>
+                    {[
+                      { label: "Version", value: product.version },
+                      { label: "Users", value: product.users },
+                      { label: "Category", value: product.category },
+                    ].map((item) => (
+                      <Box key={item.label} sx={{ flex: 1 }}>
+                        <Typography variant="caption" color="#6B7280">
+                          {item.label}
+                        </Typography>
+                        <Typography variant="body2" fontWeight={600} color="#111827">
+                          {item.value}
+                        </Typography>
+                      </Box>
+                    ))}
+                  </Stack>
 
-                <div className="mt-4 pt-4 border-t border-gray-200 flex items-center justify-between">
-                  <p className="text-xs text-gray-600">Updated {product.lastUpdated}</p>
-                  <Button variant="link" className="text-blue-600 p-0 h-auto">
-                    Manage →
-                  </Button>
-                </div>
-              </Link>
+                  <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mt: 3, pt: 2, borderTop: "1px solid #E5E7EB" }}>
+                    <Typography variant="caption" color="#6B7280">
+                      Updated {product.lastUpdated}
+                    </Typography>
+                    <Button variant="text" endIcon={<ArrowRight size={16} />} sx={{ color: "#2563EB" }}>
+                      Manage
+                    </Button>
+                  </Stack>
+                </CardContent>
+              </Card>
             );
           })}
-        </div>
-      </div>
-    </div>
+        </Stack>
+      </Box>
+    </Box>
   );
 }

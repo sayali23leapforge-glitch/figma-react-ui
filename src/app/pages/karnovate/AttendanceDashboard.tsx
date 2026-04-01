@@ -1,5 +1,16 @@
 import { CheckCircle, Calendar, Clock, Users, Filter, Search } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Grid,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
 
 export function AttendanceDashboard() {
   const trendData = [
@@ -46,11 +57,11 @@ export function AttendanceDashboard() {
   ];
 
   const departmentSummary = [
-    { name: "Engineering", percentage: "89.2%", icon: "💻", color: "text-blue-600" },
-    { name: "Marketing", percentage: "86.8%", icon: "📊", color: "text-purple-600" },
-    { name: "Sales", percentage: "91.5%", icon: "📈", color: "text-green-600" },
-    { name: "HR", percentage: "88.3%", icon: "👥", color: "text-orange-600" },
-    { name: "Operations", percentage: "84.7%", icon: "⚙️", color: "text-red-600" },
+    { name: "Engineering", percentage: "89.2%", icon: "💻", color: "info.main" },
+    { name: "Marketing", percentage: "86.8%", icon: "📊", color: "secondary.main" },
+    { name: "Sales", percentage: "91.5%", icon: "📈", color: "success.main" },
+    { name: "HR", percentage: "88.3%", icon: "👥", color: "warning.main" },
+    { name: "Operations", percentage: "84.7%", icon: "⚙️", color: "error.main" },
   ];
 
   const bestPerforming = [
@@ -65,224 +76,182 @@ export function AttendanceDashboard() {
   ];
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Attendance Dashboard</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-            <span className="text-blue-600">Home</span>
-            <span>/</span>
-            <span className="text-blue-600">HRM</span>
-            <span>/</span>
-            <span className="text-gray-900">Attendance</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 flex items-center gap-2">
-          📥 Export Report
-        </button>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h4" fontWeight={700}>
+            Attendance Dashboard
+          </Typography>
+          <Stack direction="row" spacing={1} color="text.secondary" sx={{ mt: 1 }}>
+            <Typography variant="body2" color="primary.main">
+              Home
+            </Typography>
+            <Typography variant="body2">/</Typography>
+            <Typography variant="body2" color="primary.main">
+              HRM
+            </Typography>
+            <Typography variant="body2">/</Typography>
+            <Typography variant="body2" color="text.primary">
+              Attendance
+            </Typography>
+          </Stack>
+        </Box>
+        <Button variant="contained">Export Report</Button>
+      </Stack>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-4 gap-6 mb-8">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-              <CheckCircle className="w-6 h-6 text-green-600" />
-            </div>
-            <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">+2%</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">87.5%</p>
-          <p className="text-sm text-gray-600">Avg Attendance</p>
-        </div>
+      <Grid container spacing={2} sx={{ mb: 3 }}>
+        {[
+          { label: "Present", value: "224", icon: CheckCircle, color: "success.main" },
+          { label: "Absent", value: "11", icon: Clock, color: "warning.main" },
+          { label: "Late", value: "10", icon: Calendar, color: "info.main" },
+          { label: "Employees", value: "247", icon: Users, color: "secondary.main" },
+        ].map((stat) => (
+          <Grid item xs={12} md={6} lg={3} key={stat.label}>
+            <Card variant="outlined" sx={{ borderRadius: 3 }}>
+              <CardContent>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <Box
+                    sx={{
+                      width: 48,
+                      height: 48,
+                      borderRadius: 2,
+                      bgcolor: stat.color,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <stat.icon size={20} color="#fff" />
+                  </Box>
+                  <Box>
+                    <Typography variant="h5" fontWeight={700}>
+                      {stat.value}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {stat.label}
+                    </Typography>
+                  </Box>
+                </Stack>
+              </CardContent>
+            </Card>
+          </Grid>
+        ))}
+      </Grid>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-              <Calendar className="w-6 h-6 text-blue-600" />
-            </div>
-            <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium">22 days</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">22</p>
-          <p className="text-sm text-gray-600">Working Days</p>
-        </div>
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={8}>
+          <Card variant="outlined" sx={{ borderRadius: 3, mb: 3 }}>
+            <CardContent>
+              <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+                Attendance Trend
+              </Typography>
+              <Box sx={{ height: 260 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={trendData}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="date" />
+                    <YAxis />
+                    <Tooltip />
+                    <Legend />
+                    <Line type="monotone" dataKey="present" stroke="#22c55e" strokeWidth={2} />
+                    <Line type="monotone" dataKey="absent" stroke="#f59e0b" strokeWidth={2} />
+                    <Line type="monotone" dataKey="late" stroke="#3b82f6" strokeWidth={2} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </Box>
+            </CardContent>
+          </Card>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
-              ⚠️
-            </div>
-            <span className="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-xs font-medium">5.2%</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">5.2%</p>
-          <p className="text-sm text-gray-600">Late Arrivals</p>
-        </div>
+          <Card variant="outlined" sx={{ borderRadius: 3 }}>
+            <CardContent>
+              <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
+                <Typography variant="h6" fontWeight={700}>
+                  Attendance Calendar
+                </Typography>
+                <TextField
+                  size="small"
+                  placeholder="Search..."
+                  InputProps={{
+                    startAdornment: <Search size={16} />,
+                  }}
+                />
+              </Stack>
+              <Grid container spacing={1}>
+                {calendarDays.map((day) => (
+                  <Grid item xs={3} md={2} key={day.date}>
+                    <Card
+                      variant="outlined"
+                      sx={{
+                        borderRadius: 2,
+                        textAlign: "center",
+                        bgcolor: day.status === "low" ? "#fef2f2" : "#f0fdf4",
+                      }}
+                    >
+                      <CardContent>
+                        <Typography variant="body2">{day.date}</Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {day.percentage}
+                        </Typography>
+                      </CardContent>
+                    </Card>
+                  </Grid>
+                ))}
+              </Grid>
+            </CardContent>
+          </Card>
+        </Grid>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-              <Users className="w-6 h-6 text-purple-600" />
-            </div>
-            <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs font-medium">8.1h</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">8.1h</p>
-          <p className="text-sm text-gray-600">Avg. Hours</p>
-        </div>
-      </div>
+        <Grid item xs={12} lg={4}>
+          <Stack spacing={3}>
+            <Card variant="outlined" sx={{ borderRadius: 3 }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+                  Department Summary
+                </Typography>
+                <Stack spacing={2}>
+                  {departmentSummary.map((dept) => (
+                    <Stack key={dept.name} direction="row" spacing={2} alignItems="center">
+                      <Box sx={{ fontSize: 20 }}>{dept.icon}</Box>
+                      <Box sx={{ flex: 1 }}>
+                        <Typography fontWeight={600}>{dept.name}</Typography>
+                        <Typography variant="body2" color={dept.color}>
+                          {dept.percentage}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  ))}
+                </Stack>
+              </CardContent>
+            </Card>
 
-      {/* Filters */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 px-3 py-2 bg-gray-100 rounded-lg">
-              <Calendar className="w-4 h-4 text-gray-600" />
-              <span className="text-sm font-medium text-gray-700">December 2024</span>
-            </div>
-            <button className="px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg">Daily</button>
-            <button className="px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg">Weekly</button>
-            <button className="px-3 py-2 bg-blue-500 text-white rounded-lg text-sm">Monthly</button>
-          </div>
-          <div className="flex items-center gap-2">
-            <button className="px-3 py-2 border border-gray-300 rounded-lg text-sm flex items-center gap-1 hover:bg-gray-50">
-              <Filter className="w-4 h-4" />
-              Filter
-            </button>
-            <button className="px-3 py-2 border border-gray-300 rounded-lg text-sm flex items-center gap-1 hover:bg-gray-50">
-              <Search className="w-4 h-4" />
-              Search
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Chart and Calendar */}
-      <div className="grid grid-cols-3 gap-6 mb-6">
-        <div className="col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-6">Monthly Attendance Trends</h2>
-
-          <ResponsiveContainer width="100%" height={300}>
-            <LineChart data={trendData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-              <XAxis dataKey="date" stroke="#666" style={{ fontSize: "12px" }} />
-              <YAxis stroke="#666" style={{ fontSize: "12px" }} />
-              <Tooltip />
-              <Legend />
-              <Line type="monotone" dataKey="present" stroke="#10b981" strokeWidth={2} name="Present" />
-              <Line type="monotone" dataKey="absent" stroke="#ef4444" strokeWidth={2} name="Absent" />
-              <Line type="monotone" dataKey="late" stroke="#f59e0b" strokeWidth={2} name="Late" />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
-
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-6">Monthly Summary</h2>
-
-          <div className="space-y-4">
-            {departmentSummary.map((dept) => (
-              <div key={dept.name} className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="text-lg">{dept.icon}</span>
-                  <span className="text-sm text-gray-700">{dept.name}</span>
-                </div>
-                <span className={`font-bold ${dept.color}`}>{dept.percentage}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="border-t border-gray-200 mt-6 pt-6">
-            <h3 className="font-bold text-gray-900 mb-4">Best Performing Days</h3>
-            <div className="space-y-3">
-              {bestPerforming.map((day) => (
-                <div key={day.day} className="flex items-center justify-between">
-                  <span className="text-sm text-gray-700">{day.day}</span>
-                  <span className="font-bold text-green-600">{day.percentage}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="border-t border-gray-200 mt-6 pt-6">
-            <h3 className="font-bold text-gray-900 mb-4">Needs Attention</h3>
-            <div className="space-y-3">
-              {needsAttention.map((item) => (
-                <div key={item.day} className="flex items-center justify-between">
-                  <span className="text-sm text-gray-700">{item.day}</span>
-                  <span className="font-bold text-orange-600">{item.percentage}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Calendar View */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <h2 className="text-lg font-bold text-gray-900 mb-6">December 2024</h2>
-
-        <div className="grid grid-cols-7 gap-2 mb-4">
-          {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
-            <div key={day} className="text-center font-medium text-gray-600 text-sm py-2">
-              {day}
-            </div>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-7 gap-2">
-          <div className="col-start-2"></div>
-          {calendarDays.map((day) => (
-            <div
-              key={day.date}
-              className={`aspect-square rounded-lg p-2 flex flex-col items-center justify-center ${
-                day.status === "good"
-                  ? "bg-green-50 border border-green-200"
-                  : day.status === "low"
-                  ? "bg-yellow-50 border border-yellow-200"
-                  : "bg-red-50 border border-red-200"
-              }`}
-            >
-              <span className="font-bold text-gray-900 mb-1">{day.date}</span>
-              <span
-                className={`text-xs font-medium ${
-                  day.status === "good"
-                    ? "text-green-700"
-                    : day.status === "low"
-                    ? "text-yellow-700"
-                    : "text-red-700"
-                }`}
-              >
-                {day.percentage}
-              </span>
-              <div
-                className={`w-2 h-2 rounded-full mt-1 ${
-                  day.status === "good"
-                    ? "bg-green-500"
-                    : day.status === "low"
-                    ? "bg-yellow-500"
-                    : "bg-red-500"
-                }`}
-              ></div>
-            </div>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-6 mt-6">
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-green-500 rounded"></div>
-            <span className="text-sm text-gray-600">Good attendance (&gt;85%)</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-yellow-500 rounded"></div>
-            <span className="text-sm text-gray-600">Low Attendance (70-85%)</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-red-500 rounded"></div>
-            <span className="text-sm text-gray-600">Poor Attendance (&lt;70%)</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-blue-500 rounded"></div>
-            <span className="text-sm text-gray-600">Today</span>
-          </div>
-        </div>
-      </div>
-    </div>
+            <Card variant="outlined" sx={{ borderRadius: 3 }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+                  Highlights
+                </Typography>
+                <Stack spacing={2}>
+                  <Box>
+                    <Typography fontWeight={600}>Best Performing Days</Typography>
+                    {bestPerforming.map((item) => (
+                      <Typography key={item.day} variant="body2" color="text.secondary">
+                        {item.day}: {item.percentage}
+                      </Typography>
+                    ))}
+                  </Box>
+                  <Box>
+                    <Typography fontWeight={600}>Needs Attention</Typography>
+                    {needsAttention.map((item) => (
+                      <Typography key={item.day} variant="body2" color="text.secondary">
+                        {item.day}: {item.percentage}
+                      </Typography>
+                    ))}
+                  </Box>
+                </Stack>
+              </CardContent>
+            </Card>
+          </Stack>
+        </Grid>
+      </Grid>
+    </Box>
   );
 }

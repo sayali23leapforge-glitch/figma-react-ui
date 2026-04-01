@@ -1,6 +1,36 @@
 import { useState } from "react";
-import { Search, Filter, Download, Users, UserCheck, UserPlus, UserX, Edit2, Eye, Trash2 } from "lucide-react";
-import { Link } from "react-router";
+import { Link as RouterLink } from "react-router";
+import {
+  Box,
+  Stack,
+  Typography,
+  Card,
+  Button,
+  TextField,
+  MenuItem,
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
+  Checkbox,
+  Avatar,
+  Chip,
+  IconButton,
+  Link,
+} from "@mui/material";
+import {
+  Search,
+  Filter,
+  Download,
+  Users,
+  UserCheck,
+  UserPlus,
+  UserX,
+  Edit2,
+  Eye,
+  Trash2,
+} from "lucide-react";
 
 interface User {
   id: string;
@@ -21,10 +51,10 @@ export function UserManagementMain() {
   const [statusFilter, setStatusFilter] = useState("All Status");
 
   const stats = [
-    { label: "Total Users", value: "1,247", change: "+8", trend: "up", icon: Users, color: "bg-blue-50 text-blue-600" },
-    { label: "Active Users", value: "1,156", change: "+5%", trend: "up", icon: UserCheck, color: "bg-green-50 text-green-600" },
-    { label: "Pending Users", value: "67", change: "+12", trend: "neutral", icon: UserPlus, color: "bg-yellow-50 text-yellow-600" },
-    { label: "Suspended", value: "24", change: "-3", trend: "down", icon: UserX, color: "bg-red-50 text-red-600" },
+    { label: "Total Users", value: "1,247", change: "+8", trend: "up", icon: Users, color: "primary.main" },
+    { label: "Active Users", value: "1,156", change: "+5%", trend: "up", icon: UserCheck, color: "success.main" },
+    { label: "Pending Users", value: "67", change: "+12", trend: "neutral", icon: UserPlus, color: "warning.main" },
+    { label: "Suspended", value: "24", change: "-3", trend: "down", icon: UserX, color: "error.main" },
   ];
 
   const users: User[] = [
@@ -81,235 +111,277 @@ export function UserManagementMain() {
   ];
 
   const toggleUserSelection = (userId: string) => {
-    setSelectedUsers(prev =>
-      prev.includes(userId) ? prev.filter(id => id !== userId) : [...prev, userId]
-    );
+    setSelectedUsers((prev) => (prev.includes(userId) ? prev.filter((id) => id !== userId) : [...prev, userId]));
   };
 
   const toggleSelectAll = () => {
-    setSelectedUsers(selectedUsers.length === users.length ? [] : users.map(u => u.id));
+    setSelectedUsers(selectedUsers.length === users.length ? [] : users.map((u) => u.id));
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "Active": return "bg-green-100 text-green-700";
-      case "Pending": return "bg-yellow-100 text-yellow-700";
-      case "Suspended": return "bg-red-100 text-red-700";
-      default: return "bg-gray-100 text-gray-700";
+      case "Active":
+        return "success";
+      case "Pending":
+        return "warning";
+      case "Suspended":
+        return "error";
+      default:
+        return "default";
     }
   };
 
   const getRoleColor = (role: string) => {
     switch (role) {
-      case "Super Admin": return "bg-purple-100 text-purple-700";
-      case "Admin": return "bg-blue-100 text-blue-700";
-      case "Manager": return "bg-teal-100 text-teal-700";
-      case "User": return "bg-gray-100 text-gray-700";
-      case "Viewer": return "bg-orange-100 text-orange-700";
-      default: return "bg-gray-100 text-gray-700";
+      case "Super Admin":
+        return "secondary";
+      case "Admin":
+        return "primary";
+      case "Manager":
+        return "info";
+      case "Viewer":
+        return "warning";
+      default:
+        return "default";
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between mb-2">
-          <div>
-            <h1 className="text-2xl font-semibold text-gray-900">User Management</h1>
-            <div className="flex items-center gap-2 mt-1 text-sm text-gray-500">
-              <Link to="/karnovate" className="hover:text-blue-600">Home</Link>
-              <span>/</span>
-              <span>IAM</span>
-              <span>/</span>
-              <span className="text-gray-900">Users</span>
-            </div>
-          </div>
-          <button className="flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
-            <span className="text-xl">+</span>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f5f7fb" }}>
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "divider" }}>
+        <Stack
+          direction={{ xs: "column", md: "row" }}
+          spacing={2}
+          alignItems={{ xs: "flex-start", md: "center" }}
+          justifyContent="space-between"
+          sx={{ px: { xs: 3, md: 8 }, py: 3 }}
+        >
+          <Box>
+            <Typography variant="h5" fontWeight={700} color="text.primary">
+              User Management
+            </Typography>
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1, color: "text.secondary" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Typography variant="body2">/</Typography>
+              <Typography variant="body2">IAM</Typography>
+              <Typography variant="body2">/</Typography>
+              <Typography variant="body2" color="text.primary">
+                Users
+              </Typography>
+            </Stack>
+          </Box>
+          <Button variant="contained" color="warning">
             Add New User
-          </button>
-        </div>
-      </div>
+          </Button>
+        </Stack>
+      </Box>
 
-      {/* Filters */}
-      <div className="bg-white border-b border-gray-200 px-8 py-4">
-        <div className="flex items-center gap-4">
-          <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-            <input
-              type="text"
-              placeholder="Search users..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-          <select
-            value={tenantFilter}
-            onChange={(e) => setTenantFilter(e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            <option>All Tenants</option>
-            <option>Acme Corp</option>
-            <option>TechStart Inc</option>
-            <option>Global Systems</option>
-          </select>
-          <select
-            value={roleFilter}
-            onChange={(e) => setRoleFilter(e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            <option>All Roles</option>
-            <option>Super Admin</option>
-            <option>Admin</option>
-            <option>Manager</option>
-            <option>User</option>
-          </select>
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            <option>All Status</option>
-            <option>Active</option>
-            <option>Pending</option>
-            <option>Suspended</option>
-          </select>
-          <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-            <Filter className="w-4 h-4" />
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "divider", px: { xs: 3, md: 8 }, py: 3 }}>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={2} alignItems={{ xs: "stretch", lg: "center" }}>
+          <TextField
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search users..."
+            sx={{ flex: 1 }}
+            InputProps={{
+              startAdornment: (
+                <Box sx={{ mr: 1.5, display: "flex", alignItems: "center" }}>
+                  <Search size={18} />
+                </Box>
+              ),
+            }}
+          />
+          <TextField select value={tenantFilter} onChange={(e) => setTenantFilter(e.target.value)} sx={{ minWidth: 160 }}>
+            {[
+              "All Tenants",
+              "Acme Corp",
+              "TechStart Inc",
+              "Global Systems",
+            ].map((option) => (
+              <MenuItem key={option} value={option}>
+                {option}
+              </MenuItem>
+            ))}
+          </TextField>
+          <TextField select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} sx={{ minWidth: 160 }}>
+            {[
+              "All Roles",
+              "Super Admin",
+              "Admin",
+              "Manager",
+              "User",
+            ].map((option) => (
+              <MenuItem key={option} value={option}>
+                {option}
+              </MenuItem>
+            ))}
+          </TextField>
+          <TextField select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} sx={{ minWidth: 160 }}>
+            {[
+              "All Status",
+              "Active",
+              "Pending",
+              "Suspended",
+            ].map((option) => (
+              <MenuItem key={option} value={option}>
+                {option}
+              </MenuItem>
+            ))}
+          </TextField>
+          <Button variant="outlined" startIcon={<Filter size={16} />}>
             Filters
-          </button>
-          <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-            <Download className="w-4 h-4" />
+          </Button>
+          <Button variant="outlined" startIcon={<Download size={16} />}>
             Export
-          </button>
-        </div>
-      </div>
+          </Button>
+        </Stack>
+      </Box>
 
-      {/* Stats */}
-      <div className="px-8 py-6">
-        <div className="grid grid-cols-4 gap-6 mb-6">
-          {stats.map((stat, index) => (
-            <div key={index} className="bg-white rounded-lg border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-sm text-gray-600">{stat.label}</span>
-                <div className={`w-10 h-10 rounded-lg ${stat.color} flex items-center justify-center`}>
-                  <stat.icon className="w-5 h-5" />
-                </div>
-              </div>
-              <div className="flex items-end justify-between">
-                <span className="text-3xl font-semibold text-gray-900">{stat.value}</span>
-                <span className={`text-sm ${stat.trend === "up" ? "text-green-600" : stat.trend === "down" ? "text-red-600" : "text-yellow-600"}`}>
-                  {stat.change} {stat.label === "Total Users" ? "vs last month" : stat.label === "Pending Users" ? "this week" : "vs last month"}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+      <Box sx={{ px: { xs: 3, md: 8 }, py: 4 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ mb: 3 }}>
+          {stats.map((stat) => {
+            const Icon = stat.icon;
+            const trendColor = stat.trend === "up" ? "success.main" : stat.trend === "down" ? "error.main" : "warning.main";
+            return (
+              <Card key={stat.label} sx={{ p: 3, flex: 1 }}>
+                <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
+                  <Typography variant="body2" color="text.secondary">
+                    {stat.label}
+                  </Typography>
+                  <Box
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: 2,
+                      bgcolor: "grey.100",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: stat.color,
+                    }}
+                  >
+                    <Icon size={18} />
+                  </Box>
+                </Stack>
+                <Stack direction="row" alignItems="baseline" justifyContent="space-between">
+                  <Typography variant="h4" fontWeight={700} color="text.primary">
+                    {stat.value}
+                  </Typography>
+                  <Typography variant="caption" color={trendColor}>
+                    {stat.change} {stat.label === "Pending Users" ? "this week" : "vs last month"}
+                  </Typography>
+                </Stack>
+              </Card>
+            );
+          })}
+        </Stack>
 
-        {/* User List */}
-        <div className="bg-white rounded-lg border border-gray-200">
-          <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-gray-900">User List</h2>
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-gray-600">Show:</span>
-              <select className="px-3 py-1 border border-gray-300 rounded-lg text-sm">
-                <option>25</option>
-                <option>50</option>
-                <option>100</option>
-              </select>
-              <span className="text-sm text-gray-600">entries</span>
-            </div>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
-                <tr>
-                  <th className="px-6 py-3 text-left">
-                    <input
-                      type="checkbox"
-                      checked={selectedUsers.length === users.length}
-                      onChange={toggleSelectAll}
-                      className="w-4 h-4 rounded border-gray-300"
-                    />
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tenant</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Login</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
-                {users.map((user) => (
-                  <tr key={user.id} className="hover:bg-gray-50">
-                    <td className="px-6 py-4">
-                      <input
-                        type="checkbox"
-                        checked={selectedUsers.includes(user.id)}
-                        onChange={() => toggleUserSelection(user.id)}
-                        className="w-4 h-4 rounded border-gray-300"
-                      />
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <img src={user.avatar} alt={user.name} className="w-10 h-10 rounded-full" />
-                        <div>
-                          <div className="font-medium text-gray-900">{user.name}</div>
-                          <div className="text-sm text-gray-500">{user.email}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 text-sm text-gray-900">{user.tenant}</td>
-                    <td className="px-6 py-4">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getRoleColor(user.role)}`}>
-                        {user.role}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(user.status)}`}>
-                        ● {user.status}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-sm text-gray-600">{user.lastLogin}</td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-2">
-                        <button className="p-1 hover:bg-gray-100 rounded" title="Edit">
-                          <Edit2 className="w-4 h-4 text-gray-600" />
-                        </button>
-                        <button className="p-1 hover:bg-gray-100 rounded" title="View">
-                          <Eye className="w-4 h-4 text-gray-600" />
-                        </button>
-                        <button className="p-1 hover:bg-gray-100 rounded" title="Delete">
-                          <Trash2 className="w-4 h-4 text-gray-600" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
+        <Card>
+          <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ px: 3, py: 2.5, borderBottom: "1px solid", borderColor: "divider" }}>
+            <Typography variant="h6" fontWeight={700} color="text.primary">
+              User List
+            </Typography>
+            <Stack direction="row" spacing={1} alignItems="center">
+              <Typography variant="caption" color="text.secondary">
+                Show:
+              </Typography>
+              <TextField select defaultValue="25" size="small">
+                {['25','50','100'].map((option) => (
+                  <MenuItem key={option} value={option}>{option}</MenuItem>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </TextField>
+              <Typography variant="caption" color="text.secondary">
+                entries
+              </Typography>
+            </Stack>
+          </Stack>
 
-          <div className="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
-            <div className="text-sm text-gray-600">
-              Showing <span className="font-medium">1</span> to <span className="font-medium">5</span> of <span className="font-medium">1,247</span> results
-            </div>
-            <div className="flex items-center gap-2">
-              <button className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 text-sm">&lt;</button>
-              <button className="px-3 py-1 bg-orange-500 text-white rounded text-sm">1</button>
-              <button className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 text-sm">2</button>
-              <button className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 text-sm">3</button>
-              <span className="px-2 text-gray-600">...</span>
-              <button className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 text-sm">50</button>
-              <button className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 text-sm">&gt;</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+          <Box sx={{ overflowX: "auto" }}>
+            <Table>
+              <TableHead sx={{ bgcolor: "grey.50" }}>
+                <TableRow>
+                  <TableCell padding="checkbox">
+                    <Checkbox checked={selectedUsers.length === users.length} onChange={toggleSelectAll} />
+                  </TableCell>
+                  <TableCell>User</TableCell>
+                  <TableCell>Tenant</TableCell>
+                  <TableCell>Role</TableCell>
+                  <TableCell>Status</TableCell>
+                  <TableCell>Last Login</TableCell>
+                  <TableCell>Actions</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {users.map((user) => (
+                  <TableRow key={user.id} hover>
+                    <TableCell padding="checkbox">
+                      <Checkbox checked={selectedUsers.includes(user.id)} onChange={() => toggleUserSelection(user.id)} />
+                    </TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Avatar src={user.avatar} />
+                        <Box>
+                          <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                            {user.name}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            {user.email}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2" color="text.primary">
+                        {user.tenant}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Chip label={user.role} size="small" color={getRoleColor(user.role) as any} />
+                    </TableCell>
+                    <TableCell>
+                      <Chip label={user.status} size="small" color={getStatusColor(user.status) as any} />
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2" color="text.secondary">
+                        {user.lastLogin}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={1}>
+                        <IconButton size="small">
+                          <Edit2 size={16} />
+                        </IconButton>
+                        <IconButton size="small">
+                          <Eye size={16} />
+                        </IconButton>
+                        <IconButton size="small">
+                          <Trash2 size={16} />
+                        </IconButton>
+                      </Stack>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Box>
+
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ xs: "flex-start", sm: "center" }} justifyContent="space-between" sx={{ px: 3, py: 2.5, borderTop: "1px solid", borderColor: "divider" }}>
+            <Typography variant="body2" color="text.secondary">
+              Showing 1 to 5 of 1,247 results
+            </Typography>
+            <Stack direction="row" spacing={1}>
+              <Button variant="outlined" size="small">Prev</Button>
+              <Button variant="contained" size="small">1</Button>
+              <Button variant="outlined" size="small">2</Button>
+              <Button variant="outlined" size="small">3</Button>
+              <Button variant="outlined" size="small">50</Button>
+              <Button variant="outlined" size="small">Next</Button>
+            </Stack>
+          </Stack>
+        </Card>
+      </Box>
+    </Box>
   );
 }

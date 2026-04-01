@@ -1,5 +1,32 @@
-import { AlertTriangle, Clock, CheckCircle, Shield, ArrowRight, TrendingUp, FileText } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  Grid,
+  MenuItem,
+  Select,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+  Avatar,
+} from "@mui/material";
+import {
+  AlertTriangle,
+  Clock,
+  CheckCircle,
+  Shield,
+  ArrowRight,
+  TrendingUp,
+  FileText,
+} from "lucide-react";
 
 export function AuditFlow() {
   const stats = [
@@ -7,28 +34,28 @@ export function AuditFlow() {
       label: "Sensitive Actions",
       value: "42",
       change: "+8 today",
-      color: "bg-red-500",
+      color: "#ef4444",
       icon: AlertTriangle,
     },
     {
       label: "Pending Approval",
       value: "12",
       change: "-3 today",
-      color: "bg-orange-500",
+      color: "#f97316",
       icon: Clock,
     },
     {
       label: "Completed",
       value: "187",
       change: "+74 today",
-      color: "bg-green-500",
+      color: "#22c55e",
       icon: CheckCircle,
     },
     {
       label: "Compliance Score",
       value: "98%",
       change: "+2% avg",
-      color: "bg-purple-500",
+      color: "#8b5cf6",
       icon: Shield,
     },
   ];
@@ -39,7 +66,7 @@ export function AuditFlow() {
       title: "Sensitive Action",
       subtitle: "User initiates action",
       icon: AlertTriangle,
-      color: "bg-red-500",
+      color: "#ef4444",
       items: ["User Deletion", "Permission Change", "Data Export"],
     },
     {
@@ -47,7 +74,7 @@ export function AuditFlow() {
       title: "Confirmation",
       subtitle: "Security verification",
       icon: Shield,
-      color: "bg-orange-500",
+      color: "#f97316",
       items: ["Identity Verified", "2FA Required", "Approval Needed"],
     },
     {
@@ -55,7 +82,7 @@ export function AuditFlow() {
       title: "Execute Action",
       subtitle: "Process & execute",
       icon: TrendingUp,
-      color: "bg-blue-500",
+      color: "#3b82f6",
       items: ["Action Processing", "Status Updated", "Notifications Sent"],
     },
     {
@@ -63,7 +90,7 @@ export function AuditFlow() {
       title: "Audit Entry",
       subtitle: "Record created",
       icon: FileText,
-      color: "bg-green-500",
+      color: "#22c55e",
       items: ["Timestamped", "Digitally Signed", "Archived Securely"],
     },
   ];
@@ -122,185 +149,271 @@ export function AuditFlow() {
     },
   ];
 
+  const riskChip = (risk: string) =>
+    risk === "high" ? { label: risk, color: "error" as const } : { label: risk, color: "warning" as const };
+
+  const statusChip = (status: string) =>
+    status === "completed"
+      ? { label: status, color: "success" as const }
+      : { label: status, color: "warning" as const };
+
+  const alertStyles = (severity: string) => {
+    if (severity === "high") {
+      return { border: "#ef4444", bg: "#fef2f2", text: "#ef4444" };
+    }
+    if (severity === "medium") {
+      return { border: "#f59e0b", bg: "#fffbeb", text: "#f59e0b" };
+    }
+    return { border: "#3b82f6", bg: "#eff6ff", text: "#3b82f6" };
+  };
+
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Audit Flow</h1>
-          <p className="text-gray-500">Track sensitive actions and security events</p>
-        </div>
-        <button className="px-4 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 flex items-center gap-2">
-          <TrendingUp className="w-4 h-4" />
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mb={3}>
+        <Box>
+          <Typography variant="h4" fontWeight={700} color="text.primary">
+            Audit Flow
+          </Typography>
+          <Typography color="text.secondary">Track sensitive actions and security events</Typography>
+        </Box>
+        <Button variant="contained" startIcon={<TrendingUp size={16} />}>
           New Action
-        </button>
-      </div>
+        </Button>
+      </Stack>
 
-      {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        {stats.map((stat) => (
-          <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-start justify-between mb-4">
-              <div className={`${stat.color} w-12 h-12 rounded-lg flex items-center justify-center`}>
-                <stat.icon className="w-6 h-6 text-white" />
-              </div>
-            </div>
-            <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
-            <p className="text-sm font-medium text-gray-700 mt-1">{stat.label}</p>
-            <p className="text-xs text-gray-500 mt-1">{stat.change}</p>
-          </div>
-        ))}
-      </div>
+      <Grid container spacing={3} mb={4}>
+        {stats.map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Grid item xs={12} md={6} lg={3} key={stat.label}>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Stack direction="row" justifyContent="space-between" alignItems="flex-start" mb={2}>
+                    <Box
+                      sx={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: 2,
+                        backgroundColor: stat.color,
+                        color: "#fff",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <Icon size={24} />
+                    </Box>
+                  </Stack>
+                  <Typography variant="h4" fontWeight={700} color="text.primary">
+                    {stat.value}
+                  </Typography>
+                  <Typography variant="body2" fontWeight={600} color="text.secondary" mt={0.5}>
+                    {stat.label}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary" mt={0.5} display="block">
+                    {stat.change}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          );
+        })}
+      </Grid>
 
-      {/* Audit Flow Process */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-bold text-gray-900">Audit Flow Process</h2>
-          <div className="flex items-center gap-2">
-            <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">
-              Real-time
-            </span>
-            <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">
-              Secured
-            </span>
-          </div>
-        </div>
+      <Card variant="outlined" sx={{ borderRadius: 2, p: 3, mb: 4 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mb={3}>
+          <Typography variant="h6" fontWeight={700}>
+            Audit Flow Process
+          </Typography>
+          <Stack direction="row" spacing={1}>
+            <Chip label="Real-time" color="info" size="small" />
+            <Chip label="Secured" color="success" size="small" />
+          </Stack>
+        </Stack>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          {flowSteps.map((step, index) => (
-            <div key={step.step} className="relative">
-              {/* Step Number Badge */}
-              <div className="flex items-center mb-4">
-                <div className={`${step.color} w-8 h-8 rounded-full flex items-center justify-center`}>
-                  <span className="text-white text-sm font-bold">{step.step}</span>
-                </div>
-                {index < flowSteps.length - 1 && (
-                  <div className="hidden md:block flex-1 h-0.5 bg-gray-200 ml-2">
-                    <ArrowRight className="w-5 h-5 text-gray-400 -mt-2.5 ml-auto" />
-                  </div>
-                )}
-              </div>
+        <Grid container spacing={3}>
+          {flowSteps.map((step, index) => {
+            const Icon = step.icon;
+            return (
+              <Grid item xs={12} md={6} lg={3} key={step.step}>
+                <Box sx={{ position: "relative" }}>
+                  <Stack direction="row" alignItems="center" spacing={1} mb={2}>
+                    <Box
+                      sx={{
+                        width: 32,
+                        height: 32,
+                        borderRadius: "50%",
+                        backgroundColor: step.color,
+                        color: "#fff",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontWeight: 700,
+                        fontSize: 14,
+                      }}
+                    >
+                      {step.step}
+                    </Box>
+                    {index < flowSteps.length - 1 && (
+                      <Box sx={{ display: { xs: "none", md: "flex" }, alignItems: "center", flex: 1 }}>
+                        <Box sx={{ height: 2, backgroundColor: "#e5e7eb", flex: 1 }} />
+                        <ArrowRight size={18} color="#9ca3af" />
+                      </Box>
+                    )}
+                  </Stack>
 
-              {/* Step Card */}
-              <div className="bg-gray-50 rounded-xl p-4">
-                <div className={`${step.color} w-12 h-12 rounded-lg flex items-center justify-center mb-3`}>
-                  <step.icon className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="font-bold text-gray-900 mb-1">{step.title}</h3>
-                <p className="text-sm text-gray-500 mb-4">{step.subtitle}</p>
-                
-                <ul className="space-y-2">
-                  {step.items.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2 text-xs text-gray-600">
-                      <CheckCircle className="w-3 h-3 text-green-500 mt-0.5 flex-shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </div>
+                  <Box sx={{ backgroundColor: "#f8fafc", borderRadius: 2, p: 2 }}>
+                    <Box
+                      sx={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: 2,
+                        backgroundColor: step.color,
+                        color: "#fff",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        mb: 2,
+                      }}
+                    >
+                      <Icon size={24} />
+                    </Box>
+                    <Typography variant="subtitle1" fontWeight={700}>
+                      {step.title}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary" mb={2}>
+                      {step.subtitle}
+                    </Typography>
+                    <Stack spacing={1}>
+                      {step.items.map((item) => (
+                        <Stack key={item} direction="row" spacing={1} alignItems="flex-start">
+                          <CheckCircle size={14} color="#22c55e" />
+                          <Typography variant="caption" color="text.secondary">
+                            {item}
+                          </Typography>
+                        </Stack>
+                      ))}
+                    </Stack>
+                  </Box>
+                </Box>
+              </Grid>
+            );
+          })}
+        </Grid>
 
-        {/* CTA */}
-        <div className="mt-8 bg-purple-50 border border-purple-200 rounded-xl p-6 text-center">
-          <Shield className="w-12 h-12 text-purple-500 mx-auto mb-3" />
-          <h3 className="text-lg font-bold text-gray-900 mb-2">View in Audit Module</h3>
-          <p className="text-sm text-gray-600 mb-4">Complete audit trail available for review</p>
-          <button className="px-6 py-2 bg-purple-500 text-white rounded-lg font-medium hover:bg-purple-600">
+        <Box sx={{ mt: 4, backgroundColor: "#f5f3ff", borderRadius: 2, border: "1px solid #ddd6fe", p: 3, textAlign: "center" }}>
+          <Shield size={40} color="#8b5cf6" />
+          <Typography variant="h6" fontWeight={700} mt={1}>
+            View in Audit Module
+          </Typography>
+          <Typography variant="body2" color="text.secondary" mt={0.5} mb={2}>
+            Complete audit trail available for review
+          </Typography>
+          <Button variant="contained" color="secondary">
             View Audit Log
-          </button>
-        </div>
-      </div>
+          </Button>
+        </Box>
+      </Card>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Recent Audit Entries */}
-        <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-gray-900">Recent Audit Entries</h2>
-            <select className="px-3 py-1 border border-gray-300 rounded text-sm">
-              <option>All Actions</option>
-            </select>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
-                <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Action</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">User</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Risk Level</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Time</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
-                {recentAudits.map((audit, index) => (
-                  <tr key={index} className="hover:bg-gray-50">
-                    <td className="px-6 py-4 text-sm text-gray-900">{audit.action}</td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-2">
-                        <Avatar className="w-6 h-6">
-                          <AvatarImage src={audit.userAvatar} />
-                          <AvatarFallback>{audit.user[0]}</AvatarFallback>
-                        </Avatar>
-                        <span className="text-sm text-gray-900">{audit.user}</span>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className={`px-2 py-1 rounded text-xs font-medium ${
-                        audit.riskLevel === "high" ? "bg-red-100 text-red-700" :
-                        "bg-yellow-100 text-yellow-700"
-                      }`}>
-                        {audit.riskLevel}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                        audit.status === "completed" ? "bg-green-100 text-green-700" :
-                        "bg-orange-100 text-orange-700"
-                      }`}>
-                        {audit.status}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-sm text-gray-500">{audit.time}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={8}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <Stack direction="row" justifyContent="space-between" alignItems="center" px={3} py={2}>
+              <Typography variant="h6" fontWeight={700}>
+                Recent Audit Entries
+              </Typography>
+              <Select size="small" defaultValue="All Actions">
+                <MenuItem value="All Actions">All Actions</MenuItem>
+              </Select>
+            </Stack>
+            <Divider />
+            <TableContainer>
+              <Table>
+                <TableHead>
+                  <TableRow sx={{ backgroundColor: "#f8fafc" }}>
+                    <TableCell>Action</TableCell>
+                    <TableCell>User</TableCell>
+                    <TableCell>Risk Level</TableCell>
+                    <TableCell>Status</TableCell>
+                    <TableCell>Time</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {recentAudits.map((audit) => {
+                    const risk = riskChip(audit.riskLevel);
+                    const status = statusChip(audit.status);
+                    return (
+                      <TableRow key={`${audit.action}-${audit.time}`} hover>
+                        <TableCell>{audit.action}</TableCell>
+                        <TableCell>
+                          <Stack direction="row" spacing={1} alignItems="center">
+                            <Avatar src={audit.userAvatar} sx={{ width: 24, height: 24 }} />
+                            <Typography variant="body2" color="text.primary">
+                              {audit.user}
+                            </Typography>
+                          </Stack>
+                        </TableCell>
+                        <TableCell>
+                          <Chip label={risk.label} color={risk.color} size="small" />
+                        </TableCell>
+                        <TableCell>
+                          <Chip label={status.label} color={status.color} size="small" />
+                        </TableCell>
+                        <TableCell>
+                          <Typography variant="body2" color="text.secondary">
+                            {audit.time}
+                          </Typography>
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </Card>
+        </Grid>
 
-        {/* Security Alerts */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200">
-            <h2 className="text-lg font-bold text-gray-900">Security Alerts</h2>
-          </div>
-          <div className="p-4 space-y-3">
-            {securityAlerts.map((alert, index) => (
-              <div 
-                key={index}
-                className={`p-4 rounded-lg border-l-4 ${
-                  alert.severity === "high" ? "border-red-500 bg-red-50" :
-                  alert.severity === "medium" ? "border-yellow-500 bg-yellow-50" :
-                  "border-blue-500 bg-blue-50"
-                }`}
-              >
-                <div className="flex items-start gap-2">
-                  <AlertTriangle className={`w-4 h-4 mt-0.5 ${
-                    alert.severity === "high" ? "text-red-500" :
-                    alert.severity === "medium" ? "text-yellow-500" :
-                    "text-blue-500"
-                  }`} />
-                  <div className="flex-1">
-                    <h4 className="font-medium text-sm text-gray-900">{alert.title}</h4>
-                    <p className="text-xs text-gray-600 mt-1">{alert.description}</p>
-                    <p className="text-xs text-gray-500 mt-2">{alert.time}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
+        <Grid item xs={12} lg={4}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <Box p={3} borderBottom="1px solid" borderColor="divider">
+              <Typography variant="h6" fontWeight={700}>
+                Security Alerts
+              </Typography>
+            </Box>
+            <Stack spacing={2} p={2}>
+              {securityAlerts.map((alert) => {
+                const styles = alertStyles(alert.severity);
+                return (
+                  <Box
+                    key={`${alert.title}-${alert.time}`}
+                    sx={{
+                      borderLeft: `4px solid ${styles.border}`,
+                      backgroundColor: styles.bg,
+                      borderRadius: 2,
+                      p: 2,
+                    }}
+                  >
+                    <Stack direction="row" spacing={1.5} alignItems="flex-start">
+                      <AlertTriangle size={16} color={styles.text} />
+                      <Box>
+                        <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                          {alert.title}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary" display="block" mt={0.5}>
+                          {alert.description}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary" display="block" mt={1}>
+                          {alert.time}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  </Box>
+                );
+              })}
+            </Stack>
+          </Card>
+        </Grid>
+      </Grid>
+    </Box>
   );
 }

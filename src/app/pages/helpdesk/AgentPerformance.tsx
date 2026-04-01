@@ -1,13 +1,43 @@
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  Grid,
+  MenuItem,
+  Select,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+  Avatar,
+} from "@mui/material";
 import { Users, Clock, TrendingUp, Star, Download } from "lucide-react";
-import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import {
+  LineChart,
+  Line,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
 
 export function AgentPerformance() {
   const stats = [
-    { label: "Active Agents", value: "12", change: "+2", icon: Users, color: "bg-blue-500" },
-    { label: "Avg Response Time", value: "2.3m", change: "-16%", icon: Clock, color: "bg-green-500" },
-    { label: "Resolution Rate", value: "94.2%", change: "+3%", icon: TrendingUp, color: "bg-purple-500" },
-    { label: "Satisfaction Score", value: "4.8", change: "+0.2", icon: Star, color: "bg-orange-500" },
+    { label: "Active Agents", value: "12", change: "+2", icon: Users, color: "#3b82f6" },
+    { label: "Avg Response Time", value: "2.3m", change: "-16%", icon: Clock, color: "#10b981" },
+    { label: "Resolution Rate", value: "94.2%", change: "+3%", icon: TrendingUp, color: "#8b5cf6" },
+    { label: "Satisfaction Score", value: "4.8", change: "+0.2", icon: Star, color: "#f97316" },
   ];
 
   const responseTimeData = [
@@ -81,160 +111,222 @@ export function AgentPerformance() {
     },
   ];
 
+  const getStatusChip = (status: string) => {
+    if (status === "online") {
+      return { label: "Online", color: "success" as const };
+    }
+    if (status === "away") {
+      return { label: "Away", color: "warning" as const };
+    }
+    return { label: "Offline", color: "default" as const };
+  };
+
+  const getRateColor = (rate: number) => {
+    if (rate >= 90) {
+      return "#22c55e";
+    }
+    if (rate >= 80) {
+      return "#f59e0b";
+    }
+    return "#ef4444";
+  };
+
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Agent Performance</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-            <span>Home</span>
-            <span>/</span>
-            <span>Reports</span>
-            <span>/</span>
-            <span className="text-gray-900">Agent Performance</span>
-          </nav>
-        </div>
-        <div className="flex gap-2">
-          <select className="px-4 py-2 border border-gray-300 rounded-lg">
-            <option>Last 30 days</option>
-            <option>Last 7 days</option>
-            <option>This month</option>
-          </select>
-          <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 flex items-center gap-2">
-            <Download className="w-4 h-4" />
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mb={3}>
+        <Box>
+          <Typography variant="h4" fontWeight={700} color="text.primary">
+            Agent Performance
+          </Typography>
+          <Breadcrumbs sx={{ mt: 1, color: "text.secondary" }}>
+            <Typography variant="body2">Home</Typography>
+            <Typography variant="body2">Reports</Typography>
+            <Typography variant="body2" color="text.primary">
+              Agent Performance
+            </Typography>
+          </Breadcrumbs>
+        </Box>
+        <Stack direction="row" spacing={2} alignItems="center">
+          <Select size="small" defaultValue="Last 30 days">
+            <MenuItem value="Last 30 days">Last 30 days</MenuItem>
+            <MenuItem value="Last 7 days">Last 7 days</MenuItem>
+            <MenuItem value="This month">This month</MenuItem>
+          </Select>
+          <Button variant="contained" startIcon={<Download size={16} />}>
             Export
-          </button>
-        </div>
-      </div>
+          </Button>
+        </Stack>
+      </Stack>
 
-      {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        {stats.map((stat) => (
-          <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-start justify-between mb-4">
-              <div className={`${stat.color} w-12 h-12 rounded-lg flex items-center justify-center`}>
-                <stat.icon className="w-6 h-6 text-white" />
-              </div>
-              <span className="text-sm font-medium text-green-600">{stat.change}</span>
-            </div>
-            <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
-            <p className="text-sm text-gray-600 mt-1">{stat.label}</p>
-          </div>
-        ))}
-      </div>
+      <Grid container spacing={3} mb={4}>
+        {stats.map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Grid item xs={12} md={6} lg={3} key={stat.label}>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Stack direction="row" justifyContent="space-between" alignItems="flex-start" mb={2}>
+                    <Box
+                      sx={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: 2,
+                        backgroundColor: stat.color,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        color: "#fff",
+                      }}
+                    >
+                      <Icon size={24} />
+                    </Box>
+                    <Typography variant="body2" color="success.main" fontWeight={600}>
+                      {stat.change}
+                    </Typography>
+                  </Stack>
+                  <Typography variant="h4" fontWeight={700} color="text.primary">
+                    {stat.value}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" mt={0.5}>
+                    {stat.label}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          );
+        })}
+      </Grid>
 
-      {/* Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        {/* Response Time Trends */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-4">Response Time Trends</h2>
-          <ResponsiveContainer width="100%" height={300}>
-            <LineChart data={responseTimeData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="time" />
-              <YAxis />
-              <Tooltip />
-              <Line type="monotone" dataKey="value" stroke="#3b82f6" strokeWidth={2} />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
+      <Grid container spacing={3} mb={4}>
+        <Grid item xs={12} lg={6}>
+          <Card variant="outlined" sx={{ borderRadius: 2, height: "100%" }}>
+            <CardContent>
+              <Typography variant="h6" fontWeight={700} mb={2}>
+                Response Time Trends
+              </Typography>
+              <Box sx={{ width: "100%", height: 300 }}>
+                <ResponsiveContainer width="100%" height={300}>
+                  <LineChart data={responseTimeData}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="time" />
+                    <YAxis />
+                    <Tooltip />
+                    <Line type="monotone" dataKey="value" stroke="#3b82f6" strokeWidth={2} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </Box>
+            </CardContent>
+          </Card>
+        </Grid>
+        <Grid item xs={12} lg={6}>
+          <Card variant="outlined" sx={{ borderRadius: 2, height: "100%" }}>
+            <CardContent>
+              <Typography variant="h6" fontWeight={700} mb={2}>
+                Resolution Rate by Agent
+              </Typography>
+              <Box sx={{ width: "100%", height: 300 }}>
+                <ResponsiveContainer width="100%" height={300}>
+                  <BarChart data={resolutionRateData}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="name" hide />
+                    <YAxis />
+                    <Tooltip />
+                    <Bar dataKey="rate" fill="#10b981" />
+                  </BarChart>
+                </ResponsiveContainer>
+              </Box>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
 
-        {/* Resolution Rate by Agent */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-4">Resolution Rate by Agent</h2>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={resolutionRateData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" hide />
-              <YAxis />
-              <Tooltip />
-              <Bar dataKey="rate" fill="#10b981" />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      {/* Agent Performance Details */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-        <div className="p-6 border-b border-gray-200 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-gray-900">Agent Performance Details</h2>
-          <div className="flex gap-2">
-            <button className="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">
-              Filter
-            </button>
-            <button className="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">
-              Sort
-            </button>
-          </div>
-        </div>
-        
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Agent</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tickets Resolved</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Avg Response</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Resolution Rate</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Satisfaction</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-200">
-              {agents.map((agent) => (
-                <tr key={agent.name} className="hover:bg-gray-50">
-                  <td className="px-6 py-4">
-                    <div className="flex items-center gap-3">
-                      <Avatar>
-                        <AvatarImage src={agent.avatar} />
-                        <AvatarFallback>{agent.name[0]}</AvatarFallback>
-                      </Avatar>
-                      <div>
-                        <p className="font-medium text-gray-900">{agent.name}</p>
-                        <p className="text-sm text-gray-500">{agent.role}</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4 text-sm font-medium text-gray-900">{agent.ticketsResolved}</td>
-                  <td className="px-6 py-4 text-sm text-gray-900">{agent.avgResponse}</td>
-                  <td className="px-6 py-4">
-                    <div className="flex items-center gap-3">
-                      <div className="flex-1 bg-gray-200 rounded-full h-2 w-20">
-                        <div 
-                          className={`h-2 rounded-full ${
-                            agent.resolutionRate >= 90 ? "bg-green-500" :
-                            agent.resolutionRate >= 80 ? "bg-yellow-500" :
-                            "bg-red-500"
-                          }`}
-                          style={{ width: `${agent.resolutionRate}%` }}
-                        />
-                      </div>
-                      <span className="text-sm font-medium text-gray-900">{agent.resolutionRate}%</span>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4">
-                    <div className="flex items-center gap-1">
-                      <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                      <span className="text-sm font-medium text-gray-900">{agent.satisfaction}</span>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4">
-                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                      agent.status === "online" ? "bg-green-100 text-green-700" :
-                      agent.status === "away" ? "bg-yellow-100 text-yellow-700" :
-                      "bg-gray-100 text-gray-700"
-                    }`}>
-                      {agent.status === "online" ? "Online" :
-                       agent.status === "away" ? "Away" :
-                       "Offline"}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
+      <Card variant="outlined" sx={{ borderRadius: 2 }}>
+        <Stack direction="row" justifyContent="space-between" alignItems="center" px={3} py={2}>
+          <Typography variant="h6" fontWeight={700}>
+            Agent Performance Details
+          </Typography>
+          <Stack direction="row" spacing={1}>
+            <Button size="small" variant="outlined">Filter</Button>
+            <Button size="small" variant="outlined">Sort</Button>
+          </Stack>
+        </Stack>
+        <Divider />
+        <TableContainer>
+          <Table>
+            <TableHead>
+              <TableRow sx={{ backgroundColor: "#f8fafc" }}>
+                <TableCell>Agent</TableCell>
+                <TableCell>Tickets Resolved</TableCell>
+                <TableCell>Avg Response</TableCell>
+                <TableCell>Resolution Rate</TableCell>
+                <TableCell>Satisfaction</TableCell>
+                <TableCell>Status</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {agents.map((agent) => {
+                const status = getStatusChip(agent.status);
+                return (
+                  <TableRow key={agent.name} hover>
+                    <TableCell>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Avatar src={agent.avatar} alt={agent.name} />
+                        <Box>
+                          <Typography fontWeight={600} color="text.primary">
+                            {agent.name}
+                          </Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            {agent.role}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    </TableCell>
+                    <TableCell>
+                      <Typography fontWeight={600}>{agent.ticketsResolved}</Typography>
+                    </TableCell>
+                    <TableCell>{agent.avgResponse}</TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Box
+                          sx={{
+                            width: 80,
+                            height: 8,
+                            borderRadius: 999,
+                            backgroundColor: "#e5e7eb",
+                            overflow: "hidden",
+                          }}
+                        >
+                          <Box
+                            sx={{
+                              width: `${agent.resolutionRate}%`,
+                              height: "100%",
+                              backgroundColor: getRateColor(agent.resolutionRate),
+                            }}
+                          />
+                        </Box>
+                        <Typography variant="body2" fontWeight={600}>
+                          {agent.resolutionRate}%
+                        </Typography>
+                      </Stack>
+                    </TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={0.5} alignItems="center">
+                        <Star size={16} color="#f59e0b" />
+                        <Typography variant="body2" fontWeight={600}>
+                          {agent.satisfaction}
+                        </Typography>
+                      </Stack>
+                    </TableCell>
+                    <TableCell>
+                      <Chip label={status.label} color={status.color} size="small" />
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      </Card>
+    </Box>
   );
 }

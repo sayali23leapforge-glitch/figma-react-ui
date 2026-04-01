@@ -1,8 +1,25 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link as RouterLink } from "react-router";
 import {
-  Bell, X, Menu, AlertTriangle, UserPlus, Shield, Server, FileText, CheckCircle
-} from "lucide-react";
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Chip,
+  IconButton,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu";
+import NotificationsIcon from "@mui/icons-material/Notifications";
+import CloseIcon from "@mui/icons-material/Close";
+import WarningAmberIcon from "@mui/icons-material/WarningAmber";
+import PersonAddIcon from "@mui/icons-material/PersonAdd";
+import SecurityIcon from "@mui/icons-material/Security";
+import StorageIcon from "@mui/icons-material/Storage";
+import DescriptionIcon from "@mui/icons-material/Description";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 
 interface Notification {
   id: string;
@@ -98,184 +115,133 @@ export function NotificationsMobile() {
     switch (type) {
       case "Critical":
       case "Warning":
-        return AlertTriangle;
+        return <WarningAmberIcon />;
       case "Security":
-        return Shield;
+        return <SecurityIcon />;
       case "Info":
-        return UserPlus;
+        return <PersonAddIcon />;
       case "System":
-        return Server;
+        return <StorageIcon />;
       case "Policy":
-        return FileText;
+        return <DescriptionIcon />;
       default:
-        return Bell;
+        return <NotificationsIcon />;
     }
   };
 
   const getNotificationColor = (type: string) => {
     switch (type) {
       case "Critical":
-        return { bg: "bg-red-100", text: "text-red-600" };
+        return { bg: "#fee2e2", color: "#b91c1c" };
       case "Warning":
-        return { bg: "bg-yellow-100", text: "text-yellow-600" };
+        return { bg: "#fef3c7", color: "#b45309" };
       case "Security":
-        return { bg: "bg-purple-100", text: "text-purple-600" };
+        return { bg: "#f3e8ff", color: "#6b21a8" };
       case "Info":
-        return { bg: "bg-blue-100", text: "text-blue-600" };
+        return { bg: "#e3f2fd", color: "#1d4ed8" };
       case "System":
-        return { bg: "bg-gray-100", text: "text-gray-600" };
+        return { bg: "#f1f5f9", color: "#475569" };
       case "Policy":
-        return { bg: "bg-purple-100", text: "text-purple-600" };
+        return { bg: "#f3e8ff", color: "#6b21a8" };
       default:
-        return { bg: "bg-gray-100", text: "text-gray-600" };
+        return { bg: "#f1f5f9", color: "#475569" };
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      {/* Header */}
-      <div className="bg-slate-800 text-white">
-        <div className="px-4 py-3 flex items-center justify-between">
-          <button className="p-2 hover:bg-slate-700 rounded-lg">
-            <Menu className="w-6 h-6" />
-          </button>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f8fafc", display: "flex", flexDirection: "column" }}>
+      <Box sx={{ bgcolor: "#1e293b", color: "#fff" }}>
+        <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ px: 2, py: 2 }}>
+          <IconButton sx={{ color: "#fff" }}>
+            <MenuIcon />
+          </IconButton>
+          <Typography fontWeight={700}>Notifications</Typography>
+          <Stack direction="row" spacing={1} alignItems="center">
+            <IconButton sx={{ color: "#fff" }}>
+              <NotificationsIcon />
+            </IconButton>
+            <Avatar src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" sx={{ width: 28, height: 28 }} />
+          </Stack>
+        </Stack>
+      </Box>
 
-          <div>
-            <h1 className="text-lg font-semibold">Notifications</h1>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button className="p-2 hover:bg-slate-700 rounded-lg relative">
-              <Bell className="w-5 h-5" />
-              <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-            </button>
-            <button className="p-2 hover:bg-slate-700 rounded-lg">
-              <img
-                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop"
-                alt="User"
-                className="w-6 h-6 rounded-full"
-              />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mark All Read Button */}
-      <div className="bg-white border-b px-4 py-3">
-        <button
-          onClick={markAllAsRead}
-          className="w-full px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium text-sm"
-        >
-          <CheckCircle className="w-4 h-4 inline-block mr-2" />
+      <Box sx={{ bgcolor: "#fff", borderBottom: "1px solid", borderColor: "divider", p: 2 }}>
+        <Button variant="contained" fullWidth startIcon={<CheckCircleIcon />} onClick={markAllAsRead}>
           Mark All Read
-        </button>
-      </div>
+        </Button>
+      </Box>
 
-      {/* Filter Tabs */}
-      <div className="bg-white border-b px-4 py-2 overflow-x-auto">
-        <div className="flex items-center gap-2 min-w-max">
+      <Box sx={{ bgcolor: "#fff", borderBottom: "1px solid", borderColor: "divider", px: 2, py: 1, overflowX: "auto" }}>
+        <Stack direction="row" spacing={1} sx={{ minWidth: "max-content" }}>
           {filterTabs.map((tab) => (
-            <button
+            <Chip
               key={tab.label}
+              label={`${tab.label} (${tab.count})`}
+              color={selectedFilter === tab.label ? "primary" : "default"}
               onClick={() => setSelectedFilter(tab.label)}
-              className={`px-4 py-2 text-sm rounded-full whitespace-nowrap ${
-                selectedFilter === tab.label
-                  ? "bg-blue-600 text-white"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              }`}
-            >
-              {tab.label} ({tab.count})
-            </button>
+            />
           ))}
-          <button className="px-4 py-2 text-sm text-red-600 hover:bg-red-50 rounded-full whitespace-nowrap">
-            Clear All
-          </button>
-        </div>
-      </div>
+          <Chip label="Clear All" color="error" variant="outlined" />
+        </Stack>
+      </Box>
 
-      {/* Breadcrumb */}
-      <div className="bg-white border-b px-4 py-2">
-        <div className="flex items-center gap-2 text-sm text-gray-500">
-          <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-          <span>/</span>
-          <Link to="/karnovate/iam" className="hover:text-gray-700">IAM</Link>
-          <span>/</span>
-          <span className="text-gray-900">Notifications</span>
-        </div>
-      </div>
+      <Box sx={{ bgcolor: "#fff", borderBottom: "1px solid", borderColor: "divider", px: 2, py: 1 }}>
+        <Breadcrumbs sx={{ fontSize: 12 }}>
+          <MuiLink component={RouterLink} to="/karnovate" underline="hover" color="text.secondary">
+            Home
+          </MuiLink>
+          <MuiLink component={RouterLink} to="/karnovate/iam" underline="hover" color="text.secondary">
+            IAM
+          </MuiLink>
+          <Typography color="text.primary">Notifications</Typography>
+        </Breadcrumbs>
+      </Box>
 
-      {/* Notifications List */}
-      <div className="flex-1 overflow-y-auto">
+      <Box sx={{ flex: 1, overflowY: "auto" }}>
         {notifications.length === 0 ? (
-          <div className="p-12 text-center">
-            <Bell className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-            <p className="text-gray-500">No notifications</p>
-          </div>
+          <Stack spacing={2} alignItems="center" sx={{ p: 6 }}>
+            <NotificationsIcon sx={{ fontSize: 48, color: "#94a3b8" }} />
+            <Typography color="text.secondary">No notifications</Typography>
+          </Stack>
         ) : (
-          <div className="divide-y divide-gray-200">
+          <Stack divider={<Box sx={{ height: 1, bgcolor: "divider" }} />}> 
             {notifications.map((notification) => {
-              const IconComponent = getNotificationIcon(notification.type);
               const colors = getNotificationColor(notification.type);
-
               return (
-                <div
-                  key={notification.id}
-                  className={`p-4 ${!notification.read ? "bg-blue-50/30" : "bg-white"}`}
-                >
-                  <div className="flex items-start gap-3">
-                    <div className={`w-10 h-10 ${colors.bg} rounded-lg flex items-center justify-center flex-shrink-0`}>
-                      <IconComponent className={`w-5 h-5 ${colors.text}`} />
-                    </div>
-
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between gap-2 mb-2">
-                        <div className="flex-1">
-                          <h3 className="font-semibold text-gray-900 text-sm mb-0.5">
-                            {notification.title}
-                            {!notification.read && (
-                              <span className="inline-block w-2 h-2 bg-blue-600 rounded-full ml-2"></span>
-                            )}
-                          </h3>
-                        </div>
-                        <button
-                          onClick={() => dismissNotification(notification.id)}
-                          className="p-1 hover:bg-gray-200 rounded flex-shrink-0"
-                        >
-                          <X className="w-4 h-4 text-gray-500" />
-                        </button>
-                      </div>
-
-                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">{notification.description}</p>
-
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs text-gray-500">{notification.time}</span>
+                <Box key={notification.id} sx={{ p: 2, bgcolor: notification.read ? "#fff" : "#eff6ff" }}>
+                  <Stack direction="row" spacing={2} alignItems="flex-start">
+                    <Box sx={{ width: 40, height: 40, bgcolor: colors.bg, color: colors.color, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      {getNotificationIcon(notification.type)}
+                    </Box>
+                    <Box sx={{ flex: 1 }}>
+                      <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
+                        <Typography fontWeight={600} color="text.primary" sx={{ fontSize: 14 }}>
+                          {notification.title}
+                          {!notification.read && <Box component="span" sx={{ width: 8, height: 8, bgcolor: "#2563eb", borderRadius: "50%", display: "inline-block", ml: 1 }} />}
+                        </Typography>
+                        <IconButton size="small" onClick={() => dismissNotification(notification.id)}>
+                          <CloseIcon fontSize="small" />
+                        </IconButton>
+                      </Stack>
+                      <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                        {notification.description}
+                      </Typography>
+                      <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
+                        <Typography variant="caption" color="text.secondary">
+                          {notification.time}
+                        </Typography>
                         {notification.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className={`text-xs px-2 py-0.5 rounded ${
-                              tag === "Critical"
-                                ? "bg-red-100 text-red-700"
-                                : tag === "Warning"
-                                ? "bg-yellow-100 text-yellow-700"
-                                : tag === "Security"
-                                ? "bg-purple-100 text-purple-700"
-                                : tag === "Policy"
-                                ? "bg-purple-100 text-purple-700"
-                                : "bg-gray-100 text-gray-700"
-                            }`}
-                          >
-                            {tag}
-                          </span>
+                          <Chip key={tag} label={tag} size="small" />
                         ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                      </Stack>
+                    </Box>
+                  </Stack>
+                </Box>
               );
             })}
-          </div>
+          </Stack>
         )}
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 }

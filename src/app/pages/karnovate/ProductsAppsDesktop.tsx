@@ -1,9 +1,34 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link as RouterLink } from "react-router";
 import {
-  Search, Filter, LayoutGrid, List, Bell, User, Plus, ChevronDown,
-  Settings, Server, Shield, FileText, Activity, HelpCircle, Headphones
+  Search,
+  Filter,
+  LayoutGrid,
+  List,
+  User,
+  Settings,
+  Server,
+  Shield,
+  FileText,
+  Activity,
+  HelpCircle,
+  Headphones,
+  CheckCircle,
 } from "lucide-react";
+import {
+  Avatar,
+  Badge,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  IconButton,
+  Link,
+  Stack,
+  Switch,
+  Typography,
+} from "@mui/material";
 
 interface Product {
   id: string;
@@ -30,8 +55,8 @@ export function ProductsAppsDesktop() {
       description: "Complete HR solution for employee management, payroll, attendance, and performance tracking.",
       assignedUsers: 184,
       assignedRoles: 12,
-      icon: "👥",
-      color: "bg-blue-500",
+      icon: "HR",
+      color: "#3B82F6",
     },
     {
       id: "helpdesk",
@@ -41,8 +66,8 @@ export function ProductsAppsDesktop() {
       description: "Ticket management system for customer support, internal IT help, and service requests.",
       assignedUsers: 92,
       assignedRoles: 8,
-      icon: "🎧",
-      color: "bg-orange-500",
+      icon: "HD",
+      color: "#F97316",
     },
     {
       id: "crm",
@@ -52,8 +77,8 @@ export function ProductsAppsDesktop() {
       description: "Manage customer interactions, sales pipeline, leads, and relationship tracking.",
       assignedUsers: 156,
       assignedRoles: 10,
-      icon: "🤝",
-      color: "bg-green-500",
+      icon: "CR",
+      color: "#22C55E",
     },
     {
       id: "finance",
@@ -63,8 +88,8 @@ export function ProductsAppsDesktop() {
       description: "Comprehensive financial management including invoicing, expenses, and reporting.",
       assignedUsers: 0,
       assignedRoles: 0,
-      icon: "💰",
-      color: "bg-teal-500",
+      icon: "FA",
+      color: "#14B8A6",
     },
     {
       id: "project",
@@ -74,8 +99,8 @@ export function ProductsAppsDesktop() {
       description: "Track projects, tasks, milestones, and team collaboration in one place.",
       assignedUsers: 203,
       assignedRoles: 14,
-      icon: "📋",
-      color: "bg-purple-500",
+      icon: "PM",
+      color: "#8B5CF6",
     },
     {
       id: "inventory",
@@ -85,8 +110,8 @@ export function ProductsAppsDesktop() {
       description: "Stock tracking, warehouse management, and supply chain operations.",
       assignedUsers: 67,
       assignedRoles: 6,
-      icon: "📦",
-      color: "bg-red-500",
+      icon: "IM",
+      color: "#EF4444",
     },
     {
       id: "analytics",
@@ -96,8 +121,8 @@ export function ProductsAppsDesktop() {
       description: "Business intelligence, data visualization, and custom reporting dashboards.",
       assignedUsers: 128,
       assignedRoles: 9,
-      icon: "📊",
-      color: "bg-indigo-500",
+      icon: "AR",
+      color: "#6366F1",
     },
     {
       id: "compliance",
@@ -107,8 +132,8 @@ export function ProductsAppsDesktop() {
       description: "Regulatory compliance tracking, audit logs, and policy management system.",
       assignedUsers: 0,
       assignedRoles: 0,
-      icon: "🔍",
-      color: "bg-cyan-500",
+      icon: "CA",
+      color: "#06B6D4",
     },
   ];
 
@@ -119,247 +144,254 @@ export function ProductsAppsDesktop() {
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
-      {/* Sidebar */}
-      <div className="w-64 bg-slate-800 text-white flex flex-col">
-        <div className="p-4 border-b border-slate-700">
-          <div className="flex items-center gap-2 mb-4">
-            <div className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
-              <span className="text-xl">K</span>
-            </div>
-            <div>
-              <h1 className="font-semibold">Karnovate</h1>
-              <p className="text-xs text-gray-400">Enterprise Suite</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 px-3 py-2 bg-green-500/20 rounded-md">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span className="text-sm text-green-400">Production</span>
-          </div>
-        </div>
+    <Box sx={{ display: "flex", minHeight: "100vh", bgcolor: "#F9FAFB" }}>
+      <Box sx={{ width: 260, bgcolor: "#0F172A", color: "#FFFFFF", display: { xs: "none", lg: "flex" }, flexDirection: "column" }}>
+        <Box sx={{ p: 2, borderBottom: "1px solid #1E293B" }}>
+          <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+            <Box sx={{ width: 40, height: 40, bgcolor: "#F97316", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Typography fontWeight={700}>K</Typography>
+            </Box>
+            <Box>
+              <Typography fontWeight={600}>Karnovate</Typography>
+              <Typography variant="caption" color="#94A3B8">
+                Enterprise Suite
+              </Typography>
+            </Box>
+          </Stack>
+          <Stack direction="row" spacing={1} alignItems="center" sx={{ bgcolor: "rgba(34,197,94,0.2)", borderRadius: 1, p: 1 }}>
+            <Box sx={{ width: 8, height: 8, bgcolor: "#22C55E", borderRadius: "999px" }} />
+            <Typography variant="body2" color="#4ADE80">
+              Production
+            </Typography>
+          </Stack>
+        </Box>
 
-        <div className="p-4 border-b border-slate-700">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center">
-              <span className="text-sm">IA</span>
-            </div>
-            <div className="flex-1">
-              <p className="text-sm font-medium">IAM Admin</p>
-              <p className="text-xs text-gray-400">Identity & Access</p>
-            </div>
-            <ChevronDown className="w-4 h-4" />
-          </div>
-        </div>
+        <Box sx={{ p: 2, borderBottom: "1px solid #1E293B" }}>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Avatar sx={{ width: 32, height: 32, bgcolor: "#F97316" }}>IA</Avatar>
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="body2" fontWeight={600}>
+                IAM Admin
+              </Typography>
+              <Typography variant="caption" color="#94A3B8">
+                Identity & Access
+              </Typography>
+            </Box>
+            <ChevronDownIcon />
+          </Stack>
+        </Box>
 
-        <nav className="flex-1 py-4">
-          <Link to="/karnovate" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Activity className="w-5 h-5" />
-            <span>Dashboard</span>
-            <span className="ml-auto text-xs bg-blue-600 px-2 py-0.5 rounded-full">12</span>
-          </Link>
+        <Box sx={{ flex: 1, py: 2 }}>
+          <NavItem to="/karnovate" icon={<Activity size={18} />} label="Dashboard" badge="12" />
+          <Typography variant="caption" color="#64748B" sx={{ px: 2, mt: 2, mb: 1, display: "block" }}>
+            CORE MANAGEMENT
+          </Typography>
+          <NavItem to="/karnovate/tenants" icon={<Server size={18} />} label="Tenants" badge="8" />
+          <NavItem to="/karnovate/users" icon={<User size={18} />} label="Users" badge="247" />
+          <NavItem to="/karnovate/roles" icon={<Shield size={18} />} label="Roles & Permissions" />
+          <NavItem to="/karnovate/products" icon={<Settings size={18} />} label="Products & Apps" active />
+          <Typography variant="caption" color="#64748B" sx={{ px: 2, mt: 2, mb: 1, display: "block" }}>
+            SECURITY
+          </Typography>
+          <NavItem to="/karnovate/security" icon={<Shield size={18} />} label="Security Policies" badge="!" badgeColor="#F59E0B" />
+          <NavItem to="/karnovate/audit" icon={<FileText size={18} />} label="Audit Logs" badge="" badgeColor="#EF4444" dot />
+        </Box>
 
-          <div className="mt-6 px-4 text-xs font-semibold text-gray-500 mb-2">CORE MANAGEMENT</div>
+        <Box sx={{ borderTop: "1px solid #1E293B", py: 2 }}>
+          <NavItem to="/help" icon={<HelpCircle size={18} />} label="Help Center" />
+          <NavItem to="/support" icon={<Headphones size={18} />} label="Support" />
+        </Box>
 
-          <Link to="/karnovate/tenants" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Server className="w-5 h-5" />
-            <span>Tenants</span>
-            <span className="ml-auto text-xs bg-gray-700 px-2 py-0.5 rounded-full">8</span>
-          </Link>
+        <Box sx={{ p: 2, borderTop: "1px solid #1E293B" }}>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Avatar src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" />
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="body2" fontWeight={600}>
+                Michael Chen
+              </Typography>
+              <Typography variant="caption" color="#94A3B8">
+                Super Admin
+              </Typography>
+            </Box>
+            <IconButton size="small" sx={{ color: "#94A3B8" }}>
+              <Settings size={16} />
+            </IconButton>
+          </Stack>
+        </Box>
+      </Box>
 
-          <Link to="/karnovate/users" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <User className="w-5 h-5" />
-            <span>Users</span>
-            <span className="ml-auto text-xs bg-gray-700 px-2 py-0.5 rounded-full">247</span>
-          </Link>
-
-          <Link to="/karnovate/roles" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Shield className="w-5 h-5" />
-            <span>Roles & Permissions</span>
-            <ChevronDown className="w-4 h-4 ml-auto" />
-          </Link>
-
-          <Link to="/karnovate/products" className="flex items-center gap-3 px-4 py-2.5 bg-slate-700 text-white border-l-4 border-orange-500">
-            <Settings className="w-5 h-5" />
-            <span>Products & Apps</span>
-          </Link>
-
-          <div className="mt-6 px-4 text-xs font-semibold text-gray-500 mb-2">SECURITY</div>
-
-          <Link to="/karnovate/security" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Shield className="w-5 h-5" />
-            <span>Security Policies</span>
-            <span className="ml-auto text-xs bg-yellow-600 px-2 py-0.5 rounded-full">⚠</span>
-          </Link>
-
-          <Link to="/karnovate/audit" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <FileText className="w-5 h-5" />
-            <span>Audit Logs</span>
-            <div className="w-2 h-2 bg-red-500 rounded-full ml-auto"></div>
-          </Link>
-        </nav>
-
-        <div className="border-t border-slate-700 py-4">
-          <Link to="/help" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <HelpCircle className="w-5 h-5" />
-            <span>Help Center</span>
-          </Link>
-          <Link to="/support" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Headphones className="w-5 h-5" />
-            <span>Support</span>
-          </Link>
-        </div>
-
-        <div className="p-4 border-t border-slate-700">
-          <div className="flex items-center gap-3">
-            <img
-              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop"
-              alt="User"
-              className="w-10 h-10 rounded-full"
-            />
-            <div className="flex-1">
-              <p className="text-sm font-medium">Michael Chen</p>
-              <p className="text-xs text-gray-400">Super Admin</p>
-            </div>
-            <button className="p-1 hover:bg-slate-700 rounded">
-              <Settings className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="flex-1">
-        {/* Header */}
-        <div className="bg-white border-b px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-semibold text-gray-900">Products & Applications</h1>
-              <div className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-                <Link to="/" className="hover:text-gray-700">Home</Link>
-                <span>/</span>
-                <Link to="/karnovate" className="hover:text-gray-700">IAM</Link>
-                <span>/</span>
-                <span className="text-gray-900">Products & Applications</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                <input
-                  type="text"
+      <Box sx={{ flex: 1 }}>
+        <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+            <Box>
+              <Typography variant="h5" fontWeight={700} color="#111827">
+                Products & Applications
+              </Typography>
+              <Breadcrumbs sx={{ mt: 1, color: "#6B7280" }}>
+                <Link component={RouterLink} to="/" underline="hover" color="inherit">
+                  Home
+                </Link>
+                <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                  IAM
+                </Link>
+                <Typography color="#111827">Products & Applications</Typography>
+              </Breadcrumbs>
+            </Box>
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Box sx={{ position: "relative" }}>
+                <SearchIcon />
+                <TextField
                   placeholder="Search products..."
+                  size="small"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 pr-4 py-2 w-64 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  sx={{ pl: 4, minWidth: 220 }}
                 />
-              </div>
-              <button className="p-2 hover:bg-gray-100 rounded-lg">
-                <Filter className="w-5 h-5 text-gray-600" />
-              </button>
-            </div>
-          </div>
-        </div>
+              </Box>
+              <IconButton>
+                <Filter size={18} />
+              </IconButton>
+            </Stack>
+          </Stack>
+        </Box>
 
-        {/* Stats Bar */}
-        <div className="bg-white border-b px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-8">
-              <div className="text-sm">
-                <span className="text-gray-500">Total Products:</span>{" "}
-                <span className="font-semibold text-gray-900">{stats.total}</span>
-              </div>
-              <div className="text-sm">
-                <span className="text-gray-500">Enabled:</span>{" "}
-                <span className="font-semibold text-green-600">{stats.enabled}</span>
-              </div>
-              <div className="text-sm">
-                <span className="text-gray-500">Disabled:</span>{" "}
-                <span className="font-semibold text-red-600">{stats.disabled}</span>
-              </div>
-            </div>
+        <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 2 }}>
+          <Stack direction="row" spacing={4} alignItems="center">
+            <Typography variant="body2" color="#6B7280">
+              Total Products: <Box component="span" sx={{ fontWeight: 700, color: "#111827" }}>{stats.total}</Box>
+            </Typography>
+            <Typography variant="body2" color="#6B7280">
+              Enabled: <Box component="span" sx={{ fontWeight: 700, color: "#16A34A" }}>{stats.enabled}</Box>
+            </Typography>
+            <Typography variant="body2" color="#6B7280">
+              Disabled: <Box component="span" sx={{ fontWeight: 700, color: "#DC2626" }}>{stats.disabled}</Box>
+            </Typography>
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ ml: "auto" }}>
+              <IconButton onClick={() => setViewMode("card")} sx={{ bgcolor: viewMode === "card" ? "#DBEAFE" : "transparent" }}>
+                <LayoutGrid size={18} />
+              </IconButton>
+              <IconButton onClick={() => setViewMode("table")} sx={{ bgcolor: viewMode === "table" ? "#DBEAFE" : "transparent" }}>
+                <List size={18} />
+              </IconButton>
+            </Stack>
+          </Stack>
+        </Box>
 
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setViewMode("card")}
-                className={`p-2 rounded-lg ${viewMode === "card" ? "bg-blue-100 text-blue-600" : "text-gray-600 hover:bg-gray-100"}`}
-              >
-                <LayoutGrid className="w-5 h-5" />
-              </button>
-              <button
-                onClick={() => setViewMode("table")}
-                className={`p-2 rounded-lg ${viewMode === "table" ? "bg-blue-100 text-blue-600" : "text-gray-600 hover:bg-gray-100"}`}
-              >
-                <List className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Products Grid */}
-        <div className="p-8">
-          <div className="grid grid-cols-2 gap-6">
+        <Box sx={{ p: 4 }}>
+          <Stack direction={{ xs: "column", lg: "row" }} spacing={3} flexWrap="wrap">
             {products.map((product) => (
-              <div key={product.id} className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center gap-3">
-                    <div className={`w-14 h-14 ${product.color} rounded-xl flex items-center justify-center text-2xl`}>
-                      {product.icon}
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900">{product.name}</h3>
-                      <p className="text-sm text-gray-500 mt-0.5">{product.domain}</p>
-                    </div>
-                  </div>
+              <Card key={product.id} sx={{ flex: "1 1 calc(50% - 12px)", borderRadius: 3, border: "1px solid #E5E7EB" }}>
+                <CardContent>
+                  <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Box sx={{ width: 56, height: 56, bgcolor: product.color, borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center", color: "#FFFFFF", fontWeight: 700 }}>
+                        {product.icon}
+                      </Box>
+                      <Box>
+                        <Typography fontWeight={700} color="#111827">
+                          {product.name}
+                        </Typography>
+                        <Typography variant="body2" color="#6B7280">
+                          {product.domain}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                    <Switch checked={product.status === "Enabled"} />
+                  </Stack>
 
-                  <label className="relative inline-flex items-center cursor-pointer">
-                    <input
-                      type="checkbox"
-                      className="sr-only peer"
-                      checked={product.status === "Enabled"}
-                      onChange={() => {}}
-                    />
-                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500"></div>
-                  </label>
-                </div>
+                  <Chip
+                    label={product.status}
+                    size="small"
+                    sx={{
+                      bgcolor: product.status === "Enabled" ? "#DCFCE7" : "#F3F4F6",
+                      color: product.status === "Enabled" ? "#166534" : "#374151",
+                      mb: 2,
+                    }}
+                  />
 
-                <div className="mb-4">
-                  <span
-                    className={`inline-block px-3 py-1 text-xs font-medium rounded ${
-                      product.status === "Enabled" ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-700"
-                    }`}
-                  >
-                    {product.status}
-                  </span>
-                </div>
+                  <Typography variant="body2" color="#6B7280" sx={{ mb: 2 }}>
+                    {product.description}
+                  </Typography>
 
-                <p className="text-sm text-gray-600 mb-6">{product.description}</p>
+                  <Stack direction="row" spacing={4} sx={{ mb: 2 }}>
+                    <Box>
+                      <Typography variant="caption" color="#6B7280">
+                        Assigned Users
+                      </Typography>
+                      <Typography variant="h5" fontWeight={700} color="#2563EB">
+                        {product.assignedUsers}
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Typography variant="caption" color="#6B7280">
+                        Assigned Roles
+                      </Typography>
+                      <Typography variant="h5" fontWeight={700} color="#7C3AED">
+                        {product.assignedRoles}
+                      </Typography>
+                    </Box>
+                  </Stack>
 
-                <div className="flex items-center gap-8 mb-4">
-                  <div>
-                    <p className="text-xs text-gray-500 mb-1">Assigned Users</p>
-                    <p className="text-2xl font-semibold text-blue-600">{product.assignedUsers}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-gray-500 mb-1">Assigned Roles</p>
-                    <p className="text-2xl font-semibold text-purple-600">{product.assignedRoles}</p>
-                  </div>
-                </div>
-
-                {product.status === "Enabled" && (
-                  <div className="pt-4 border-t border-gray-100">
-                    <div className="flex items-center gap-2 text-xs text-gray-500">
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                      <span>All changes are logged in audit trail</span>
-                    </div>
-                  </div>
-                )}
-              </div>
+                  {product.status === "Enabled" && (
+                    <Stack direction="row" spacing={1} alignItems="center" sx={{ pt: 2, borderTop: "1px solid #F3F4F6" }}>
+                      <CheckCircle size={16} color="#16A34A" />
+                      <Typography variant="caption" color="#6B7280">
+                        All changes are logged in audit trail
+                      </Typography>
+                    </Stack>
+                  )}
+                </CardContent>
+              </Card>
             ))}
-          </div>
-        </div>
-      </div>
-    </div>
+          </Stack>
+        </Box>
+      </Box>
+    </Box>
+  );
+}
+
+function NavItem({ to, icon, label, badge, badgeColor, active, dot }: { to: string; icon: React.ReactNode; label: string; badge?: string; badgeColor?: string; active?: boolean; dot?: boolean }) {
+  return (
+    <Link
+      component={RouterLink}
+      to={to}
+      underline="none"
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        gap: 1.5,
+        px: 2,
+        py: 1.5,
+        color: active ? "#FFFFFF" : "#CBD5F5",
+        bgcolor: active ? "#1E293B" : "transparent",
+        borderLeft: active ? "4px solid #F97316" : "4px solid transparent",
+        "&:hover": { bgcolor: "#1E293B", color: "#FFFFFF" },
+      }}
+    >
+      {icon}
+      <Typography variant="body2">{label}</Typography>
+      {dot && <Box sx={{ width: 8, height: 8, bgcolor: badgeColor ?? "#EF4444", borderRadius: "999px", ml: "auto" }} />}
+      {badge && !dot && (
+        <Box sx={{ ml: "auto", bgcolor: badgeColor ?? "#1D4ED8", color: "#FFFFFF", px: 1, borderRadius: "999px", fontSize: 10 }}>
+          {badge}
+        </Box>
+      )}
+    </Link>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <Box sx={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)" }}>
+      <Search size={16} color="#9CA3AF" />
+    </Box>
+  );
+}
+
+function ChevronDownIcon() {
+  return (
+    <Box>
+      <User size={16} color="#94A3B8" />
+    </Box>
   );
 }

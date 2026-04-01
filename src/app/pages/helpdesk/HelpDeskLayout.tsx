@@ -1,43 +1,47 @@
 import { Outlet, Link, useLocation } from "react-router";
-import { 
-  LayoutDashboard, 
-  Ticket, 
-  MessageSquare, 
-  Shield, 
-  Workflow, 
-  Activity,
-  TrendingUp,
+import {
+  Box,
+  Button,
+  Divider,
+  Stack,
+  Typography,
+  Avatar,
+} from "@mui/material";
+import {
+  LayoutDashboard,
+  Ticket,
+  Shield,
+  Workflow,
   Bell,
   Home,
-  ChevronDown
+  ChevronDown,
 } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
 
 export function HelpDeskLayout() {
   const location = useLocation();
-  
+
   const navigation = [
     { name: "Dashboard", path: "/helpdesk", icon: LayoutDashboard, exact: true },
-    { 
-      name: "Tickets", 
-      path: "", 
-      icon: Ticket, 
+    {
+      name: "Tickets",
+      path: "",
+      icon: Ticket,
       badge: 42,
       subItems: [
         { name: "Audit Trail", path: "/helpdesk/audit", badge: 42 },
         { name: "All Channels", path: "/helpdesk/channels", badge: 312 },
         { name: "Ticket Lifecycle", path: "/helpdesk/tickets", badge: 87 },
-      ]
+      ],
     },
     { name: "Audit Flow", path: "/helpdesk/audit-flow", icon: Shield },
-    { 
-      name: "Automation", 
-      path: "", 
+    {
+      name: "Automation",
+      path: "",
       icon: Workflow,
       subItems: [
         { name: "Automation Builder", path: "/helpdesk/automation" },
         { name: "System Events", path: "/helpdesk/events" },
-      ]
+      ],
     },
   ];
 
@@ -49,127 +53,150 @@ export function HelpDeskLayout() {
   };
 
   return (
-    <div className="flex h-screen bg-gray-50">
-      {/* Sidebar */}
-      <div className="w-64 bg-gray-900 text-white flex flex-col">
-        {/* Header */}
-        <div className="p-4 border-b border-gray-800">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
-              <Home className="w-6 h-6" />
-            </div>
-            <div>
-              <h1 className="font-bold text-lg">HelpDesk Pro</h1>
-              <p className="text-xs text-gray-400">Support Center</p>
-            </div>
-          </div>
-        </div>
+    <Box sx={{ display: "flex", height: "100vh", backgroundColor: "#f8fafc" }}>
+      <Box sx={{ width: 260, backgroundColor: "#111827", color: "#fff", display: "flex", flexDirection: "column" }}>
+        <Box sx={{ p: 2, borderBottom: "1px solid #1f2937" }}>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Box
+              sx={{
+                width: 40,
+                height: 40,
+                borderRadius: 2,
+                backgroundColor: "#3b82f6",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "#fff",
+              }}
+            >
+              <Home size={20} />
+            </Box>
+            <Box>
+              <Typography fontWeight={700}>HelpDesk Pro</Typography>
+              <Typography variant="caption" color="#9ca3af">
+                Support Center
+              </Typography>
+            </Box>
+          </Stack>
+        </Box>
 
-        {/* User Profile */}
-        <div className="p-4 border-b border-gray-800">
-          <div className="flex items-center gap-3">
-            <Avatar>
-              <AvatarImage src="https://i.pravatar.cc/150?img=3" />
-              <AvatarFallback>AM</AvatarFallback>
-            </Avatar>
-            <div className="flex-1">
-              <p className="text-sm font-medium">Alex Morgan</p>
-              <p className="text-xs text-gray-400">Support Agent</p>
-            </div>
-            <ChevronDown className="w-4 h-4 text-gray-400" />
-          </div>
-        </div>
+        <Box sx={{ p: 2, borderBottom: "1px solid #1f2937" }}>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Avatar src="https://i.pravatar.cc/150?img=3" />
+            <Box flex={1}>
+              <Typography variant="body2" fontWeight={600}>
+                Alex Morgan
+              </Typography>
+              <Typography variant="caption" color="#9ca3af">
+                Support Agent
+              </Typography>
+            </Box>
+            <ChevronDown size={16} color="#9ca3af" />
+          </Stack>
+        </Box>
 
-        {/* Navigation */}
-        <nav className="flex-1 p-4 overflow-y-auto">
-          <div className="space-y-1">
+        <Box sx={{ flex: 1, p: 2, overflowY: "auto" }}>
+          <Stack spacing={1}>
             {navigation.map((item) => (
-              <div key={item.name}>
+              <Box key={item.name}>
                 {item.path ? (
-                  <Link
+                  <Button
+                    component={Link}
                     to={item.path}
-                    className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
-                      isActive(item.path, item.exact)
-                        ? "bg-blue-500 text-white"
-                        : "text-gray-300 hover:bg-gray-800"
-                    }`}
+                    startIcon={<item.icon size={18} />}
+                    sx={{
+                      justifyContent: "flex-start",
+                      color: isActive(item.path, item.exact) ? "#fff" : "#d1d5db",
+                      backgroundColor: isActive(item.path, item.exact) ? "#3b82f6" : "transparent",
+                      textTransform: "none",
+                      width: "100%",
+                      borderRadius: 2,
+                      px: 2,
+                    }}
                   >
-                    <item.icon className="w-5 h-5" />
-                    <span className="flex-1">{item.name}</span>
+                    <Box sx={{ flex: 1, textAlign: "left" }}>{item.name}</Box>
                     {item.badge && (
-                      <span className="bg-gray-700 text-xs px-2 py-0.5 rounded-full">
+                      <Box sx={{ backgroundColor: "#374151", px: 1, borderRadius: 999, fontSize: 12 }}>
                         {item.badge}
-                      </span>
+                      </Box>
                     )}
-                  </Link>
+                  </Button>
                 ) : (
-                  <div>
-                    <div className="flex items-center gap-3 px-3 py-2 text-gray-400 text-sm font-medium">
-                      <item.icon className="w-5 h-5" />
-                      <span className="flex-1">{item.name}</span>
-                    </div>
+                  <Box>
+                    <Stack direction="row" spacing={1.5} alignItems="center" sx={{ px: 2, py: 1, color: "#9ca3af" }}>
+                      <item.icon size={18} />
+                      <Typography variant="caption" fontWeight={600}>
+                        {item.name}
+                      </Typography>
+                    </Stack>
                     {item.subItems && (
-                      <div className="ml-8 mt-1 space-y-1">
+                      <Stack spacing={1} sx={{ ml: 4, mt: 1 }}>
                         {item.subItems.map((subItem) => (
-                          <Link
+                          <Button
                             key={subItem.path}
+                            component={Link}
                             to={subItem.path}
-                            className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors ${
-                              isActive(subItem.path)
-                                ? "bg-blue-500 text-white"
-                                : "text-gray-300 hover:bg-gray-800"
-                            }`}
+                            sx={{
+                              justifyContent: "flex-start",
+                              color: isActive(subItem.path) ? "#fff" : "#d1d5db",
+                              backgroundColor: isActive(subItem.path) ? "#3b82f6" : "transparent",
+                              textTransform: "none",
+                              borderRadius: 2,
+                              px: 2,
+                            }}
                           >
-                            <span className="flex-1">{subItem.name}</span>
+                            <Box sx={{ flex: 1, textAlign: "left", fontSize: 13 }}>{subItem.name}</Box>
                             {subItem.badge && (
-                              <span className="bg-gray-700 text-xs px-2 py-0.5 rounded-full">
+                              <Box sx={{ backgroundColor: "#374151", px: 1, borderRadius: 999, fontSize: 11 }}>
                                 {subItem.badge}
-                              </span>
+                              </Box>
                             )}
-                          </Link>
+                          </Button>
                         ))}
-                      </div>
+                      </Stack>
                     )}
-                  </div>
+                  </Box>
                 )}
-              </div>
+              </Box>
             ))}
-          </div>
-        </nav>
+          </Stack>
+        </Box>
 
-        {/* Footer */}
-        <div className="p-4 border-t border-gray-800">
-          <div className="flex items-center gap-2 text-sm text-gray-400">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span>Online</span>
-          </div>
-        </div>
-      </div>
+        <Box sx={{ p: 2, borderTop: "1px solid #1f2937" }}>
+          <Stack direction="row" spacing={1} alignItems="center" color="#9ca3af">
+            <Box sx={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "#22c55e" }} />
+            <Typography variant="caption">Online</Typography>
+          </Stack>
+        </Box>
+      </Box>
 
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Top Bar */}
-        <div className="bg-white border-b border-gray-200 px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <Link to="/" className="text-sm text-gray-500 hover:text-gray-700">
-                ← Back to Home
-              </Link>
-            </div>
-            <div className="flex items-center gap-4">
-              <button className="relative p-2 text-gray-400 hover:text-gray-600">
-                <Bell className="w-5 h-5" />
-                <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-              </button>
-            </div>
-          </div>
-        </div>
+      <Box sx={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
+        <Box sx={{ backgroundColor: "#fff", borderBottom: "1px solid #e5e7eb", px: 3, py: 2 }}>
+          <Stack direction="row" justifyContent="space-between" alignItems="center">
+            <Link to="/" style={{ textDecoration: "none", color: "#6b7280", fontSize: 14 }}>
+              ? Back to Home
+            </Link>
+            <Button variant="text" sx={{ minWidth: 40, position: "relative" }}>
+              <Bell size={18} />
+              <Box
+                sx={{
+                  position: "absolute",
+                  top: 8,
+                  right: 8,
+                  width: 8,
+                  height: 8,
+                  borderRadius: "50%",
+                  backgroundColor: "#ef4444",
+                }}
+              />
+            </Button>
+          </Stack>
+        </Box>
 
-        {/* Page Content */}
-        <div className="flex-1 overflow-auto">
+        <Box sx={{ flex: 1, overflow: "auto" }}>
           <Outlet />
-        </div>
-      </div>
-    </div>
+        </Box>
+      </Box>
+    </Box>
   );
 }

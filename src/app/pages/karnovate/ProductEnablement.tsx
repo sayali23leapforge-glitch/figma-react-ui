@@ -1,10 +1,24 @@
+import { BarChart3, Sparkles, Users, Shield, Smartphone, Check, AlertTriangle } from "lucide-react";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Link,
+  Stack,
+  Switch,
+  Typography,
+} from "@mui/material";
+
 export function ProductEnablement() {
   const products = [
     {
-      icon: "📊",
+      icon: BarChart3,
       name: "Analytics Suite",
       desc: "Advanced data analytics and reporting",
-      color: "bg-blue-100",
+      color: "#DBEAFE",
       enabled: true,
       features: [
         "Real-time dashboards and visualizations",
@@ -18,10 +32,10 @@ export function ProductEnablement() {
       lastAccessed: "2 hours ago",
     },
     {
-      icon: "🤖",
+      icon: Sparkles,
       name: "AI Assistant",
       desc: "Intelligent automation and insights",
-      color: "bg-purple-100",
+      color: "#EDE9FE",
       enabled: true,
       features: [
         "Natural language query processing",
@@ -35,10 +49,10 @@ export function ProductEnablement() {
       lastAccessed: "15 minutes ago",
     },
     {
-      icon: "👥",
+      icon: Users,
       name: "Collaboration Hub",
       desc: "Team communication and project management",
-      color: "bg-green-100",
+      color: "#DCFCE7",
       enabled: false,
       features: [
         "Real-time messaging and chat",
@@ -51,10 +65,10 @@ export function ProductEnablement() {
       status: "Not Activated",
     },
     {
-      icon: "🔒",
+      icon: Shield,
       name: "Advanced Security",
       desc: "Enhanced security monitoring and controls",
-      color: "bg-red-100",
+      color: "#FEE2E2",
       enabled: true,
       features: [
         "Multi-factor authentication enforcement",
@@ -67,10 +81,10 @@ export function ProductEnablement() {
       lastScan: "1 hour ago",
     },
     {
-      icon: "📱",
+      icon: Smartphone,
       name: "Mobile Access",
       desc: "Native mobile applications",
-      color: "bg-blue-100",
+      color: "#DBEAFE",
       enabled: true,
       features: [
         "iOS and Android applications",
@@ -86,143 +100,164 @@ export function ProductEnablement() {
   ];
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Product Enablement</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <span className="text-blue-600">Home</span>
-            <span>/</span>
-            <span className="text-blue-600">IAM</span>
-            <span>/</span>
-            <span className="text-blue-600">Tenants</span>
-            <span>/</span>
-            <span className="text-gray-900">Product Enablement</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
-          💾 Save Changes
-        </button>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700} color="#111827">
+            Product Enablement
+          </Typography>
+          <Breadcrumbs sx={{ color: "#6B7280", mt: 0.5 }}>
+            <Link underline="hover" color="#2563EB">
+              Home
+            </Link>
+            <Link underline="hover" color="#2563EB">
+              IAM
+            </Link>
+            <Link underline="hover" color="#2563EB">
+              Tenants
+            </Link>
+            <Typography color="#111827">Product Enablement</Typography>
+          </Breadcrumbs>
+        </Box>
+        <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
+          Save Changes
+        </Button>
+      </Stack>
 
-      {/* Tenant Info */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <div className="flex items-center gap-4">
-          <div className="w-16 h-16 bg-purple-500 rounded-xl flex items-center justify-center text-white text-2xl font-bold">
-            AC
-          </div>
-          <div className="flex-1">
-            <h2 className="text-xl font-bold text-gray-900">Acme Corporation</h2>
-            <div className="flex items-center gap-4 mt-1 text-sm text-gray-600">
-              <span>Tenant ID: TKT-001 • Domain: acme.example.com</span>
-            </div>
-            <div className="flex items-center gap-3 mt-2">
-              <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs font-medium">
-                Enterprise Plan
-              </span>
-              <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">
-                ● Active
-              </span>
-              <span className="text-sm text-gray-600">47 Users</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+        <CardContent>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems={{ md: "center" }}>
+            <Box sx={{ width: 64, height: 64, bgcolor: "#A855F7", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center", color: "#FFFFFF", fontWeight: 700, fontSize: 20 }}>
+              AC
+            </Box>
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="h6" fontWeight={700} color="#111827">
+                Acme Corporation
+              </Typography>
+              <Typography variant="body2" color="#6B7280">
+                Tenant ID: TKT-001 � Domain: acme.example.com
+              </Typography>
+              <Stack direction="row" spacing={2} sx={{ mt: 1 }}>
+                <Chip label="Enterprise Plan" size="small" sx={{ bgcolor: "#F3E8FF", color: "#6D28D9", fontWeight: 600 }} />
+                <Chip label="Active" size="small" sx={{ bgcolor: "#DCFCE7", color: "#166534", fontWeight: 600 }} />
+                <Typography variant="body2" color="#6B7280">
+                  47 Users
+                </Typography>
+              </Stack>
+            </Box>
+          </Stack>
+        </CardContent>
+      </Card>
 
-      {/* Important Notice */}
-      <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-6">
-        <div className="flex items-start gap-3">
-          <span className="text-yellow-600 text-xl">⚠️</span>
-          <div>
-            <p className="font-bold text-yellow-900">Important Notice</p>
-            <p className="text-sm text-gray-700 mt-1">
-              Disabling products will immediately revoke access for all tenant users. This action cannot be undone and may affect ongoing operations.
-            </p>
-          </div>
-        </div>
-      </div>
+      <Card sx={{ borderRadius: 3, border: "1px solid #FDE68A", bgcolor: "#FFFBEB", mb: 3 }}>
+        <CardContent>
+          <Stack direction="row" spacing={2} alignItems="flex-start">
+            <AlertTriangle size={20} color="#D97706" />
+            <Box>
+              <Typography fontWeight={700} color="#92400E">
+                Important Notice
+              </Typography>
+              <Typography variant="body2" color="#374151">
+                Disabling products will immediately revoke access for all tenant users. This action cannot be undone and may affect ongoing operations.
+              </Typography>
+            </Box>
+          </Stack>
+        </CardContent>
+      </Card>
 
-      {/* Products Grid */}
-      <div className="grid grid-cols-2 gap-6">
-        {products.map((product, i) => (
-          <div key={i} className="bg-white rounded-xl shadow-sm border border-gray-200">
-            <div className="p-6">
-              <div className="flex items-start justify-between mb-4">
-                <div className="flex items-center gap-4">
-                  <div className={`w-14 h-14 ${product.color} rounded-xl flex items-center justify-center text-3xl`}>
-                    {product.icon}
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-gray-900 text-lg">{product.name}</h3>
-                    <p className="text-sm text-gray-600">{product.desc}</p>
-                  </div>
-                </div>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" className="sr-only peer" defaultChecked={product.enabled} />
-                  <div className="w-14 h-7 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-              </div>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={3} flexWrap="wrap">
+        {products.map((product) => {
+          const Icon = product.icon;
+          return (
+            <Card key={product.name} sx={{ flex: "1 1 calc(50% - 12px)", borderRadius: 3, border: "1px solid #E5E7EB" }}>
+              <CardContent>
+                <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={{ mb: 2 }}>
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <Box sx={{ width: 56, height: 56, bgcolor: product.color, borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <Icon size={28} color="#111827" />
+                    </Box>
+                    <Box>
+                      <Typography fontWeight={700} color="#111827">
+                        {product.name}
+                      </Typography>
+                      <Typography variant="body2" color="#6B7280">
+                        {product.desc}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                  <Switch defaultChecked={product.enabled} />
+                </Stack>
 
-              <ul className="space-y-2 mb-4">
-                {product.features.map((feature, j) => (
-                  <li key={j} className="flex items-start gap-2 text-sm text-gray-700">
-                    <span className="text-green-600">✓</span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
+                <Stack spacing={1} sx={{ mb: 2 }}>
+                  {product.features.map((feature) => (
+                    <Stack key={feature} direction="row" spacing={1} alignItems="flex-start">
+                      <Check size={14} color="#16A34A" />
+                      <Typography variant="body2" color="#374151">
+                        {feature}
+                      </Typography>
+                    </Stack>
+                  ))}
+                </Stack>
 
-              {product.enabled && product.currentStatus && (
-                <div className="bg-green-50 border border-green-200 rounded-lg p-3">
-                  <p className="font-medium text-green-900 text-sm mb-2">
-                    <span className="inline-block w-2 h-2 bg-green-500 rounded-full mr-2"></span>
-                    {product.currentStatus}
-                  </p>
-                  {product.activeUsers && (
-                    <p className="text-sm text-gray-700 mb-1">
-                      <span className="font-medium">Active:</span> {product.activeUsers}
-                    </p>
-                  )}
-                  {product.usage && (
-                    <p className="text-sm text-gray-700 mb-1">
-                      <span className="font-medium">Usage:</span> {product.usage}
-                    </p>
-                  )}
-                  {product.lastAccessed && (
-                    <p className="text-xs text-gray-600">Last accessed: {product.lastAccessed}</p>
-                  )}
-                  {product.lastScan && (
-                    <p className="text-xs text-gray-600">Last security scan: {product.lastScan}</p>
-                  )}
-                </div>
-              )}
+                {product.enabled && product.currentStatus && (
+                  <Box sx={{ bgcolor: "#ECFDF3", borderRadius: 2, border: "1px solid #BBF7D0", p: 2 }}>
+                    <Typography variant="body2" fontWeight={600} color="#166534" sx={{ mb: 1 }}>
+                      {product.currentStatus}
+                    </Typography>
+                    {product.activeUsers && (
+                      <Typography variant="body2" color="#374151">
+                        <strong>Active:</strong> {product.activeUsers}
+                      </Typography>
+                    )}
+                    {product.usage && (
+                      <Typography variant="body2" color="#374151">
+                        <strong>Usage:</strong> {product.usage}
+                      </Typography>
+                    )}
+                    {product.lastAccessed && (
+                      <Typography variant="caption" color="#6B7280">
+                        Last accessed: {product.lastAccessed}
+                      </Typography>
+                    )}
+                    {product.lastScan && (
+                      <Typography variant="caption" color="#6B7280">
+                        Last security scan: {product.lastScan}
+                      </Typography>
+                    )}
+                  </Box>
+                )}
 
-              {!product.enabled && product.impact && (
-                <div className="bg-red-50 border border-red-200 rounded-lg p-3">
-                  <p className="font-medium text-red-900 text-sm mb-1">
-                    <span className="inline-block w-2 h-2 bg-red-500 rounded-full mr-2"></span>
-                    {product.impact}
-                  </p>
-                  <p className="text-sm text-gray-700">{product.impactDesc}</p>
-                  {product.status && (
-                    <p className="text-xs text-gray-600 mt-2">Status: {product.status}</p>
-                  )}
-                </div>
-              )}
+                {!product.enabled && product.impact && (
+                  <Box sx={{ bgcolor: "#FEF2F2", borderRadius: 2, border: "1px solid #FECACA", p: 2 }}>
+                    <Typography variant="body2" fontWeight={600} color="#991B1B" sx={{ mb: 1 }}>
+                      {product.impact}
+                    </Typography>
+                    <Typography variant="body2" color="#374151">
+                      {product.impactDesc}
+                    </Typography>
+                    {product.status && (
+                      <Typography variant="caption" color="#6B7280">
+                        Status: {product.status}
+                      </Typography>
+                    )}
+                  </Box>
+                )}
 
-              {product.enabled && product.critical && (
-                <div className="bg-orange-50 border border-orange-200 rounded-lg p-3">
-                  <p className="font-medium text-orange-900 text-sm mb-1">
-                    <span className="inline-block w-2 h-2 bg-orange-500 rounded-full mr-2"></span>
-                    {product.critical}
-                  </p>
-                  <p className="text-sm text-gray-700">{product.criticalDesc}</p>
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+                {product.enabled && product.critical && (
+                  <Box sx={{ bgcolor: "#FFF7ED", borderRadius: 2, border: "1px solid #FED7AA", p: 2 }}>
+                    <Typography variant="body2" fontWeight={600} color="#9A3412" sx={{ mb: 1 }}>
+                      {product.critical}
+                    </Typography>
+                    <Typography variant="body2" color="#374151">
+                      {product.criticalDesc}
+                    </Typography>
+                  </Box>
+                )}
+              </CardContent>
+            </Card>
+          );
+        })}
+      </Stack>
+    </Box>
   );
 }

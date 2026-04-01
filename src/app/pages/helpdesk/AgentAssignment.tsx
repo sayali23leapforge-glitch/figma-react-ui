@@ -1,12 +1,12 @@
+import { Box, Stack, Typography, Card, Button, Chip, TextField, MenuItem, Avatar, LinearProgress, Switch } from "@mui/material";
 import { Users, UserX, List, Clock, RefreshCw, CheckCircle, TrendingUp, Settings } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
 
 export function AgentAssignment() {
   const stats = [
-    { label: "Available Agents", value: "34", change: "+8", icon: Users, color: "bg-green-500" },
-    { label: "Busy Agents", value: "18", change: "+5", icon: UserX, color: "bg-red-500" },
-    { label: "Assigned Today", value: "142", change: "+23", icon: List, color: "bg-blue-500" },
-    { label: "Avg Assignment Time", value: "1.8m", change: "-12%", icon: Clock, color: "bg-purple-500" },
+    { label: "Available Agents", value: "34", change: "+8", icon: Users, color: "success.main" },
+    { label: "Busy Agents", value: "18", change: "+5", icon: UserX, color: "error.main" },
+    { label: "Assigned Today", value: "142", change: "+23", icon: List, color: "primary.main" },
+    { label: "Avg Assignment Time", value: "1.8m", change: "-12%", icon: Clock, color: "secondary.main" },
   ];
 
   const pendingTickets = [
@@ -17,8 +17,7 @@ export function AgentAssignment() {
       title: "Server outage affecting multiple customers",
       customer: "John Smith",
       queue: "Critical Issues",
-      color: "bg-red-50 border-red-200",
-      badgeColor: "bg-red-100 text-red-700",
+      tone: "error",
     },
     {
       id: "TKT-8922",
@@ -27,8 +26,7 @@ export function AgentAssignment() {
       title: "Email configuration not working properly",
       customer: "Sarah Wilson",
       queue: "Technical Support",
-      color: "bg-blue-50 border-blue-200",
-      badgeColor: "bg-blue-100 text-blue-700",
+      tone: "primary",
     },
     {
       id: "TKT-8921",
@@ -37,8 +35,7 @@ export function AgentAssignment() {
       title: "Question about billing cycle",
       customer: "Mike Brown",
       queue: "Billing Support",
-      color: "bg-green-50 border-green-200",
-      badgeColor: "bg-green-100 text-green-700",
+      tone: "success",
     },
     {
       id: "TKT-8920",
@@ -47,8 +44,7 @@ export function AgentAssignment() {
       title: "General inquiry about features",
       customer: "Lisa Garcia",
       queue: "General Support",
-      color: "bg-purple-50 border-purple-200",
-      badgeColor: "bg-purple-100 text-purple-700",
+      tone: "secondary",
     },
   ];
 
@@ -116,262 +112,247 @@ export function AgentAssignment() {
   ];
 
   const queueStats = [
-    { name: "Critical Issues", count: 12, icon: "🔴", trend: "up" },
-    { name: "Technical Support", count: 28, icon: "🔧", trend: "stable" },
-    { name: "Billing Support", count: 15, icon: "💵", trend: "down" },
-    { name: "General Support", count: 21, icon: "💬", trend: "stable" },
+    { name: "Critical Issues", count: 12, trend: "up" },
+    { name: "Technical Support", count: 28, trend: "stable" },
+    { name: "Billing Support", count: 15, trend: "down" },
+    { name: "General Support", count: 21, trend: "stable" },
   ];
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Agent Assignment</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-            <span>Home</span>
-            <span>/</span>
-            <span>Support Tools</span>
-            <span>/</span>
-            <span className="text-gray-900">Agent Assignment</span>
-          </nav>
-        </div>
-        <div className="flex gap-2">
-          <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2">
-            <RefreshCw className="w-4 h-4" />
+    <Box sx={{ p: { xs: 3, md: 6 }, bgcolor: "#f5f7fb", minHeight: "100vh" }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" sx={{ mb: 4 }}>
+        <Box>
+          <Typography variant="h4" fontWeight={800} color="text.primary">
+            Agent Assignment
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            Home / Support Tools / Agent Assignment
+          </Typography>
+        </Box>
+        <Stack direction="row" spacing={2}>
+          <Button variant="outlined" startIcon={<RefreshCw size={16} />}>
             Refresh
-          </button>
-          <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 flex items-center gap-2">
-            <Users className="w-4 h-4" />
+          </Button>
+          <Button variant="contained" startIcon={<Users size={16} />}>
             Assign Agent
-          </button>
-        </div>
-      </div>
+          </Button>
+        </Stack>
+      </Stack>
 
-      {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        {stats.map((stat) => (
-          <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-start justify-between mb-4">
-              <div className={`${stat.color} w-12 h-12 rounded-lg flex items-center justify-center`}>
-                <stat.icon className="w-6 h-6 text-white" />
-              </div>
-              <span className="text-sm font-medium text-green-600">{stat.change}</span>
-            </div>
-            <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
-            <p className="text-sm text-gray-600 mt-1">{stat.label}</p>
-          </div>
-        ))}
-      </div>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ mb: 4 }}>
+        {stats.map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Card key={stat.label} sx={{ p: 3, flex: 1 }}>
+              <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+                <Box
+                  sx={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: 2,
+                    bgcolor: "grey.100",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: stat.color,
+                  }}
+                >
+                  <Icon size={20} />
+                </Box>
+                <Typography variant="caption" color="success.main">
+                  {stat.change}
+                </Typography>
+              </Stack>
+              <Typography variant="h5" fontWeight={700} color="text.primary">
+                {stat.value}
+              </Typography>
+              <Typography variant="caption" color="text.secondary">
+                {stat.label}
+              </Typography>
+            </Card>
+          );
+        })}
+      </Stack>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Pending Assignments */}
-        <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-gray-900">Pending Assignments</h2>
-            <div className="flex gap-2">
-              <select className="px-3 py-1 border border-gray-300 rounded text-sm">
-                <option>All Queues</option>
-                <option>Critical Issues</option>
-                <option>Technical Support</option>
-              </select>
-              <select className="px-3 py-1 border border-gray-300 rounded text-sm">
-                <option>Sort by Wait Time</option>
-                <option>Sort by Priority</option>
-              </select>
-            </div>
-          </div>
-          
-          <div className="divide-y divide-gray-200">
-            {pendingTickets.map((ticket) => (
-              <div key={ticket.id} className={`p-6 border-l-4 ${ticket.color}`}>
-                <div className="flex items-start justify-between mb-3">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-2">
-                      <span className="font-mono font-bold text-gray-900">{ticket.id}</span>
-                      <span className={`px-2 py-0.5 rounded text-xs font-medium ${ticket.badgeColor}`}>
-                        {ticket.priority}
-                      </span>
-                      <span className="text-sm text-gray-600">{ticket.waitTime}</span>
-                    </div>
-                    <p className="text-sm font-medium text-gray-900 mb-2">{ticket.title}</p>
-                    <div className="flex items-center gap-4 text-sm text-gray-600">
-                      <span>Customer: {ticket.customer}</span>
-                      <span>•</span>
-                      <span>Queue: {ticket.queue}</span>
-                    </div>
-                  </div>
-                  <button className="p-2 text-blue-600 hover:bg-blue-50 rounded">
-                    <RefreshCw className="w-4 h-4" />
-                  </button>
-                </div>
-                <div className="flex gap-2">
-                  <select className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm">
-                    <option>Select Agent</option>
-                    <option>Alex Morgan (Available)</option>
-                    <option>Sarah Chen (Available)</option>
-                  </select>
-                  <button className="px-6 py-2 bg-blue-500 text-white rounded-lg text-sm font-medium hover:bg-blue-600">
+      <Stack direction={{ xs: "column", lg: "row" }} spacing={3}>
+        <Card sx={{ flex: 2 }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" sx={{ px: 3, py: 2.5, borderBottom: "1px solid", borderColor: "divider" }}>
+            <Typography variant="h6" fontWeight={700} color="text.primary">
+              Pending Assignments
+            </Typography>
+            <Stack direction="row" spacing={2}>
+              <TextField select size="small" defaultValue="all">
+                <MenuItem value="all">All Queues</MenuItem>
+                <MenuItem value="critical">Critical Issues</MenuItem>
+                <MenuItem value="technical">Technical Support</MenuItem>
+              </TextField>
+              <TextField select size="small" defaultValue="wait">
+                <MenuItem value="wait">Sort by Wait Time</MenuItem>
+                <MenuItem value="priority">Sort by Priority</MenuItem>
+              </TextField>
+            </Stack>
+          </Stack>
+
+          {pendingTickets.map((ticket) => (
+            <Box key={ticket.id} sx={{ px: 3, py: 2.5, borderBottom: "1px solid", borderColor: "divider" }}>
+              <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between">
+                <Box sx={{ flex: 1 }}>
+                  <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+                    <Typography variant="subtitle2" fontWeight={700} color="text.primary">
+                      {ticket.id}
+                    </Typography>
+                    <Chip label={ticket.priority} size="small" color={ticket.tone as any} />
+                    <Typography variant="caption" color="text.secondary">
+                      {ticket.waitTime}
+                    </Typography>
+                  </Stack>
+                  <Typography variant="subtitle2" fontWeight={600} color="text.primary" sx={{ mb: 0.5 }}>
+                    {ticket.title}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    Customer: {ticket.customer} | Queue: {ticket.queue}
+                  </Typography>
+                </Box>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <TextField select size="small" defaultValue="select" sx={{ minWidth: 180 }}>
+                    <MenuItem value="select">Select Agent</MenuItem>
+                    <MenuItem value="alex">Alex Morgan (Available)</MenuItem>
+                    <MenuItem value="sarah">Sarah Chen (Available)</MenuItem>
+                  </TextField>
+                  <Button variant="contained" size="small">
                     Assign
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+                  </Button>
+                </Stack>
+              </Stack>
+            </Box>
+          ))}
+        </Card>
 
-        {/* Agent Workload */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200">
-            <h2 className="text-lg font-bold text-gray-900">Agent Workload</h2>
-          </div>
-          <div className="p-4 space-y-4 max-h-[600px] overflow-y-auto">
-            {agentWorkload.map((agent) => (
-              <div key={agent.name} className={`p-4 rounded-lg border-2 ${
-                agent.status === "available" ? "bg-green-50 border-green-200" :
-                agent.status === "at capacity" ? "bg-red-50 border-red-200" :
-                "bg-orange-50 border-orange-200"
-              }`}>
-                <div className="flex items-start justify-between mb-3">
-                  <div className="flex items-center gap-3">
-                    <Avatar>
-                      <AvatarImage src={agent.avatar} />
-                      <AvatarFallback>{agent.name[0]}</AvatarFallback>
-                    </Avatar>
-                    <div>
-                      <p className="font-medium text-gray-900">{agent.name}</p>
-                      <p className="text-sm text-gray-600">{agent.role}</p>
-                    </div>
-                  </div>
-                  <span className={`px-2 py-1 rounded text-xs font-medium ${
-                    agent.status === "available" ? "bg-green-100 text-green-700" :
-                    agent.status === "at capacity" ? "bg-red-100 text-red-700" :
-                    "bg-orange-100 text-orange-700"
-                  }`}>
-                    {agent.status === "available" ? "Available" :
-                     agent.status === "at capacity" ? "At Capacity" :
-                     "Busy"}
-                  </span>
-                </div>
-                
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-gray-600">Workload</span>
-                    <span className="font-medium text-gray-900">{agent.tickets}/{agent.maxTickets}</span>
-                  </div>
-                  <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div 
-                      className={`h-2 rounded-full transition-all ${
-                        agent.workload >= 100 ? "bg-red-500" :
-                        agent.workload >= 70 ? "bg-orange-500" :
-                        "bg-green-500"
-                      }`}
-                      style={{ width: `${agent.workload}%` }}
+        <Card sx={{ flex: 1, maxHeight: 640, overflow: "auto" }}>
+          <Box sx={{ px: 3, py: 2.5, borderBottom: "1px solid", borderColor: "divider" }}>
+            <Typography variant="h6" fontWeight={700} color="text.primary">
+              Agent Workload
+            </Typography>
+          </Box>
+          <Box sx={{ p: 3 }}>
+            <Stack spacing={2}>
+              {agentWorkload.map((agent) => (
+                <Card key={agent.name} variant="outlined" sx={{ p: 2 }}>
+                  <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Avatar src={agent.avatar} />
+                      <Box>
+                        <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                          {agent.name}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {agent.role}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                    <Chip
+                      label={agent.status === "available" ? "Available" : agent.status === "at capacity" ? "At Capacity" : "Busy"}
+                      size="small"
+                      color={agent.status === "available" ? "success" : agent.status === "at capacity" ? "error" : "warning"}
                     />
-                  </div>
-                </div>
-              </div>
-            ))}
-            
-            <button className="w-full py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
-              View All Agents
-            </button>
-          </div>
-        </div>
-      </div>
+                  </Stack>
+                  <Stack direction="row" justifyContent="space-between">
+                    <Typography variant="caption" color="text.secondary">
+                      Workload
+                    </Typography>
+                    <Typography variant="caption" color="text.primary">
+                      {agent.tickets}/{agent.maxTickets}
+                    </Typography>
+                  </Stack>
+                  <LinearProgress variant="determinate" value={agent.workload} sx={{ mt: 1 }} />
+                </Card>
+              ))}
+              <Button variant="outlined">View All Agents</Button>
+            </Stack>
+          </Box>
+        </Card>
+      </Stack>
 
-      {/* Recent Assignments & Assignment Rules */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
-        {/* Recent Assignments */}
-        <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200">
-            <h2 className="text-lg font-bold text-gray-900">Recent Assignments</h2>
-          </div>
-          <div className="divide-y divide-gray-200">
-            {recentAssignments.map((assignment) => (
-              <div key={assignment.ticketId} className="p-6 bg-green-50 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-600" />
-                  <div>
-                    <p className="font-medium text-gray-900">
-                      <span className="font-mono">{assignment.ticketId}</span> → {assignment.agent}
-                    </p>
-                    <p className="text-sm text-gray-600">
-                      Assigned {assignment.time} • {assignment.method}
-                    </p>
-                  </div>
-                </div>
-                <button className="px-3 py-1 text-blue-600 hover:bg-blue-50 rounded text-sm font-medium">
+      <Stack direction={{ xs: "column", lg: "row" }} spacing={3} sx={{ mt: 3 }}>
+        <Card sx={{ flex: 2 }}>
+          <Box sx={{ px: 3, py: 2.5, borderBottom: "1px solid", borderColor: "divider" }}>
+            <Typography variant="h6" fontWeight={700} color="text.primary">
+              Recent Assignments
+            </Typography>
+          </Box>
+          {recentAssignments.map((assignment) => (
+            <Box key={assignment.ticketId} sx={{ px: 3, py: 2.5, borderBottom: "1px solid", borderColor: "divider" }}>
+              <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <CheckCircle size={18} color="#16a34a" />
+                  <Box>
+                    <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                      {assignment.ticketId} to {assignment.agent}
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      Assigned {assignment.time} | {assignment.method}
+                    </Typography>
+                  </Box>
+                </Stack>
+                <Button variant="text" size="small">
                   View
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
+                </Button>
+              </Stack>
+            </Box>
+          ))}
+        </Card>
 
-        {/* Queue Statistics & Assignment Rules */}
-        <div className="space-y-6">
-          {/* Queue Statistics */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-            <div className="p-6 border-b border-gray-200">
-              <h2 className="text-lg font-bold text-gray-900">Queue Statistics</h2>
-            </div>
-            <div className="p-4 space-y-4">
+        <Stack spacing={3} sx={{ flex: 1 }}>
+          <Card>
+            <Box sx={{ px: 3, py: 2.5, borderBottom: "1px solid", borderColor: "divider" }}>
+              <Typography variant="h6" fontWeight={700} color="text.primary">
+                Queue Statistics
+              </Typography>
+            </Box>
+            <Stack spacing={2} sx={{ p: 3 }}>
               {queueStats.map((queue) => (
-                <div key={queue.name} className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="text-2xl">{queue.icon}</span>
-                    <div>
-                      <p className="font-medium text-gray-900">{queue.name}</p>
-                      <p className="text-sm text-gray-600">{queue.count} tickets</p>
-                    </div>
-                  </div>
-                  <TrendingUp className={`w-5 h-5 ${
-                    queue.trend === "up" ? "text-red-500" :
-                    queue.trend === "down" ? "text-green-500" :
-                    "text-gray-400"
-                  }`} />
-                </div>
+                <Stack key={queue.name} direction="row" alignItems="center" justifyContent="space-between">
+                  <Box>
+                    <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                      {queue.name}
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      {queue.count} tickets
+                    </Typography>
+                  </Box>
+                  <TrendingUp size={16} color={queue.trend === "up" ? "#ef4444" : queue.trend === "down" ? "#16a34a" : "#9ca3af"} />
+                </Stack>
               ))}
-            </div>
-          </div>
+            </Stack>
+          </Card>
 
-          {/* Assignment Rules */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-            <div className="p-6 border-b border-gray-200">
-              <h2 className="text-lg font-bold text-gray-900">Assignment Rules</h2>
-            </div>
-            <div className="p-4 space-y-3">
+          <Card>
+            <Box sx={{ px: 3, py: 2.5, borderBottom: "1px solid", borderColor: "divider" }}>
+              <Typography variant="h6" fontWeight={700} color="text.primary">
+                Assignment Rules
+              </Typography>
+            </Box>
+            <Stack spacing={2} sx={{ p: 3 }}>
               {[
-                { name: "Auto-Assignment", enabled: true, icon: "🤖" },
-                { name: "Load Balancing", enabled: true, icon: "⚖️" },
-                { name: "Skill-Based", enabled: true, icon: "⭐" },
-                { name: "Priority Based", enabled: false, icon: "🚨" },
+                { name: "Auto-Assignment", enabled: true },
+                { name: "Load Balancing", enabled: true },
+                { name: "Skill-Based", enabled: true },
+                { name: "Priority Based", enabled: false },
               ].map((rule) => (
-                <div key={rule.name} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                  <div className="flex items-center gap-3">
-                    <span className="text-xl">{rule.icon}</span>
-                    <span className="font-medium text-gray-900">{rule.name}</span>
-                  </div>
-                  <label className="relative inline-block w-11 h-6">
-                    <input type="checkbox" checked={rule.enabled} readOnly className="sr-only peer" />
-                    <div className={`w-11 h-6 rounded-full peer transition-colors ${
-                      rule.enabled ? "bg-blue-500" : "bg-gray-300"
-                    }`}>
-                      <div className={`absolute top-0.5 left-0.5 bg-white w-5 h-5 rounded-full transition-transform ${
-                        rule.enabled ? "translate-x-5" : ""
-                      }`}></div>
-                    </div>
-                  </label>
-                </div>
+                <Stack key={rule.name} direction="row" alignItems="center" justifyContent="space-between" sx={{ p: 1, bgcolor: "grey.50", borderRadius: 2 }}>
+                  <Typography variant="subtitle2" color="text.primary">
+                    {rule.name}
+                  </Typography>
+                  <Switch checked={rule.enabled} />
+                </Stack>
               ))}
-              <button className="w-full py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 flex items-center justify-center gap-2">
-                <Settings className="w-4 h-4" />
+              <Button variant="outlined" startIcon={<Settings size={16} />}>
                 Configure Rules
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+              </Button>
+            </Stack>
+          </Card>
+        </Stack>
+      </Stack>
+    </Box>
   );
 }

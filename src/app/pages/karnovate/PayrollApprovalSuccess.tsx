@@ -1,5 +1,14 @@
 import { CheckCircle, Calendar, DollarSign, Clock, Download, Bell, BarChart3 } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Grid,
+  Stack,
+  Typography,
+} from "@mui/material";
 
 export function PayrollApprovalSuccess() {
   const financialBreakdown = [
@@ -12,289 +21,142 @@ export function PayrollApprovalSuccess() {
   ];
 
   return (
-    <div className="p-6">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Manager Approval</h1>
-        <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-          <span className="text-blue-600">Home</span>
-          <span>/</span>
-          <span className="text-blue-600">Payroll</span>
-          <span>/</span>
-          <span className="text-gray-900">Manager Approval</span>
-        </nav>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Box sx={{ mb: 3 }}>
+        <Typography variant="h4" fontWeight={700}>
+          Manager Approval
+        </Typography>
+        <Stack direction="row" spacing={1} color="text.secondary" sx={{ mt: 1 }}>
+          <Typography variant="body2" color="primary.main">
+            Home
+          </Typography>
+          <Typography variant="body2">/</Typography>
+          <Typography variant="body2" color="primary.main">
+            Payroll
+          </Typography>
+          <Typography variant="body2">/</Typography>
+          <Typography variant="body2" color="text.primary">
+            Manager Approval
+          </Typography>
+        </Stack>
+      </Box>
 
-      {/* Success Banner */}
-      <div className="bg-green-500 rounded-xl p-6 mb-8 flex items-center justify-between text-white">
-        <div className="flex items-center gap-4">
-          <div className="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center">
-            <CheckCircle className="w-8 h-8" />
-          </div>
-          <div>
-            <h2 className="text-xl font-bold mb-1">Payroll Approved Successfully</h2>
-            <p className="text-green-100">
-              December 2024 payroll has been approved and sent for final processing
-            </p>
-            <p className="text-sm text-green-100 mt-1">
-              Approved By: <span className="font-medium">Michael Chen</span> • Date:{" "}
-              <span className="font-medium">Dec 30, 2024 10:45 AM</span>
-            </p>
-          </div>
-        </div>
-        <button className="px-6 py-3 bg-white text-green-600 rounded-lg font-medium hover:bg-green-50 flex items-center gap-2">
-          <Download className="w-5 h-5" />
-          Download Report
-        </button>
-      </div>
-
-      {/* Stats Cards */}
-      <div className="grid grid-cols-4 gap-6 mb-8">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-              <CheckCircle className="w-5 h-5 text-green-600" />
-            </div>
-            <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">
-              Approved
-            </span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">247</p>
-          <p className="text-sm text-gray-600">Employees Processed</p>
-        </div>
-
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-              <DollarSign className="w-5 h-5 text-blue-600" />
-            </div>
-            <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium">
-              Final
-            </span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">$942K</p>
-          <p className="text-sm text-gray-600">Total Disbursement</p>
-        </div>
-
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-              <Calendar className="w-5 h-5 text-purple-600" />
-            </div>
-            <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs font-medium">
-              Scheduled
-            </span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">Jan 2</p>
-          <p className="text-sm text-gray-600">Payment Date</p>
-        </div>
-
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
-              <Clock className="w-5 h-5 text-orange-600" />
-            </div>
-            <span className="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs font-medium">
-              Processing
-            </span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">2 Days</p>
-          <p className="text-sm text-gray-600">Until Disbursement</p>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-3 gap-6">
-        {/* Approval Timeline */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h2 className="font-bold text-gray-900 mb-4">Approval Timeline</h2>
-          <p className="text-sm text-gray-600 mb-6">Process tracking</p>
-
-          <div className="space-y-6">
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                <CheckCircle className="w-5 h-5 text-green-600" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-medium text-gray-900">Payroll Generated</h3>
-                <p className="text-sm text-gray-600">Draft created and validated</p>
-                <p className="text-xs text-gray-500 mt-1">Dec 28, 2024 • 3:20 PM</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                <CheckCircle className="w-5 h-5 text-green-600" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-medium text-gray-900">Review Completed</h3>
-                <p className="text-sm text-gray-600">All checks passed successfully</p>
-                <p className="text-xs text-gray-500 mt-1">Dec 29, 2024 • 4:15 PM</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                <CheckCircle className="w-5 h-5 text-green-600" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-medium text-gray-900">Manager Approved</h3>
-                <p className="text-sm text-green-600">Approved by Michael Chen</p>
-                <p className="text-xs text-gray-500 mt-1">Dec 30, 2024 • 10:45 AM</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                <Clock className="w-5 h-5 text-blue-600" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-medium text-gray-900">Finance Processing</h3>
-                <p className="text-sm text-blue-600">Currently in progress</p>
-                <p className="text-xs text-gray-500 mt-1">Expected: Dec 30, 2024</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center flex-shrink-0">
-                <DollarSign className="w-5 h-5 text-gray-400" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-medium text-gray-900">Bank Transfer</h3>
-                <p className="text-sm text-gray-600">Pending</p>
-                <p className="text-xs text-gray-500 mt-1">Estimated: Jan 2, 2025</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Approval Details */}
-        <div className="col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h2 className="font-bold text-gray-900 mb-4">Approval Details</h2>
-          <p className="text-sm text-gray-600 mb-6">Complete breakdown of approved payroll</p>
-
-          <div className="grid grid-cols-2 gap-6 mb-8">
-            <div>
-              <p className="text-sm text-gray-600 mb-2">Approval Reference</p>
-              <p className="font-bold text-gray-900 text-lg">APR-2024-12-002</p>
-            </div>
-
-            <div>
-              <p className="text-sm text-gray-600 mb-2">Payroll Period</p>
-              <p className="font-bold text-gray-900 text-lg">December 2024</p>
-            </div>
-
-            <div>
-              <p className="text-sm text-gray-600 mb-2">Approved By</p>
-              <div className="flex items-center gap-2">
-                <Avatar className="w-8 h-8">
-                  <AvatarImage src="https://i.pravatar.cc/150?img=7" />
-                  <AvatarFallback>MC</AvatarFallback>
-                </Avatar>
-                <span className="font-medium text-gray-900">Michael Chen</span>
-              </div>
-            </div>
-
-            <div>
-              <p className="text-sm text-gray-600 mb-2">Payment Method</p>
-              <p className="font-bold text-gray-900 text-lg">Direct Bank Transfer</p>
-            </div>
-
-            <div>
-              <p className="text-sm text-gray-600 mb-2">Approval Date & Time</p>
-              <p className="font-bold text-gray-900 text-lg">Dec 30, 2024 • 10:45 AM</p>
-            </div>
-
-            <div>
-              <p className="text-sm text-gray-600 mb-2">Scheduled Payment</p>
-              <p className="font-bold text-gray-900 text-lg">January 2, 2025</p>
-            </div>
-          </div>
-
-          {/* Financial Breakdown */}
-          <div className="border-t border-gray-200 pt-6">
-            <h3 className="font-bold text-gray-900 mb-4">Financial Breakdown</h3>
-
-            <div className="space-y-3 mb-4">
-              {financialBreakdown.map((item, i) => (
-                <div key={i} className="flex items-center justify-between">
-                  <span className="text-sm text-gray-700">{item.label}</span>
-                  <span className={`font-medium ${i === 0 ? "text-gray-900" : "text-gray-700"}`}>
-                    {item.amount}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <div className="border-t-2 border-gray-900 pt-4">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-gray-900 text-lg">Net Payroll Amount</span>
-                <span className="font-bold text-green-600 text-2xl">$942,000</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Approval Notes */}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
-            <div className="flex items-start gap-3">
-              <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
-                💬
-              </div>
-              <div className="flex-1">
-                <p className="font-medium text-gray-900 mb-1">Manager Comment</p>
-                <p className="text-sm text-gray-700">
-                  All payroll calculations verified and approved. Overtime hours for Q4 reviewed and validated. Ready
-                  for final processing and disbursement.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Next Steps */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mt-6">
-        <h2 className="font-bold text-gray-900 mb-6">Next Steps</h2>
-
-        <div className="grid grid-cols-3 gap-6">
-          <div className="bg-blue-50 border border-blue-200 rounded-xl p-6">
-            <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mb-4">
-              <Download className="w-6 h-6 text-white" />
-            </div>
-            <h3 className="font-bold text-gray-900 mb-2">View Payroll Report</h3>
-            <p className="text-sm text-gray-600 mb-4">
-              Download detailed payroll report with all calculations
-            </p>
-            <button className="w-full px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 font-medium">
+      <Card variant="outlined" sx={{ borderRadius: 3, mb: 3, bgcolor: "success.main", color: "#fff" }}>
+        <CardContent>
+          <Stack direction="row" alignItems="center" justifyContent="space-between">
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Box
+                sx={{
+                  width: 56,
+                  height: 56,
+                  borderRadius: "50%",
+                  bgcolor: "rgba(255,255,255,0.2)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <CheckCircle size={24} />
+              </Box>
+              <Box>
+                <Typography variant="h6" fontWeight={700}>
+                  Payroll Approved Successfully
+                </Typography>
+                <Typography variant="body2" sx={{ opacity: 0.9 }}>
+                  December 2024 payroll has been approved and sent for final processing
+                </Typography>
+                <Typography variant="caption" sx={{ opacity: 0.9 }}>
+                  Approved By: Michael Chen · Date: Dec 30, 2024 10:45 AM
+                </Typography>
+              </Box>
+            </Stack>
+            <Button variant="contained" color="inherit" startIcon={<Download size={16} />}>
               Download Report
-            </button>
-          </div>
+            </Button>
+          </Stack>
+        </CardContent>
+      </Card>
 
-          <div className="bg-green-50 border border-green-200 rounded-xl p-6">
-            <div className="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mb-4">
-              <Bell className="w-6 h-6 text-white" />
-            </div>
-            <h3 className="font-bold text-gray-900 mb-2">Notify Employees</h3>
-            <p className="text-sm text-gray-600 mb-4">
-              Send payment confirmation to all employees
-            </p>
-            <button className="w-full px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 font-medium">
-              Send Notifications
-            </button>
-          </div>
+      <Grid container spacing={2} sx={{ mb: 3 }}>
+        {[
+          { label: "Employees Processed", value: "247", icon: CheckCircle, chip: "Approved", color: "success.main" },
+          { label: "Total Disbursement", value: "$942K", icon: DollarSign, chip: "Final", color: "info.main" },
+          { label: "Processing Time", value: "2.3h", icon: Clock, chip: "Avg", color: "warning.main" },
+          { label: "Alerts", value: "0", icon: Bell, chip: "Clear", color: "secondary.main" },
+        ].map((stat) => (
+          <Grid item xs={12} md={6} lg={3} key={stat.label}>
+            <Card variant="outlined" sx={{ borderRadius: 3 }}>
+              <CardContent>
+                <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
+                  <Box
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: 2,
+                      bgcolor: stat.color,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <stat.icon size={18} color="#fff" />
+                  </Box>
+                  <Chip label={stat.chip} size="small" />
+                </Stack>
+                <Typography variant="h5" fontWeight={700}>
+                  {stat.value}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {stat.label}
+                </Typography>
+              </CardContent>
+            </Card>
+          </Grid>
+        ))}
+      </Grid>
 
-          <div className="bg-purple-50 border border-purple-200 rounded-xl p-6">
-            <div className="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center mb-4">
-              <BarChart3 className="w-6 h-6 text-white" />
-            </div>
-            <h3 className="font-bold text-gray-900 mb-2">View Analytics</h3>
-            <p className="text-sm text-gray-600 mb-4">
-              Review payroll trends and insights
-            </p>
-            <button className="w-full px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 font-medium">
-              View Dashboard
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={8}>
+          <Card variant="outlined" sx={{ borderRadius: 3 }}>
+            <CardContent>
+              <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+                Financial Breakdown
+              </Typography>
+              <Stack spacing={1}>
+                {financialBreakdown.map((line) => (
+                  <Stack key={line.label} direction="row" alignItems="center" justifyContent="space-between">
+                    <Typography variant="body2" color="text.secondary">
+                      {line.label}
+                    </Typography>
+                    <Typography fontWeight={700}>{line.amount}</Typography>
+                  </Stack>
+                ))}
+              </Stack>
+            </CardContent>
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} lg={4}>
+          <Card variant="outlined" sx={{ borderRadius: 3 }}>
+            <CardContent>
+              <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+                Next Actions
+              </Typography>
+              <Stack spacing={1}>
+                <Button variant="outlined" startIcon={<Calendar size={16} />}>
+                  Schedule Payroll Audit
+                </Button>
+                <Button variant="outlined" startIcon={<BarChart3 size={16} />}>
+                  View Analytics
+                </Button>
+                <Button variant="outlined" startIcon={<Bell size={16} />}>
+                  Notify Teams
+                </Button>
+              </Stack>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
+    </Box>
   );
 }

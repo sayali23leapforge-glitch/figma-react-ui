@@ -1,6 +1,26 @@
 import { useState } from "react";
-import { Link } from "react-router";
-import { Settings, Save, Users, Shield, BarChart, Settings as SettingsIcon, FileText } from "lucide-react";
+import { Link as RouterLink } from "react-router";
+import {
+  BarChart3,
+  Settings,
+  Users,
+  Shield,
+  FileText,
+  Save,
+} from "lucide-react";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Checkbox,
+  Link,
+  Stack,
+  Tab,
+  Tabs,
+  Typography,
+} from "@mui/material";
 
 interface Permission {
   feature: string;
@@ -22,7 +42,7 @@ export function ProductFeaturePermissionMatrix() {
       feature: "User Management",
       description: "Create, edit, and delete users",
       icon: Users,
-      iconColor: "text-blue-600",
+      iconColor: "#2563EB",
       superAdmin: true,
       administrator: true,
       manager: false,
@@ -33,7 +53,7 @@ export function ProductFeaturePermissionMatrix() {
       feature: "Role Management",
       description: "Create and assign roles",
       icon: Shield,
-      iconColor: "text-green-600",
+      iconColor: "#16A34A",
       superAdmin: true,
       administrator: true,
       manager: true,
@@ -43,8 +63,8 @@ export function ProductFeaturePermissionMatrix() {
     {
       feature: "Analytics & Reports",
       description: "View system analytics",
-      icon: BarChart,
-      iconColor: "text-purple-600",
+      icon: BarChart3,
+      iconColor: "#7C3AED",
       superAdmin: true,
       administrator: true,
       manager: true,
@@ -54,8 +74,8 @@ export function ProductFeaturePermissionMatrix() {
     {
       feature: "System Configuration",
       description: "Modify system settings",
-      icon: SettingsIcon,
-      iconColor: "text-orange-600",
+      icon: Settings,
+      iconColor: "#EA580C",
       superAdmin: true,
       administrator: true,
       manager: false,
@@ -66,7 +86,7 @@ export function ProductFeaturePermissionMatrix() {
       feature: "Audit Logs",
       description: "Access system audit trails",
       icon: FileText,
-      iconColor: "text-red-600",
+      iconColor: "#DC2626",
       superAdmin: true,
       administrator: true,
       manager: true,
@@ -75,193 +95,165 @@ export function ProductFeaturePermissionMatrix() {
     },
   ];
 
-  const togglePermission = (index: number, role: keyof Permission) => {
+  const togglePermission = () => {
     setHasChanges(true);
-    // Logic to toggle permission would go here
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold text-gray-900">Product Access Management</h1>
-            <div className="flex items-center gap-2 mt-1 text-sm text-gray-500">
-              <Link to="/karnovate" className="hover:text-blue-600">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/products-apps-grid-view" className="hover:text-blue-600">Products</Link>
-              <span>/</span>
-              <span className="text-gray-900">Access Management</span>
-            </div>
-          </div>
-          <button className="flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
-            <span className="text-xl">+</span>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F9FAFB" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h5" fontWeight={700} color="#111827">
+              Product Access Management
+            </Typography>
+            <Breadcrumbs sx={{ mt: 1, color: "#6B7280" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Link component={RouterLink} to="/karnovate/products-apps-grid-view" underline="hover" color="inherit">
+                Products
+              </Link>
+              <Typography color="#111827">Access Management</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
             New Product
-          </button>
-        </div>
-      </div>
+          </Button>
+        </Stack>
+      </Box>
 
-      <div className="px-8 py-6">
-        {/* Product Info Card */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center">
-                <Settings className="w-8 h-8 text-white" />
-              </div>
-              <div>
-                <h2 className="text-xl font-semibold text-gray-900">IAM Security Suite</h2>
-                <p className="text-gray-600">Identity and Access Management Platform</p>
-                <div className="flex items-center gap-4 mt-2">
-                  <span className="flex items-center gap-1 text-sm">
-                    <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                    <span className="text-gray-600">Active</span>
-                  </span>
-                  <span className="text-sm text-gray-600">Version 2.1.0</span>
-                  <span className="text-sm text-gray-600">247 Users</span>
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-                <Settings className="w-4 h-4" />
-                Configure
-              </button>
-              <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-                <Save className="w-4 h-4" />
-                Save Changes
-              </button>
-            </div>
-          </div>
-        </div>
+      <Box sx={{ px: 4, py: 4 }}>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems={{ md: "center" }} justifyContent="space-between">
+              <Stack direction="row" spacing={3} alignItems="center">
+                <Box sx={{ width: 64, height: 64, bgcolor: "#3B82F6", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Settings size={28} color="#FFFFFF" />
+                </Box>
+                <Box>
+                  <Typography variant="h6" fontWeight={700} color="#111827">
+                    IAM Security Suite
+                  </Typography>
+                  <Typography variant="body2" color="#6B7280">
+                    Identity and Access Management Platform
+                  </Typography>
+                  <Stack direction="row" spacing={2} sx={{ mt: 1 }}>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Box sx={{ width: 8, height: 8, bgcolor: "#22C55E", borderRadius: "999px" }} />
+                      <Typography variant="body2" color="#6B7280">
+                        Active
+                      </Typography>
+                    </Stack>
+                    <Typography variant="body2" color="#6B7280">
+                      Version 2.1.0
+                    </Typography>
+                    <Typography variant="body2" color="#6B7280">
+                      247 Users
+                    </Typography>
+                  </Stack>
+                </Box>
+              </Stack>
+              <Stack direction="row" spacing={2}>
+                <Button variant="outlined" startIcon={<Settings size={16} />}>
+                  Configure
+                </Button>
+                <Button variant="contained" sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }} startIcon={<Save size={16} />}>
+                  Save Changes
+                </Button>
+              </Stack>
+            </Stack>
+          </CardContent>
+        </Card>
 
-        {/* Tabs */}
-        <div className="bg-white border-b border-gray-200 mb-6">
-          <div className="flex items-center gap-8 px-6">
-            <button className="px-4 py-3 text-gray-600 hover:text-gray-900 border-b-2 border-transparent">
-              Overview
-            </button>
-            <button className="px-4 py-3 text-gray-600 hover:text-gray-900 border-b-2 border-transparent">
-              Users
-            </button>
-            <button className="px-4 py-3 text-gray-600 hover:text-gray-900 border-b-2 border-transparent">
-              Roles
-            </button>
-            <button className="px-4 py-3 text-blue-600 border-b-2 border-blue-600 font-medium">
-              Features
-            </button>
-            <button className="px-4 py-3 text-gray-600 hover:text-gray-900 border-b-2 border-transparent">
-              Access
-            </button>
-          </div>
-        </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <Tabs value="features" sx={{ px: 2, borderBottom: "1px solid #E5E7EB" }}>
+            {["Overview", "Users", "Roles", "Features", "Access"].map((tab) => (
+              <Tab key={tab} value={tab.toLowerCase()} label={tab} />
+            ))}
+          </Tabs>
+        </Card>
 
-        {/* Permission Matrix */}
-        <div className="bg-white rounded-lg border border-gray-200">
-          <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
-            <div>
-              <h3 className="text-lg font-semibold text-gray-900">Permission Matrix</h3>
-              <p className="text-sm text-gray-600 mt-1">Configure feature access permissions for each role</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
-                Select User
-              </button>
-              <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
-                Reset Changes
-              </button>
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm">
-                Preview Changes
-              </button>
-            </div>
-          </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <CardContent sx={{ borderBottom: "1px solid #E5E7EB" }}>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+              <Box>
+                <Typography variant="h6" fontWeight={700} color="#111827">
+                  Permission Matrix
+                </Typography>
+                <Typography variant="body2" color="#6B7280">
+                  Configure feature access permissions for each role
+                </Typography>
+              </Box>
+              <Stack direction="row" spacing={2}>
+                <Button variant="outlined">Select User</Button>
+                <Button variant="outlined">Reset Changes</Button>
+                <Button variant="contained" sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }}>
+                  Preview Changes
+                </Button>
+              </Stack>
+            </Stack>
+          </CardContent>
 
-          <div className="p-6">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="text-left pb-4 pr-4">
-                    <span className="text-sm font-semibold text-gray-900 uppercase tracking-wider">Features</span>
-                  </th>
-                  <th className="text-center pb-4 px-4">
-                    <span className="text-sm font-semibold text-gray-900 uppercase tracking-wider">Super Admin</span>
-                  </th>
-                  <th className="text-center pb-4 px-4">
-                    <span className="text-sm font-semibold text-gray-900 uppercase tracking-wider">Administrator</span>
-                  </th>
-                  <th className="text-center pb-4 px-4">
-                    <span className="text-sm font-semibold text-gray-900 uppercase tracking-wider">Manager</span>
-                  </th>
-                  <th className="text-center pb-4 px-4">
-                    <span className="text-sm font-semibold text-gray-900 uppercase tracking-wider">Power User</span>
-                  </th>
-                  <th className="text-center pb-4 px-4">
-                    <span className="text-sm font-semibold text-gray-900 uppercase tracking-wider">Standard User</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {permissions.map((permission, index) => (
-                  <tr key={index} className="border-b border-gray-100 hover:bg-gray-50">
-                    <td className="py-4 pr-4">
-                      <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center`}>
-                          <permission.icon className={`w-5 h-5 ${permission.iconColor}`} />
-                        </div>
-                        <div>
-                          <div className="font-medium text-gray-900">{permission.feature}</div>
-                          <div className="text-sm text-gray-600">{permission.description}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-4 px-4 text-center">
-                      <input
-                        type="checkbox"
-                        checked={permission.superAdmin}
-                        onChange={() => togglePermission(index, 'superAdmin')}
-                        className="w-5 h-5 rounded border-2 border-blue-600 text-blue-600 focus:ring-2 focus:ring-blue-500"
-                      />
-                    </td>
-                    <td className="py-4 px-4 text-center">
-                      <input
-                        type="checkbox"
-                        checked={permission.administrator}
-                        onChange={() => togglePermission(index, 'administrator')}
-                        className="w-5 h-5 rounded border-2 border-blue-600 text-blue-600 focus:ring-2 focus:ring-blue-500"
-                      />
-                    </td>
-                    <td className="py-4 px-4 text-center">
-                      <input
-                        type="checkbox"
-                        checked={permission.manager}
-                        onChange={() => togglePermission(index, 'manager')}
-                        className="w-5 h-5 rounded border-2 border-blue-600 text-blue-600 focus:ring-2 focus:ring-blue-500"
-                      />
-                    </td>
-                    <td className="py-4 px-4 text-center">
-                      <input
-                        type="checkbox"
-                        checked={permission.powerUser}
-                        onChange={() => togglePermission(index, 'powerUser')}
-                        className="w-5 h-5 rounded border-2 border-blue-600 text-blue-600 focus:ring-2 focus:ring-blue-500"
-                      />
-                    </td>
-                    <td className="py-4 px-4 text-center">
-                      <input
-                        type="checkbox"
-                        checked={permission.standardUser}
-                        onChange={() => togglePermission(index, 'standardUser')}
-                        className="w-5 h-5 rounded border-2 border-blue-600 text-blue-600 focus:ring-2 focus:ring-blue-500"
-                      />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
+          <CardContent>
+            <Box component="table" sx={{ width: "100%", borderCollapse: "collapse" }}>
+              <Box component="thead">
+                <Box component="tr" sx={{ borderBottom: "1px solid #E5E7EB" }}>
+                  <Box component="th" sx={{ textAlign: "left", pb: 2, pr: 2, fontSize: 12, textTransform: "uppercase", color: "#374151" }}>
+                    Features
+                  </Box>
+                  {["Super Admin", "Administrator", "Manager", "Power User", "Standard User"].map((role) => (
+                    <Box key={role} component="th" sx={{ textAlign: "center", pb: 2, px: 2, fontSize: 12, textTransform: "uppercase", color: "#374151" }}>
+                      {role}
+                    </Box>
+                  ))}
+                </Box>
+              </Box>
+              <Box component="tbody">
+                {permissions.map((permission) => {
+                  const Icon = permission.icon;
+                  return (
+                    <Box key={permission.feature} component="tr" sx={{ borderBottom: "1px solid #F3F4F6" }}>
+                      <Box component="td" sx={{ py: 2, pr: 2 }}>
+                        <Stack direction="row" spacing={2} alignItems="center">
+                          <Box sx={{ width: 40, height: 40, bgcolor: "#F3F4F6", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                            <Icon size={18} color={permission.iconColor} />
+                          </Box>
+                          <Box>
+                            <Typography fontWeight={600} color="#111827">
+                              {permission.feature}
+                            </Typography>
+                            <Typography variant="body2" color="#6B7280">
+                              {permission.description}
+                            </Typography>
+                          </Box>
+                        </Stack>
+                      </Box>
+                      {[
+                        permission.superAdmin,
+                        permission.administrator,
+                        permission.manager,
+                        permission.powerUser,
+                        permission.standardUser,
+                      ].map((value, idx) => (
+                        <Box key={idx} component="td" sx={{ textAlign: "center", py: 2, px: 2 }}>
+                          <Checkbox checked={value} onChange={togglePermission} />
+                        </Box>
+                      ))}
+                    </Box>
+                  );
+                })}
+              </Box>
+            </Box>
+          </CardContent>
+        </Card>
+
+        {hasChanges && (
+          <Box sx={{ mt: 2 }}>
+            <Chip label="Unsaved changes" color="warning" />
+          </Box>
+        )}
+      </Box>
+    </Box>
   );
 }

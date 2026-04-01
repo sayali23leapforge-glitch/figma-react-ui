@@ -1,5 +1,24 @@
 import { useState } from "react";
-import { CheckCircle, Zap, Filter, Play, Save, ArrowLeft, Clock, TrendingUp } from "lucide-react";
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Checkbox,
+  Divider,
+  FormControl,
+  FormControlLabel,
+  FormLabel,
+  Grid,
+  MenuItem,
+  Radio,
+  RadioGroup,
+  Select,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { CheckCircle, Zap, Filter, Play, Save, ArrowLeft, Clock, TrendingUp, AlertTriangle } from "lucide-react";
 
 type Step = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -16,304 +35,370 @@ export function AutomationBuilder() {
     { number: 6, title: "Activate", icon: Zap, completed: false },
   ];
 
+  const triggers = [
+    "Ticket Created",
+    "Status Changed",
+    "Assigned to Agent",
+    "Customer Reply",
+    "SLA Warning",
+    "Ticket Resolved",
+  ];
+
   return (
-    <div className="p-6">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Automation Builder</h1>
-        <p className="text-gray-500">Create automated workflows for ticket management</p>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Box mb={3}>
+        <Typography variant="h4" fontWeight={700} color="text.primary">
+          Automation Builder
+        </Typography>
+        <Typography color="text.secondary">Create automated workflows for ticket management</Typography>
+      </Box>
 
-      {/* Progress Steps */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
-        <div className="flex items-center justify-between">
-          {steps.map((step, index) => (
-            <div key={step.number} className="flex items-center flex-1">
-              <div className="flex flex-col items-center">
-                <div 
-                  className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-                    step.completed ? "bg-green-500" :
-                    currentStep === step.number ? "bg-blue-500" :
-                    "bg-gray-200"
-                  }`}
-                >
-                  <step.icon className={`w-5 h-5 ${
-                    step.completed || currentStep === step.number ? "text-white" : "text-gray-400"
-                  }`} />
-                </div>
-                <div className="text-center mt-2">
-                  <p className={`text-xs font-medium ${
-                    currentStep === step.number ? "text-blue-600" :
-                    step.completed ? "text-green-600" :
-                    "text-gray-400"
-                  }`}>
+      <Card variant="outlined" sx={{ borderRadius: 2, p: 3, mb: 4 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems="center" justifyContent="space-between">
+          {steps.map((step, index) => {
+            const Icon = step.icon;
+            const isActive = currentStep === step.number;
+            return (
+              <Stack direction="row" alignItems="center" key={step.number} sx={{ flex: 1 }}>
+                <Stack alignItems="center">
+                  <Box
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: "50%",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      backgroundColor: step.completed ? "#22c55e" : isActive ? "#3b82f6" : "#e5e7eb",
+                      color: step.completed || isActive ? "#fff" : "#9ca3af",
+                    }}
+                  >
+                    <Icon size={20} />
+                  </Box>
+                  <Typography
+                    variant="caption"
+                    fontWeight={600}
+                    sx={{ mt: 1, color: isActive ? "#2563eb" : step.completed ? "#16a34a" : "#9ca3af" }}
+                  >
                     {step.title}
-                  </p>
-                </div>
-              </div>
-              {index < steps.length - 1 && (
-                <div className={`flex-1 h-1 mx-4 rounded ${
-                  step.completed ? "bg-green-500" : "bg-gray-200"
-                }`} />
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
+                  </Typography>
+                </Stack>
+                {index < steps.length - 1 && (
+                  <Box
+                    sx={{
+                      flex: 1,
+                      height: 4,
+                      mx: 2,
+                      borderRadius: 999,
+                      backgroundColor: step.completed ? "#22c55e" : "#e5e7eb",
+                    }}
+                  />
+                )}
+              </Stack>
+            );
+          })}
+        </Stack>
+      </Card>
 
-      {/* Step Content */}
       {currentStep === 1 && (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-          <div className="bg-green-50 border border-green-200 rounded-xl p-6 mb-6">
-            <div className="flex items-center gap-3">
-              <CheckCircle className="w-6 h-6 text-green-500" />
-              <div>
-                <h3 className="font-bold text-gray-900">Rule Ready for Activation</h3>
-                <p className="text-sm text-gray-600">Your automation rule has been configured and tested successfully</p>
-              </div>
-            </div>
-          </div>
+        <Card variant="outlined" sx={{ borderRadius: 2, p: 3 }}>
+          <Box sx={{ backgroundColor: "#ecfdf3", border: "1px solid #bbf7d0", borderRadius: 2, p: 2.5, mb: 3 }}>
+            <Stack direction="row" spacing={2} alignItems="center">
+              <CheckCircle size={24} color="#22c55e" />
+              <Box>
+                <Typography fontWeight={700} color="text.primary">
+                  Rule Ready for Activation
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  Your automation rule has been configured and tested successfully
+                </Typography>
+              </Box>
+            </Stack>
+          </Box>
 
-          <div className="grid grid-cols-3 gap-6 mb-6">
-            <div>
-              <p className="text-sm text-gray-600 mb-2">Trigger</p>
-              <p className="font-medium text-gray-900">Ticket Created</p>
-            </div>
-            <div>
-              <p className="text-sm text-gray-600 mb-2">Conditions</p>
-              <p className="font-medium text-gray-900">2 conditions</p>
-            </div>
-            <div>
-              <p className="text-sm text-gray-600 mb-2">Actions</p>
-              <p className="font-medium text-gray-900">3 actions</p>
-            </div>
-          </div>
+          <Grid container spacing={3} mb={3}>
+            {[
+              { label: "Trigger", value: "Ticket Created" },
+              { label: "Conditions", value: "2 conditions" },
+              { label: "Actions", value: "3 actions" },
+            ].map((item) => (
+              <Grid item xs={12} md={4} key={item.label}>
+                <Typography variant="body2" color="text.secondary" mb={0.5}>
+                  {item.label}
+                </Typography>
+                <Typography fontWeight={600}>{item.value}</Typography>
+              </Grid>
+            ))}
+          </Grid>
 
-          <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Rule Name
-              </label>
-              <input
-                type="text"
+          <Stack spacing={3}>
+            <Box>
+              <FormLabel sx={{ fontWeight: 600, mb: 1, display: "block" }}>Rule Name</FormLabel>
+              <TextField
+                fullWidth
                 value={ruleName}
                 onChange={(e) => setRuleName(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                size="small"
               />
-              <p className="text-xs text-gray-500 mt-1">Give your rule a descriptive name for easy identification</p>
-            </div>
+              <Typography variant="caption" color="text.secondary" mt={0.5} display="block">
+                Give your rule a descriptive name for easy identification
+              </Typography>
+            </Box>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Activation Mode
-              </label>
-              <div className="space-y-3">
-                <label className="flex items-start gap-3 p-4 border border-gray-300 rounded-lg hover:border-blue-500 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="activation"
-                    defaultChecked
-                    className="mt-1"
+            <Box>
+              <FormLabel sx={{ fontWeight: 600, mb: 1, display: "block" }}>Activation Mode</FormLabel>
+              <Stack spacing={2}>
+                <Box sx={{ p: 2, border: "1px solid #d1d5db", borderRadius: 2 }}>
+                  <FormControlLabel
+                    control={<Radio defaultChecked />}
+                    label={
+                      <Box>
+                        <Typography fontWeight={600}>Activate Immediately</Typography>
+                        <Typography variant="body2" color="text.secondary">
+                          Rule will start working right after activation
+                        </Typography>
+                      </Box>
+                    }
                   />
-                  <div>
-                    <p className="font-medium text-gray-900">Activate Immediately</p>
-                    <p className="text-sm text-gray-600">Rule will start working right after activation</p>
-                  </div>
-                </label>
-                <label className="flex items-start gap-3 p-4 border border-gray-300 rounded-lg hover:border-blue-500 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="activation"
-                    className="mt-1"
+                </Box>
+                <Box sx={{ p: 2, border: "1px solid #d1d5db", borderRadius: 2 }}>
+                  <FormControlLabel
+                    control={<Radio />}
+                    label={
+                      <Box>
+                        <Typography fontWeight={600}>Schedule Activation</Typography>
+                        <Typography variant="body2" color="text.secondary">
+                          Set a specific date and time to activate
+                        </Typography>
+                      </Box>
+                    }
                   />
-                  <div>
-                    <p className="font-medium text-gray-900">Schedule Activation</p>
-                    <p className="text-sm text-gray-600">Set a specific date and time to activate</p>
-                  </div>
-                </label>
-              </div>
-            </div>
+                </Box>
+              </Stack>
+            </Box>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Notifications
-              </label>
-              <div className="space-y-2">
-                <label className="flex items-center gap-2">
-                  <input type="checkbox" defaultChecked className="rounded" />
-                  <span className="text-sm text-gray-700">Email notifications when rule is triggered</span>
-                </label>
-                <label className="flex items-center gap-2">
-                  <input type="checkbox" className="rounded" />
-                  <span className="text-sm text-gray-700">Slack notifications for rule execution</span>
-                </label>
-                <label className="flex items-center gap-2">
-                  <input type="checkbox" defaultChecked className="rounded" />
-                  <span className="text-sm text-gray-700">Daily summary reports</span>
-                </label>
-              </div>
-            </div>
+            <Box>
+              <FormLabel sx={{ fontWeight: 600, mb: 1, display: "block" }}>Notifications</FormLabel>
+              <Stack spacing={1}>
+                <FormControlLabel
+                  control={<Checkbox defaultChecked />}
+                  label="Email notifications when rule is triggered"
+                />
+                <FormControlLabel control={<Checkbox />} label="Slack notifications for rule execution" />
+                <FormControlLabel control={<Checkbox defaultChecked />} label="Daily summary reports" />
+              </Stack>
+            </Box>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Rule Priority
-              </label>
-              <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-                <option>High Priority</option>
-                <option>Medium Priority</option>
-                <option>Low Priority</option>
-              </select>
-              <p className="text-xs text-gray-500 mt-1">High priority rules are executed first when multiple rules match</p>
-            </div>
-          </div>
-        </div>
+            <Box>
+              <FormLabel sx={{ fontWeight: 600, mb: 1, display: "block" }}>Rule Priority</FormLabel>
+              <Select fullWidth size="small" defaultValue="High Priority">
+                <MenuItem value="High Priority">High Priority</MenuItem>
+                <MenuItem value="Medium Priority">Medium Priority</MenuItem>
+                <MenuItem value="Low Priority">Low Priority</MenuItem>
+              </Select>
+              <Typography variant="caption" color="text.secondary" mt={0.5} display="block">
+                High priority rules are executed first when multiple rules match
+              </Typography>
+            </Box>
+          </Stack>
+        </Card>
       )}
 
       {currentStep === 2 && (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-          <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-6">
-            <h3 className="font-bold text-gray-900 mb-2">Selected Trigger: Ticket Created</h3>
-            <p className="text-sm text-gray-600">This rule will run when a new ticket is submitted</p>
-          </div>
+        <Card variant="outlined" sx={{ borderRadius: 2, p: 3 }}>
+          <Box sx={{ backgroundColor: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 2, p: 2.5, mb: 3 }}>
+            <Typography fontWeight={700} color="text.primary" mb={0.5}>
+              Selected Trigger: Ticket Created
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              This rule will run when a new ticket is submitted
+            </Typography>
+          </Box>
 
-          <h3 className="text-lg font-bold text-gray-900 mb-4">Available Triggers</h3>
-          <div className="grid grid-cols-2 gap-4">
-            {["Ticket Created", "Status Changed", "Assigned to Agent", "Customer Reply", "SLA Warning", "Ticket Resolved"].map((trigger) => (
-              <button
-                key={trigger}
-                className="p-4 border-2 border-blue-500 rounded-lg text-left hover:bg-blue-50 bg-blue-50"
-              >
-                <p className="font-medium text-gray-900">{trigger}</p>
-                <p className="text-sm text-gray-600 mt-1">Trigger when {trigger.toLowerCase()}</p>
-              </button>
+          <Typography variant="h6" fontWeight={700} mb={2}>
+            Available Triggers
+          </Typography>
+          <Grid container spacing={2}>
+            {triggers.map((trigger) => (
+              <Grid item xs={12} md={6} key={trigger}>
+                <Button
+                  variant="outlined"
+                  fullWidth
+                  sx={{
+                    textAlign: "left",
+                    justifyContent: "flex-start",
+                    borderColor: "#3b82f6",
+                    backgroundColor: "#eff6ff",
+                    color: "text.primary",
+                  }}
+                >
+                  <Box>
+                    <Typography fontWeight={600}>{trigger}</Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      Trigger when {trigger.toLowerCase()}
+                    </Typography>
+                  </Box>
+                </Button>
+              </Grid>
             ))}
-          </div>
-        </div>
+          </Grid>
+        </Card>
       )}
 
       {currentStep === 3 && (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-          <h3 className="text-lg font-bold text-gray-900 mb-4">Add Conditions</h3>
-          <p className="text-sm text-gray-600 mb-6">Define when this automation rule should run</p>
+        <Card variant="outlined" sx={{ borderRadius: 2, p: 3 }}>
+          <Typography variant="h6" fontWeight={700} mb={1}>
+            Add Conditions
+          </Typography>
+          <Typography variant="body2" color="text.secondary" mb={3}>
+            Define when this automation rule should run
+          </Typography>
 
-          <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 mb-3">Condition Logic</label>
-            <div className="flex gap-4">
-              <label className="flex items-center gap-2">
-                <input type="radio" name="logic" defaultChecked />
-                <span className="text-sm">ALL conditions must be met</span>
-              </label>
-              <label className="flex items-center gap-2">
-                <input type="radio" name="logic" />
-                <span className="text-sm">ANY condition can be met</span>
-              </label>
-            </div>
-          </div>
+          <Box mb={3}>
+            <FormControl component="fieldset">
+              <FormLabel sx={{ fontWeight: 600, mb: 1 }}>Condition Logic</FormLabel>
+              <RadioGroup row defaultValue="all">
+                <FormControlLabel value="all" control={<Radio />} label="ALL conditions must be met" />
+                <FormControlLabel value="any" control={<Radio />} label="ANY condition can be met" />
+              </RadioGroup>
+            </FormControl>
+          </Box>
 
-          <div className="space-y-4 mb-6">
-            <div className="p-4 border border-gray-300 rounded-lg">
-              <div className="grid grid-cols-3 gap-4">
-                <select className="px-3 py-2 border border-gray-300 rounded">
-                  <option>Customer Type</option>
-                </select>
-                <select className="px-3 py-2 border border-gray-300 rounded">
-                  <option>is</option>
-                </select>
-                <input type="text" value="VIP" className="px-3 py-2 border border-gray-300 rounded" />
-              </div>
-            </div>
+          <Stack spacing={2} mb={3}>
+            <Box sx={{ p: 2, border: "1px solid #d1d5db", borderRadius: 2 }}>
+              <Grid container spacing={2}>
+                <Grid item xs={12} md={4}>
+                  <Select fullWidth size="small" defaultValue="Customer Type">
+                    <MenuItem value="Customer Type">Customer Type</MenuItem>
+                  </Select>
+                </Grid>
+                <Grid item xs={12} md={4}>
+                  <Select fullWidth size="small" defaultValue="is">
+                    <MenuItem value="is">is</MenuItem>
+                  </Select>
+                </Grid>
+                <Grid item xs={12} md={4}>
+                  <TextField fullWidth size="small" value="VIP" />
+                </Grid>
+              </Grid>
+            </Box>
 
-            <div className="p-4 border border-gray-300 rounded-lg">
-              <div className="grid grid-cols-3 gap-4">
-                <select className="px-3 py-2 border border-gray-300 rounded">
-                  <option>Priority</option>
-                </select>
-                <select className="px-3 py-2 border border-gray-300 rounded">
-                  <option>is</option>
-                </select>
-                <select className="px-3 py-2 border border-gray-300 rounded">
-                  <option>High</option>
-                </select>
-              </div>
-            </div>
-          </div>
+            <Box sx={{ p: 2, border: "1px solid #d1d5db", borderRadius: 2 }}>
+              <Grid container spacing={2}>
+                <Grid item xs={12} md={4}>
+                  <Select fullWidth size="small" defaultValue="Priority">
+                    <MenuItem value="Priority">Priority</MenuItem>
+                  </Select>
+                </Grid>
+                <Grid item xs={12} md={4}>
+                  <Select fullWidth size="small" defaultValue="is">
+                    <MenuItem value="is">is</MenuItem>
+                  </Select>
+                </Grid>
+                <Grid item xs={12} md={4}>
+                  <Select fullWidth size="small" defaultValue="High">
+                    <MenuItem value="High">High</MenuItem>
+                  </Select>
+                </Grid>
+              </Grid>
+            </Box>
+          </Stack>
 
-          <button className="text-blue-600 text-sm font-medium hover:text-blue-700">
-            + Add Another Condition
-          </button>
-        </div>
+          <Button variant="text">+ Add Another Condition</Button>
+        </Card>
       )}
 
-      {/* Navigation Buttons */}
-      <div className="flex items-center justify-between mt-8">
-        <button
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" mt={4}>
+        <Button
+          variant="outlined"
+          startIcon={<ArrowLeft size={16} />}
           onClick={() => currentStep > 1 && setCurrentStep((currentStep - 1) as Step)}
-          className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50"
           disabled={currentStep === 1}
         >
-          <ArrowLeft className="w-4 h-4" />
           Back to Preview
-        </button>
-
-        <div className="flex gap-3">
-          <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
-            <Save className="w-4 h-4" />
-            Save as Draft
-          </button>
-          <button 
-            onClick={() => currentStep < 6 && setCurrentStep((currentStep + 1) as Step)}
-            className="px-6 py-2 bg-green-500 text-white rounded-lg font-medium hover:bg-green-600 flex items-center gap-2"
+        </Button>
+        <Stack direction="row" spacing={2}>
+          <Button variant="outlined" startIcon={<Save size={16} />}
           >
-            {currentStep === 1 ? (
-              <>
-                <Zap className="w-4 h-4" />
-                Activate Rule
-              </>
-            ) : (
-              "Continue"
-            )}
-          </button>
-        </div>
-      </div>
+            Save as Draft
+          </Button>
+          <Button
+            variant="contained"
+            color="success"
+            startIcon={currentStep === 1 ? <Zap size={16} /> : undefined}
+            onClick={() => currentStep < 6 && setCurrentStep((currentStep + 1) as Step)}
+          >
+            {currentStep === 1 ? "Activate Rule" : "Continue"}
+          </Button>
+        </Stack>
+      </Stack>
 
-      {/* Performance Estimates */}
       {currentStep === 1 && (
-        <div className="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h3 className="font-bold text-gray-900 mb-4">Performance Estimates</h3>
-          <div className="grid grid-cols-3 gap-6">
-            <div className="text-center">
-              <Clock className="w-8 h-8 text-blue-500 mx-auto mb-2" />
-              <p className="text-2xl font-bold text-blue-600">&lt; 2 seconds</p>
-              <p className="text-sm text-gray-600">Execution Speed</p>
-              <p className="text-xs text-gray-500">Average processing time</p>
-            </div>
-            <div className="text-center">
-              <TrendingUp className="w-8 h-8 text-green-500 mx-auto mb-2" />
-              <p className="text-2xl font-bold text-green-600">15-20</p>
-              <p className="text-sm text-gray-600">Expected Matches</p>
-              <p className="text-xs text-gray-500">Tickets per day estimated</p>
-            </div>
-            <div className="text-center">
-              <Zap className="w-8 h-8 text-purple-500 mx-auto mb-2" />
-              <p className="text-2xl font-bold text-purple-600">2.5 hours</p>
-              <p className="text-sm text-gray-600">Time Saved</p>
-              <p className="text-xs text-gray-500">Per day automated</p>
-            </div>
-          </div>
+        <Card variant="outlined" sx={{ borderRadius: 2, p: 3, mt: 4 }}>
+          <Typography fontWeight={700} mb={2}>
+            Performance Estimates
+          </Typography>
+          <Grid container spacing={3}>
+            <Grid item xs={12} md={4}>
+              <Stack alignItems="center" textAlign="center">
+                <Clock size={28} color="#3b82f6" />
+                <Typography variant="h5" fontWeight={700} color="#2563eb" mt={1}>
+                  &lt; 2 seconds
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  Execution Speed
+                </Typography>
+                <Typography variant="caption" color="text.secondary">
+                  Average processing time
+                </Typography>
+              </Stack>
+            </Grid>
+            <Grid item xs={12} md={4}>
+              <Stack alignItems="center" textAlign="center">
+                <TrendingUp size={28} color="#22c55e" />
+                <Typography variant="h5" fontWeight={700} color="#16a34a" mt={1}>
+                  15-20
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  Expected Matches
+                </Typography>
+                <Typography variant="caption" color="text.secondary">
+                  Tickets per day estimated
+                </Typography>
+              </Stack>
+            </Grid>
+            <Grid item xs={12} md={4}>
+              <Stack alignItems="center" textAlign="center">
+                <Zap size={28} color="#8b5cf6" />
+                <Typography variant="h5" fontWeight={700} color="#7c3aed" mt={1}>
+                  2.5 hours
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  Time Saved
+                </Typography>
+                <Typography variant="caption" color="text.secondary">
+                  Per day automated
+                </Typography>
+              </Stack>
+            </Grid>
+          </Grid>
 
-          <div className="mt-6 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-            <div className="flex gap-2">
-              <div className="text-yellow-600">⚠️</div>
-              <div>
-                <p className="font-medium text-gray-900 text-sm">Important Notice</p>
-                <p className="text-xs text-gray-600 mt-1">
-                  This rule will automatically process matching tickets. Make sure to monitor its performance and adjust as needed. 
+          <Box sx={{ mt: 3, backgroundColor: "#fffbeb", border: "1px solid #fef3c7", borderRadius: 2, p: 2 }}>
+            <Stack direction="row" spacing={2}>
+              <AlertTriangle size={18} color="#d97706" />
+              <Box>
+                <Typography fontWeight={600} fontSize={14}>
+                  Important Notice
+                </Typography>
+                <Typography variant="caption" color="text.secondary">
+                  This rule will automatically process matching tickets. Make sure to monitor its performance and adjust as needed.
                   You can pause or modify the rule at any time from the Automation Builder.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+                </Typography>
+              </Box>
+            </Stack>
+          </Box>
+        </Card>
       )}
-    </div>
+    </Box>
   );
 }

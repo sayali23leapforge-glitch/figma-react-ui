@@ -1,95 +1,123 @@
-import { Shield, Users, BarChart3, Settings, Zap, Bell, AlertTriangle, Plus, Filter } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Switch } from "../../components/ui/switch";
-import { Link } from "react-router";
 import { useState } from "react";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Chip,
+  Grid,
+  IconButton,
+  Link as MuiLink,
+  Paper,
+  Stack,
+  Switch,
+  Tab,
+  Tabs,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
+import ShieldIcon from "@mui/icons-material/Shield";
+import PeopleIcon from "@mui/icons-material/People";
+import BarChartIcon from "@mui/icons-material/BarChart";
+import SettingsIcon from "@mui/icons-material/Settings";
+import FlashOnIcon from "@mui/icons-material/FlashOn";
+import NotificationsIcon from "@mui/icons-material/Notifications";
+import WarningAmberIcon from "@mui/icons-material/WarningAmber";
+import AddIcon from "@mui/icons-material/Add";
+import FilterListIcon from "@mui/icons-material/FilterList";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+import LockIcon from "@mui/icons-material/Lock";
 
 export function FeatureManagementList() {
   const [activeTab, setActiveTab] = useState("features");
 
   const stats = [
-    { icon: Plus, iconBg: "bg-blue-100", iconColor: "text-blue-600", value: "24", label: "Total Features" },
-    { icon: Shield, iconBg: "bg-green-100", iconColor: "text-green-600", value: "18", label: "Active" },
-    { icon: AlertTriangle, iconBg: "bg-yellow-100", iconColor: "text-yellow-600", value: "4", label: "Beta" },
-    { icon: AlertTriangle, iconBg: "bg-red-100", iconColor: "text-red-600", value: "2", label: "Disabled" },
+    { icon: <AddIcon />, value: "24", label: "Total Features", bg: "#e3f2fd", color: "#1d4ed8" },
+    { icon: <ShieldIcon />, value: "18", label: "Active", bg: "#dcfce7", color: "#15803d" },
+    { icon: <WarningAmberIcon />, value: "4", label: "Beta", bg: "#fef3c7", color: "#b45309" },
+    { icon: <WarningAmberIcon />, value: "2", label: "Disabled", bg: "#fee2e2", color: "#b91c1c" },
   ];
 
   const [features, setFeatures] = useState([
     {
       id: "user-management",
-      icon: Users,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      icon: <PeopleIcon />,
+      iconBg: "#e3f2fd",
+      iconColor: "#1d4ed8",
       name: "User Management",
       description: "Complete user lifecycle management including creation, modification, and deletion",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusBg: "#dcfce7",
+      statusText: "#15803d",
       usersAffected: "247 users affected",
       lastUpdated: "Last updated 2 hours ago",
       enabled: true,
     },
     {
       id: "role-management",
-      icon: Shield,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      icon: <ShieldIcon />,
+      iconBg: "#dcfce7",
+      iconColor: "#15803d",
       name: "Role Management",
       description: "Define and manage user roles with granular permission controls",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusBg: "#dcfce7",
+      statusText: "#15803d",
       usersAffected: "15 roles configured",
       lastUpdated: "Last updated 1 day ago",
       enabled: true,
     },
     {
       id: "analytics-reports",
-      icon: BarChart3,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      icon: <BarChartIcon />,
+      iconBg: "#f3e8ff",
+      iconColor: "#6b21a8",
       name: "Analytics & Reports",
       description: "Comprehensive analytics dashboard with custom reporting capabilities",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusBg: "#dcfce7",
+      statusText: "#15803d",
       usersAffected: "12 reports generated today",
       lastUpdated: "Last updated 30 minutes ago",
       enabled: true,
     },
     {
       id: "system-configuration",
-      icon: Settings,
-      iconBg: "bg-orange-100",
-      iconColor: "text-orange-600",
+      icon: <SettingsIcon />,
+      iconBg: "#ffedd5",
+      iconColor: "#c2410c",
       name: "System Configuration",
       description: "Advanced system settings and configuration management tools",
       status: "Beta",
-      statusColor: "bg-yellow-100 text-yellow-700",
+      statusBg: "#fef3c7",
+      statusText: "#b45309",
       usersAffected: "5 configurations pending",
       lastUpdated: "Last updated 3 hours ago",
       enabled: true,
     },
     {
       id: "audit-logs",
-      icon: Shield,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      icon: <ShieldIcon />,
+      iconBg: "#e3f2fd",
+      iconColor: "#1d4ed8",
       name: "Audit Logs",
       description: "Comprehensive audit trail and compliance logging system",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusBg: "#dcfce7",
+      statusText: "#15803d",
       usersAffected: "1,247 events logged today",
       lastUpdated: "Last updated 5 minutes ago",
       enabled: true,
     },
     {
       id: "security-alerts",
-      icon: AlertTriangle,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      icon: <WarningAmberIcon />,
+      iconBg: "#fee2e2",
+      iconColor: "#b91c1c",
       name: "Security Alerts",
       description: "Real-time security monitoring and threat detection system",
       status: "Disabled",
-      statusColor: "bg-red-100 text-red-700",
+      statusBg: "#fee2e2",
+      statusText: "#b91c1c",
       usersAffected: "Feature temporarily disabled",
       lastUpdated: "Last updated 2 days ago",
       enabled: false,
@@ -97,222 +125,199 @@ export function FeatureManagementList() {
   ]);
 
   const handleToggle = (featureId: string) => {
-    setFeatures(features.map(feature =>
-      feature.id === featureId ? { ...feature, enabled: !feature.enabled } : feature
-    ));
+    setFeatures((prev) =>
+      prev.map((feature) =>
+        feature.id === featureId ? { ...feature, enabled: !feature.enabled } : feature
+      )
+    );
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Product Access Management</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="text-blue-600 hover:text-blue-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/products" className="text-blue-600 hover:text-blue-700">Products</Link>
-              <span>/</span>
-              <span className="text-gray-900">Access Management</span>
-            </nav>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="relative">
-              <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
-                <span className="text-white text-xs font-semibold">3</span>
-              </div>
-              <Button variant="outline" size="icon" className="w-10 h-10">
-                <span className="text-xl">🔔</span>
-              </Button>
-            </div>
-            <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-              + New Product
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f8fafc" }}>
+      <Box sx={{ bgcolor: "#fff", borderBottom: "1px solid", borderColor: "divider", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h4" fontWeight={700} color="text.primary">
+              Product Access Management
+            </Typography>
+            <Breadcrumbs sx={{ mt: 1 }}>
+              <MuiLink component={RouterLink} to="/karnovate" underline="hover" color="primary">
+                Home
+              </MuiLink>
+              <MuiLink component={RouterLink} to="/karnovate/products" underline="hover" color="primary">
+                Products
+              </MuiLink>
+              <Typography color="text.primary">Access Management</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Box sx={{ position: "relative" }}>
+              <IconButton>
+                <NotificationsIcon />
+              </IconButton>
+              <Box
+                sx={{
+                  position: "absolute",
+                  top: -4,
+                  right: -4,
+                  width: 20,
+                  height: 20,
+                  bgcolor: "#ef4444",
+                  color: "#fff",
+                  borderRadius: "50%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: 12,
+                  fontWeight: 700,
+                }}
+              >
+                3
+              </Box>
+            </Box>
+            <Button variant="contained" color="warning">
+              New Product
             </Button>
-          </div>
-        </div>
-      </div>
+          </Stack>
+        </Stack>
+      </Box>
 
-      <div className="max-w-7xl mx-auto p-8">
-        {/* Product Header */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-          <div className="flex items-start justify-between">
-            <div className="flex items-center gap-4">
-              <div className="bg-blue-600 p-4 rounded-xl">
-                <Shield className="w-8 h-8 text-white" />
-              </div>
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900">IAM Security Suite</h2>
-                <p className="text-gray-600">Identity and Access Management Platform</p>
-                <div className="flex items-center gap-3 mt-2">
-                  <div className="flex items-center gap-1">
-                    <div className="w-2 h-2 bg-green-500 rounded-full" />
-                    <span className="text-sm text-gray-600">Active</span>
-                  </div>
-                  <span className="text-sm text-gray-400">Version 2.1.0</span>
-                  <span className="text-sm text-gray-400">247 Users</span>
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <Button variant="outline">
-                <span className="mr-2">⚙️</span>
+      <Box sx={{ maxWidth: 1200, mx: "auto", p: 4 }}>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, mb: 3 }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems={{ md: "center" }} justifyContent="space-between">
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Box sx={{ bgcolor: "#2563eb", p: 2, borderRadius: 2 }}>
+                <ShieldIcon sx={{ color: "#fff", fontSize: 32 }} />
+              </Box>
+              <Box>
+                <Typography variant="h5" fontWeight={700} color="text.primary">
+                  IAM Security Suite
+                </Typography>
+                <Typography color="text.secondary">Identity and Access Management Platform</Typography>
+                <Stack direction="row" spacing={2} alignItems="center" sx={{ mt: 1 }}>
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <Box sx={{ width: 8, height: 8, bgcolor: "#22c55e", borderRadius: "50%" }} />
+                    <Typography variant="body2" color="text.secondary">
+                      Active
+                    </Typography>
+                  </Stack>
+                  <Typography variant="body2" color="text.secondary">
+                    Version 2.1.0
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    247 Users
+                  </Typography>
+                </Stack>
+              </Box>
+            </Stack>
+            <Stack direction="row" spacing={1.5}>
+              <Button variant="outlined" startIcon={<SettingsIcon />}>
                 Configure
               </Button>
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white">
-                <span className="mr-2">💾</span>
+              <Button variant="contained" startIcon={<FlashOnIcon />}>
                 Save Changes
               </Button>
-            </div>
-          </div>
-        </div>
+            </Stack>
+          </Stack>
+        </Paper>
 
-        {/* Tabs */}
-        <div className="bg-white rounded-t-xl shadow-sm border border-gray-200 border-b-0">
-          <div className="flex items-center gap-8 px-6">
-            <button
-              onClick={() => setActiveTab("overview")}
-              className={`flex items-center gap-2 py-4 border-b-2 transition-colors ${
-                activeTab === "overview"
-                  ? "border-blue-600 text-blue-600"
-                  : "border-transparent text-gray-600 hover:text-gray-900"
-              }`}
-            >
-              <span className="text-lg">ℹ️</span>
-              <span className="font-medium">Overview</span>
-            </button>
-            <button
-              onClick={() => setActiveTab("users")}
-              className={`flex items-center gap-2 py-4 border-b-2 transition-colors ${
-                activeTab === "users"
-                  ? "border-blue-600 text-blue-600"
-                  : "border-transparent text-gray-600 hover:text-gray-900"
-              }`}
-            >
-              <Users className="w-4 h-4" />
-              <span className="font-medium">Users</span>
-            </button>
-            <button
-              onClick={() => setActiveTab("roles")}
-              className={`flex items-center gap-2 py-4 border-b-2 transition-colors ${
-                activeTab === "roles"
-                  ? "border-blue-600 text-blue-600"
-                  : "border-transparent text-gray-600 hover:text-gray-900"
-              }`}
-            >
-              <Shield className="w-4 h-4" />
-              <span className="font-medium">Roles</span>
-            </button>
-            <button
-              onClick={() => setActiveTab("features")}
-              className={`flex items-center gap-2 py-4 border-b-2 transition-colors ${
-                activeTab === "features"
-                  ? "border-blue-600 text-blue-600"
-                  : "border-transparent text-gray-600 hover:text-gray-900"
-              }`}
-            >
-              <Zap className="w-4 h-4" />
-              <span className="font-medium">Features</span>
-            </button>
-            <button
-              onClick={() => setActiveTab("access")}
-              className={`flex items-center gap-2 py-4 border-b-2 transition-colors ${
-                activeTab === "access"
-                  ? "border-blue-600 text-blue-600"
-                  : "border-transparent text-gray-600 hover:text-gray-900"
-              }`}
-            >
-              <span className="text-lg">🔐</span>
-              <span className="font-medium">Access</span>
-            </button>
-          </div>
-        </div>
+        <Paper variant="outlined" sx={{ borderRadius: 3, overflow: "hidden" }}>
+          <Tabs
+            value={activeTab}
+            onChange={(_, value) => setActiveTab(value)}
+            sx={{ px: 2, borderBottom: "1px solid", borderColor: "divider" }}
+          >
+            <Tab value="overview" label="Overview" icon={<InfoOutlinedIcon />} iconPosition="start" />
+            <Tab value="users" label="Users" icon={<PeopleIcon />} iconPosition="start" />
+            <Tab value="roles" label="Roles" icon={<ShieldIcon />} iconPosition="start" />
+            <Tab value="features" label="Features" icon={<FlashOnIcon />} iconPosition="start" />
+            <Tab value="access" label="Access" icon={<LockIcon />} iconPosition="start" />
+          </Tabs>
 
-        {/* Content */}
-        <div className="bg-white rounded-b-xl shadow-sm border border-gray-200 p-8">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h3 className="text-xl font-bold text-gray-900">Feature Management</h3>
-              <p className="text-gray-600">Configure and manage product features and their availability</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm">
-                <Filter className="w-4 h-4 mr-2" />
-                Filter
-              </Button>
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white">
-                <Plus className="w-4 h-4 mr-2" />
-                Add Feature
-              </Button>
-            </div>
-          </div>
+          <Box sx={{ p: 4 }}>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+              <Box>
+                <Typography variant="h6" fontWeight={700} color="text.primary">
+                  Feature Management
+                </Typography>
+                <Typography color="text.secondary">
+                  Configure and manage product features and their availability
+                </Typography>
+              </Box>
+              <Stack direction="row" spacing={1.5}>
+                <Button variant="outlined" startIcon={<FilterListIcon />}>
+                  Filter
+                </Button>
+                <Button variant="contained" startIcon={<AddIcon />}>
+                  Add Feature
+                </Button>
+              </Stack>
+            </Stack>
 
-          {/* Stats Cards */}
-          <div className="grid grid-cols-4 gap-6 mb-8">
-            {stats.map((stat, index) => {
-              const Icon = stat.icon;
-              return (
-                <div key={index} className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4">
-                  <div className={`${stat.iconBg} w-10 h-10 rounded-lg flex items-center justify-center mb-3`}>
-                    <Icon className={`w-5 h-5 ${stat.iconColor}`} />
-                  </div>
-                  <h3 className="text-3xl font-bold text-gray-900 mb-1">{stat.value}</h3>
-                  <p className="text-sm text-gray-600">{stat.label}</p>
-                </div>
-              );
-            })}
-          </div>
+            <Grid container spacing={2} sx={{ mb: 3 }}>
+              {stats.map((stat) => (
+                <Grid item xs={12} sm={6} md={3} key={stat.label}>
+                  <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "#f8fafc" }}>
+                    <Box sx={{ bgcolor: stat.bg, width: 40, height: 40, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center", color: stat.color, mb: 1.5 }}>
+                      {stat.icon}
+                    </Box>
+                    <Typography variant="h4" fontWeight={700} color="text.primary">
+                      {stat.value}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {stat.label}
+                    </Typography>
+                  </Paper>
+                </Grid>
+              ))}
+            </Grid>
 
-          {/* Features List */}
-          <div className="space-y-4">
-            {features.map((feature) => {
-              const Icon = feature.icon;
-              return (
-                <div
-                  key={feature.id}
-                  className="border border-gray-200 rounded-xl p-6 hover:border-blue-300 hover:shadow-md transition-all"
-                >
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-start gap-4 flex-1">
-                      <div className={`${feature.iconBg} p-3 rounded-xl flex-shrink-0`}>
-                        <Icon className={`w-6 h-6 ${feature.iconColor}`} />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-3 mb-2">
-                          <h4 className="font-bold text-gray-900">{feature.name}</h4>
-                          <Badge className={feature.statusColor}>{feature.status}</Badge>
-                        </div>
-                        <p className="text-gray-600 mb-3">{feature.description}</p>
-                        <div className="flex items-center gap-6 text-sm text-gray-600">
-                          <span>• {feature.usersAffected}</span>
-                          <span>• {feature.lastUpdated}</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3 flex-shrink-0">
-                      <Button variant="outline" size="icon">
-                        <Settings className="w-4 h-4" />
-                      </Button>
-                      <Switch
-                        checked={feature.enabled}
-                        onCheckedChange={() => handleToggle(feature.id)}
-                        className="data-[state=checked]:bg-blue-600"
-                      />
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+            <Stack spacing={2}>
+              {features.map((feature) => (
+                <Paper key={feature.id} variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+                    <Stack direction="row" spacing={2} alignItems="flex-start" sx={{ flex: 1 }}>
+                      <Box sx={{ bgcolor: feature.iconBg, color: feature.iconColor, p: 1.5, borderRadius: 2 }}>
+                        {feature.icon}
+                      </Box>
+                      <Box sx={{ flex: 1 }}>
+                        <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1 }}>
+                          <Typography fontWeight={700} color="text.primary">
+                            {feature.name}
+                          </Typography>
+                          <Chip
+                            label={feature.status}
+                            sx={{ bgcolor: feature.statusBg, color: feature.statusText, fontWeight: 600 }}
+                          />
+                        </Stack>
+                        <Typography color="text.secondary" sx={{ mb: 1 }}>
+                          {feature.description}
+                        </Typography>
+                        <Stack direction={{ xs: "column", sm: "row" }} spacing={2} color="text.secondary">
+                          <Typography variant="body2">{feature.usersAffected}</Typography>
+                          <Typography variant="body2">{feature.lastUpdated}</Typography>
+                        </Stack>
+                      </Box>
+                    </Stack>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <IconButton>
+                        <SettingsIcon fontSize="small" />
+                      </IconButton>
+                      <Switch checked={feature.enabled} onChange={() => handleToggle(feature.id)} />
+                    </Stack>
+                  </Stack>
+                </Paper>
+              ))}
+            </Stack>
+          </Box>
+        </Paper>
+      </Box>
 
-      {/* Footer */}
-      <div className="max-w-7xl mx-auto px-8 pb-8">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 text-center text-sm text-gray-600">
-          © 2024 Karnovate Enterprise Suite. All rights reserved.
-        </div>
-      </div>
-    </div>
+      <Box sx={{ maxWidth: 1200, mx: "auto", px: 4, pb: 4 }}>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, textAlign: "center", color: "text.secondary" }}>
+          � 2024 Karnovate Enterprise Suite. All rights reserved.
+        </Paper>
+      </Box>
+    </Box>
   );
 }

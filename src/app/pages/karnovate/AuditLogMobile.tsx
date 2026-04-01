@@ -1,8 +1,34 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import {
-  Menu, Bell, User as UserIcon, Download, Search, X, Filter,
-  LogIn, UserPlus, ShieldAlert, Trash2, Mail
+  Box,
+  Button,
+  Checkbox,
+  Chip,
+  Divider,
+  Drawer,
+  IconButton,
+  MenuItem,
+  Select,
+  Stack,
+  TextField,
+  Typography,
+  Avatar,
+} from "@mui/material";
+import {
+  Menu,
+  Bell,
+  User as UserIcon,
+  Download,
+  Search,
+  X,
+  Filter,
+  LogIn,
+  UserPlus,
+  ShieldAlert,
+  Trash2,
+  Mail,
+  Clock,
 } from "lucide-react";
 
 interface AuditEvent {
@@ -21,6 +47,84 @@ interface AuditEvent {
   };
 }
 
+const auditEvents: AuditEvent[] = [
+  {
+    id: "1",
+    type: "User Login",
+    title: "User Login",
+    description: "Sarah Johnson logged in to IAM Admin",
+    user: "Sarah Johnson",
+    email: "sarah.j@acmecorp.com",
+    timestamp: "2 minutes ago",
+    severity: "Info",
+    icon: "login",
+    metadata: { ip: "192.168.1.45" },
+  },
+  {
+    id: "2",
+    type: "User Created",
+    title: "User Created",
+    description: "New user account created for Alex Rivera",
+    user: "Marcus Chen",
+    email: "m.chen@techstart.io",
+    timestamp: "15 minutes ago",
+    severity: "Info",
+    icon: "user",
+    metadata: { targetEmail: "alex@innovate.com" },
+  },
+  {
+    id: "3",
+    type: "Permission Modified",
+    title: "Permission Modified",
+    description: "Admin permissions granted to Marcus Chen",
+    user: "Super Admin",
+    email: "admin@karnovate.com",
+    timestamp: "1 hour ago",
+    severity: "Warning",
+    icon: "shield",
+  },
+  {
+    id: "4",
+    type: "User Deleted",
+    title: "User Deleted",
+    description: "User account removed from system",
+    user: "Admin User",
+    email: "admin@karnovate.com",
+    timestamp: "3 hours ago",
+    severity: "Critical",
+    icon: "trash",
+    metadata: { targetEmail: "old.user@example.co" },
+  },
+];
+
+const getIconComponent = (icon: string) => {
+  switch (icon) {
+    case "login":
+      return LogIn;
+    case "user":
+      return UserPlus;
+    case "shield":
+      return ShieldAlert;
+    case "trash":
+      return Trash2;
+    default:
+      return UserIcon;
+  }
+};
+
+const severityColor = (severity: string) => {
+  switch (severity) {
+    case "Info":
+      return "info";
+    case "Warning":
+      return "warning";
+    case "Critical":
+      return "error";
+    default:
+      return "default";
+  }
+};
+
 export function AuditLogMobile() {
   const [showFilters, setShowFilters] = useState(false);
   const [userSearch, setUserSearch] = useState("");
@@ -34,399 +138,245 @@ export function AuditLogMobile() {
     critical: true,
   });
 
-  const auditEvents: AuditEvent[] = [
-    {
-      id: "1",
-      type: "User Login",
-      title: "User Login",
-      description: "Sarah Johnson logged in to IAM Admin",
-      user: "Sarah Johnson",
-      email: "sarah.j@acmecorp.com",
-      timestamp: "2 minutes ago",
-      severity: "Info",
-      icon: "login",
-      metadata: {
-        ip: "192.168.1.45",
-      },
-    },
-    {
-      id: "2",
-      type: "User Created",
-      title: "User Created",
-      description: "New user account created for Alex Rivera",
-      user: "Marcus Chen",
-      email: "m.chen@techstart.io",
-      timestamp: "15 minutes ago",
-      severity: "Info",
-      icon: "user",
-      metadata: {
-        targetEmail: "alex@innovate.com",
-      },
-    },
-    {
-      id: "3",
-      type: "Permission Modified",
-      title: "Permission Modified",
-      description: "Admin permissions granted to Marcus Chen",
-      user: "Super Admin",
-      email: "admin@karnovate.com",
-      timestamp: "1 hour ago",
-      severity: "Warning",
-      icon: "shield",
-    },
-    {
-      id: "4",
-      type: "User Deleted",
-      title: "User Deleted",
-      description: "User account removed from system",
-      user: "Admin User",
-      email: "admin@karnovate.com",
-      timestamp: "3 hours ago",
-      severity: "Critical",
-      icon: "trash",
-      metadata: {
-        targetEmail: "old.user@example.co",
-      },
-    },
-  ];
-
   const toggleSeverity = (severity: keyof typeof selectedSeverities) => {
     setSelectedSeverities((prev) => ({ ...prev, [severity]: !prev[severity] }));
   };
 
-  const getIconComponent = (icon: string) => {
-    switch (icon) {
-      case "login":
-        return LogIn;
-      case "user":
-        return UserPlus;
-      case "shield":
-        return ShieldAlert;
-      case "trash":
-        return Trash2;
-      default:
-        return UserIcon;
-    }
-  };
-
-  const getIconBgColor = (severity: string) => {
-    switch (severity) {
-      case "Info":
-        return "bg-green-100";
-      case "Warning":
-        return "bg-yellow-100";
-      case "Critical":
-        return "bg-red-100";
-      default:
-        return "bg-gray-100";
-    }
-  };
-
-  const getIconColor = (severity: string) => {
-    switch (severity) {
-      case "Info":
-        return "text-green-600";
-      case "Warning":
-        return "text-yellow-600";
-      case "Critical":
-        return "text-red-600";
-      default:
-        return "text-gray-600";
-    }
-  };
-
-  const getSeverityBadge = (severity: string) => {
-    switch (severity) {
-      case "Info":
-        return "bg-blue-100 text-blue-700";
-      case "Warning":
-        return "bg-yellow-100 text-yellow-700";
-      case "Critical":
-        return "bg-red-100 text-red-700";
-      default:
-        return "bg-gray-100 text-gray-700";
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      {/* Header */}
-      <div className="bg-slate-800 text-white">
-        <div className="px-4 py-3 flex items-center justify-between">
-          <button className="p-2 hover:bg-slate-700 rounded-lg">
-            <Menu className="w-6 h-6" />
-          </button>
+    <Box sx={{ minHeight: "100vh", bgcolor: "grey.50", display: "flex", flexDirection: "column" }}>
+      <Box sx={{ bgcolor: "grey.900", color: "common.white" }}>
+        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ px: 2, py: 1.5 }}>
+          <IconButton size="small" sx={{ color: "common.white" }}>
+            <Menu size={20} />
+          </IconButton>
+          <Stack direction="row" spacing={1} alignItems="center">
+            <Box sx={{ width: 32, height: 32, bgcolor: "warning.main", borderRadius: 2, display: "grid", placeItems: "center", fontWeight: 700 }}>
+              K
+            </Box>
+            <Typography fontWeight={600}>Karnovate</Typography>
+          </Stack>
+          <Stack direction="row" spacing={1} alignItems="center">
+            <IconButton size="small" sx={{ color: "common.white", position: "relative" }}>
+              <Bell size={18} />
+              <Box sx={{ position: "absolute", top: 4, right: 4, width: 8, height: 8, bgcolor: "error.main", borderRadius: "50%" }} />
+            </IconButton>
+            <Avatar
+              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop"
+              sx={{ width: 24, height: 24 }}
+            />
+          </Stack>
+        </Stack>
+      </Box>
 
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center">
-              <span className="font-semibold">K</span>
-            </div>
-            <span className="font-semibold">Karnovate</span>
-          </div>
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "grey.200", px: 2, py: 2 }}>
+        <Typography variant="h6" fontWeight={700}>
+          Audit Log
+        </Typography>
+        <Stack direction="row" spacing={1} sx={{ mt: 0.5 }} alignItems="center">
+          <Typography component={Link} to="/karnovate" style={{ textDecoration: "none", color: "#64748b" }}>
+            Home
+          </Typography>
+          <Typography color="text.secondary">•</Typography>
+          <Typography component={Link} to="/karnovate/iam" style={{ textDecoration: "none", color: "#64748b" }}>
+            IAM
+          </Typography>
+          <Typography color="text.secondary">•</Typography>
+          <Typography color="text.primary">Audit Logs</Typography>
+        </Stack>
+      </Box>
 
-          <div className="flex items-center gap-2">
-            <button className="p-2 hover:bg-slate-700 rounded-lg relative">
-              <Bell className="w-5 h-5" />
-              <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-            </button>
-            <button className="p-2 hover:bg-slate-700 rounded-lg">
-              <img
-                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop"
-                alt="User"
-                className="w-6 h-6 rounded-full"
-              />
-            </button>
-          </div>
-        </div>
-      </div>
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "grey.200", px: 2, py: 2 }}>
+        <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <Box>
+            <Typography fontWeight={700}>Activity Timeline</Typography>
+            <Typography variant="caption" color="text.secondary">
+              Real-time audit trail
+            </Typography>
+          </Box>
+          <Stack direction="row" spacing={1}>
+            <IconButton size="small" sx={{ bgcolor: "primary.main", color: "common.white" }} onClick={() => setShowFilters(true)}>
+              <Filter size={18} />
+            </IconButton>
+            <IconButton size="small" sx={{ bgcolor: "primary.main", color: "common.white" }}>
+              <Download size={18} />
+            </IconButton>
+          </Stack>
+        </Stack>
+      </Box>
 
-      {/* Page Title */}
-      <div className="bg-white border-b px-4 py-4">
-        <h1 className="text-xl font-semibold text-gray-900">Audit Log</h1>
-        <div className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-          <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-          <span>•</span>
-          <Link to="/karnovate/iam" className="hover:text-gray-700">IAM</Link>
-          <span>•</span>
-          <span className="text-gray-900">Audit Logs</span>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col">
-        {/* Action Bar */}
-        <div className="bg-white border-b px-4 py-3 flex items-center justify-between">
-          <div>
-            <h2 className="font-semibold text-gray-900">Activity Timeline</h2>
-            <p className="text-xs text-gray-500 mt-0.5">Real-time audit trail</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <button 
-              onClick={() => setShowFilters(true)}
-              className="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
-            >
-              <Filter className="w-5 h-5" />
-            </button>
-            <button className="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-              <Download className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Timeline Events */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3">
+      <Box sx={{ flex: 1, p: 2, overflowY: "auto" }}>
+        <Stack spacing={2}>
           {auditEvents.map((event) => {
             const IconComponent = getIconComponent(event.icon);
             return (
-              <div key={event.id} className="bg-white border border-gray-200 rounded-lg p-4">
-                <div className="flex items-start gap-3">
-                  <div className={`w-10 h-10 ${getIconBgColor(event.severity)} rounded-lg flex items-center justify-center flex-shrink-0`}>
-                    <IconComponent className={`w-5 h-5 ${getIconColor(event.severity)}`} />
-                  </div>
-
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between gap-2 mb-2">
-                      <h3 className="font-semibold text-gray-900 text-sm">{event.title}</h3>
-                      <button className="px-2 py-1 bg-blue-50 text-blue-600 text-xs rounded hover:bg-blue-100 flex-shrink-0">
-                        Info
-                      </button>
-                    </div>
-
-                    <p className="text-sm text-gray-600 mb-3">{event.description}</p>
-
-                    <div className="space-y-1.5 text-xs text-gray-500">
-                      <div className="flex items-center gap-1.5">
-                        <UserIcon className="w-3.5 h-3.5 flex-shrink-0" />
-                        <span className="truncate">{event.email}</span>
-                      </div>
-
-                      <div className="flex items-center gap-1.5">
-                        <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <span>{event.timestamp}</span>
-                      </div>
-
+              <Paper key={event.id} variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
+                <Stack direction="row" spacing={2} alignItems="flex-start">
+                  <Box
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: 2,
+                      bgcolor: "grey.100",
+                      display: "grid",
+                      placeItems: "center",
+                    }}
+                  >
+                    <IconComponent size={18} />
+                  </Box>
+                  <Box sx={{ flex: 1 }}>
+                    <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1 }}>
+                      <Typography variant="subtitle2" fontWeight={700}>
+                        {event.title}
+                      </Typography>
+                      <Chip label={event.severity} size="small" color={severityColor(event.severity) as any} />
+                    </Stack>
+                    <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+                      {event.description}
+                    </Typography>
+                    <Stack spacing={1}>
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <UserIcon size={14} />
+                        <Typography variant="caption" color="text.secondary" noWrap>
+                          {event.email}
+                        </Typography>
+                      </Stack>
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Clock size={14} />
+                        <Typography variant="caption" color="text.secondary">
+                          {event.timestamp}
+                        </Typography>
+                      </Stack>
                       {event.metadata?.ip && (
-                        <div className="flex items-center gap-1.5">
-                          <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-                          </svg>
-                          <span>{event.metadata.ip}</span>
-                        </div>
+                        <Typography variant="caption" color="text.secondary">
+                          IP: {event.metadata.ip}
+                        </Typography>
                       )}
-
                       {event.metadata?.targetEmail && (
-                        <div className="flex items-center gap-1.5">
-                          <Mail className="w-3.5 h-3.5 flex-shrink-0" />
-                          <span className="truncate">{event.metadata.targetEmail}</span>
-                        </div>
+                        <Stack direction="row" spacing={1} alignItems="center">
+                          <Mail size={14} />
+                          <Typography variant="caption" color="text.secondary" noWrap>
+                            {event.metadata.targetEmail}
+                          </Typography>
+                        </Stack>
                       )}
-                    </div>
-                  </div>
-                </div>
-              </div>
+                    </Stack>
+                  </Box>
+                </Stack>
+              </Paper>
             );
           })}
-        </div>
-      </div>
+        </Stack>
+      </Box>
 
-      {/* Filters Drawer */}
-      {showFilters && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex justify-end">
-          <div className="w-full max-w-sm bg-white h-full flex flex-col animate-in slide-in-from-right">
-            {/* Filter Header */}
-            <div className="bg-slate-800 text-white px-4 py-4 flex items-center justify-between">
-              <h2 className="font-semibold">Filters</h2>
-              <button 
-                onClick={() => setShowFilters(false)}
-                className="p-1 hover:bg-slate-700 rounded"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+      <Drawer anchor="right" open={showFilters} onClose={() => setShowFilters(false)}>
+        <Box sx={{ width: 320, display: "flex", flexDirection: "column", height: "100%" }}>
+          <Box sx={{ bgcolor: "grey.900", color: "common.white", px: 2, py: 2 }}>
+            <Stack direction="row" justifyContent="space-between" alignItems="center">
+              <Typography fontWeight={700}>Filters</Typography>
+              <IconButton size="small" sx={{ color: "common.white" }} onClick={() => setShowFilters(false)}>
+                <X size={18} />
+              </IconButton>
+            </Stack>
+          </Box>
 
-            {/* Filter Content */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-6">
-              {/* User Search */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">User</label>
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                  <input
-                    type="text"
-                    placeholder="Search users..."
-                    value={userSearch}
-                    onChange={(e) => setUserSearch(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-              </div>
+          <Box sx={{ flex: 1, p: 2, overflowY: "auto" }}>
+            <Stack spacing={3}>
+              <Box>
+                <Typography variant="subtitle2" sx={{ mb: 1 }}>
+                  User
+                </Typography>
+                <TextField
+                  fullWidth
+                  placeholder="Search users..."
+                  value={userSearch}
+                  onChange={(e) => setUserSearch(e.target.value)}
+                  InputProps={{
+                    startAdornment: (
+                      <IconButton size="small" sx={{ mr: 1 }}>
+                        <Search size={14} />
+                      </IconButton>
+                    ),
+                  }}
+                />
+              </Box>
 
-              {/* Action Type */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Action Type</label>
-                <select
-                  value={actionType}
-                  onChange={(e) => setActionType(e.target.value)}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                >
-                  <option>All Actions</option>
-                  <option>User Login</option>
-                  <option>User Created</option>
-                  <option>User Deleted</option>
-                  <option>Permission Modified</option>
-                </select>
-              </div>
+              <Box>
+                <Typography variant="subtitle2" sx={{ mb: 1 }}>
+                  Action Type
+                </Typography>
+                <Select fullWidth value={actionType} onChange={(e) => setActionType(e.target.value)}>
+                  <MenuItem value="All Actions">All Actions</MenuItem>
+                  <MenuItem value="User Login">User Login</MenuItem>
+                  <MenuItem value="User Created">User Created</MenuItem>
+                  <MenuItem value="User Deleted">User Deleted</MenuItem>
+                  <MenuItem value="Permission Modified">Permission Modified</MenuItem>
+                </Select>
+              </Box>
 
-              {/* Product */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Product</label>
-                <select
-                  value={product}
-                  onChange={(e) => setProduct(e.target.value)}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                >
-                  <option>All Products</option>
-                  <option>IAM Admin</option>
-                  <option>HelpDesk Pro</option>
-                  <option>Analytics Platform</option>
-                </select>
-              </div>
+              <Box>
+                <Typography variant="subtitle2" sx={{ mb: 1 }}>
+                  Product
+                </Typography>
+                <Select fullWidth value={product} onChange={(e) => setProduct(e.target.value)}>
+                  <MenuItem value="All Products">All Products</MenuItem>
+                  <MenuItem value="IAM Admin">IAM Admin</MenuItem>
+                  <MenuItem value="HelpDesk Pro">HelpDesk Pro</MenuItem>
+                  <MenuItem value="Analytics Platform">Analytics Platform</MenuItem>
+                </Select>
+              </Box>
 
-              {/* Date Range */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Date Range</label>
-                <div className="space-y-3">
-                  <input
-                    type="text"
-                    placeholder="dd-mm-yyyy"
-                    value={startDate}
-                    onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                  <input
-                    type="text"
-                    placeholder="dd-mm-yyyy"
-                    value={endDate}
-                    onChange={(e) => setEndDate(e.target.value)}
-                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-                <div className="flex items-center gap-2 mt-3">
-                  <button className="px-3 py-1.5 text-sm bg-blue-50 text-blue-600 rounded hover:bg-blue-100">
-                    Today
-                  </button>
-                  <button className="px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-50 rounded">
-                    7 days
-                  </button>
-                  <button className="px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-50 rounded">
-                    30 days
-                  </button>
-                </div>
-              </div>
+              <Box>
+                <Typography variant="subtitle2" sx={{ mb: 1 }}>
+                  Date Range
+                </Typography>
+                <Stack spacing={1.5}>
+                  <TextField placeholder="dd-mm-yyyy" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
+                  <TextField placeholder="dd-mm-yyyy" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
+                </Stack>
+                <Stack direction="row" spacing={1} sx={{ mt: 1.5 }}>
+                  <Chip label="Today" size="small" color="primary" />
+                  <Chip label="7 days" size="small" />
+                  <Chip label="30 days" size="small" />
+                </Stack>
+              </Box>
 
-              {/* Severity */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Severity</label>
-                <div className="space-y-2">
-                  <label className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        checked={selectedSeverities.info}
-                        onChange={() => toggleSeverity("info")}
-                        className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-                      />
-                      <span className="text-sm text-gray-700">Info</span>
-                    </div>
-                    <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded">324</span>
-                  </label>
+              <Box>
+                <Typography variant="subtitle2" sx={{ mb: 1 }}>
+                  Severity
+                </Typography>
+                <Stack spacing={1}>
+                  {[
+                    { key: "info", label: "Info", count: 324, color: "info" },
+                    { key: "warning", label: "Warning", count: 56, color: "warning" },
+                    { key: "critical", label: "Critical", count: 12, color: "error" },
+                  ].map((item) => (
+                    <Stack key={item.key} direction="row" justifyContent="space-between" alignItems="center">
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Checkbox
+                          checked={selectedSeverities[item.key as keyof typeof selectedSeverities]}
+                          onChange={() => toggleSeverity(item.key as keyof typeof selectedSeverities)}
+                        />
+                        <Typography variant="body2">{item.label}</Typography>
+                      </Stack>
+                      <Chip label={item.count} size="small" color={item.color as any} />
+                    </Stack>
+                  ))}
+                </Stack>
+              </Box>
+            </Stack>
+          </Box>
 
-                  <label className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        checked={selectedSeverities.warning}
-                        onChange={() => toggleSeverity("warning")}
-                        className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-                      />
-                      <span className="text-sm text-gray-700">Warning</span>
-                    </div>
-                    <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded">56</span>
-                  </label>
-
-                  <label className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        checked={selectedSeverities.critical}
-                        onChange={() => toggleSeverity("critical")}
-                        className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-                      />
-                      <span className="text-sm text-gray-700">Critical</span>
-                    </div>
-                    <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded">12</span>
-                  </label>
-                </div>
-              </div>
-            </div>
-
-            {/* Filter Actions */}
-            <div className="p-4 border-t bg-white space-y-2">
-              <button 
-                onClick={() => setShowFilters(false)}
-                className="w-full px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium"
-              >
+          <Divider />
+          <Box sx={{ p: 2 }}>
+            <Stack spacing={1}>
+              <Button variant="contained" onClick={() => setShowFilters(false)}>
                 Apply Filters
-              </button>
-              <button className="w-full px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg">
-                Reset
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+              </Button>
+              <Button variant="outlined">Reset</Button>
+            </Stack>
+          </Box>
+        </Box>
+      </Drawer>
+    </Box>
   );
 }

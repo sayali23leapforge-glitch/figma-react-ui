@@ -1,9 +1,38 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import {
-  Settings, Mail, Webhook, Key, Palette, Server, ChevronDown,
-  HelpCircle, FileText, Headphones, Search, Download,
-  Bell, User, LogIn, UserPlus, ShieldAlert, Trash2, Filter
+  Box,
+  Button,
+  Checkbox,
+  Chip,
+  Divider,
+  IconButton,
+  MenuItem,
+  Paper,
+  Select,
+  Stack,
+  TextField,
+  Typography,
+  Avatar,
+} from "@mui/material";
+import {
+  Settings,
+  Mail,
+  FileText,
+  Headphones,
+  Search,
+  Download,
+  Bell,
+  User,
+  LogIn,
+  UserPlus,
+  ShieldAlert,
+  Trash2,
+  ChevronDown,
+  Server,
+  HelpCircle,
+  Clock,
+  Filter,
 } from "lucide-react";
 
 interface AuditEvent {
@@ -22,6 +51,72 @@ interface AuditEvent {
   };
 }
 
+const auditEvents: AuditEvent[] = [
+  {
+    id: "1",
+    type: "User Login",
+    title: "User Login",
+    description: "Sarah Johnson successfully logged in to IAM Admin",
+    user: "Sarah Johnson",
+    email: "sarah.j@acmecorp.com",
+    timestamp: "2 minutes ago",
+    severity: "Info",
+    icon: "login",
+    metadata: { ip: "192.168.1.45" },
+  },
+  {
+    id: "2",
+    type: "User Created",
+    title: "User Created",
+    description: "New user account created for Alex Rivera",
+    user: "Marcus Chen",
+    email: "m.chen@techstart.io",
+    timestamp: "15 minutes ago",
+    severity: "Info",
+    icon: "user",
+    metadata: { targetEmail: "alex.r@innovate.com" },
+  },
+  {
+    id: "3",
+    type: "Permission Modified",
+    title: "Permission Modified",
+    description: "Admin permissions granted to Marcus Chen",
+    user: "Super Admin",
+    email: "admin@karnovate.com",
+    timestamp: "1 hour ago",
+    severity: "Warning",
+    icon: "shield",
+  },
+];
+
+const getIconComponent = (icon: string) => {
+  switch (icon) {
+    case "login":
+      return LogIn;
+    case "user":
+      return UserPlus;
+    case "shield":
+      return ShieldAlert;
+    case "trash":
+      return Trash2;
+    default:
+      return User;
+  }
+};
+
+const severityColor = (severity: string) => {
+  switch (severity) {
+    case "Info":
+      return "info";
+    case "Warning":
+      return "warning";
+    case "Critical":
+      return "error";
+    default:
+      return "default";
+  }
+};
+
 export function AuditLogsMain() {
   const [userSearch, setUserSearch] = useState("");
   const [actionType, setActionType] = useState("All Actions");
@@ -34,473 +129,391 @@ export function AuditLogsMain() {
     critical: true,
   });
 
-  const auditEvents: AuditEvent[] = [
-    {
-      id: "1",
-      type: "User Login",
-      title: "User Login",
-      description: "Sarah Johnson successfully logged in to IAM Admin",
-      user: "Sarah Johnson",
-      email: "sarah.j@acmecorp.com",
-      timestamp: "2 minutes ago",
-      severity: "Info",
-      icon: "login",
-      metadata: {
-        ip: "192.168.1.45",
-      },
-    },
-    {
-      id: "2",
-      type: "User Created",
-      title: "User Created",
-      description: "New user account created for Alex Rivera",
-      user: "Marcus Chen",
-      email: "m.chen@techstart.io",
-      timestamp: "15 minutes ago",
-      severity: "Info",
-      icon: "user",
-      metadata: {
-        targetEmail: "alex.r@innovate.com",
-      },
-    },
-    {
-      id: "3",
-      type: "Permission Modified",
-      title: "Permission Modified",
-      description: "Admin permissions granted to Marcus Chen",
-      user: "Super Admin",
-      email: "admin@karnovate.com",
-      timestamp: "1 hour ago",
-      severity: "Warning",
-      icon: "shield",
-    },
-  ];
-
   const toggleSeverity = (severity: keyof typeof selectedSeverities) => {
     setSelectedSeverities((prev) => ({ ...prev, [severity]: !prev[severity] }));
   };
 
-  const getIconComponent = (icon: string) => {
-    switch (icon) {
-      case "login":
-        return LogIn;
-      case "user":
-        return UserPlus;
-      case "shield":
-        return ShieldAlert;
-      case "trash":
-        return Trash2;
-      default:
-        return User;
-    }
-  };
-
-  const getIconBgColor = (severity: string) => {
-    switch (severity) {
-      case "Info":
-        return "bg-green-100";
-      case "Warning":
-        return "bg-yellow-100";
-      case "Critical":
-        return "bg-red-100";
-      default:
-        return "bg-gray-100";
-    }
-  };
-
-  const getIconColor = (severity: string) => {
-    switch (severity) {
-      case "Info":
-        return "text-green-600";
-      case "Warning":
-        return "text-yellow-600";
-      case "Critical":
-        return "text-red-600";
-      default:
-        return "text-gray-600";
-    }
-  };
-
   return (
-    <div className="flex min-h-screen bg-gray-50">
-      {/* Sidebar */}
-      <div className="w-64 bg-slate-800 text-white flex flex-col">
-        {/* Header */}
-        <div className="p-4 border-b border-slate-700">
-          <div className="flex items-center gap-2 mb-4">
-            <div className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
-              <span className="text-xl">K</span>
-            </div>
-            <div>
-              <h1 className="font-semibold">Karnovate</h1>
-              <p className="text-xs text-gray-400">Enterprise Suite</p>
-            </div>
-          </div>
+    <Box sx={{ display: "flex", minHeight: "100vh", bgcolor: "grey.50" }}>
+      <Box sx={{ width: 260, bgcolor: "grey.900", color: "common.white", display: { xs: "none", md: "flex" }, flexDirection: "column" }}>
+        <Box sx={{ p: 3, borderBottom: "1px solid", borderColor: "grey.800" }}>
+          <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
+            <Box sx={{ width: 40, height: 40, bgcolor: "warning.main", borderRadius: 2, display: "grid", placeItems: "center" }}>
+              K
+            </Box>
+            <Box>
+              <Typography fontWeight={600}>Karnovate</Typography>
+              <Typography variant="caption" color="grey.400">
+                Enterprise Suite
+              </Typography>
+            </Box>
+          </Stack>
+          <Stack direction="row" spacing={1} alignItems="center" sx={{ bgcolor: "success.dark", p: 1, borderRadius: 2 }}>
+            <Box sx={{ width: 8, height: 8, bgcolor: "success.light", borderRadius: "50%" }} />
+            <Typography variant="caption" color="success.light">
+              Production
+            </Typography>
+          </Stack>
+        </Box>
 
-          <div className="flex items-center gap-2 px-3 py-2 bg-green-500/20 rounded-md">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span className="text-sm text-green-400">Production</span>
-          </div>
-        </div>
+        <Box sx={{ p: 3, borderBottom: "1px solid", borderColor: "grey.800" }}>
+          <Stack direction="row" spacing={1.5} alignItems="center">
+            <Box sx={{ width: 32, height: 32, bgcolor: "warning.main", borderRadius: "50%", display: "grid", placeItems: "center" }}>
+              IA
+            </Box>
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="body2" fontWeight={600}>
+                IAM Admin
+              </Typography>
+              <Typography variant="caption" color="grey.400">
+                Identity & Access
+              </Typography>
+            </Box>
+            <ChevronDown size={16} />
+          </Stack>
+        </Box>
 
-        {/* User Section */}
-        <div className="p-4 border-b border-slate-700">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center">
-              <span className="text-sm">IA</span>
-            </div>
-            <div className="flex-1">
-              <p className="text-sm font-medium">IAM Admin</p>
-              <p className="text-xs text-gray-400">Identity & Access</p>
-            </div>
-            <ChevronDown className="w-4 h-4 text-gray-400" />
-          </div>
-        </div>
+        <Box sx={{ px: 2, py: 3, flex: 1 }}>
+          <Stack spacing={1}>
+            <Button component={Link} to="/karnovate" color="inherit" sx={{ justifyContent: "space-between" }}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Settings size={16} />
+                <Typography variant="body2">Dashboard</Typography>
+              </Stack>
+              <Chip label="12" size="small" color="primary" />
+            </Button>
 
-        {/* Navigation */}
-        <nav className="flex-1 py-4">
-          <Link to="/karnovate" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Settings className="w-5 h-5" />
-            <span>Dashboard</span>
-            <span className="ml-auto text-xs bg-blue-600 px-2 py-0.5 rounded-full">12</span>
-          </Link>
+            <Typography variant="caption" color="grey.500" sx={{ px: 2, pt: 2 }}>
+              CORE MANAGEMENT
+            </Typography>
 
-          <div className="mt-6 px-4 text-xs font-semibold text-gray-500 mb-2">CORE MANAGEMENT</div>
+            <Button component={Link} to="/karnovate/tenants" color="inherit" sx={{ justifyContent: "space-between" }}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Server size={16} />
+                <Typography variant="body2">Tenants</Typography>
+              </Stack>
+              <Chip label="8" size="small" />
+            </Button>
+            <Button component={Link} to="/karnovate/users" color="inherit" sx={{ justifyContent: "space-between" }}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Settings size={16} />
+                <Typography variant="body2">Users</Typography>
+              </Stack>
+              <Chip label="247" size="small" />
+            </Button>
 
-          <Link to="/karnovate/tenants" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Server className="w-5 h-5" />
-            <span>Tenants</span>
-            <span className="ml-auto text-xs bg-gray-700 px-2 py-0.5 rounded-full">8</span>
-          </Link>
+            <Typography variant="caption" color="grey.500" sx={{ px: 2, pt: 2 }}>
+              SECURITY
+            </Typography>
 
-          <Link to="/karnovate/users" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Settings className="w-5 h-5" />
-            <span>Users</span>
-            <span className="ml-auto text-xs bg-gray-700 px-2 py-0.5 rounded-full">247</span>
-          </Link>
+            <Button component={Link} to="/karnovate/security/policies" color="inherit" sx={{ justifyContent: "flex-start" }}>
+              <Settings size={16} />
+              <Typography variant="body2" sx={{ ml: 1 }}>
+                Security Policies
+              </Typography>
+            </Button>
+            <Button component={Link} to="/karnovate/security/sessions" color="inherit" sx={{ justifyContent: "flex-start" }}>
+              <Settings size={16} />
+              <Typography variant="body2" sx={{ ml: 1 }}>
+                Sessions & Tokens
+              </Typography>
+            </Button>
+            <Button component={Link} to="/karnovate/audit-logs" color="inherit" sx={{ justifyContent: "space-between", bgcolor: "grey.800" }}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Settings size={16} />
+                <Typography variant="body2">Audit Logs</Typography>
+              </Stack>
+              <Box sx={{ width: 8, height: 8, bgcolor: "error.main", borderRadius: "50%" }} />
+            </Button>
 
-          <div className="mt-6 px-4 text-xs font-semibold text-gray-500 mb-2">SECURITY</div>
+            <Typography variant="caption" color="grey.500" sx={{ px: 2, pt: 2 }}>
+              ANALYTICS
+            </Typography>
 
-          <Link to="/karnovate/security/policies" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Settings className="w-5 h-5" />
-            <span>Security Policies</span>
-          </Link>
+            <Button component={Link} to="/karnovate/reports" color="inherit" sx={{ justifyContent: "flex-start" }}>
+              <Settings size={16} />
+              <Typography variant="body2" sx={{ ml: 1 }}>
+                Reports
+              </Typography>
+            </Button>
+            <Button component={Link} to="/karnovate/alerts" color="inherit" sx={{ justifyContent: "space-between" }}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Settings size={16} />
+                <Typography variant="body2">Alerts</Typography>
+              </Stack>
+              <Chip label="3" size="small" color="error" />
+            </Button>
+            <Button component={Link} to="/karnovate/settings" color="inherit" sx={{ justifyContent: "flex-start" }}>
+              <Settings size={16} />
+              <Typography variant="body2" sx={{ ml: 1 }}>
+                Advanced Settings
+              </Typography>
+            </Button>
+          </Stack>
+        </Box>
 
-          <Link to="/karnovate/security/sessions" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Settings className="w-5 h-5" />
-            <span>Sessions & Tokens</span>
-          </Link>
+        <Box sx={{ borderTop: "1px solid", borderColor: "grey.800", py: 2 }}>
+          <Button component={Link} to="/help" color="inherit" sx={{ justifyContent: "flex-start", px: 2 }}>
+            <HelpCircle size={16} />
+            <Typography variant="body2" sx={{ ml: 1 }}>
+              Help Center
+            </Typography>
+          </Button>
+          <Button component={Link} to="/docs" color="inherit" sx={{ justifyContent: "flex-start", px: 2 }}>
+            <FileText size={16} />
+            <Typography variant="body2" sx={{ ml: 1 }}>
+              Documentation
+            </Typography>
+          </Button>
+          <Button component={Link} to="/support" color="inherit" sx={{ justifyContent: "flex-start", px: 2 }}>
+            <Headphones size={16} />
+            <Typography variant="body2" sx={{ ml: 1 }}>
+              Support
+            </Typography>
+          </Button>
+        </Box>
 
-          <Link to="/karnovate/audit-logs" className="flex items-center gap-3 px-4 py-2.5 bg-slate-700 text-white border-l-4 border-orange-500">
-            <Settings className="w-5 h-5" />
-            <span>Audit Logs</span>
-            <div className="w-2 h-2 bg-red-500 rounded-full ml-auto"></div>
-          </Link>
-
-          <div className="mt-6 px-4 text-xs font-semibold text-gray-500 mb-2">ANALYTICS</div>
-
-          <Link to="/karnovate/reports" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Settings className="w-5 h-5" />
-            <span>Reports</span>
-          </Link>
-
-          <Link to="/karnovate/alerts" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Settings className="w-5 h-5" />
-            <span>Alerts</span>
-            <span className="ml-auto text-xs bg-red-600 px-2 py-0.5 rounded-full">3</span>
-          </Link>
-
-          <Link to="/karnovate/settings" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Settings className="w-5 h-5" />
-            <span>Advanced Settings</span>
-          </Link>
-        </nav>
-
-        {/* Footer Links */}
-        <div className="border-t border-slate-700 py-4">
-          <Link to="/help" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <HelpCircle className="w-5 h-5" />
-            <span>Help Center</span>
-          </Link>
-          <Link to="/docs" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <FileText className="w-5 h-5" />
-            <span>Documentation</span>
-          </Link>
-          <Link to="/support" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Headphones className="w-5 h-5" />
-            <span>Support</span>
-          </Link>
-        </div>
-
-        {/* User Profile */}
-        <div className="p-4 border-t border-slate-700">
-          <div className="flex items-center gap-3">
-            <img
+        <Box sx={{ p: 2, borderTop: "1px solid", borderColor: "grey.800" }}>
+          <Stack direction="row" spacing={1.5} alignItems="center">
+            <Avatar
               src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop"
-              alt="Michael Chen"
-              className="w-10 h-10 rounded-full"
+              sx={{ width: 40, height: 40 }}
             />
-            <div className="flex-1">
-              <p className="text-sm font-medium">Michael Chen</p>
-              <p className="text-xs text-gray-400">Super Admin</p>
-            </div>
-            <button className="p-1 hover:bg-slate-700 rounded">
-              <Settings className="w-4 h-4 text-gray-400" />
-            </button>
-          </div>
-        </div>
-      </div>
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="body2" fontWeight={600}>
+                Michael Chen
+              </Typography>
+              <Typography variant="caption" color="grey.400">
+                Super Admin
+              </Typography>
+            </Box>
+            <IconButton size="small" sx={{ color: "grey.400" }}>
+              <Settings size={14} />
+            </IconButton>
+          </Stack>
+        </Box>
+      </Box>
 
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col">
-        {/* Top Bar */}
-        <div className="bg-white border-b px-8 py-4 flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold text-gray-900">Audit Logs</h1>
-            <div className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/iam" className="hover:text-gray-700">IAM</Link>
-              <span>/</span>
-              <span className="text-gray-900">Audit Logs</span>
-            </div>
-          </div>
+      <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
+        <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "grey.200", px: 4, py: 2.5 }}>
+          <Stack direction="row" justifyContent="space-between" alignItems="center">
+            <Box>
+              <Typography variant="h5" fontWeight={700}>
+                Audit Logs
+              </Typography>
+              <Stack direction="row" spacing={1} sx={{ mt: 0.5 }} alignItems="center">
+                <Typography component={Link} to="/karnovate" style={{ textDecoration: "none", color: "#64748b" }}>
+                  Home
+                </Typography>
+                <Typography color="text.secondary">/</Typography>
+                <Typography component={Link} to="/karnovate/iam" style={{ textDecoration: "none", color: "#64748b" }}>
+                  IAM
+                </Typography>
+                <Typography color="text.secondary">/</Typography>
+                <Typography color="text.primary">Audit Logs</Typography>
+              </Stack>
+            </Box>
+            <Stack direction="row" spacing={1.5} alignItems="center">
+              <IconButton size="small">
+                <Bell size={18} />
+              </IconButton>
+              <IconButton size="small">
+                <User size={18} />
+              </IconButton>
+              <Button variant="contained" startIcon={<Download size={16} />}>
+                Export
+              </Button>
+            </Stack>
+          </Stack>
+        </Box>
 
-          <div className="flex items-center gap-3">
-            <button className="p-2 hover:bg-gray-100 rounded-lg relative">
-              <Bell className="w-5 h-5 text-gray-600" />
-              <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-            </button>
-            <button className="p-2 hover:bg-gray-100 rounded-lg">
-              <User className="w-5 h-5 text-gray-600" />
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-              <Download className="w-4 h-4" />
-              <span>Export</span>
-            </button>
-          </div>
-        </div>
+        <Box sx={{ display: "flex", flex: 1 }}>
+          <Box sx={{ width: 360, bgcolor: "common.white", borderRight: "1px solid", borderColor: "grey.200", p: 3 }}>
+            <Typography variant="subtitle2" fontWeight={700}>
+              Filters
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+              Refine your audit log search
+            </Typography>
 
-        {/* Content */}
-        <div className="flex flex-1">
-          {/* Left Panel - Filters */}
-          <div className="w-96 bg-white border-r p-6">
-            <div className="mb-6">
-              <h2 className="text-sm font-semibold text-gray-900 mb-1">Filters</h2>
-              <p className="text-sm text-gray-500">Refine your audit log search</p>
-            </div>
+            <Stack spacing={3}>
+              <Box>
+                <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                  User
+                </Typography>
+                <TextField
+                  fullWidth
+                  placeholder="Search users..."
+                  value={userSearch}
+                  onChange={(e) => setUserSearch(e.target.value)}
+                  InputProps={{
+                    startAdornment: (
+                      <IconButton size="small" sx={{ mr: 1 }}>
+                        <Search size={14} />
+                      </IconButton>
+                    ),
+                  }}
+                />
+              </Box>
 
-            <div className="space-y-6">
-              {/* User Search */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">User</label>
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                  <input
-                    type="text"
-                    placeholder="Search users..."
-                    value={userSearch}
-                    onChange={(e) => setUserSearch(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-              </div>
+              <Box>
+                <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                  Action Type
+                </Typography>
+                <Select fullWidth value={actionType} onChange={(e) => setActionType(e.target.value)}>
+                  <MenuItem value="All Actions">All Actions</MenuItem>
+                  <MenuItem value="User Login">User Login</MenuItem>
+                  <MenuItem value="User Created">User Created</MenuItem>
+                  <MenuItem value="User Deleted">User Deleted</MenuItem>
+                  <MenuItem value="Permission Modified">Permission Modified</MenuItem>
+                  <MenuItem value="Session Terminated">Session Terminated</MenuItem>
+                </Select>
+              </Box>
 
-              {/* Action Type */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Action Type</label>
-                <select
-                  value={actionType}
-                  onChange={(e) => setActionType(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                >
-                  <option>All Actions</option>
-                  <option>User Login</option>
-                  <option>User Created</option>
-                  <option>User Deleted</option>
-                  <option>Permission Modified</option>
-                  <option>Session Terminated</option>
-                </select>
-              </div>
+              <Box>
+                <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                  Product
+                </Typography>
+                <Select fullWidth value={product} onChange={(e) => setProduct(e.target.value)}>
+                  <MenuItem value="All Products">All Products</MenuItem>
+                  <MenuItem value="IAM Admin">IAM Admin</MenuItem>
+                  <MenuItem value="HelpDesk Pro">HelpDesk Pro</MenuItem>
+                  <MenuItem value="Analytics Platform">Analytics Platform</MenuItem>
+                </Select>
+              </Box>
 
-              {/* Product */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Product</label>
-                <select
-                  value={product}
-                  onChange={(e) => setProduct(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                >
-                  <option>All Products</option>
-                  <option>IAM Admin</option>
-                  <option>HelpDesk Pro</option>
-                  <option>Analytics Platform</option>
-                </select>
-              </div>
+              <Box>
+                <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                  Date Range
+                </Typography>
+                <Stack spacing={1}>
+                  <TextField placeholder="dd-mm-yyyy" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
+                  <TextField placeholder="dd-mm-yyyy" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
+                </Stack>
+                <Stack direction="row" spacing={1} sx={{ mt: 1.5 }}>
+                  <Chip label="Today" size="small" color="primary" />
+                  <Chip label="Last 7 days" size="small" />
+                  <Chip label="Last 30 days" size="small" />
+                </Stack>
+              </Box>
 
-              {/* Date Range */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Date Range</label>
-                <div className="space-y-3">
-                  <input
-                    type="text"
-                    placeholder="dd-mm-yyyy"
-                    value={startDate}
-                    onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                  <input
-                    type="text"
-                    placeholder="dd-mm-yyyy"
-                    value={endDate}
-                    onChange={(e) => setEndDate(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-                <div className="flex items-center gap-2 mt-3">
-                  <button className="px-3 py-1.5 text-sm bg-blue-50 text-blue-600 rounded hover:bg-blue-100">
-                    Today
-                  </button>
-                  <button className="px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-50 rounded">
-                    Last 7 days
-                  </button>
-                  <button className="px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-50 rounded">
-                    Last 30 days
-                  </button>
-                </div>
-              </div>
+              <Box>
+                <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                  Severity
+                </Typography>
+                <Stack spacing={1}>
+                  {[
+                    { key: "info", label: "Info", count: 324, color: "info" },
+                    { key: "warning", label: "Warning", count: 56, color: "warning" },
+                    { key: "critical", label: "Critical", count: 12, color: "error" },
+                  ].map((item) => (
+                    <Stack key={item.key} direction="row" justifyContent="space-between" alignItems="center">
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Checkbox
+                          checked={selectedSeverities[item.key as keyof typeof selectedSeverities]}
+                          onChange={() => toggleSeverity(item.key as keyof typeof selectedSeverities)}
+                        />
+                        <Typography variant="body2">{item.label}</Typography>
+                      </Stack>
+                      <Chip label={item.count} size="small" color={item.color as any} />
+                    </Stack>
+                  ))}
+                </Stack>
+              </Box>
 
-              {/* Severity */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Severity</label>
-                <div className="space-y-2">
-                  <label className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        checked={selectedSeverities.info}
-                        onChange={() => toggleSeverity("info")}
-                        className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-                      />
-                      <span className="text-sm text-gray-700">Info</span>
-                    </div>
-                    <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded">324</span>
-                  </label>
+              <Stack direction="row" spacing={1.5}>
+                <Button variant="contained" fullWidth startIcon={<Filter size={16} />}>
+                  Apply Filters
+                </Button>
+                <Button variant="outlined">Reset</Button>
+              </Stack>
+            </Stack>
+          </Box>
 
-                  <label className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        checked={selectedSeverities.warning}
-                        onChange={() => toggleSeverity("warning")}
-                        className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-                      />
-                      <span className="text-sm text-gray-700">Warning</span>
-                    </div>
-                    <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded">56</span>
-                  </label>
-
-                  <label className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        checked={selectedSeverities.critical}
-                        onChange={() => toggleSeverity("critical")}
-                        className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-                      />
-                      <span className="text-sm text-gray-700">Critical</span>
-                    </div>
-                    <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded">12</span>
-                  </label>
-                </div>
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="mt-8 flex gap-3">
-              <button className="flex-1 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-                Apply Filters
-              </button>
-              <button className="px-4 py-2.5 text-gray-700 hover:bg-gray-100 rounded-lg">
-                Reset
-              </button>
-            </div>
-          </div>
-
-          {/* Right Panel - Activity Timeline */}
-          <div className="flex-1 p-8">
-            <div className="mb-6 flex items-center justify-between">
-              <div>
-                <h2 className="text-xl font-semibold text-gray-900">Activity Timeline</h2>
-                <p className="text-sm text-gray-500 mt-1">Real-time audit trail of system events</p>
-              </div>
-              <div className="flex items-center gap-3">
-                <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+          <Box sx={{ flex: 1, p: 4 }}>
+            <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 3 }}>
+              <Box>
+                <Typography variant="h6" fontWeight={700}>
+                  Activity Timeline
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  Real-time audit trail of system events
+                </Typography>
+              </Box>
+              <Stack direction="row" spacing={1.5}>
+                <Button variant="outlined" size="small">
                   Export CSV
-                </button>
-                <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+                </Button>
+                <Button variant="outlined" size="small">
                   Export PDF
-                </button>
-              </div>
-            </div>
+                </Button>
+              </Stack>
+            </Stack>
 
-            {/* Timeline Events */}
-            <div className="space-y-4">
+            <Stack spacing={2}>
               {auditEvents.map((event) => {
                 const IconComponent = getIconComponent(event.icon);
                 return (
-                  <div key={event.id} className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
-                    <div className="flex items-start gap-4">
-                      <div className={`w-12 h-12 ${getIconBgColor(event.severity)} rounded-lg flex items-center justify-center flex-shrink-0`}>
-                        <IconComponent className={`w-6 h-6 ${getIconColor(event.severity)}`} />
-                      </div>
-
-                      <div className="flex-1">
-                        <div className="flex items-start justify-between mb-2">
-                          <div>
-                            <h3 className="font-semibold text-gray-900">{event.title}</h3>
-                            <p className="text-sm text-gray-600 mt-1">{event.description}</p>
-                          </div>
-                          <button className="px-3 py-1.5 bg-blue-50 text-blue-600 text-sm rounded hover:bg-blue-100">
-                            Info
-                          </button>
-                        </div>
-
-                        <div className="flex items-center gap-4 text-sm text-gray-500">
-                          <div className="flex items-center gap-1.5">
-                            <User className="w-4 h-4" />
-                            <span>{event.email}</span>
-                          </div>
-                          <div className="flex items-center gap-1.5">
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            <span>{event.timestamp}</span>
-                          </div>
+                  <Paper key={event.id} variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
+                    <Stack direction="row" spacing={2} alignItems="flex-start">
+                      <Box
+                        sx={{
+                          width: 48,
+                          height: 48,
+                          borderRadius: 2,
+                          bgcolor: "grey.100",
+                          display: "grid",
+                          placeItems: "center",
+                        }}
+                      >
+                        <IconComponent size={20} />
+                      </Box>
+                      <Box sx={{ flex: 1 }}>
+                        <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1 }}>
+                          <Box>
+                            <Typography fontWeight={700}>{event.title}</Typography>
+                            <Typography variant="body2" color="text.secondary">
+                              {event.description}
+                            </Typography>
+                          </Box>
+                          <Chip label={event.severity} size="small" color={severityColor(event.severity) as any} />
+                        </Stack>
+                        <Stack direction="row" spacing={3} alignItems="center" sx={{ mt: 1 }}>
+                          <Stack direction="row" spacing={1} alignItems="center">
+                            <User size={14} />
+                            <Typography variant="caption" color="text.secondary">
+                              {event.email}
+                            </Typography>
+                          </Stack>
+                          <Stack direction="row" spacing={1} alignItems="center">
+                            <Clock size={14} />
+                            <Typography variant="caption" color="text.secondary">
+                              {event.timestamp}
+                            </Typography>
+                          </Stack>
                           {event.metadata?.ip && (
-                            <div className="flex items-center gap-1.5">
-                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-                              </svg>
-                              <span>{event.metadata.ip}</span>
-                            </div>
+                            <Typography variant="caption" color="text.secondary">
+                              IP: {event.metadata.ip}
+                            </Typography>
                           )}
                           {event.metadata?.targetEmail && (
-                            <div className="flex items-center gap-1.5">
-                              <Mail className="w-4 h-4" />
-                              <span>{event.metadata.targetEmail}</span>
-                            </div>
+                            <Stack direction="row" spacing={1} alignItems="center">
+                              <Mail size={14} />
+                              <Typography variant="caption" color="text.secondary">
+                                {event.metadata.targetEmail}
+                              </Typography>
+                            </Stack>
                           )}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                        </Stack>
+                      </Box>
+                    </Stack>
+                  </Paper>
                 );
               })}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            </Stack>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
   );
 }

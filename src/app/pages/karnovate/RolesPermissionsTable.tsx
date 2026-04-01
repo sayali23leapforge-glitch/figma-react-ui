@@ -1,16 +1,33 @@
-import { Crown, Users, Shield, User, Key, Building2, Search, Filter, Eye, Edit, MoreHorizontal } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Checkbox } from "../../components/ui/checkbox";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Link } from "react-router";
+import { Link as RouterLink } from "react-router";
+import { Crown, Users, Shield, Key, Building2, Search, Filter, Eye, Edit, MoreHorizontal, Bell } from "lucide-react";
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Checkbox,
+  Chip,
+  IconButton,
+  InputAdornment,
+  Link,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+  TextField,
+  Typography,
+} from "@mui/material";
 
 export function RolesPermissionsTable() {
   const stats = [
-    { label: "Total Roles", value: "156", icon: Shield, color: "text-blue-600", bg: "bg-blue-50", badge: "Active", badgeColor: "bg-blue-100 text-blue-700" },
-    { label: "Permissions", value: "892", icon: Key, color: "text-purple-600", bg: "bg-purple-50", badge: "+24", badgeColor: "bg-purple-100 text-purple-700" },
-    { label: "Assigned Users", value: "1,247", icon: Users, color: "text-green-600", bg: "bg-green-50", badge: "+12%", badgeColor: "bg-green-100 text-green-700" },
-    { label: "Active Tenants", value: "24", icon: Building2, color: "text-orange-600", bg: "bg-orange-50", badge: "8", badgeColor: "bg-orange-100 text-orange-700" },
+    { label: "Total Roles", value: "156", icon: Shield, color: "#2563EB", bg: "#EFF6FF", badge: "Active", badgeColor: "#DBEAFE", badgeText: "#1D4ED8" },
+    { label: "Permissions", value: "892", icon: Key, color: "#7C3AED", bg: "#F5F3FF", badge: "+24", badgeColor: "#EDE9FE", badgeText: "#6D28D9" },
+    { label: "Assigned Users", value: "1,247", icon: Users, color: "#16A34A", bg: "#ECFDF3", badge: "+12%", badgeColor: "#DCFCE7", badgeText: "#166534" },
+    { label: "Active Tenants", value: "24", icon: Building2, color: "#EA580C", bg: "#FFEDD5", badge: "8", badgeColor: "#FED7AA", badgeText: "#C2410C" },
   ];
 
   const roles = [
@@ -19,10 +36,10 @@ export function RolesPermissionsTable() {
       name: "Super Admin",
       description: "Full system access",
       icon: Crown,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      iconBg: "#FEE2E2",
+      iconColor: "#DC2626",
       type: "System",
-      typeBadge: "bg-red-100 text-red-700",
+      typeBadge: "#FEE2E2",
       permissions: "All (892)",
       users: [
         "https://i.pravatar.cc/150?img=1",
@@ -31,17 +48,17 @@ export function RolesPermissionsTable() {
       userCount: 2,
       tenant: "Global",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#DCFCE7",
     },
     {
       id: "tenant-admin",
       name: "Tenant Admin",
       description: "Manage tenant resources",
       icon: Building2,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "#DBEAFE",
+      iconColor: "#2563EB",
       type: "Tenant",
-      typeBadge: "bg-blue-100 text-blue-700",
+      typeBadge: "#DBEAFE",
       permissions: "156 permissions",
       users: [
         "https://i.pravatar.cc/150?img=3",
@@ -51,17 +68,17 @@ export function RolesPermissionsTable() {
       moreUsers: "+16",
       tenant: "Acme Corp",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#DCFCE7",
     },
     {
       id: "developer",
       name: "Developer",
       description: "API and integration access",
       icon: Shield,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "#DCFCE7",
+      iconColor: "#16A34A",
       type: "Custom",
-      typeBadge: "bg-green-100 text-green-700",
+      typeBadge: "#DCFCE7",
       permissions: "89 permissions",
       users: [
         "https://i.pravatar.cc/150?img=5",
@@ -72,17 +89,17 @@ export function RolesPermissionsTable() {
       moreUsers: "+45",
       tenant: "Tech Solutions",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#DCFCE7",
     },
     {
       id: "manager",
       name: "Manager",
       description: "Team management access",
       icon: Users,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      iconBg: "#EDE9FE",
+      iconColor: "#7C3AED",
       type: "Custom",
-      typeBadge: "bg-purple-100 text-purple-700",
+      typeBadge: "#EDE9FE",
       permissions: "67 permissions",
       users: [
         "https://i.pravatar.cc/150?img=8",
@@ -91,199 +108,205 @@ export function RolesPermissionsTable() {
       moreUsers: "+12",
       tenant: "Global Systems",
       status: "Pending",
-      statusColor: "bg-yellow-100 text-yellow-700",
+      statusColor: "#FEF3C7",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Roles & Permissions</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/iam" className="hover:text-gray-700">IAM</Link>
-              <span>/</span>
-              <span className="text-gray-900">Roles</span>
-            </nav>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="relative">
-              <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
-                <span className="text-white text-xs font-semibold">3</span>
-              </div>
-              <Button variant="outline" size="icon" className="w-10 h-10">
-                <span className="text-xl">🔔</span>
-              </Button>
-            </div>
-            <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-              + New Role
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F8FAFC" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h4" fontWeight={800} color="#111827">
+              Roles & Permissions
+            </Typography>
+            <Breadcrumbs sx={{ color: "#6B7280", mt: 1 }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="#2563EB">
+                Home
+              </Link>
+              <Link component={RouterLink} to="/karnovate/iam" underline="hover" color="#2563EB">
+                IAM
+              </Link>
+              <Typography color="#111827">Roles</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Box sx={{ position: "relative" }}>
+              <Box sx={{ position: "absolute", top: -4, right: -4, bgcolor: "#EF4444", color: "#FFFFFF", width: 20, height: 20, borderRadius: "50%", fontSize: 12, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                3
+              </Box>
+              <IconButton sx={{ bgcolor: "#F3F4F6" }}>
+                <Bell size={18} color="#475569" />
+              </IconButton>
+            </Box>
+            <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
+              New Role
             </Button>
-          </div>
-        </div>
-      </div>
+          </Stack>
+        </Stack>
+      </Box>
 
-      <div className="p-8">
-        {/* Stats Cards */}
-        <div className="grid grid-cols-4 gap-6 mb-6">
-          {stats.map((stat, index) => {
+      <Box sx={{ p: 4 }}>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3} sx={{ mb: 3 }}>
+          {stats.map((stat) => {
             const Icon = stat.icon;
             return (
-              <div key={index} className={`${stat.bg} rounded-xl shadow-sm border border-gray-200 p-6`}>
-                <div className="flex items-start justify-between mb-3">
-                  <div className="bg-white p-3 rounded-lg">
-                    <Icon className={`w-6 h-6 ${stat.color}`} />
-                  </div>
-                  <Badge className={stat.badgeColor}>{stat.badge}</Badge>
-                </div>
-                <h3 className="text-3xl font-bold text-gray-900 mb-1">{stat.value}</h3>
-                <p className="text-sm text-gray-600">{stat.label}</p>
-              </div>
+              <Card key={stat.label} sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB", bgcolor: stat.bg }}>
+                <CardContent>
+                  <Stack direction="row" justifyContent="space-between" sx={{ mb: 2 }}>
+                    <Box sx={{ bgcolor: "#FFFFFF", width: 48, height: 48, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <Icon size={22} color={stat.color} />
+                    </Box>
+                    <Chip label={stat.badge} size="small" sx={{ bgcolor: stat.badgeColor, color: stat.badgeText, fontWeight: 600 }} />
+                  </Stack>
+                  <Typography variant="h4" fontWeight={800} color="#111827">
+                    {stat.value}
+                  </Typography>
+                  <Typography variant="body2" color="#6B7280">
+                    {stat.label}
+                  </Typography>
+                </CardContent>
+              </Card>
             );
           })}
-        </div>
+        </Stack>
 
-        {/* Search & Filters */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
-          <div className="flex items-center gap-4">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <input
-                type="text"
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Stack direction={{ xs: "column", lg: "row" }} spacing={2} alignItems={{ lg: "center" }}>
+              <TextField
+                fullWidth
                 placeholder="Search roles by name, description..."
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Search size={18} color="#94A3B8" />
+                    </InputAdornment>
+                  ),
+                }}
               />
-            </div>
-            <Button variant="outline">All Tenants</Button>
-            <Button variant="outline">All Status</Button>
-            <Button variant="outline">
-              <Filter className="w-4 h-4 mr-2" />
-              More Filters
-            </Button>
-          </div>
-        </div>
+              <Stack direction="row" spacing={2}>
+                <Button variant="outlined">All Tenants</Button>
+                <Button variant="outlined">All Status</Button>
+                <Button variant="outlined" startIcon={<Filter size={16} />}>
+                  More Filters
+                </Button>
+              </Stack>
+            </Stack>
+          </CardContent>
+        </Card>
 
-        {/* Roles Table */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
-                <tr>
-                  <th className="px-6 py-4 text-left">
-                    <Checkbox />
-                  </th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Role Name
-                  </th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Type
-                  </th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Permissions
-                  </th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Users
-                  </th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Tenant
-                  </th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Status
-                  </th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
-                {roles.map((role) => {
-                  const Icon = role.icon;
-                  return (
-                    <tr key={role.id} className="hover:bg-gray-50">
-                      <td className="px-6 py-4">
-                        <Checkbox />
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="flex items-center gap-3">
-                          <div className={`${role.iconBg} p-2 rounded-lg`}>
-                            <Icon className={`w-5 h-5 ${role.iconColor}`} />
-                          </div>
-                          <div>
-                            <p className="font-medium text-gray-900">{role.name}</p>
-                            <p className="text-sm text-gray-600">{role.description}</p>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <Badge className={role.typeBadge}>{role.type}</Badge>
-                      </td>
-                      <td className="px-6 py-4 text-sm text-gray-900">{role.permissions}</td>
-                      <td className="px-6 py-4">
-                        <div className="flex items-center gap-2">
-                          <div className="flex -space-x-2">
-                            {role.users.map((avatar, index) => (
-                              <Avatar key={index} className="w-6 h-6 border-2 border-white">
-                                <AvatarImage src={avatar} />
-                                <AvatarFallback>U</AvatarFallback>
-                              </Avatar>
-                            ))}
-                            {role.moreUsers && (
-                              <div className="w-6 h-6 bg-gray-200 rounded-full border-2 border-white flex items-center justify-center">
-                                <span className="text-xs font-semibold text-gray-600">{role.moreUsers}</span>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4 text-sm text-gray-900">{role.tenant}</td>
-                      <td className="px-6 py-4">
-                        <div className="flex items-center gap-1">
-                          <div className={`w-2 h-2 rounded-full ${
-                            role.status === "Active" ? "bg-green-500" : "bg-yellow-500"
-                          }`} />
-                          <Badge className={role.statusColor}>{role.status}</Badge>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="flex items-center gap-2">
-                          <Button variant="ghost" size="icon" className="w-8 h-8">
-                            <Eye className="w-4 h-4 text-gray-600" />
-                          </Button>
-                          <Button variant="ghost" size="icon" className="w-8 h-8">
-                            <Edit className="w-4 h-4 text-gray-600" />
-                          </Button>
-                          <Button variant="ghost" size="icon" className="w-8 h-8">
-                            <MoreHorizontal className="w-4 h-4 text-gray-600" />
-                          </Button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <Table>
+            <TableHead>
+              <TableRow sx={{ bgcolor: "#F9FAFB" }}>
+                <TableCell padding="checkbox">
+                  <Checkbox />
+                </TableCell>
+                {["Role Name", "Type", "Permissions", "Users", "Tenant", "Status", "Actions"].map((label) => (
+                  <TableCell key={label} sx={{ fontSize: 12, textTransform: "uppercase", color: "#6B7280", fontWeight: 700 }}>
+                    {label}
+                  </TableCell>
+                ))}
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {roles.map((role) => {
+                const Icon = role.icon;
+                return (
+                  <TableRow key={role.id} hover>
+                    <TableCell padding="checkbox">
+                      <Checkbox />
+                    </TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Box sx={{ bgcolor: role.iconBg, width: 40, height: 40, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <Icon size={18} color={role.iconColor} />
+                        </Box>
+                        <Box>
+                          <Typography fontWeight={600} color="#111827">
+                            {role.name}
+                          </Typography>
+                          <Typography variant="body2" color="#6B7280">
+                            {role.description}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    </TableCell>
+                    <TableCell>
+                      <Chip label={role.type} size="small" sx={{ bgcolor: role.typeBadge, color: role.type === "System" ? "#B91C1C" : "#1D4ED8", fontWeight: 600 }} />
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2" color="#111827">
+                        {role.permissions}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Stack direction="row" alignItems="center" sx={{ "& .MuiAvatar-root": { width: 24, height: 24, border: "2px solid #FFFFFF", ml: -0.5 } }}>
+                        {role.users.map((avatar, index) => (
+                          <Avatar key={`${role.id}-${index}`} src={avatar} />
+                        ))}
+                        {role.moreUsers && (
+                          <Box sx={{ width: 24, height: 24, bgcolor: "#E5E7EB", borderRadius: "50%", border: "2px solid #FFFFFF", ml: -0.5, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                            <Typography variant="caption" fontWeight={600} color="#6B7280">
+                              {role.moreUsers}
+                            </Typography>
+                          </Box>
+                        )}
+                      </Stack>
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2" color="#111827">
+                        {role.tenant}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Box sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: role.status === "Active" ? "#22C55E" : "#EAB308" }} />
+                        <Chip label={role.status} size="small" sx={{ bgcolor: role.statusColor, color: role.status === "Active" ? "#166534" : "#A16207", fontWeight: 600 }} />
+                      </Stack>
+                    </TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={1}>
+                        <IconButton size="small" sx={{ bgcolor: "#F3F4F6" }}>
+                          <Eye size={16} color="#475569" />
+                        </IconButton>
+                        <IconButton size="small" sx={{ bgcolor: "#F3F4F6" }}>
+                          <Edit size={16} color="#475569" />
+                        </IconButton>
+                        <IconButton size="small" sx={{ bgcolor: "#F3F4F6" }}>
+                          <MoreHorizontal size={16} color="#475569" />
+                        </IconButton>
+                      </Stack>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
 
-          {/* Pagination */}
-          <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
-            <div className="flex items-center justify-between">
-              <p className="text-sm text-gray-600">Showing 1-4 of 156 roles</p>
-              <div className="flex items-center gap-2">
-                <Button variant="outline" size="sm">←</Button>
-                <Button variant="outline" size="sm" className="bg-blue-600 text-white">1</Button>
-                <Button variant="outline" size="sm">2</Button>
-                <Button variant="outline" size="sm">3</Button>
-                <span className="text-sm text-gray-600">...</span>
-                <Button variant="outline" size="sm">39</Button>
-                <Button variant="outline" size="sm">→</Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+          <Box sx={{ px: 3, py: 2, bgcolor: "#F9FAFB", borderTop: "1px solid #E5E7EB" }}>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+              <Typography variant="body2" color="#6B7280">
+                Showing 1-4 of 156 roles
+              </Typography>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Button variant="outlined">Prev</Button>
+                <Button variant="contained" sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }}>
+                  1
+                </Button>
+                <Button variant="outlined">2</Button>
+                <Button variant="outlined">3</Button>
+                <Typography variant="body2" color="#6B7280">
+                  ...
+                </Typography>
+                <Button variant="outlined">39</Button>
+                <Button variant="outlined">Next</Button>
+              </Stack>
+            </Stack>
+          </Box>
+        </Card>
+      </Box>
+    </Box>
   );
 }

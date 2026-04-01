@@ -1,54 +1,113 @@
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Grid,
+  Radio,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { Zap, FileText, Clock, Users, Briefcase, ArrowLeft, ArrowRight } from "lucide-react";
+
 export function AutomationBuilderSelectTrigger() {
   const triggerCategories = [
-    { icon: "🎫", title: "Ticket Events", triggers: ["Ticket Created", "Ticket Updated", "Status Changed", "Priority Changed"] },
-    { icon: "⏰", title: "Time-Based Events", triggers: ["SLA Approaching", "SLA Breached", "No Response Time", "Scheduled Time"] },
-    { icon: "👥", title: "Customer Events", triggers: ["Customer Reply", "VIP Customer Ticket", "Customer Satisfaction", "Customer Escalation"] },
-    { icon: "🧑‍💼", title: "Agent Events", triggers: ["Agent Assigned", "Agent Reply", "Agent Workload", "Agent Goes Offline"] },
+    { icon: FileText, title: "Ticket Events", triggers: ["Ticket Created", "Ticket Updated", "Status Changed", "Priority Changed"] },
+    { icon: Clock, title: "Time-Based Events", triggers: ["SLA Approaching", "SLA Breached", "No Response Time", "Scheduled Time"] },
+    { icon: Users, title: "Customer Events", triggers: ["Customer Reply", "VIP Customer Ticket", "Customer Satisfaction", "Customer Escalation"] },
+    { icon: Briefcase, title: "Agent Events", triggers: ["Agent Assigned", "Agent Reply", "Agent Workload", "Agent Goes Offline"] },
   ];
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold text-gray-900 mb-4">Automation Builder</h1>
-      <nav className="flex items-center gap-2 text-sm text-gray-500 mb-6">
-        <span className="text-blue-600">Home</span> / <span className="text-blue-600">Automation</span> / <span className="text-gray-900">Builder</span>
-      </nav>
+    <Box sx={{ p: 3 }}>
+      <Typography variant="h4" fontWeight={700} mb={1}>
+        Automation Builder
+      </Typography>
+      <Breadcrumbs sx={{ mb: 3 }}>
+        <Typography variant="body2" color="primary">Home</Typography>
+        <Typography variant="body2" color="primary">Automation</Typography>
+        <Typography variant="body2" color="text.primary">Builder</Typography>
+      </Breadcrumbs>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-6">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">⚡</div>
-          <div>
-            <h2 className="text-xl font-bold text-gray-900">Select Trigger Event</h2>
-            <p className="text-sm text-gray-600">Choose what event will start this automation rule</p>
-          </div>
-        </div>
+      <Card variant="outlined" sx={{ borderRadius: 2, p: 3, mb: 3 }}>
+        <Stack direction="row" spacing={2} alignItems="center" mb={3}>
+          <Box
+            sx={{
+              width: 48,
+              height: 48,
+              borderRadius: 2,
+              backgroundColor: "#dbeafe",
+              color: "#2563eb",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Zap size={22} />
+          </Box>
+          <Box>
+            <Typography variant="h6" fontWeight={700}>
+              Select Trigger Event
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              Choose what event will start this automation rule
+            </Typography>
+          </Box>
+        </Stack>
 
-        <div className="grid grid-cols-2 gap-6">
-          {triggerCategories.map((category, i) => (
-            <div key={i} className="border border-gray-200 rounded-lg p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="text-3xl">{category.icon}</span>
-                <h3 className="font-bold text-gray-900">{category.title}</h3>
-              </div>
-              <div className="space-y-2">
-                {category.triggers.map((trigger, j) => (
-                  <label key={j} className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
-                    <input type="radio" name="trigger" className="w-4 h-4 text-blue-600" />
-                    <div>
-                      <p className="font-medium text-gray-900 text-sm">{trigger}</p>
-                      <p className="text-xs text-gray-500">When {trigger.toLowerCase()}</p>
-                    </div>
-                  </label>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+        <Grid container spacing={3}>
+          {triggerCategories.map((category) => {
+            const Icon = category.icon;
+            return (
+              <Grid item xs={12} md={6} key={category.title}>
+                <Card variant="outlined" sx={{ borderRadius: 2, height: "100%" }}>
+                  <CardContent>
+                    <Stack direction="row" spacing={2} alignItems="center" mb={2}>
+                      <Icon size={24} />
+                      <Typography fontWeight={700}>{category.title}</Typography>
+                    </Stack>
+                    <Stack spacing={1.5}>
+                      {category.triggers.map((trigger) => (
+                        <Box
+                          key={trigger}
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 2,
+                            p: 1.5,
+                            border: "1px solid #e5e7eb",
+                            borderRadius: 2,
+                          }}
+                        >
+                          <Radio name="trigger" size="small" />
+                          <Box>
+                            <Typography variant="body2" fontWeight={600}>
+                              {trigger}
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              When {trigger.toLowerCase()}
+                            </Typography>
+                          </Box>
+                        </Box>
+                      ))}
+                    </Stack>
+                  </CardContent>
+                </Card>
+              </Grid>
+            );
+          })}
+        </Grid>
+      </Card>
 
-      <div className="flex items-center justify-between">
-        <button className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">← Back to Rule Details</button>
-        <button className="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">Continue to Conditions →</button>
-      </div>
-    </div>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }}>
+        <Button variant="outlined" startIcon={<ArrowLeft size={16} />}>
+          Back to Rule Details
+        </Button>
+        <Button variant="contained" endIcon={<ArrowRight size={16} />}>
+          Continue to Conditions
+        </Button>
+      </Stack>
+    </Box>
   );
 }

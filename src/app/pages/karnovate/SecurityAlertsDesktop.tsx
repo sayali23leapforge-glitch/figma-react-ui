@@ -1,11 +1,31 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link as RouterLink } from "react-router";
 import {
-  Bell, User, ChevronDown, Settings, Server, Shield, FileText,
-  Activity, AlertTriangle, X, Check, Download
+  Bell,
+  FileText,
+  Activity,
+  AlertTriangle,
+  Check,
+  Download,
+  Info,
 } from "lucide-react";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Link,
+  Stack,
+  Tab,
+  Tabs,
+  Typography,
+} from "@mui/material";
 
 export function SecurityAlertsDesktop() {
+  const [tabValue, setTabValue] = useState(0);
+
   const alerts = [
     {
       id: "1",
@@ -53,235 +73,216 @@ export function SecurityAlertsDesktop() {
   ];
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
-      {/* Sidebar */}
-      <div className="w-64 bg-slate-800 text-white flex flex-col">
-        <div className="p-4 border-b border-slate-700">
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
-              <span className="text-xl">K</span>
-            </div>
-            <div>
-              <h1 className="font-semibold">Karnovate</h1>
-              <p className="text-xs text-gray-400">Enterprise Suite</p>
-            </div>
-          </div>
-        </div>
+    <Box sx={{ display: "flex", minHeight: "100vh", bgcolor: "#F8FAFC" }}>
+      <Box sx={{ width: 260, bgcolor: "#0F172A", color: "#E2E8F0", display: "flex", flexDirection: "column" }}>
+        <Box sx={{ p: 3, borderBottom: "1px solid #1E293B" }}>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Box sx={{ width: 40, height: 40, bgcolor: "#F97316", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Typography fontWeight={700} color="#FFFFFF">K</Typography>
+            </Box>
+            <Box>
+              <Typography fontWeight={700} color="#FFFFFF">Karnovate</Typography>
+              <Typography variant="caption" color="#94A3B8">Enterprise Suite</Typography>
+            </Box>
+          </Stack>
+        </Box>
 
-        <nav className="flex-1 py-4">
-          <Link to="/karnovate" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <Activity className="w-5 h-5" />
-            <span>Dashboard</span>
-          </Link>
+        <Box sx={{ flex: 1, py: 2 }}>
+          <Box component={RouterLink} to="/karnovate" sx={{ px: 3, py: 1.5, color: "#E2E8F0", display: "flex", alignItems: "center", gap: 1.5, textDecoration: "none", "&:hover": { bgcolor: "#1E293B" } }}>
+            <Activity size={18} />
+            <Typography variant="body2">Dashboard</Typography>
+          </Box>
 
-          <div className="mt-4 px-4 text-xs font-semibold text-gray-500 mb-2">SECURITY</div>
+          <Typography variant="caption" color="#64748B" fontWeight={700} sx={{ px: 3, pt: 2, pb: 1, letterSpacing: 1 }}>
+            SECURITY
+          </Typography>
+          <Box component={RouterLink} to="/karnovate/alerts" sx={{ px: 3, py: 1.5, color: "#FFFFFF", display: "flex", alignItems: "center", gap: 1.5, textDecoration: "none", bgcolor: "#1E293B", borderLeft: "3px solid #F97316" }}>
+            <Bell size={18} />
+            <Typography variant="body2">Alerts</Typography>
+            <Chip label="3" size="small" sx={{ ml: "auto", bgcolor: "#EF4444", color: "#FFFFFF", fontWeight: 600 }} />
+          </Box>
+          <Box component={RouterLink} to="/karnovate/audit" sx={{ px: 3, py: 1.5, color: "#E2E8F0", display: "flex", alignItems: "center", gap: 1.5, textDecoration: "none", "&:hover": { bgcolor: "#1E293B" } }}>
+            <FileText size={18} />
+            <Typography variant="body2">Audit Logs</Typography>
+            <Box sx={{ width: 8, height: 8, bgcolor: "#EF4444", borderRadius: "50%", ml: "auto" }} />
+          </Box>
+        </Box>
+      </Box>
 
-          <Link to="/karnovate/alerts" className="flex items-center gap-3 px-4 py-2.5 bg-slate-700 text-white border-l-4 border-orange-500">
-            <Bell className="w-5 h-5" />
-            <span>Alerts</span>
-            <span className="ml-auto text-xs bg-red-600 px-2 py-0.5 rounded-full">3</span>
-          </Link>
+      <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
+        <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+            <Box>
+              <Typography variant="h5" fontWeight={700} color="#111827">Security Alerts</Typography>
+              <Breadcrumbs sx={{ color: "#6B7280", mt: 0.5 }}>
+                <Link component={RouterLink} to="/" underline="hover" color="#2563EB">Home</Link>
+                <Link component={RouterLink} to="/karnovate" underline="hover" color="#2563EB">IAM</Link>
+                <Typography color="#111827">Security Alerts</Typography>
+              </Breadcrumbs>
+            </Box>
+            <Button variant="contained" startIcon={<Download size={16} />} sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
+              Export Report
+            </Button>
+          </Stack>
+        </Box>
 
-          <Link to="/karnovate/audit" className="flex items-center gap-3 px-4 py-2.5 text-gray-300 hover:bg-slate-700">
-            <FileText className="w-5 h-5" />
-            <span>Audit Logs</span>
-            <div className="w-2 h-2 bg-red-500 rounded-full ml-auto"></div>
-          </Link>
-        </nav>
-      </div>
+        <Box sx={{ px: 4, py: 3 }}>
+          <Stack direction={{ xs: "column", lg: "row" }} spacing={3}>
+            <Card sx={{ flex: 1, borderRadius: 3, border: "2px solid #FECACA" }}>
+              <CardContent>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <Box sx={{ width: 40, height: 40, bgcolor: "#FEE2E2", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <AlertTriangle size={18} color="#DC2626" />
+                  </Box>
+                  <Typography variant="h4" fontWeight={700} color="#DC2626">4</Typography>
+                </Stack>
+                <Typography variant="body2" color="#6B7280" sx={{ mt: 1 }}>Critical Alerts</Typography>
+              </CardContent>
+            </Card>
+            <Card sx={{ flex: 1, borderRadius: 3, border: "2px solid #FED7AA" }}>
+              <CardContent>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <Box sx={{ width: 40, height: 40, bgcolor: "#FFEDD5", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <AlertTriangle size={18} color="#EA580C" />
+                  </Box>
+                  <Typography variant="h4" fontWeight={700} color="#EA580C">6</Typography>
+                </Stack>
+                <Typography variant="body2" color="#6B7280" sx={{ mt: 1 }}>Warning Alerts</Typography>
+              </CardContent>
+            </Card>
+            <Card sx={{ flex: 1, borderRadius: 3, border: "2px solid #BFDBFE" }}>
+              <CardContent>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <Box sx={{ width: 40, height: 40, bgcolor: "#DBEAFE", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Info size={18} color="#2563EB" />
+                  </Box>
+                  <Typography variant="h4" fontWeight={700} color="#2563EB">2</Typography>
+                </Stack>
+                <Typography variant="body2" color="#6B7280" sx={{ mt: 1 }}>Info Alerts</Typography>
+              </CardContent>
+            </Card>
+            <Card sx={{ flex: 1, borderRadius: 3, border: "2px solid #BBF7D0" }}>
+              <CardContent>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <Box sx={{ width: 40, height: 40, bgcolor: "#DCFCE7", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Check size={18} color="#16A34A" />
+                  </Box>
+                  <Typography variant="h4" fontWeight={700} color="#16A34A">18</Typography>
+                </Stack>
+                <Typography variant="body2" color="#6B7280" sx={{ mt: 1 }}>Resolved</Typography>
+              </CardContent>
+            </Card>
+          </Stack>
+        </Box>
 
-      {/* Main Content */}
-      <div className="flex-1">
-        {/* Header */}
-        <div className="bg-white border-b px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-semibold text-gray-900">Security Alerts</h1>
-              <div className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-                <Link to="/" className="hover:text-gray-700">Home</Link>
-                <span>/</span>
-                <Link to="/karnovate" className="hover:text-gray-700">IAM</Link>
-                <span>/</span>
-                <span className="text-gray-900">Security Alerts</span>
-              </div>
-            </div>
-            <button className="flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
-              <Download className="w-4 h-4" />
-              <span>Export Report</span>
-            </button>
-          </div>
-        </div>
+        <Box sx={{ px: 4, pb: 2 }}>
+          <Tabs value={tabValue} onChange={(_, value) => setTabValue(value)} sx={{ borderBottom: "1px solid #E5E7EB" }}>
+            {['All Alerts', 'Critical', 'Warning', 'Info', 'Resolved'].map((label, index) => (
+              <Tab key={label} label={label} value={index} />
+            ))}
+          </Tabs>
+        </Box>
 
-        {/* Stats */}
-        <div className="px-8 py-6">
-          <div className="grid grid-cols-4 gap-6">
-            <div className="bg-white border-2 border-red-200 rounded-lg p-6">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
-                  <AlertTriangle className="w-5 h-5 text-red-600" />
-                </div>
-                <div className="text-3xl font-semibold text-red-600">4</div>
-              </div>
-              <p className="text-sm text-gray-600">Critical Alerts</p>
-            </div>
+        <Box sx={{ px: 4, pb: 4 }}>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+            <Typography variant="h6" fontWeight={700} color="#7F1D1D">Critical Alerts</Typography>
+            <Link component={RouterLink} to="#" underline="hover" color="#2563EB">View All</Link>
+          </Stack>
 
-            <div className="bg-white border-2 border-orange-200 rounded-lg p-6">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
-                  <AlertTriangle className="w-5 h-5 text-orange-600" />
-                </div>
-                <div className="text-3xl font-semibold text-orange-600">6</div>
-              </div>
-              <p className="text-sm text-gray-600">Warning Alerts</p>
-            </div>
-
-            <div className="bg-white border-2 border-blue-200 rounded-lg p-6">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                  <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-                  </svg>
-                </div>
-                <div className="text-3xl font-semibold text-blue-600">2</div>
-              </div>
-              <p className="text-sm text-gray-600">Info Alerts</p>
-            </div>
-
-            <div className="bg-white border-2 border-green-200 rounded-lg p-6">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-                  <Check className="w-5 h-5 text-green-600" />
-                </div>
-                <div className="text-3xl font-semibold text-green-600">18</div>
-              </div>
-              <p className="text-sm text-gray-600">Resolved</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Filter Tabs */}
-        <div className="px-8 pb-4">
-          <div className="flex items-center gap-2 border-b border-gray-200">
-            <button className="px-4 py-2 border-b-2 border-blue-600 text-blue-600 font-medium">All Alerts</button>
-            <button className="px-4 py-2 text-gray-600 hover:text-gray-900">Critical</button>
-            <button className="px-4 py-2 text-gray-600 hover:text-gray-900">Warning</button>
-            <button className="px-4 py-2 text-gray-600 hover:text-gray-900">Info</button>
-            <button className="px-4 py-2 text-gray-600 hover:text-gray-900">Resolved</button>
-          </div>
-        </div>
-
-        {/* Critical Alerts */}
-        <div className="px-8 pb-6">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-red-900">Critical Alerts</h2>
-            <Link to="#" className="text-sm text-blue-600 hover:text-blue-700">View All</Link>
-          </div>
-
-          <div className="space-y-4">
+          <Stack spacing={3} sx={{ mb: 4 }}>
             {alerts.map((alert) => (
-              <div key={alert.id} className="bg-white border-2 border-red-200 rounded-lg p-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <AlertTriangle className="w-6 h-6 text-red-600" />
-                  </div>
+              <Card key={alert.id} sx={{ borderRadius: 2, border: "2px solid #FECACA" }}>
+                <CardContent>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
+                    <Box sx={{ width: 56, height: 56, bgcolor: "#FEE2E2", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <AlertTriangle size={22} color="#DC2626" />
+                    </Box>
+                    <Box sx={{ flex: 1 }}>
+                      <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+                        <Typography fontWeight={700} color="#111827">{alert.title}</Typography>
+                        <Chip label="CRITICAL" size="small" sx={{ bgcolor: "#DC2626", color: "#FFFFFF", fontWeight: 700 }} />
+                      </Stack>
+                      <Typography variant="body2" color="#6B7280" sx={{ mb: 2 }}>{alert.description}</Typography>
 
-                  <div className="flex-1">
-                    <div className="flex items-start justify-between mb-3">
-                      <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <h3 className="font-semibold text-gray-900">{alert.title}</h3>
-                          <span className="px-2 py-0.5 bg-red-600 text-white text-xs font-semibold rounded">CRITICAL</span>
-                        </div>
-                        <p className="text-sm text-gray-600">{alert.description}</p>
-                      </div>
-                    </div>
+                      <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ mb: 2 }}>
+                        <Card sx={{ bgcolor: "#F9FAFB", borderRadius: 2, flex: 1 }}>
+                          <CardContent>
+                            <Typography variant="caption" color="#6B7280">Affected User</Typography>
+                            <Typography fontWeight={600} color="#111827">{alert.affectedUser || alert.environment}</Typography>
+                          </CardContent>
+                        </Card>
+                        <Card sx={{ bgcolor: "#F9FAFB", borderRadius: 2, flex: 1 }}>
+                          <CardContent>
+                            <Typography variant="caption" color="#6B7280">{alert.ipAddress ? "IP Address" : "Location"}</Typography>
+                            <Typography fontWeight={600} color="#111827">{alert.ipAddress || alert.location}</Typography>
+                          </CardContent>
+                        </Card>
+                        <Card sx={{ bgcolor: "#F9FAFB", borderRadius: 2, flex: 1 }}>
+                          <CardContent>
+                            <Typography variant="caption" color="#6B7280">Timestamp</Typography>
+                            <Typography fontWeight={600} color="#111827">{alert.timestamp}</Typography>
+                          </CardContent>
+                        </Card>
+                      </Stack>
 
-                    <div className="grid grid-cols-2 gap-4 mb-4 p-4 bg-gray-50 rounded-lg">
-                      <div>
-                        <p className="text-xs text-gray-500 mb-1">Affected User</p>
-                        <p className="text-sm font-medium text-gray-900">{alert.affectedUser || alert.environment}</p>
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-500 mb-1">{alert.ipAddress ? "IP Address" : "Location"}</p>
-                        <p className="text-sm font-medium text-gray-900">{alert.ipAddress || alert.location}</p>
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-500 mb-1">Timestamp</p>
-                        <p className="text-sm font-medium text-gray-900">{alert.timestamp}</p>
-                      </div>
-                    </div>
+                      <Card sx={{ bgcolor: "#EFF6FF", borderRadius: 2, mb: 2 }}>
+                        <CardContent>
+                          <Typography variant="caption" color="#1E3A8A" fontWeight={600}>Recommended Action</Typography>
+                          <Typography variant="body2" color="#1D4ED8">{alert.action}</Typography>
+                        </CardContent>
+                      </Card>
 
-                    <div className="p-3 bg-blue-50 rounded-lg mb-4">
-                      <p className="text-xs text-blue-900 font-medium mb-1">📌 Recommended Action</p>
-                      <p className="text-sm text-blue-800">{alert.action}</p>
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                      <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm">
-                        Investigate
-                      </button>
-                      <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 text-sm flex items-center gap-2">
-                        <Check className="w-4 h-4" />
-                        Acknowledge
-                      </button>
-                      <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
-                        Notify User
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                      <Stack direction="row" spacing={2}>
+                        <Button variant="contained" sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }}>Investigate</Button>
+                        <Button variant="contained" sx={{ bgcolor: "#16A34A", "&:hover": { bgcolor: "#15803D" } }} startIcon={<Check size={16} />}>Acknowledge</Button>
+                        <Button variant="outlined">Notify User</Button>
+                      </Stack>
+                    </Box>
+                  </Stack>
+                </CardContent>
+              </Card>
             ))}
-          </div>
-        </div>
+          </Stack>
 
-        {/* Warning Alerts */}
-        <div className="px-8 pb-8">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-orange-900">Warning Alerts</h2>
-            <Link to="#" className="text-sm text-blue-600 hover:text-blue-700">View All</Link>
-          </div>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+            <Typography variant="h6" fontWeight={700} color="#9A3412">Warning Alerts</Typography>
+            <Link component={RouterLink} to="#" underline="hover" color="#2563EB">View All</Link>
+          </Stack>
 
-          <div className="space-y-4">
+          <Stack spacing={3}>
             {warningAlerts.map((alert) => (
-              <div key={alert.id} className="bg-white border-2 border-orange-200 rounded-lg p-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <AlertTriangle className="w-6 h-6 text-orange-600" />
-                  </div>
+              <Card key={alert.id} sx={{ borderRadius: 2, border: "2px solid #FED7AA" }}>
+                <CardContent>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
+                    <Box sx={{ width: 56, height: 56, bgcolor: "#FFEDD5", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <AlertTriangle size={22} color="#EA580C" />
+                    </Box>
+                    <Box sx={{ flex: 1 }}>
+                      <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+                        <Typography fontWeight={700} color="#111827">{alert.title}</Typography>
+                        <Chip label="WARNING" size="small" sx={{ bgcolor: "#EA580C", color: "#FFFFFF", fontWeight: 700 }} />
+                      </Stack>
+                      <Typography variant="body2" color="#6B7280" sx={{ mb: 2 }}>{alert.description}</Typography>
 
-                  <div className="flex-1">
-                    <div className="flex items-start justify-between mb-3">
-                      <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <h3 className="font-semibold text-gray-900">{alert.title}</h3>
-                          <span className="px-2 py-0.5 bg-orange-600 text-white text-xs font-semibold rounded">WARNING</span>
-                        </div>
-                        <p className="text-sm text-gray-600">{alert.description}</p>
-                      </div>
-                    </div>
+                      <Card sx={{ bgcolor: "#EFF6FF", borderRadius: 2, mb: 2 }}>
+                        <CardContent>
+                          <Typography variant="caption" color="#1E3A8A" fontWeight={600}>Recommended Action</Typography>
+                          <Typography variant="body2" color="#1D4ED8">{alert.action}</Typography>
+                        </CardContent>
+                      </Card>
 
-                    <div className="p-3 bg-blue-50 rounded-lg mb-4">
-                      <p className="text-xs text-blue-900 font-medium mb-1">📌 Recommended Action</p>
-                      <p className="text-sm text-blue-800">{alert.action}</p>
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                      <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm">
-                        Investigate
-                      </button>
-                      <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 text-sm flex items-center gap-2">
-                        <Check className="w-4 h-4" />
-                        Acknowledge
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                      <Stack direction="row" spacing={2}>
+                        <Button variant="contained" sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }}>Investigate</Button>
+                        <Button variant="contained" sx={{ bgcolor: "#16A34A", "&:hover": { bgcolor: "#15803D" } }} startIcon={<Check size={16} />}>Acknowledge</Button>
+                      </Stack>
+                    </Box>
+                  </Stack>
+                </CardContent>
+              </Card>
             ))}
-          </div>
-        </div>
-      </div>
-    </div>
+          </Stack>
+        </Box>
+      </Box>
+    </Box>
   );
 }

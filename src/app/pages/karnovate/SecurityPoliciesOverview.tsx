@@ -1,26 +1,37 @@
-import { Shield, Key, Lock, AlertTriangle, Clock, Users, Globe, CheckCircle2, Filter } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Progress } from "../../components/ui/progress";
-import { Link } from "react-router";
+import { Shield, Key, Lock, AlertTriangle, Clock, Users, Globe, CheckCircle2, Filter, Bell, ArrowRight } from "lucide-react";
+import { Link as RouterLink } from "react-router";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  LinearProgress,
+  Link,
+  Stack,
+  Typography,
+} from "@mui/material";
 
 export function SecurityPoliciesOverview() {
   const complianceStats = [
-    { icon: CheckCircle2, iconBg: "bg-green-500", label: "94%", sublabel: "Compliance Score" },
-    { icon: Shield, iconBg: "bg-blue-500", label: "12", sublabel: "Active Policies" },
-    { icon: AlertTriangle, iconBg: "bg-orange-500", label: "3", sublabel: "Violations" },
-    { icon: Clock, iconBg: "bg-purple-500", label: "2h", sublabel: "Last Updated" },
+    { icon: CheckCircle2, color: "#22C55E", label: "94%", sublabel: "Compliance Score" },
+    { icon: Shield, color: "#2563EB", label: "12", sublabel: "Active Policies" },
+    { icon: AlertTriangle, color: "#EA580C", label: "3", sublabel: "Violations" },
+    { icon: Clock, color: "#7C3AED", label: "2h", sublabel: "Last Updated" },
   ];
 
   const policies = [
     {
       icon: Key,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      iconBg: "#F3E8FF",
+      iconColor: "#7C3AED",
       name: "Password Policy",
       description: "Enforce strong password requirements and rotation schedules",
       status: "COMPLIANT",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#DCFCE7",
+      statusText: "#166534",
       details: [
         { label: "Minimum Length", value: "12 characters" },
         { label: "Rotation Period", value: "90 days" },
@@ -28,16 +39,17 @@ export function SecurityPoliciesOverview() {
         { label: "Complexity", value: "High" },
       ],
       complianceRate: 98,
-      complianceColor: "bg-purple-600",
+      complianceColor: "#7C3AED",
     },
     {
       icon: Lock,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "#DBEAFE",
+      iconColor: "#2563EB",
       name: "Multi-Factor Authentication",
       description: "Require additional verification for secure access",
       status: "PARTIAL",
-      statusColor: "bg-yellow-100 text-yellow-700",
+      statusColor: "#FEF3C7",
+      statusText: "#A16207",
       details: [
         { label: "Enforcement", value: "Required" },
         { label: "Enrolled Users", value: "189 / 247" },
@@ -45,16 +57,17 @@ export function SecurityPoliciesOverview() {
         { label: "Grace Period", value: "7 days" },
       ],
       complianceRate: 76,
-      complianceColor: "bg-blue-600",
+      complianceColor: "#2563EB",
     },
     {
       icon: Clock,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "#DCFCE7",
+      iconColor: "#16A34A",
       name: "Session Management",
       description: "Control session timeout and concurrent login policies",
       status: "COMPLIANT",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#DCFCE7",
+      statusText: "#166534",
       details: [
         { label: "Idle Timeout", value: "30 minutes" },
         { label: "Max Duration", value: "8 hours" },
@@ -62,18 +75,19 @@ export function SecurityPoliciesOverview() {
         { label: "Auto Logout", value: "Enabled" },
       ],
       complianceRate: 100,
-      complianceColor: "bg-green-600",
+      complianceColor: "#16A34A",
     },
   ];
 
   const additionalPolicies = [
     {
       icon: Globe,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      iconBg: "#FEE2E2",
+      iconColor: "#DC2626",
       name: "IP Allowlist Policy",
       status: "ACTIVE",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#DCFCE7",
+      statusText: "#166534",
       description: "Restrict access to approved IP addresses and ranges",
       stats: [
         { label: "Allowed IPs", value: "24 ranges" },
@@ -82,11 +96,12 @@ export function SecurityPoliciesOverview() {
     },
     {
       icon: Users,
-      iconBg: "bg-orange-100",
-      iconColor: "text-orange-600",
+      iconBg: "#FFEDD5",
+      iconColor: "#EA580C",
       name: "Account Lockout Policy",
       status: "ACTIVE",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#DCFCE7",
+      statusText: "#166534",
       description: "Automatically lock accounts after failed login attempts",
       stats: [
         { label: "Failed Attempts", value: "5 tries" },
@@ -98,24 +113,24 @@ export function SecurityPoliciesOverview() {
   const recentChanges = [
     {
       icon: Key,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      iconBg: "#F3E8FF",
+      iconColor: "#7C3AED",
       title: "Password complexity updated",
       description: "Minimum length increased to 12 characters",
       time: "2 hours ago",
     },
     {
       icon: Lock,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "#DBEAFE",
+      iconColor: "#2563EB",
       title: "MFA grace period reduced",
       description: "Changed from 14 days to 7 days",
       time: "1 day ago",
     },
     {
       icon: Clock,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "#DCFCE7",
+      iconColor: "#16A34A",
       title: "Session timeout adjusted",
       description: "Idle timeout set to 30 minutes",
       time: "3 days ago",
@@ -123,187 +138,178 @@ export function SecurityPoliciesOverview() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Security Policies</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="text-blue-600 hover:text-blue-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/iam" className="text-blue-600 hover:text-blue-700">IAM</Link>
-              <span>/</span>
-              <span className="text-gray-900">Security Policies</span>
-            </nav>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="relative">
-              <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
-                <span className="text-white text-xs font-semibold">12</span>
-              </div>
-              <Button variant="outline" size="icon" className="w-10 h-10">
-                <span className="text-xl">🔔</span>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F8FAFC" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h4" fontWeight={800} color="#111827">
+              Security Policies
+            </Typography>
+            <Breadcrumbs sx={{ color: "#6B7280", mt: 1 }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="#2563EB">Home</Link>
+              <Link component={RouterLink} to="/karnovate/iam" underline="hover" color="#2563EB">IAM</Link>
+              <Typography color="#111827">Security Policies</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Box sx={{ position: "relative" }}>
+              <Box sx={{ position: "absolute", top: -4, right: -4, bgcolor: "#EF4444", color: "#FFFFFF", width: 20, height: 20, borderRadius: "50%", fontSize: 12, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                12
+              </Box>
+              <Button variant="outlined" sx={{ minWidth: 40, width: 40, height: 40, p: 0 }}>
+                <Bell size={18} />
               </Button>
-            </div>
-            <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-              + New Policy
+            </Box>
+            <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
+              New Policy
             </Button>
-          </div>
-        </div>
-      </div>
+          </Stack>
+        </Stack>
+      </Box>
 
-      <div className="p-8">
-        {/* Compliance Overview Banner */}
-        <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl shadow-lg p-8 mb-6 text-white">
-          <div className="flex items-start justify-between mb-6">
-            <div>
-              <h2 className="text-2xl font-bold mb-2">Security Compliance Overview</h2>
-              <p className="text-blue-100">Monitor and manage your organization's security policy compliance</p>
-            </div>
-            <div className="bg-white p-4 rounded-xl">
-              <Shield className="w-10 h-10 text-blue-600" />
-            </div>
-          </div>
+      <Box sx={{ p: 4 }}>
+        <Card sx={{ borderRadius: 3, mb: 3, color: "#FFFFFF", bgcolor: "linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)" }}>
+          <CardContent>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+              <Box>
+                <Typography variant="h5" fontWeight={800}>Security Compliance Overview</Typography>
+                <Typography variant="body2" color="rgba(255,255,255,0.8)">Monitor and manage your organization security policy compliance</Typography>
+              </Box>
+              <Box sx={{ bgcolor: "#FFFFFF", p: 2, borderRadius: 2 }}>
+                <Shield size={32} color="#2563EB" />
+              </Box>
+            </Stack>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
+              {complianceStats.map((stat) => {
+                const Icon = stat.icon;
+                return (
+                  <Card key={stat.sublabel} sx={{ flex: 1, bgcolor: "rgba(255,255,255,0.12)", borderRadius: 2 }}>
+                    <CardContent>
+                      <Box sx={{ width: 40, height: 40, bgcolor: stat.color, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center", mb: 2 }}>
+                        <Icon size={20} color="#FFFFFF" />
+                      </Box>
+                      <Typography variant="h4" fontWeight={800}>{stat.label}</Typography>
+                      <Typography variant="body2" color="rgba(255,255,255,0.8)">{stat.sublabel}</Typography>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </Stack>
+          </CardContent>
+        </Card>
 
-          <div className="grid grid-cols-4 gap-6">
-            {complianceStats.map((stat, index) => {
-              const Icon = stat.icon;
-              return (
-                <div key={index} className="bg-blue-500/30 backdrop-blur rounded-xl p-4">
-                  <div className={`${stat.iconBg} w-10 h-10 rounded-lg flex items-center justify-center mb-3`}>
-                    <Icon className="w-6 h-6 text-white" />
-                  </div>
-                  <h3 className="text-3xl font-bold mb-1">{stat.label}</h3>
-                  <p className="text-sm text-blue-100">{stat.sublabel}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <Stack direction={{ xs: "column", md: "row" }} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 2 }}>
+          <Typography variant="h6" fontWeight={700} color="#111827">Policy Categories</Typography>
+          <Stack direction="row" spacing={2}>
+            <Button variant="outlined" startIcon={<Filter size={16} />}>Filter</Button>
+            <Button variant="outlined">Export Report</Button>
+          </Stack>
+        </Stack>
 
-        {/* Filters */}
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-bold text-gray-900">Policy Categories</h2>
-          <div className="flex items-center gap-3">
-            <Button variant="outline" size="sm">
-              <Filter className="w-4 h-4 mr-2" />
-              Filter
-            </Button>
-            <Button variant="outline" size="sm">
-              Export Report
-            </Button>
-          </div>
-        </div>
-
-        {/* Main Policies */}
-        <div className="grid grid-cols-3 gap-6 mb-6">
-          {policies.map((policy, index) => {
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3} sx={{ mb: 3 }}>
+          {policies.map((policy) => {
             const Icon = policy.icon;
             return (
-              <div key={index} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
-                <div className="flex items-start justify-between mb-4">
-                  <div className={`${policy.iconBg} p-3 rounded-xl`}>
-                    <Icon className={`w-6 h-6 ${policy.iconColor}`} />
-                  </div>
-                  <Badge className={policy.statusColor}>{policy.status}</Badge>
-                </div>
+              <Card key={policy.name} sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+                <CardContent>
+                  <Stack direction="row" justifyContent="space-between" sx={{ mb: 2 }}>
+                    <Box sx={{ width: 48, height: 48, bgcolor: policy.iconBg, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <Icon size={22} color={policy.iconColor} />
+                    </Box>
+                    <Chip label={policy.status} size="small" sx={{ bgcolor: policy.statusColor, color: policy.statusText, fontWeight: 700 }} />
+                  </Stack>
+                  <Typography fontWeight={700} color="#111827" sx={{ mb: 1 }}>{policy.name}</Typography>
+                  <Typography variant="body2" color="#6B7280" sx={{ mb: 2 }}>{policy.description}</Typography>
 
-                <h3 className="font-bold text-gray-900 mb-2">{policy.name}</h3>
-                <p className="text-sm text-gray-600 mb-4">{policy.description}</p>
+                  <Stack spacing={1} sx={{ mb: 2 }}>
+                    {policy.details.map((detail) => (
+                      <Stack key={detail.label} direction="row" justifyContent="space-between">
+                        <Typography variant="caption" color="#6B7280">{detail.label}</Typography>
+                        <Typography variant="caption" fontWeight={600} color="#111827">{detail.value}</Typography>
+                      </Stack>
+                    ))}
+                  </Stack>
 
-                <div className="space-y-2 mb-4">
-                  {policy.details.map((detail, idx) => (
-                    <div key={idx} className="flex items-center justify-between text-xs">
-                      <span className="text-gray-600 flex items-center gap-1">
-                        <span className={`${policy.iconColor}`}>●</span>
-                        {detail.label}
-                      </span>
-                      <span className="font-medium text-gray-900">{detail.value}</span>
-                    </div>
-                  ))}
-                </div>
+                  <Box sx={{ mb: 2 }}>
+                    <Stack direction="row" justifyContent="space-between" sx={{ mb: 1 }}>
+                      <Typography variant="caption" color="#6B7280">Compliance Rate</Typography>
+                      <Typography variant="caption" fontWeight={700} color="#111827">{policy.complianceRate}%</Typography>
+                    </Stack>
+                    <LinearProgress variant="determinate" value={policy.complianceRate} sx={{ height: 6, borderRadius: 999, bgcolor: "#E5E7EB", "& .MuiLinearProgress-bar": { bgcolor: policy.complianceColor } }} />
+                  </Box>
 
-                <div className="mb-3">
-                  <div className="flex items-center justify-between text-xs mb-1">
-                    <span className="text-gray-600">Compliance Rate</span>
-                    <span className="font-semibold text-gray-900">{policy.complianceRate}%</span>
-                  </div>
-                  <Progress value={policy.complianceRate} className={`h-2 ${policy.complianceColor}`} />
-                </div>
-
-                <Button className={`w-full ${policy.iconColor} bg-transparent border-2 hover:bg-gray-50`}>
-                  Configure
-                </Button>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Additional Policies */}
-        <div className="grid grid-cols-2 gap-6 mb-6">
-          {additionalPolicies.map((policy, index) => {
-            const Icon = policy.icon;
-            return (
-              <div key={index} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center gap-3">
-                    <div className={`${policy.iconBg} p-3 rounded-xl`}>
-                      <Icon className={`w-6 h-6 ${policy.iconColor}`} />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-gray-900">{policy.name}</h3>
-                      <Badge className={policy.statusColor}>{policy.status}</Badge>
-                    </div>
-                  </div>
-                  <Button variant="ghost" size="icon">
-                    <span className="text-gray-400">→</span>
+                  <Button variant="outlined" fullWidth sx={{ borderColor: "#E5E7EB" }}>
+                    Configure
                   </Button>
-                </div>
-
-                <p className="text-sm text-gray-600 mb-4">{policy.description}</p>
-
-                <div className="grid grid-cols-2 gap-4">
-                  {policy.stats.map((stat, idx) => (
-                    <div key={idx} className="bg-gray-50 p-3 rounded-lg">
-                      <p className="text-xs text-gray-600 mb-1">{stat.label}</p>
-                      <p className="font-semibold text-gray-900">{stat.value}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                </CardContent>
+              </Card>
             );
           })}
-        </div>
+        </Stack>
 
-        {/* Recent Changes */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-gray-900">Recent Policy Changes</h3>
-            <Link to="/karnovate/audit-logs" className="text-sm text-blue-600 hover:text-blue-700">
-              View All
-            </Link>
-          </div>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3} sx={{ mb: 3 }}>
+          {additionalPolicies.map((policy) => {
+            const Icon = policy.icon;
+            return (
+              <Card key={policy.name} sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+                <CardContent>
+                  <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Box sx={{ width: 48, height: 48, bgcolor: policy.iconBg, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <Icon size={22} color={policy.iconColor} />
+                      </Box>
+                      <Box>
+                        <Typography fontWeight={700} color="#111827">{policy.name}</Typography>
+                        <Chip label={policy.status} size="small" sx={{ bgcolor: policy.statusColor, color: policy.statusText, fontWeight: 700, mt: 0.5 }} />
+                      </Box>
+                    </Stack>
+                    <Button variant="text" endIcon={<ArrowRight size={16} />}>
+                      View
+                    </Button>
+                  </Stack>
+                  <Typography variant="body2" color="#6B7280" sx={{ mb: 2 }}>{policy.description}</Typography>
+                  <Stack direction="row" spacing={2}>
+                    {policy.stats.map((stat) => (
+                      <Card key={stat.label} variant="outlined" sx={{ flex: 1, borderRadius: 2 }}>
+                        <CardContent sx={{ py: 1.5 }}>
+                          <Typography variant="caption" color="#6B7280">{stat.label}</Typography>
+                          <Typography fontWeight={700} color="#111827">{stat.value}</Typography>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </Stack>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </Stack>
 
-          <div className="space-y-3">
-            {recentChanges.map((change, index) => {
-              const Icon = change.icon;
-              return (
-                <div key={index} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
-                  <div className={`${change.iconBg} p-2 rounded-lg flex-shrink-0`}>
-                    <Icon className={`w-4 h-4 ${change.iconColor}`} />
-                  </div>
-                  <div className="flex-1">
-                    <p className="font-medium text-gray-900">{change.title}</p>
-                    <p className="text-sm text-gray-600">{change.description}</p>
-                  </div>
-                  <span className="text-xs text-gray-500 whitespace-nowrap">{change.time}</span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <CardContent>
+            <Stack direction={{ xs: "column", md: "row" }} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 2 }}>
+              <Typography variant="h6" fontWeight={700} color="#111827">Recent Policy Changes</Typography>
+              <Link component={RouterLink} to="/karnovate/audit-logs" underline="hover" color="#2563EB">View All</Link>
+            </Stack>
+            <Stack spacing={2}>
+              {recentChanges.map((change) => {
+                const Icon = change.icon;
+                return (
+                  <Stack key={change.title} direction="row" spacing={2} alignItems="flex-start" sx={{ p: 2, bgcolor: "#F9FAFB", borderRadius: 2 }}>
+                    <Box sx={{ width: 36, height: 36, bgcolor: change.iconBg, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <Icon size={16} color={change.iconColor} />
+                    </Box>
+                    <Box sx={{ flex: 1 }}>
+                      <Typography fontWeight={600} color="#111827">{change.title}</Typography>
+                      <Typography variant="body2" color="#6B7280">{change.description}</Typography>
+                    </Box>
+                    <Typography variant="caption" color="#6B7280">{change.time}</Typography>
+                  </Stack>
+                );
+              })}
+            </Stack>
+          </CardContent>
+        </Card>
+      </Box>
+    </Box>
   );
 }

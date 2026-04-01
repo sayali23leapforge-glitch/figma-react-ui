@@ -1,389 +1,286 @@
-import { TrendingUp } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  FormControlLabel,
+  Grid,
+  Slider,
+  Stack,
+  Switch,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+  Typography,
+  Avatar,
+} from "@mui/material";
+import { TrendingUp, Info, CheckCircle, Settings, Zap, MessageSquare, Clock, Crown, RefreshCw, Save } from "lucide-react";
 
 export function PriorityUpgrade() {
   const recentUpgrades = [
     {
       ticketId: "RTK-8472",
       customer: { name: "Sarah Chen", avatar: "https://i.pravatar.cc/150?img=5" },
-      from: "⬇️ Low",
-      fromBadge: "bg-blue-100 text-blue-700",
-      to: "➡️ Medium",
-      toBadge: "bg-orange-100 text-orange-700",
+      from: "Low",
+      to: "Medium",
       reason: "Time Threshold",
       time: "2h 14m ago",
-      status: "✓ Resolved",
-      statusBadge: "bg-green-100 text-green-700",
+      status: "Resolved",
     },
     {
       ticketId: "RTK-8461",
       customer: { name: "Marcus Rodriguez", avatar: "https://i.pravatar.cc/150?img=7" },
-      from: "➡️ Medium",
-      fromBadge: "bg-orange-100 text-orange-700",
-      to: "⬆️ High",
-      toBadge: "bg-red-100 text-red-700",
+      from: "Medium",
+      to: "High",
       reason: "SLA Threshold",
       time: "4h 32m ago",
-      status: "⏳ In Progress",
-      statusBadge: "bg-yellow-100 text-yellow-700",
+      status: "In Progress",
     },
     {
       ticketId: "RTK-8445",
       customer: { name: "Emma Watson", avatar: "https://i.pravatar.cc/150?img=9" },
-      from: "! High",
-      fromBadge: "bg-red-100 text-red-700",
-      to: "🔴 Critical",
-      toBadge: "bg-red-600 text-white",
+      from: "High",
+      to: "Critical",
       reason: "VIP Customer",
       time: "6h 45m ago",
-      status: "✓ Resolved",
-      statusBadge: "bg-green-100 text-green-700",
+      status: "Resolved",
     },
     {
       ticketId: "RTK-8423",
       customer: { name: "David Park", avatar: "https://i.pravatar.cc/150?img=11" },
-      from: "➡️ Medium",
-      fromBadge: "bg-orange-100 text-orange-700",
-      to: "⬆️ High",
-      toBadge: "bg-red-100 text-red-700",
+      from: "Medium",
+      to: "High",
       reason: "Follow-ups",
       time: "1d 3h ago",
-      status: "✓ Resolved",
-      statusBadge: "bg-green-100 text-green-700",
+      status: "Resolved",
     },
   ];
 
+  const statusChip = (status: string) => {
+    if (status === "Resolved") return { label: status, color: "success" as const };
+    return { label: status, color: "warning" as const };
+  };
+
+  const levelChip = (level: string) => {
+    if (level === "Critical") return { label: level, color: "error" as const };
+    if (level === "High") return { label: level, color: "warning" as const };
+    if (level === "Medium") return { label: level, color: "info" as const };
+    return { label: level, color: "default" as const };
+  };
+
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Priority Upgrade</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <span className="text-blue-600">Home</span>
-            <span>/</span>
-            <span className="text-blue-600">SLA Management</span>
-            <span>/</span>
-            <span className="text-gray-900">Priority Upgrade</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">+ New Ticket</button>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mb={3}>
+        <Box>
+          <Typography variant="h5" fontWeight={700}>Priority Upgrade</Typography>
+          <Stack direction="row" spacing={1} mt={1}>
+            <Typography variant="body2" color="primary">Home</Typography>
+            <Typography variant="body2" color="text.secondary">/</Typography>
+            <Typography variant="body2" color="primary">SLA Management</Typography>
+            <Typography variant="body2" color="text.secondary">/</Typography>
+            <Typography variant="body2" color="text.primary">Priority Upgrade</Typography>
+          </Stack>
+        </Box>
+        <Button variant="contained">New Ticket</Button>
+      </Stack>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-3 gap-6 mb-8">
-        <div className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-6 text-white">
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
-              <TrendingUp className="w-6 h-6" />
-            </div>
-            <span className="px-2 py-1 bg-purple-700 rounded text-xs font-medium">ACTIVE</span>
-          </div>
-          <p className="text-4xl font-bold mb-2">Auto</p>
-          <p className="text-purple-100 mb-1">Priority Upgrade System</p>
-          <p className="text-sm text-purple-200">Automatically escalates ticket priority</p>
-        </div>
+      <Grid container spacing={3} mb={4}>
+        <Grid item xs={12} md={4}>
+          <Card sx={{ borderRadius: 2, background: "linear-gradient(135deg, #7c3aed, #6d28d9)", color: "#fff" }}>
+            <CardContent>
+              <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
+                <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "rgba(255,255,255,0.2)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <TrendingUp size={22} />
+                </Box>
+                <Chip label="ACTIVE" size="small" sx={{ backgroundColor: "#5b21b6", color: "#fff" }} />
+              </Stack>
+              <Typography variant="h3" fontWeight={700} mb={1}>Auto</Typography>
+              <Typography color="#e9d5ff" mb={0.5}>Priority Upgrade System</Typography>
+              <Typography variant="body2" color="#ddd6fe">Automatically escalates ticket priority</Typography>
+            </CardContent>
+          </Card>
+        </Grid>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-              <span className="text-2xl">ℹ️</span>
-            </div>
-          </div>
-          <p className="text-4xl font-bold text-gray-900 mb-1">34</p>
-          <p className="text-sm text-gray-600 mb-1">Upgraded This Month</p>
-          <p className="text-xs text-gray-500">Automatic priority increases</p>
-        </div>
+        <Grid item xs={12} md={4}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <CardContent>
+              <Box sx={{ width: 48, height: 48, borderRadius: "50%", backgroundColor: "#dbeafe", display: "flex", alignItems: "center", justifyContent: "center", mb: 2 }}>
+                <Info size={20} color="#2563eb" />
+              </Box>
+              <Typography variant="h3" fontWeight={700}>34</Typography>
+              <Typography variant="body2" color="text.secondary">Upgraded This Month</Typography>
+              <Typography variant="caption" color="text.secondary">Automatic priority increases</Typography>
+            </CardContent>
+          </Card>
+        </Grid>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-              <span className="text-2xl">✓</span>
-            </div>
-          </div>
-          <p className="text-4xl font-bold text-gray-900 mb-1">89%</p>
-          <p className="text-sm text-gray-600 mb-1">Success Rate</p>
-          <p className="text-xs text-gray-500">Resolved after upgrade</p>
-        </div>
-      </div>
+        <Grid item xs={12} md={4}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <CardContent>
+              <Box sx={{ width: 48, height: 48, borderRadius: "50%", backgroundColor: "#dcfce7", display: "flex", alignItems: "center", justifyContent: "center", mb: 2 }}>
+                <CheckCircle size={20} color="#16a34a" />
+              </Box>
+              <Typography variant="h3" fontWeight={700}>89%</Typography>
+              <Typography variant="body2" color="text.secondary">Success Rate</Typography>
+              <Typography variant="caption" color="text.secondary">Resolved after upgrade</Typography>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
 
-      <div className="grid grid-cols-2 gap-6">
-        {/* Upgrade Rules */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-              <span className="text-lg">⚙️</span>
-            </div>
-            <div>
-              <h2 className="text-lg font-bold text-gray-900">Upgrade Rules</h2>
-              <p className="text-sm text-gray-600">Configure automatic priority escalation</p>
-            </div>
-          </div>
+      <Grid container spacing={3}>
+        <Grid item xs={12} md={6}>
+          <Card variant="outlined" sx={{ borderRadius: 2, p: 3 }}>
+            <Stack direction="row" spacing={2} alignItems="center" mb={3}>
+              <Box sx={{ width: 40, height: 40, borderRadius: 2, backgroundColor: "#ede9fe", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Settings size={20} color="#7c3aed" />
+              </Box>
+              <Box>
+                <Typography variant="h6" fontWeight={700}>Upgrade Rules</Typography>
+                <Typography variant="body2" color="text.secondary">Configure automatic priority escalation</Typography>
+              </Box>
+            </Stack>
 
-          <div className="space-y-4">
-            {/* Medium to High */}
-            <div className="border border-orange-200 rounded-lg p-4 bg-orange-50">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <span className="w-8 h-8 bg-orange-500 rounded flex items-center justify-center text-white font-bold text-sm">M</span>
-                  <div>
-                    <p className="font-bold text-gray-900">Medium → High</p>
-                    <p className="text-xs text-gray-600">After 6 hours</p>
-                  </div>
-                </div>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" className="sr-only peer" defaultChecked />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-              </div>
-
-              <div className="mb-3">
-                <label className="block text-sm font-medium text-gray-700 mb-2">Time Threshold</label>
-                <div className="flex items-center gap-2 mb-1">
-                  <input type="range" min="1" max="24" defaultValue="6" className="flex-1" />
-                  <span className="text-sm font-medium text-orange-600">6 hours</span>
-                </div>
-                <div className="flex justify-between text-xs text-gray-500">
-                  <span>1h</span>
-                  <span>12h</span>
-                  <span>24h</span>
-                </div>
-              </div>
-            </div>
-
-            {/* High to Critical */}
-            <div className="border border-red-200 rounded-lg p-4 bg-red-50">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <span className="w-8 h-8 bg-red-500 rounded flex items-center justify-center text-white font-bold text-sm">H</span>
-                  <div>
-                    <p className="font-bold text-gray-900">High → Critical</p>
-                    <p className="text-xs text-gray-600">After 3 hours</p>
-                  </div>
-                </div>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" className="sr-only peer" defaultChecked />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-              </div>
-
-              <div className="mb-3">
-                <label className="block text-sm font-medium text-gray-700 mb-2">Time Threshold</label>
-                <div className="flex items-center gap-2 mb-1">
-                  <input type="range" min="1" max="12" defaultValue="3" className="flex-1" />
-                  <span className="text-sm font-medium text-red-600">3 hours</span>
-                </div>
-                <div className="flex justify-between text-xs text-gray-500">
-                  <span>1h</span>
-                  <span>6h</span>
-                  <span>12h</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Low to Medium */}
-            <div className="border border-blue-200 rounded-lg p-4 bg-blue-50">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <span className="w-8 h-8 bg-blue-500 rounded flex items-center justify-center text-white font-bold text-sm">L</span>
-                  <div>
-                    <p className="font-bold text-gray-900">Low → Medium</p>
-                    <p className="text-xs text-gray-600">After 16 hours</p>
-                  </div>
-                </div>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" className="sr-only peer" />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-              </div>
-
-              <div className="mb-3">
-                <label className="block text-sm font-medium text-gray-700 mb-2">Time Threshold</label>
-                <div className="flex items-center gap-2 mb-1">
-                  <input type="range" min="4" max="48" defaultValue="16" className="flex-1" />
-                  <span className="text-sm font-medium text-blue-600">16 hours</span>
-                </div>
-                <div className="flex justify-between text-xs text-gray-500">
-                  <span>4h</span>
-                  <span>24h</span>
-                  <span>48h</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex gap-3 mt-6">
-            <button className="flex-1 px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600">💾 Save Configuration</button>
-            <button className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">🔄 Reset</button>
-          </div>
-        </div>
-
-        {/* Upgrade Conditions */}
-        <div className="space-y-6">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                <span className="text-lg">⚡</span>
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-gray-900">Upgrade Conditions</h2>
-                <p className="text-sm text-gray-600">Additional triggers for priority escalation</p>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">💬</span>
-                  <div>
-                    <p className="font-medium text-gray-900">Customer Follow-ups</p>
-                    <p className="text-xs text-gray-600">3+ messages without response</p>
-                  </div>
-                </div>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" className="sr-only peer" defaultChecked />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-              </div>
-
-              <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">⏱️</span>
-                  <div>
-                    <p className="font-medium text-gray-900">SLA Threshold</p>
-                    <p className="text-xs text-gray-600">Upgrade at 80% SLA consumed</p>
-                  </div>
-                </div>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" className="sr-only peer" defaultChecked />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-              </div>
-
-              <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">👑</span>
-                  <div>
-                    <p className="font-medium text-gray-900">VIP Customer</p>
-                    <p className="text-xs text-gray-600">Immediate priority boost</p>
-                  </div>
-                </div>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" className="sr-only peer" defaultChecked />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-              </div>
-
-              <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">😠</span>
-                  <div>
-                    <p className="font-medium text-gray-900">Negative Sentiment</p>
-                    <p className="text-xs text-gray-600">Detected frustration in messages</p>
-                  </div>
-                </div>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" className="sr-only peer" />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-              </div>
-
-              <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">🔄</span>
-                  <div>
-                    <p className="font-medium text-gray-900">Reassignment</p>
-                    <p className="text-xs text-gray-600">After 2+ agent transfers</p>
-                  </div>
-                </div>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" className="sr-only peer" defaultChecked />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-              </div>
-
-              <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">🎯</span>
-                  <div>
-                    <p className="font-medium text-gray-900">Smart Escalation</p>
-                    <p className="text-xs text-gray-600">Multiple conditions can trigger simultaneously for faster response</p>
-                  </div>
-                </div>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" className="sr-only peer" defaultChecked />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Recent Priority Upgrades */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 mt-6">
-        <div className="p-6 border-b border-gray-200">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-              <span className="text-lg">🔄</span>
-            </div>
-            <div>
-              <h2 className="text-lg font-bold text-gray-900">Recent Priority Upgrades</h2>
-              <p className="text-sm text-gray-600">Last 7 days activity</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ticket ID</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Customer</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">From</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">To</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Reason</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Time</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-200">
-              {recentUpgrades.map((upgrade, i) => (
-                <tr key={i} className="hover:bg-gray-50">
-                  <td className="px-6 py-4">
-                    <span className="font-medium text-blue-600">{upgrade.ticketId}</span>
-                  </td>
-                  <td className="px-6 py-4">
-                    <div className="flex items-center gap-2">
-                      <Avatar className="w-8 h-8">
-                        <AvatarImage src={upgrade.customer.avatar} />
-                        <AvatarFallback>{upgrade.customer.name[0]}</AvatarFallback>
-                      </Avatar>
-                      <span className="text-gray-900">{upgrade.customer.name}</span>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4">
-                    <span className={`px-2 py-1 rounded text-xs font-medium ${upgrade.fromBadge}`}>
-                      {upgrade.from}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4">
-                    <span className={`px-2 py-1 rounded text-xs font-medium ${upgrade.toBadge}`}>
-                      {upgrade.to}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 text-gray-900">{upgrade.reason}</td>
-                  <td className="px-6 py-4 text-gray-600">{upgrade.time}</td>
-                  <td className="px-6 py-4">
-                    <span className={`px-2 py-1 rounded text-xs font-medium ${upgrade.statusBadge}`}>
-                      {upgrade.status}
-                    </span>
-                  </td>
-                </tr>
+            <Stack spacing={2}>
+              {[
+                { title: "Medium to High", color: "#ffedd5", label: "6 hours", min: 1, max: 24, value: 6, enabled: true },
+                { title: "High to Critical", color: "#fee2e2", label: "3 hours", min: 1, max: 12, value: 3, enabled: true },
+                { title: "Low to Medium", color: "#dbeafe", label: "16 hours", min: 4, max: 48, value: 16, enabled: false },
+              ].map((rule) => (
+                <Box key={rule.title} sx={{ border: "1px solid #e5e7eb", borderRadius: 2, p: 2, backgroundColor: rule.color }}>
+                  <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
+                    <Box>
+                      <Typography fontWeight={700}>{rule.title}</Typography>
+                      <Typography variant="caption" color="text.secondary">After {rule.label}</Typography>
+                    </Box>
+                    <FormControlLabel control={<Switch defaultChecked={rule.enabled} />} label="" />
+                  </Stack>
+                  <Typography variant="body2" fontWeight={600} mb={1}>Time Threshold</Typography>
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <Slider value={rule.value} min={rule.min} max={rule.max} size="small" />
+                    <Typography variant="body2" color="text.secondary">{rule.label}</Typography>
+                  </Stack>
+                </Box>
               ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
+            </Stack>
+
+            <Stack direction="row" spacing={2} mt={3}>
+              <Button variant="contained" startIcon={<Save size={16} />}>
+                Save Configuration
+              </Button>
+              <Button variant="outlined" startIcon={<RefreshCw size={16} />}>
+                Reset
+              </Button>
+            </Stack>
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} md={6}>
+          <Card variant="outlined" sx={{ borderRadius: 2, p: 3 }}>
+            <Stack direction="row" spacing={2} alignItems="center" mb={3}>
+              <Box sx={{ width: 40, height: 40, borderRadius: 2, backgroundColor: "#dbeafe", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Zap size={20} color="#2563eb" />
+              </Box>
+              <Box>
+                <Typography variant="h6" fontWeight={700}>Upgrade Conditions</Typography>
+                <Typography variant="body2" color="text.secondary">Additional triggers for priority escalation</Typography>
+              </Box>
+            </Stack>
+
+            <Stack spacing={2}>
+              {[
+                { title: "Customer Follow-ups", desc: "3+ messages without response", icon: MessageSquare, enabled: true },
+                { title: "SLA Threshold", desc: "Upgrade at 80% SLA consumed", icon: Clock, enabled: true },
+                { title: "VIP Customer", desc: "Immediate priority boost", icon: Crown, enabled: true },
+                { title: "Negative Sentiment", desc: "Detected frustration in messages", icon: AlertTriangle, enabled: false },
+                { title: "Reassignment", desc: "After 2+ agent transfers", icon: RefreshCw, enabled: true },
+                { title: "Smart Escalation", desc: "Multiple conditions can trigger simultaneously for faster response", icon: Zap, enabled: true },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Box key={item.title} sx={{ p: 2, borderRadius: 2, border: "1px solid #e5e7eb", backgroundColor: item.enabled ? "#eff6ff" : "#f8fafc" }}>
+                    <Stack direction="row" justifyContent="space-between" alignItems="center">
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Icon size={18} />
+                        <Box>
+                          <Typography fontWeight={600}>{item.title}</Typography>
+                          <Typography variant="caption" color="text.secondary">{item.desc}</Typography>
+                        </Box>
+                      </Stack>
+                      <FormControlLabel control={<Switch defaultChecked={item.enabled} />} label="" />
+                    </Stack>
+                  </Box>
+                );
+              })}
+            </Stack>
+          </Card>
+        </Grid>
+      </Grid>
+
+      <Card variant="outlined" sx={{ borderRadius: 2, mt: 3 }}>
+        <Box p={3} borderBottom="1px solid" borderColor="divider">
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Box sx={{ width: 40, height: 40, borderRadius: 2, backgroundColor: "#dcfce7", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <RefreshCw size={20} color="#16a34a" />
+            </Box>
+            <Box>
+              <Typography variant="h6" fontWeight={700}>Recent Priority Upgrades</Typography>
+              <Typography variant="body2" color="text.secondary">Last 7 days activity</Typography>
+            </Box>
+          </Stack>
+        </Box>
+
+        <Box sx={{ overflowX: "auto" }}>
+          <Table>
+            <TableHead>
+              <TableRow sx={{ backgroundColor: "#f8fafc" }}>
+                <TableCell>Ticket ID</TableCell>
+                <TableCell>Customer</TableCell>
+                <TableCell>From</TableCell>
+                <TableCell>To</TableCell>
+                <TableCell>Reason</TableCell>
+                <TableCell>Time</TableCell>
+                <TableCell>Status</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {recentUpgrades.map((upgrade) => {
+                const from = levelChip(upgrade.from);
+                const to = levelChip(upgrade.to);
+                const status = statusChip(upgrade.status);
+                return (
+                  <TableRow key={upgrade.ticketId} hover>
+                    <TableCell>
+                      <Typography color="primary" fontWeight={600}>{upgrade.ticketId}</Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Avatar src={upgrade.customer.avatar} sx={{ width: 32, height: 32 }} />
+                        <Typography variant="body2">{upgrade.customer.name}</Typography>
+                      </Stack>
+                    </TableCell>
+                    <TableCell>
+                      <Chip label={from.label} color={from.color} size="small" />
+                    </TableCell>
+                    <TableCell>
+                      <Chip label={to.label} color={to.color} size="small" />
+                    </TableCell>
+                    <TableCell>{upgrade.reason}</TableCell>
+                    <TableCell>{upgrade.time}</TableCell>
+                    <TableCell>
+                      <Chip label={status.label} color={status.color} size="small" />
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </Box>
+      </Card>
+    </Box>
   );
 }

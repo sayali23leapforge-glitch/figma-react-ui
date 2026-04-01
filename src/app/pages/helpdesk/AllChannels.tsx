@@ -1,11 +1,28 @@
-import { Mail, MessageSquare, Phone, Share2, TrendingUp, Users } from "lucide-react";
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  Grid,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+} from "@mui/material";
+import { Mail, MessageSquare, Phone, Share2, TrendingUp } from "lucide-react";
 
 export function AllChannels() {
   const channels = [
     {
       name: "Email Support",
       icon: Mail,
-      color: "bg-blue-500",
+      color: "#3b82f6",
       active: 145,
       total: 1847,
       responseTime: "2.3h",
@@ -15,7 +32,7 @@ export function AllChannels() {
     {
       name: "Live Chat",
       icon: MessageSquare,
-      color: "bg-green-500",
+      color: "#10b981",
       active: 98,
       total: 1234,
       responseTime: "1.2m",
@@ -25,7 +42,7 @@ export function AllChannels() {
     {
       name: "Phone Support",
       icon: Phone,
-      color: "bg-purple-500",
+      color: "#8b5cf6",
       active: 52,
       total: 645,
       responseTime: "45s",
@@ -35,7 +52,7 @@ export function AllChannels() {
     {
       name: "Social Media",
       icon: Share2,
-      color: "bg-orange-500",
+      color: "#f97316",
       active: 29,
       total: 423,
       responseTime: "15m",
@@ -87,138 +104,199 @@ export function AllChannels() {
     },
   ];
 
+  const channelChip = (channel: string) => {
+    if (channel === "Email") {
+      return { label: channel, color: "info" as const };
+    }
+    if (channel === "Chat") {
+      return { label: channel, color: "success" as const };
+    }
+    if (channel === "Phone") {
+      return { label: channel, color: "secondary" as const };
+    }
+    return { label: channel, color: "warning" as const };
+  };
+
+  const priorityChip = (priority: string) => {
+    if (priority === "urgent") {
+      return { label: priority, color: "error" as const };
+    }
+    if (priority === "high") {
+      return { label: priority, color: "warning" as const };
+    }
+    if (priority === "medium") {
+      return { label: priority, color: "info" as const };
+    }
+    return { label: priority, color: "default" as const };
+  };
+
+  const statusChip = (status: string) => {
+    if (status === "resolved") {
+      return { label: status, color: "success" as const };
+    }
+    if (status === "in-progress") {
+      return { label: status, color: "secondary" as const };
+    }
+    return { label: status, color: "info" as const };
+  };
+
   return (
-    <div className="p-6">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">All Channels</h1>
-        <p className="text-gray-500">Manage all customer support channels in one place</p>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Box mb={3}>
+        <Typography variant="h4" fontWeight={700} color="text.primary">
+          All Channels
+        </Typography>
+        <Typography color="text.secondary">
+          Manage all customer support channels in one place
+        </Typography>
+      </Box>
 
-      {/* Channel Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        {channels.map((channel) => (
-          <div key={channel.name} className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-4">
-                <div className={`${channel.color} w-12 h-12 rounded-lg flex items-center justify-center`}>
-                  <channel.icon className="w-6 h-6 text-white" />
-                </div>
-                <div className="flex items-center gap-1 text-sm text-green-600">
-                  <TrendingUp className="w-4 h-4" />
-                  <span>{channel.trend}</span>
-                </div>
-              </div>
-              
-              <h3 className="font-bold text-gray-900 mb-4">{channel.name}</h3>
-              
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-500">Active</span>
-                  <span className="text-sm font-bold text-gray-900">{channel.active}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-500">Total</span>
-                  <span className="text-sm font-bold text-gray-900">{channel.total}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-500">Avg Response</span>
-                  <span className="text-sm font-bold text-gray-900">{channel.responseTime}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-500">Satisfaction</span>
-                  <span className="text-sm font-bold text-green-600">{channel.satisfaction}</span>
-                </div>
-              </div>
-            </div>
-            <div className={`${channel.color} h-1`}></div>
-          </div>
-        ))}
-      </div>
+      <Grid container spacing={3} mb={4}>
+        {channels.map((channel) => {
+          const Icon = channel.icon;
+          return (
+            <Grid item xs={12} md={6} lg={3} key={channel.name}>
+              <Card variant="outlined" sx={{ borderRadius: 2, overflow: "hidden", height: "100%" }}>
+                <CardContent sx={{ p: 3 }}>
+                  <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
+                    <Box
+                      sx={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: 2,
+                        backgroundColor: channel.color,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        color: "#fff",
+                      }}
+                    >
+                      <Icon size={24} />
+                    </Box>
+                    <Stack direction="row" spacing={0.5} alignItems="center" color="success.main">
+                      <TrendingUp size={16} />
+                      <Typography variant="body2" fontWeight={600}>
+                        {channel.trend}
+                      </Typography>
+                    </Stack>
+                  </Stack>
 
-      {/* Recent Conversations */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-        <div className="p-6 border-b border-gray-200 flex items-center justify-between">
-          <div>
-            <h2 className="text-xl font-bold text-gray-900">Recent Conversations</h2>
-            <p className="text-sm text-gray-500 mt-1">Latest customer interactions across all channels</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <button className="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
-              Filter
-            </button>
-            <button className="px-4 py-2 bg-blue-500 text-white rounded-lg text-sm font-medium hover:bg-blue-600">
-              New Conversation
-            </button>
-          </div>
-        </div>
-        
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Channel</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Customer</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Subject</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Priority</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Agent</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Time</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-200">
-              {recentConversations.map((conv) => (
-                <tr key={conv.id} className="hover:bg-gray-50 cursor-pointer">
-                  <td className="px-6 py-4">
-                    <span className="text-sm font-mono text-gray-900">{conv.id}</span>
-                  </td>
-                  <td className="px-6 py-4">
-                    <span className={`px-2 py-1 rounded text-xs font-medium ${
-                      conv.channel === "Email" ? "bg-blue-100 text-blue-700" :
-                      conv.channel === "Chat" ? "bg-green-100 text-green-700" :
-                      conv.channel === "Phone" ? "bg-purple-100 text-purple-700" :
-                      "bg-orange-100 text-orange-700"
-                    }`}>
-                      {conv.channel}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4">
-                    <span className="text-sm text-gray-900">{conv.customer}</span>
-                  </td>
-                  <td className="px-6 py-4">
-                    <span className="text-sm text-gray-900">{conv.subject}</span>
-                  </td>
-                  <td className="px-6 py-4">
-                    <span className={`px-2 py-1 rounded text-xs font-medium ${
-                      conv.priority === "urgent" ? "bg-red-100 text-red-700" :
-                      conv.priority === "high" ? "bg-orange-100 text-orange-700" :
-                      conv.priority === "medium" ? "bg-yellow-100 text-yellow-700" :
-                      "bg-gray-100 text-gray-700"
-                    }`}>
-                      {conv.priority}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4">
-                    <span className="text-sm text-gray-600">{conv.agent}</span>
-                  </td>
-                  <td className="px-6 py-4">
-                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                      conv.status === "resolved" ? "bg-green-100 text-green-700" :
-                      conv.status === "in-progress" ? "bg-purple-100 text-purple-700" :
-                      "bg-blue-100 text-blue-700"
-                    }`}>
-                      {conv.status}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4">
-                    <span className="text-sm text-gray-500">{conv.time}</span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
+                  <Typography variant="h6" fontWeight={700} color="text.primary" mb={2}>
+                    {channel.name}
+                  </Typography>
+
+                  <Stack spacing={1.5}>
+                    <Stack direction="row" justifyContent="space-between">
+                      <Typography variant="body2" color="text.secondary">
+                        Active
+                      </Typography>
+                      <Typography variant="body2" fontWeight={700} color="text.primary">
+                        {channel.active}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" justifyContent="space-between">
+                      <Typography variant="body2" color="text.secondary">
+                        Total
+                      </Typography>
+                      <Typography variant="body2" fontWeight={700} color="text.primary">
+                        {channel.total}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" justifyContent="space-between">
+                      <Typography variant="body2" color="text.secondary">
+                        Avg Response
+                      </Typography>
+                      <Typography variant="body2" fontWeight={700} color="text.primary">
+                        {channel.responseTime}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" justifyContent="space-between">
+                      <Typography variant="body2" color="text.secondary">
+                        Satisfaction
+                      </Typography>
+                      <Typography variant="body2" fontWeight={700} color="success.main">
+                        {channel.satisfaction}
+                      </Typography>
+                    </Stack>
+                  </Stack>
+                </CardContent>
+                <Box sx={{ height: 4, backgroundColor: channel.color }} />
+              </Card>
+            </Grid>
+          );
+        })}
+      </Grid>
+
+      <Card variant="outlined" sx={{ borderRadius: 2 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" p={3}>
+          <Box>
+            <Typography variant="h6" fontWeight={700}>
+              Recent Conversations
+            </Typography>
+            <Typography variant="body2" color="text.secondary" mt={0.5}>
+              Latest customer interactions across all channels
+            </Typography>
+          </Box>
+          <Stack direction="row" spacing={2}>
+            <Button variant="outlined">Filter</Button>
+            <Button variant="contained">New Conversation</Button>
+          </Stack>
+        </Stack>
+        <Divider />
+        <TableContainer>
+          <Table>
+            <TableHead>
+              <TableRow sx={{ backgroundColor: "#f8fafc" }}>
+                <TableCell>ID</TableCell>
+                <TableCell>Channel</TableCell>
+                <TableCell>Customer</TableCell>
+                <TableCell>Subject</TableCell>
+                <TableCell>Priority</TableCell>
+                <TableCell>Agent</TableCell>
+                <TableCell>Status</TableCell>
+                <TableCell>Time</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {recentConversations.map((conv) => {
+                const channel = channelChip(conv.channel);
+                const priority = priorityChip(conv.priority);
+                const status = statusChip(conv.status);
+                return (
+                  <TableRow key={conv.id} hover>
+                    <TableCell>
+                      <Typography variant="body2" fontFamily="monospace" color="text.primary">
+                        {conv.id}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Chip label={channel.label} color={channel.color} size="small" />
+                    </TableCell>
+                    <TableCell>{conv.customer}</TableCell>
+                    <TableCell>{conv.subject}</TableCell>
+                    <TableCell>
+                      <Chip label={priority.label} color={priority.color} size="small" />
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2" color="text.secondary">
+                        {conv.agent}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Chip label={status.label} color={status.color} size="small" />
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2" color="text.secondary">
+                        {conv.time}
+                      </Typography>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      </Card>
+    </Box>
   );
 }

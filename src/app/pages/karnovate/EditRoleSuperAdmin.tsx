@@ -1,269 +1,240 @@
-import { Link } from "react-router";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Checkbox,
+  FormControlLabel,
+  Grid,
+  Link as MuiLink,
+  OutlinedInput,
+  Paper,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
+
+const permissionGroups = [
+  {
+    name: "User Management",
+    desc: "Control user lifecycle and user access",
+    headerBg: "#e3f2fd",
+    badgeBg: "#1976d2",
+    badgeText: "Select All (8)",
+    permissions: [
+      "Create Users",
+      "Edit Users",
+      "Delete Users",
+      "View Users",
+      "Manage User Status",
+      "Reset Passwords",
+      "Assign Roles",
+      "Export User Data",
+    ],
+    checkedCount: 8,
+  },
+  {
+    name: "Role Management",
+    desc: "Manage roles and permissions",
+    headerBg: "#f3e5f5",
+    badgeBg: "#6a1b9a",
+    badgeText: "Select All (7)",
+    permissions: [
+      "Create Roles",
+      "Edit Roles",
+      "Delete Roles",
+      "View Roles",
+      "Assign Permissions",
+      "Clone Roles",
+      "Manage Permissions",
+    ],
+    checkedCount: 7,
+  },
+  {
+    name: "Tenant Management",
+    desc: "Multi-tenant provisioning",
+    headerBg: "#e8f5e9",
+    badgeBg: "#2e7d32",
+    badgeText: "Select All (8)",
+    permissions: [
+      "Create Tenants",
+      "Edit Tenants",
+      "Delete Tenants",
+      "View Tenants",
+      "Manage Subscriptions",
+      "Configure Settings",
+      "Billing Management",
+      "Tenant Analytics",
+    ],
+    checkedCount: 8,
+  },
+  {
+    name: "Security & Audit",
+    desc: "Security monitoring and logs",
+    headerBg: "#ffebee",
+    badgeBg: "#d32f2f",
+    badgeText: "Select All (6)",
+    permissions: [
+      "View Audit Logs",
+      "Export Logs",
+      "Security Alerts",
+      "Manage Policies",
+      "Backup & Restore",
+      "Audit Reports",
+    ],
+    checkedCount: 4,
+  },
+  {
+    name: "System Administration",
+    desc: "System-level configuration and management",
+    headerBg: "#f5f5f5",
+    badgeBg: "#616161",
+    badgeText: "Select All (4)",
+    permissions: [
+      "System Configuration",
+      "Database Management",
+      "Email Templates",
+      "System Monitoring",
+      "Notification Settings",
+      "Backup & Restore",
+    ],
+    checkedCount: 3,
+  },
+];
 
 export function EditRoleSuperAdmin() {
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Edit Role</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <Link to="/karnovate" className="text-blue-600 hover:underline">Home</Link>
-            <span>/</span>
-            <Link to="/karnovate/roles" className="text-blue-600 hover:underline">Roles</Link>
-            <span>/</span>
-            <Link to="/karnovate/senior-developer-role" className="text-blue-600 hover:underline">Super Admin</Link>
-            <span>/</span>
-            <span className="text-gray-900">Edit</span>
-          </nav>
-        </div>
-        <div className="flex gap-2">
-          <button className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
-            ✕ Cancel
-          </button>
-          <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-            👁️ Preview Changes
-          </button>
-          <button className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
-            💾 Save Changes
-          </button>
-        </div>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700} color="text.primary">
+            Edit Role
+          </Typography>
+          <Breadcrumbs sx={{ mt: 0.5 }}>
+            <MuiLink component={RouterLink} to="/karnovate" underline="hover" color="primary">
+              Home
+            </MuiLink>
+            <MuiLink component={RouterLink} to="/karnovate/roles" underline="hover" color="primary">
+              Roles
+            </MuiLink>
+            <MuiLink component={RouterLink} to="/karnovate/senior-developer-role" underline="hover" color="primary">
+              Super Admin
+            </MuiLink>
+            <Typography color="text.primary">Edit</Typography>
+          </Breadcrumbs>
+        </Box>
+        <Stack direction="row" spacing={1.5}>
+          <Button variant="outlined" color="inherit">
+            Cancel
+          </Button>
+          <Button variant="contained" color="info">
+            Preview Changes
+          </Button>
+          <Button variant="contained" color="warning">
+            Save Changes
+          </Button>
+        </Stack>
+      </Stack>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <h2 className="text-xl font-bold text-gray-900 mb-6">Basic Information</h2>
+      <Paper variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
+        <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 3 }}>
+          Basic Information
+        </Typography>
 
-        <div className="grid grid-cols-2 gap-6 mb-8">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Role Name <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              defaultValue="Super Admin"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Role Type</label>
-            <input
-              type="text"
-              defaultValue="System Role"
-              disabled
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50"
-            />
-          </div>
-
-          <div className="col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-2">Description</label>
-            <textarea
-              rows={2}
+        <Grid container spacing={3} sx={{ mb: 4 }}>
+          <Grid item xs={12} md={6}>
+            <TextField label="Role Name" required defaultValue="Super Admin" fullWidth />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <TextField label="Role Type" defaultValue="System Role" disabled fullWidth />
+          </Grid>
+          <Grid item xs={12}>
+            <TextField
+              label="Description"
               defaultValue="Full system access with all permissions for administrative tasks and user management across all tenants."
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg"
+              fullWidth
+              multiline
+              minRows={2}
             />
-          </div>
-        </div>
+          </Grid>
+        </Grid>
 
-        <div className="border-t border-gray-200 pt-6">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h3 className="font-bold text-gray-900">Permissions Management</h3>
-              <p className="text-sm text-gray-600">Configure granular access controls for this role</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-blue-600 font-medium">42 Selected</span>
-              <button className="px-3 py-1.5 text-blue-600 hover:bg-blue-50 rounded-lg text-sm">
-                Select All
-              </button>
-              <button className="px-3 py-1.5 text-gray-600 hover:bg-gray-50 rounded-lg text-sm">
+        <Box sx={{ borderTop: "1px solid", borderColor: "divider", pt: 3 }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+            <Box>
+              <Typography fontWeight={700} color="text.primary">
+                Permissions Management
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Configure granular access controls for this role
+              </Typography>
+            </Box>
+            <Stack direction="row" spacing={1} alignItems="center">
+              <Typography color="primary" fontWeight={600}>
+                42 Selected
+              </Typography>
+              <Button size="small">Select All</Button>
+              <Button size="small" color="inherit">
                 Clear All
-              </button>
-            </div>
-          </div>
+              </Button>
+            </Stack>
+          </Stack>
 
-          <div className="relative mb-6">
-            <input
-              type="text"
-              placeholder="Search permissions..."
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg"
-            />
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
-            <button className="absolute right-3 top-1/2 -translate-y-1/2 px-3 py-1 bg-gray-100 text-gray-700 rounded text-sm">
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mb: 3 }}>
+            <OutlinedInput fullWidth placeholder="Search permissions..." />
+            <Button variant="outlined" color="inherit" sx={{ whiteSpace: "nowrap" }}>
               All Categories
-            </button>
-          </div>
+            </Button>
+          </Stack>
 
-          <div className="space-y-6">
-            {/* User Management */}
-            <div className="border border-gray-200 rounded-lg">
-              <div className="p-4 bg-blue-50 border-b border-blue-200">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center text-white text-xl">
-                    👥
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <h4 className="font-bold text-gray-900">User Management</h4>
-                      <button className="px-2 py-0.5 bg-blue-600 text-white rounded text-xs font-medium">
-                        Select All (8)
-                      </button>
-                    </div>
-                    <p className="text-sm text-gray-600">Control user lifecycle and user access</p>
-                  </div>
-                </div>
-              </div>
-              <div className="p-4">
-                <div className="grid grid-cols-3 gap-4">
-                  {[
-                    "Create Users", "Edit Users", "Delete Users",
-                    "View Users", "Manage User Status", "Reset Passwords",
-                    "Assign Roles", "Export User Data"
-                  ].map((perm, i) => (
-                    <label key={i} className="flex items-center gap-2">
-                      <input type="checkbox" defaultChecked className="w-4 h-4 text-blue-600 rounded" />
-                      <span className="text-sm text-gray-700">{perm}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Role Management */}
-            <div className="border border-gray-200 rounded-lg">
-              <div className="p-4 bg-purple-50 border-b border-purple-200">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center text-white text-xl">
-                    🎭
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <h4 className="font-bold text-gray-900">Role Management</h4>
-                      <button className="px-2 py-0.5 bg-purple-600 text-white rounded text-xs font-medium">
-                        Select All (7)
-                      </button>
-                    </div>
-                    <p className="text-sm text-gray-600">Manage roles and permissions</p>
-                  </div>
-                </div>
-              </div>
-              <div className="p-4">
-                <div className="grid grid-cols-3 gap-4">
-                  {[
-                    "Create Roles", "Edit Roles", "Delete Roles",
-                    "View Roles", "Assign Permissions", "Clone Roles",
-                    "Manage Permissions"
-                  ].map((perm, i) => (
-                    <label key={i} className="flex items-center gap-2">
-                      <input type="checkbox" defaultChecked className="w-4 h-4 text-blue-600 rounded" />
-                      <span className="text-sm text-gray-700">{perm}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Tenant Management */}
-            <div className="border border-gray-200 rounded-lg">
-              <div className="p-4 bg-green-50 border-b border-green-200">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center text-white text-xl">
-                    🏢
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <h4 className="font-bold text-gray-900">Tenant Management</h4>
-                      <button className="px-2 py-0.5 bg-green-600 text-white rounded text-xs font-medium">
-                        Select All (8)
-                      </button>
-                    </div>
-                    <p className="text-sm text-gray-600">Multi-tenant provisioning</p>
-                  </div>
-                </div>
-              </div>
-              <div className="p-4">
-                <div className="grid grid-cols-3 gap-4">
-                  {[
-                    "Create Tenants", "Edit Tenants", "Delete Tenants",
-                    "View Tenants", "Manage Subscriptions", "Configure Settings",
-                    "Billing Management", "Tenant Analytics"
-                  ].map((perm, i) => (
-                    <label key={i} className="flex items-center gap-2">
-                      <input type="checkbox" defaultChecked className="w-4 h-4 text-blue-600 rounded" />
-                      <span className="text-sm text-gray-700">{perm}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Security & Audit */}
-            <div className="border border-gray-200 rounded-lg">
-              <div className="p-4 bg-red-50 border-b border-red-200">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center text-white text-xl">
-                    🔒
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <h4 className="font-bold text-gray-900">Security & Audit</h4>
-                      <button className="px-2 py-0.5 bg-red-600 text-white rounded text-xs font-medium">
-                        Select All (6)
-                      </button>
-                    </div>
-                    <p className="text-sm text-gray-600">Security monitoring and logs</p>
-                  </div>
-                </div>
-              </div>
-              <div className="p-4">
-                <div className="grid grid-cols-3 gap-4">
-                  {[
-                    "View Audit Logs", "Export Logs", "Security Alerts",
-                    "Manage Policies", "Backup & Restore", "Audit Reports"
-                  ].map((perm, i) => (
-                    <label key={i} className="flex items-center gap-2">
-                      <input type="checkbox" defaultChecked={i < 4} className="w-4 h-4 text-blue-600 rounded" />
-                      <span className="text-sm text-gray-700">{perm}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* System Administration */}
-            <div className="border border-gray-200 rounded-lg">
-              <div className="p-4 bg-gray-50 border-b border-gray-200">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-gray-500 rounded-lg flex items-center justify-center text-white text-xl">
-                    ⚙️
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <h4 className="font-bold text-gray-900">System Administration</h4>
-                      <button className="px-2 py-0.5 bg-gray-600 text-white rounded text-xs font-medium">
-                        Select All (4)
-                      </button>
-                    </div>
-                    <p className="text-sm text-gray-600">System-level configuration and management</p>
-                  </div>
-                </div>
-              </div>
-              <div className="p-4">
-                <div className="grid grid-cols-3 gap-4">
-                  {[
-                    "System Configuration", "Database Management", "Email Templates",
-                    "System Monitoring", "Notification Settings", "Backup & Restore"
-                  ].map((perm, i) => (
-                    <label key={i} className="flex items-center gap-2">
-                      <input type="checkbox" defaultChecked={i < 3} className="w-4 h-4 text-blue-600 rounded" />
-                      <span className="text-sm text-gray-700">{perm}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+          <Stack spacing={3}>
+            {permissionGroups.map((group) => (
+              <Paper key={group.name} variant="outlined" sx={{ borderRadius: 2 }}>
+                <Box sx={{ p: 2, bgcolor: group.headerBg, borderBottom: "1px solid", borderColor: "divider" }}>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }}>
+                    <Box sx={{ width: 40, height: 40, borderRadius: 1, bgcolor: group.badgeBg }} />
+                    <Box flex={1}>
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Typography fontWeight={700} color="text.primary">
+                          {group.name}
+                        </Typography>
+                        <Box
+                          sx={{
+                            px: 1,
+                            py: 0.25,
+                            borderRadius: 1,
+                            bgcolor: group.badgeBg,
+                            color: "#fff",
+                            fontSize: 12,
+                            fontWeight: 600,
+                          }}
+                        >
+                          {group.badgeText}
+                        </Box>
+                      </Stack>
+                      <Typography variant="body2" color="text.secondary">
+                        {group.desc}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                </Box>
+                <Box sx={{ p: 2 }}>
+                  <Grid container spacing={2}>
+                    {group.permissions.map((perm, index) => (
+                      <Grid item xs={12} sm={6} md={4} key={perm}>
+                        <FormControlLabel
+                          control={<Checkbox defaultChecked={index < group.checkedCount} />}
+                          label={perm}
+                        />
+                      </Grid>
+                    ))}
+                  </Grid>
+                </Box>
+              </Paper>
+            ))}
+          </Stack>
+        </Box>
+      </Paper>
+    </Box>
   );
 }

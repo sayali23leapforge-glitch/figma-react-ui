@@ -1,219 +1,272 @@
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import {
+  Avatar,
+  Box,
+  Button,
+  Chip,
+  Grid,
+  IconButton,
+  Paper,
+  Stack,
+  Switch,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { AlertTriangle, Check, Eye, Mail, Search, UserPlus } from "lucide-react";
+
+const users = [
+  { name: "Sarah Johnson", email: "sarah.johnson@acme.com", status: "Active", role: "Manager", avatar: "https://i.pravatar.cc/150?img=5", selected: true },
+  { name: "David Wilson", email: "david.wilson@acme.com", status: "Active", role: "Employee", avatar: "https://i.pravatar.cc/150?img=7", selected: false },
+  { name: "Emily Chen", email: "emily.chen@acme.com", status: "Active", role: "Lead", avatar: "https://i.pravatar.cc/150?img=9", selected: false },
+  { name: "Robert Brown", email: "robert.brown@acme.com", status: "Active", role: "Developer", avatar: "https://i.pravatar.cc/150?img=11", selected: false },
+];
+
+const permissions = [
+  { name: "User Management", desc: "Create, edit, and delete users", enabled: true },
+  { name: "Role Management", desc: "Assign and modify user roles", enabled: true },
+  { name: "Security Settings", desc: "Configure security policies", enabled: true },
+  { name: "Billing Access", desc: "View and manage billing information", enabled: false },
+  { name: "Audit Logs", desc: "Access to audit logs and reports", enabled: true },
+  { name: "System Configuration", desc: "Modify system-wide settings", enabled: false },
+];
 
 export function AssignTenantAdmin() {
-  const users = [
-    { name: "Sarah Johnson", email: "sarah.johnson@acme.com", status: "Active", role: "Manager", avatar: "https://i.pravatar.cc/150?img=5", selected: true },
-    { name: "David Wilson", email: "david.wilson@acme.com", status: "Active", role: "Employee", avatar: "https://i.pravatar.cc/150?img=7", selected: false },
-    { name: "Emily Chen", email: "emily.chen@acme.com", status: "Active", role: "Lead", avatar: "https://i.pravatar.cc/150?img=9", selected: false },
-    { name: "Robert Brown", email: "robert.brown@acme.com", status: "Active", role: "Developer", avatar: "https://i.pravatar.cc/150?img=11", selected: false },
-  ];
-
-  const permissions = [
-    { name: "User Management", desc: "Create, edit, and delete users", enabled: true },
-    { name: "Role Management", desc: "Assign and modify user roles", enabled: true },
-    { name: "Security Settings", desc: "Configure security policies", enabled: true },
-    { name: "Billing Access", desc: "View and manage billing information", enabled: false },
-    { name: "Audit Logs", desc: "Access to audit logs and reports", enabled: true },
-    { name: "System Configuration", desc: "Modify system-wide settings", enabled: false },
-  ];
+  const selectedUser = users[0];
+  const enabledPermissions = permissions.filter((p) => p.enabled);
+  const disabledPermissions = permissions.filter((p) => !p.enabled);
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Assign Tenant Admin</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <span className="text-blue-600">Home</span>
-            <span>/</span>
-            <span className="text-blue-600">IAM</span>
-            <span>/</span>
-            <span className="text-blue-600">Tenants</span>
-            <span>/</span>
-            <span className="text-blue-600">Acme Corporation</span>
-            <span>/</span>
-            <span className="text-gray-900">Assign Admin</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
-          Cancel
-        </button>
-      </div>
+    <Box sx={{ p: 4 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700}>
+            Assign Tenant Admin
+          </Typography>
+          <Stack direction="row" spacing={1} sx={{ mt: 1 }} alignItems="center">
+            {["Home", "IAM", "Tenants", "Acme Corporation", "Assign Admin"].map((crumb, index) => (
+              <Stack key={crumb} direction="row" spacing={1} alignItems="center">
+                <Typography color={index === 4 ? "text.primary" : "primary.main"} variant="body2">
+                  {crumb}
+                </Typography>
+                {index < 4 && <Typography color="text.secondary">/</Typography>}
+              </Stack>
+            ))}
+          </Stack>
+        </Box>
+        <Button variant="outlined">Cancel</Button>
+      </Stack>
 
-      {/* Tenant Info */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <div className="flex items-center gap-4">
-          <div className="w-16 h-16 bg-purple-500 rounded-xl flex items-center justify-center text-white text-2xl font-bold">
+      <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, mb: 3 }}>
+        <Stack direction="row" spacing={2} alignItems="center">
+          <Box
+            sx={{
+              width: 64,
+              height: 64,
+              bgcolor: "secondary.main",
+              color: "common.white",
+              borderRadius: 3,
+              display: "grid",
+              placeItems: "center",
+              fontWeight: 700,
+              fontSize: 20,
+            }}
+          >
             AC
-          </div>
-          <div>
-            <h2 className="text-xl font-bold text-gray-900">Acme Corporation</h2>
-            <p className="text-sm text-gray-600">Assigning administrator privileges</p>
-          </div>
-        </div>
-      </div>
+          </Box>
+          <Box>
+            <Typography variant="h6" fontWeight={700}>
+              Acme Corporation
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              Assigning administrator privileges
+            </Typography>
+          </Box>
+        </Stack>
+      </Paper>
 
-      <div className="grid grid-cols-3 gap-6">
-        {/* Select User */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200">
-            <h3 className="font-bold text-gray-900">Select User</h3>
-          </div>
-
-          <div className="p-6">
-            <div className="relative mb-4">
-              <input
-                type="text"
+      <Grid container spacing={3}>
+        <Grid item xs={12} md={4}>
+          <Paper variant="outlined" sx={{ borderRadius: 3 }}>
+            <Box sx={{ p: 3, borderBottom: "1px solid", borderColor: "grey.200" }}>
+              <Typography fontWeight={700}>Select User</Typography>
+            </Box>
+            <Box sx={{ p: 3 }}>
+              <TextField
+                fullWidth
                 placeholder="Search users by name or email..."
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg"
+                InputProps={{
+                  startAdornment: (
+                    <IconButton size="small" sx={{ mr: 1 }}>
+                      <Search size={16} />
+                    </IconButton>
+                  ),
+                }}
               />
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
-            </div>
-
-            <div className="space-y-2">
-              {users.map((user, i) => (
-                <div
-                  key={i}
-                  className={`flex items-center gap-3 p-3 rounded-lg border-2 cursor-pointer ${
-                    user.selected ? "bg-blue-50 border-blue-500" : "border-gray-200 hover:bg-gray-50"
-                  }`}
-                >
-                  <Avatar className="w-10 h-10">
-                    <AvatarImage src={user.avatar} />
-                    <AvatarFallback>{user.name[0]}</AvatarFallback>
-                  </Avatar>
-                  <div className="flex-1">
-                    <p className="font-medium text-gray-900 text-sm">{user.name}</p>
-                    <p className="text-xs text-gray-600">{user.email}</p>
-                  </div>
-                  {user.selected && (
-                    <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center text-white">
-                      ✓
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Admin Permissions */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200">
-            <h3 className="font-bold text-gray-900">Admin Permissions</h3>
-          </div>
-
-          <div className="p-6">
-            <div className="space-y-4">
-              {permissions.map((permission, i) => (
-                <div key={i} className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <p className="font-medium text-gray-900 text-sm">{permission.name}</p>
-                    <p className="text-xs text-gray-600 mt-1">{permission.desc}</p>
-                  </div>
-                  <label className="relative inline-flex items-center cursor-pointer ml-4">
-                    <input type="checkbox" className="sr-only peer" defaultChecked={permission.enabled} />
-                    <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                  </label>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 pt-6 border-t border-gray-200">
-              <p className="text-sm text-green-600 font-medium mb-2">
-                ✓ {permissions.filter(p => p.enabled).length} permissions will be granted
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Selected User & Actions */}
-        <div className="space-y-6">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Selected User</h3>
-
-            <div className="flex flex-col items-center mb-6">
-              <Avatar className="w-20 h-20 mb-4">
-                <AvatarImage src={users[0].avatar} />
-                <AvatarFallback>SJ</AvatarFallback>
-              </Avatar>
-              <h4 className="font-bold text-gray-900 text-lg">{users[0].name}</h4>
-              <p className="text-sm text-gray-600">{users[0].email}</p>
-              <div className="flex items-center gap-2 mt-3">
-                <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">
-                  ● Active
-                </span>
-                <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium">
-                  Manager
-                </span>
-              </div>
-            </div>
-
-            <div className="space-y-3 mb-6">
-              <div>
-                <label className="block text-sm text-gray-600 mb-1">Joined</label>
-                <p className="text-gray-900 font-medium">Jan 20, 2024</p>
-              </div>
-              <div>
-                <label className="block text-sm text-gray-600 mb-1">Last Login</label>
-                <p className="text-gray-900 font-medium">2 hours ago</p>
-              </div>
-              <div>
-                <label className="block text-sm text-gray-600 mb-1">Department</label>
-                <p className="text-gray-900 font-medium">Operations</p>
-              </div>
-            </div>
-
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
-              <h5 className="font-bold text-gray-900 text-sm mb-3">Permission Summary</h5>
-              <div className="space-y-2">
-                {permissions.filter(p => p.enabled).map((p, i) => (
-                  <div key={i} className="flex items-start gap-2">
-                    <span className="text-green-600 text-sm">✓</span>
-                    <span className="text-sm text-gray-700">{p.name}</span>
-                  </div>
+              <Stack spacing={1.5} sx={{ mt: 2 }}>
+                {users.map((user) => (
+                  <Paper
+                    key={user.email}
+                    variant="outlined"
+                    sx={{
+                      p: 1.5,
+                      borderRadius: 2,
+                      borderColor: user.selected ? "primary.main" : "grey.300",
+                      bgcolor: user.selected ? "primary.light" : "transparent",
+                      cursor: "pointer",
+                    }}
+                  >
+                    <Stack direction="row" spacing={1.5} alignItems="center">
+                      <Avatar src={user.avatar} sx={{ width: 40, height: 40 }} />
+                      <Box sx={{ flex: 1 }}>
+                        <Typography variant="body2" fontWeight={600}>
+                          {user.name}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {user.email}
+                        </Typography>
+                      </Box>
+                      {user.selected && (
+                        <Box
+                          sx={{
+                            width: 24,
+                            height: 24,
+                            bgcolor: "primary.main",
+                            color: "common.white",
+                            borderRadius: "50%",
+                            display: "grid",
+                            placeItems: "center",
+                          }}
+                        >
+                          <Check size={14} />
+                        </Box>
+                      )}
+                    </Stack>
+                  </Paper>
                 ))}
-                {permissions.filter(p => !p.enabled).map((p, i) => (
-                  <div key={i} className="flex items-start gap-2 opacity-50">
-                    <span className="text-gray-400 text-sm">○</span>
-                    <span className="text-sm text-gray-500">{p.name}</span>
-                  </div>
+              </Stack>
+            </Box>
+          </Paper>
+        </Grid>
+
+        <Grid item xs={12} md={4}>
+          <Paper variant="outlined" sx={{ borderRadius: 3 }}>
+            <Box sx={{ p: 3, borderBottom: "1px solid", borderColor: "grey.200" }}>
+              <Typography fontWeight={700}>Admin Permissions</Typography>
+            </Box>
+            <Box sx={{ p: 3 }}>
+              <Stack spacing={2}>
+                {permissions.map((permission) => (
+                  <Stack key={permission.name} direction="row" justifyContent="space-between" spacing={2}>
+                    <Box>
+                      <Typography variant="body2" fontWeight={600}>
+                        {permission.name}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {permission.desc}
+                      </Typography>
+                    </Box>
+                    <Switch defaultChecked={permission.enabled} />
+                  </Stack>
                 ))}
-              </div>
-            </div>
-          </div>
+              </Stack>
+              <Box sx={{ mt: 3, pt: 2, borderTop: "1px solid", borderColor: "grey.200" }}>
+                <Typography variant="body2" color="success.main" fontWeight={600}>
+                  {enabledPermissions.length} permissions will be granted
+                </Typography>
+              </Box>
+            </Box>
+          </Paper>
+        </Grid>
 
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Actions</h3>
+        <Grid item xs={12} md={4}>
+          <Stack spacing={3}>
+            <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+              <Typography fontWeight={700} sx={{ mb: 2 }}>
+                Selected User
+              </Typography>
+              <Stack alignItems="center" spacing={1.5} sx={{ mb: 3 }}>
+                <Avatar src={selectedUser.avatar} sx={{ width: 80, height: 80 }} />
+                <Typography variant="h6" fontWeight={700}>
+                  {selectedUser.name}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {selectedUser.email}
+                </Typography>
+                <Stack direction="row" spacing={1}>
+                  <Chip label="Active" size="small" color="success" />
+                  <Chip label={selectedUser.role} size="small" color="info" />
+                </Stack>
+              </Stack>
 
-            <div className="space-y-3">
-              <button className="w-full px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium flex items-center justify-center gap-2">
-                <span>👤</span>
-                <span>Assign Admin Role</span>
-              </button>
-              <button className="w-full px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 flex items-center justify-center gap-2">
-                <span>📧</span>
-                <span>Send Notification</span>
-              </button>
-              <button className="w-full px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 flex items-center justify-center gap-2">
-                <span>👁️</span>
-                <span>Preview Changes</span>
-              </button>
-            </div>
+              <Stack spacing={2} sx={{ mb: 3 }}>
+                {[
+                  { label: "Joined", value: "Jan 20, 2024" },
+                  { label: "Last Login", value: "2 hours ago" },
+                  { label: "Department", value: "Operations" },
+                ].map((row) => (
+                  <Box key={row.label}>
+                    <Typography variant="caption" color="text.secondary">
+                      {row.label}
+                    </Typography>
+                    <Typography variant="body2" fontWeight={600}>
+                      {row.value}
+                    </Typography>
+                  </Box>
+                ))}
+              </Stack>
 
-            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mt-4">
-              <div className="flex items-start gap-2">
-                <span className="text-yellow-600">⚠️</span>
-                <div>
-                  <p className="font-medium text-yellow-900 text-xs">Important</p>
-                  <p className="text-xs text-gray-700 mt-1">
-                    Admin privileges will be effective immediately. The user will receive an email notification.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+              <Box sx={{ bgcolor: "primary.light", borderRadius: 2, p: 2 }}>
+                <Typography variant="body2" fontWeight={700} sx={{ mb: 1 }}>
+                  Permission Summary
+                </Typography>
+                <Stack spacing={1}>
+                  {enabledPermissions.map((permission) => (
+                    <Stack key={permission.name} direction="row" spacing={1} alignItems="center">
+                      <Check size={14} color="#16a34a" />
+                      <Typography variant="body2">{permission.name}</Typography>
+                    </Stack>
+                  ))}
+                  {disabledPermissions.map((permission) => (
+                    <Stack key={permission.name} direction="row" spacing={1} alignItems="center" sx={{ opacity: 0.5 }}>
+                      <Typography variant="body2">○</Typography>
+                      <Typography variant="body2">{permission.name}</Typography>
+                    </Stack>
+                  ))}
+                </Stack>
+              </Box>
+            </Paper>
+
+            <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+              <Typography fontWeight={700} sx={{ mb: 2 }}>
+                Actions
+              </Typography>
+              <Stack spacing={1.5}>
+                <Button variant="contained" startIcon={<UserPlus size={16} />}>
+                  Assign Admin Role
+                </Button>
+                <Button variant="outlined" startIcon={<Mail size={16} />}>
+                  Send Notification
+                </Button>
+                <Button variant="outlined" startIcon={<Eye size={16} />}>
+                  Preview Changes
+                </Button>
+              </Stack>
+              <Box sx={{ bgcolor: "warning.light", borderRadius: 2, p: 2, mt: 2 }}>
+                <Stack direction="row" spacing={1.5}>
+                  <AlertTriangle size={16} color="#b45309" />
+                  <Box>
+                    <Typography variant="caption" fontWeight={700} color="warning.dark">
+                      Important
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+                      Admin privileges will be effective immediately. The user will receive an email notification.
+                    </Typography>
+                  </Box>
+                </Stack>
+              </Box>
+            </Paper>
+          </Stack>
+        </Grid>
+      </Grid>
+    </Box>
   );
 }

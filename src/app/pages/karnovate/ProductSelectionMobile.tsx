@@ -1,136 +1,146 @@
 import { Menu, Shield, Users, Calendar, ShoppingCart, BarChart3, Store, ChevronRight } from "lucide-react";
+import {
+  AppBar,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  IconButton,
+  Stack,
+  Typography,
+} from "@mui/material";
 
 export function ProductSelectionMobile() {
   const products = [
-    { id: "iam", name: "IAM Admin", icon: Shield, color: "bg-blue-500", badge: "RECENTLY USED", users: 1247, tenants: 24, access: "Admin Access", control: "Full Control" },
-    { id: "hrm", name: "HRM Suite", icon: Users, color: "bg-purple-500", badge: null, users: 892, departments: 12, access: "User Access", control: "Standard" },
-    { id: "ticketing", name: "Ticketing System", icon: Calendar, color: "bg-orange-500", badge: "RESTRICTED", users: 1295, teams: 18, access: "No Access", control: "Restricted" },
-    { id: "crm", name: "CRM Platform", icon: ShoppingCart, color: "bg-green-500", badge: "BETA", users: 5430, contacts: 234, access: "User Access", control: "Read Only" },
-    { id: "analytics", name: "Analytics Hub", icon: BarChart3, color: "bg-indigo-500", badge: "COMING SOON", users: 40, datasets: 128, access: "Admin Access", control: "Full Control" },
-    { id: "marketplace", name: "App Marketplace", icon: Store, color: "bg-pink-500", badge: null, users: 100, apps: 75, access: "Coming Soon", control: "Preview" },
+    { id: "iam", name: "IAM Admin", icon: Shield, color: "#3B82F6", badge: "Recently Used", users: 1247, tenants: 24, access: "Admin Access", control: "Full Control" },
+    { id: "hrm", name: "HRM Suite", icon: Users, color: "#8B5CF6", badge: null, users: 892, departments: 12, access: "User Access", control: "Standard" },
+    { id: "ticketing", name: "Ticketing System", icon: Calendar, color: "#F97316", badge: "Restricted", users: 1295, teams: 18, access: "No Access", control: "Restricted" },
+    { id: "crm", name: "CRM Platform", icon: ShoppingCart, color: "#22C55E", badge: "Beta", users: 5430, contacts: 234, access: "User Access", control: "Read Only" },
+    { id: "analytics", name: "Analytics Hub", icon: BarChart3, color: "#6366F1", badge: "Coming Soon", users: 40, datasets: 128, access: "Admin Access", control: "Full Control" },
+    { id: "marketplace", name: "App Marketplace", icon: Store, color: "#EC4899", badge: null, users: 100, apps: 75, access: "Coming Soon", control: "Preview" },
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
-      {/* Header */}
-      <div className="bg-slate-800 text-white">
-        <div className="px-4 py-3 flex items-center justify-between">
-          <button className="p-2 hover:bg-slate-700 rounded-lg">
-            <Menu className="w-6 h-6" />
-          </button>
-          <h1 className="text-lg font-semibold">Product Selection</h1>
-          <div className="w-10"></div>
-        </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F9FAFB", pb: 6 }}>
+      <AppBar position="static" color="inherit" elevation={0} sx={{ bgcolor: "#0F172A", color: "#FFFFFF" }}>
+        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ px: 2, py: 1.5 }}>
+          <IconButton sx={{ color: "#FFFFFF" }}>
+            <Menu size={20} />
+          </IconButton>
+          <Typography variant="subtitle1" fontWeight={600}>
+            Product Selection
+          </Typography>
+          <Box sx={{ width: 32 }} />
+        </Stack>
+        <Stack direction="row" spacing={1} alignItems="center" sx={{ px: 2, pb: 2, color: "#CBD5F5" }}>
+          <Typography variant="caption">Home</Typography>
+          <ChevronRight size={12} />
+          <Typography variant="caption">Products</Typography>
+        </Stack>
+      </AppBar>
 
-        <div className="px-4 pb-4">
-          <div className="flex items-center gap-2 text-xs text-gray-300 mb-2">
-            <span>Home</span>
-            <ChevronRight className="w-3 h-3" />
-            <span>Products</span>
-          </div>
-        </div>
-      </div>
+      <Box sx={{ mx: 2, my: 2, bgcolor: "linear-gradient(90deg, #2563EB, #7C3AED)", borderRadius: 3, color: "#FFFFFF", p: 3 }}>
+        <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>
+          Welcome to Karnovate
+        </Typography>
+        <Typography variant="body2" sx={{ color: "#DBEAFE", mb: 2 }}>
+          Select a product to launch and start managing your enterprise operations
+        </Typography>
+        <Stack direction="row" spacing={2}>
+          <Typography variant="caption">3 Products Available</Typography>
+          <Typography variant="caption">Last accessed: IAM Admin</Typography>
+        </Stack>
+      </Box>
 
-      {/* Welcome Banner */}
-      <div className="mx-4 my-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl p-6 text-white">
-        <div className="flex items-start justify-between mb-3">
-          <div className="flex-1">
-            <h2 className="text-lg font-semibold mb-2">Welcome to Karnovate</h2>
-            <p className="text-sm text-blue-100">
-              Select a product to launch and start managing your enterprise operations
-            </p>
-          </div>
-          <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-            <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
-            </svg>
-          </div>
-        </div>
-        <div className="flex items-center gap-4 text-sm">
-          <div className="flex items-center gap-1">
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
-            </svg>
-            <span>3 Products Available</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
-            </svg>
-            <span>Last accessed: IAM Admin</span>
-          </div>
-        </div>
-      </div>
+      <Box sx={{ px: 2 }}>
+        <Typography variant="caption" color="#6B7280" sx={{ textTransform: "uppercase", letterSpacing: 1, mb: 2, display: "block" }}>
+          Available Products
+        </Typography>
+        <Stack spacing={2}>
+          {products.map((product) => {
+            const Icon = product.icon;
+            const badgeColor =
+              product.badge === "Recently Used"
+                ? "#DCFCE7"
+                : product.badge === "Restricted"
+                ? "#FEE2E2"
+                : product.badge === "Beta"
+                ? "#DBEAFE"
+                : "#FFEDD5";
+            const badgeText =
+              product.badge === "Recently Used"
+                ? "#166534"
+                : product.badge === "Restricted"
+                ? "#B91C1C"
+                : product.badge === "Beta"
+                ? "#1D4ED8"
+                : "#9A3412";
+            const accessColor =
+              product.access.includes("Admin")
+                ? { bg: "#DBEAFE", color: "#1D4ED8" }
+                : product.access.includes("No")
+                ? { bg: "#F3F4F6", color: "#374151" }
+                : product.access.includes("Coming")
+                ? { bg: "#FFEDD5", color: "#9A3412" }
+                : { bg: "#DCFCE7", color: "#166534" };
 
-      {/* Products List */}
-      <div className="px-4 space-y-3">
-        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">Available Products</h3>
+            return (
+              <Card key={product.id} sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+                <CardContent>
+                  <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+                    <Box sx={{ width: 48, height: 48, bgcolor: product.color, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <Icon size={20} color="#FFFFFF" />
+                    </Box>
+                    <Box sx={{ flex: 1 }}>
+                      <Typography fontWeight={700} color="#111827">
+                        {product.name}
+                      </Typography>
+                      {product.badge && (
+                        <Chip label={product.badge} size="small" sx={{ bgcolor: badgeColor, color: badgeText, fontWeight: 600, mt: 0.5 }} />
+                      )}
+                    </Box>
+                  </Stack>
 
-        {products.map((product) => {
-          const Icon = product.icon;
-          return (
-            <div key={product.id} className="bg-white border border-gray-200 rounded-lg p-4">
-              <div className="flex items-start gap-3 mb-3">
-                <div className={`w-12 h-12 ${product.color} rounded-xl flex items-center justify-center flex-shrink-0`}>
-                  <Icon className="w-6 h-6 text-white" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1">
-                    <h3 className="font-semibold text-gray-900">{product.name}</h3>
-                    {product.badge && (
-                      <span className={`text-xs px-2 py-0.5 rounded ${
-                        product.badge === "RECENTLY USED" ? "bg-green-100 text-green-700" :
-                        product.badge === "RESTRICTED" ? "bg-red-100 text-red-700" :
-                        product.badge === "BETA" ? "bg-blue-100 text-blue-700" :
-                        "bg-orange-100 text-orange-700"
-                      }`}>
-                        {product.badge}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-xs text-gray-600">
-                    Identity and Access Management platform for user authentication and security policies
-                  </p>
-                </div>
-              </div>
+                  <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mb: 2 }}>
+                    {Object.entries(product)
+                      .filter(([key]) => !["id", "name", "icon", "color", "badge", "access", "control"].includes(key))
+                      .map(([key, value]) => (
+                        <Typography key={key} variant="body2" color="#6B7280">
+                          {key}: <Box component="span" sx={{ color: "#111827", fontWeight: 600 }}>{value}</Box>
+                        </Typography>
+                      ))}
+                  </Stack>
 
-              <div className="grid grid-cols-2 gap-3 mb-3">
-                {Object.entries(product).filter(([key]) => !['id', 'name', 'icon', 'color', 'badge', 'access', 'control'].includes(key)).map(([key, value], idx) => (
-                  <div key={idx} className="text-xs">
-                    <span className="text-gray-500 capitalize">{key}:</span>
-                    <span className="font-semibold text-gray-900 ml-1">{value}</span>
-                  </div>
-                ))}
-              </div>
+                  <Stack direction="row" spacing={1} sx={{ mb: 2 }}>
+                    <Chip label={product.access} size="small" sx={{ bgcolor: accessColor.bg, color: accessColor.color, fontWeight: 600 }} />
+                    <Chip label={product.control} size="small" sx={{ bgcolor: "#F3F4F6", color: "#374151", fontWeight: 600 }} />
+                  </Stack>
 
-              <div className="flex items-center gap-2 mb-3">
-                <span className={`inline-flex items-center gap-1 px-2 py-1 rounded text-xs ${
-                  product.access.includes("Admin") ? "bg-blue-100 text-blue-700" :
-                  product.access.includes("No") ? "bg-gray-100 text-gray-700" :
-                  product.access.includes("Coming") ? "bg-orange-100 text-orange-700" :
-                  "bg-green-100 text-green-700"
-                }`}>
-                  <Shield className="w-3 h-3" />
-                  {product.access}
-                </span>
-                <span className="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded">
-                  {product.control}
-                </span>
-              </div>
-
-              <button className={`w-full py-2.5 rounded-lg font-medium text-sm ${
-                product.access === "No Access" || product.access === "Coming Soon"
-                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                  : product.color + " text-white hover:opacity-90"
-              }`} disabled={product.access === "No Access" || product.access === "Coming Soon"}>
-                {product.access === "No Access" ? "Access Restricted" :
-                 product.access === "Coming Soon" ? "Coming Soon" :
-                 `Launch ${product.name} →`}
-              </button>
-            </div>
-          );
-        })}
-      </div>
-    </div>
+                  <Button
+                    fullWidth
+                    variant="contained"
+                    disabled={product.access === "No Access" || product.access === "Coming Soon"}
+                    sx={{
+                      bgcolor: product.access === "No Access" || product.access === "Coming Soon" ? "#E5E7EB" : product.color,
+                      color: product.access === "No Access" || product.access === "Coming Soon" ? "#9CA3AF" : "#FFFFFF",
+                      "&:hover": {
+                        bgcolor: product.access === "No Access" || product.access === "Coming Soon" ? "#E5E7EB" : product.color,
+                      },
+                    }}
+                  >
+                    {product.access === "No Access"
+                      ? "Access Restricted"
+                      : product.access === "Coming Soon"
+                      ? "Coming Soon"
+                      : `Launch ${product.name}`}
+                  </Button>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </Stack>
+      </Box>
+    </Box>
   );
 }

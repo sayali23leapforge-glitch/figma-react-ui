@@ -1,233 +1,256 @@
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import { Link as RouterLink } from "react-router";
+import {
+  Box,
+  Stack,
+  Typography,
+  Card,
+  Button,
+  Chip,
+  TextField,
+  Avatar,
+  Dialog,
+  DialogContent,
+  DialogActions,
+  Link,
+} from "@mui/material";
+import { CheckCircle, AlertTriangle, RefreshCw, Edit } from "lucide-react";
 
 export function UserDeactivatedSuccessfully() {
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">User Management</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <span className="text-blue-600">Home</span>
-            <span>/</span>
-            <span className="text-blue-600">Users</span>
-            <span>/</span>
-            <span className="text-gray-900">Sarah Johnson</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
-          + New User
-        </button>
-      </div>
+    <Box sx={{ p: { xs: 3, md: 6 }, bgcolor: "#f5f7fb", minHeight: "100vh" }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" sx={{ mb: 4 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700} color="text.primary">
+            User Management
+          </Typography>
+          <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1, color: "text.secondary" }}>
+            <Typography variant="body2">Home</Typography>
+            <Typography variant="body2">/</Typography>
+            <Typography variant="body2">Users</Typography>
+            <Typography variant="body2">/</Typography>
+            <Typography variant="body2" color="text.primary">
+              Sarah Johnson
+            </Typography>
+          </Stack>
+        </Box>
+        <Button variant="contained" color="warning">
+          New User
+        </Button>
+      </Stack>
 
-      <div className="grid grid-cols-3 gap-6">
-        {/* User Profile */}
-        <div className="col-span-2">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-            <div className="flex items-center gap-4 mb-6">
-              <div className="relative">
-                <Avatar className="w-20 h-20">
-                  <AvatarImage src="https://i.pravatar.cc/150?img=5" />
-                  <AvatarFallback>SJ</AvatarFallback>
-                </Avatar>
-                <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center border-2 border-white">
-                  <span className="text-white text-xs">✕</span>
-                </div>
-              </div>
-              <div className="flex-1">
-                <h2 className="text-xl font-bold text-gray-900">Sarah Johnson</h2>
-                <p className="text-gray-600">sarah.johnson@company.com</p>
-                <div className="flex items-center gap-2 mt-2">
-                  <span className="px-2 py-1 bg-red-100 text-red-700 rounded text-xs font-medium">
-                    ● Deactivated
-                  </span>
-                  <span className="text-sm text-gray-600">Employee ID: 0156</span>
-                  <span className="text-sm text-gray-600">Tech Group</span>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2">
-                  <span>↻</span>
-                  <span>Reactivate User</span>
-                </button>
-                <button className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
-                  ✏️ Edit Profile
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Tabs */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-            <div className="border-b border-gray-200 px-6">
-              <div className="flex gap-6">
-                {["Account Details", "Activity Log", "Permissions", "Security"].map((tab, i) => (
-                  <button
-                    key={tab}
-                    className={`px-4 py-4 text-sm font-medium ${
-                      i === 0 ? "text-blue-600 border-b-2 border-blue-600" : "text-gray-600 hover:text-gray-900"
-                    }`}
+      <Stack direction={{ xs: "column", lg: "row" }} spacing={3}>
+        <Box sx={{ flex: 2 }}>
+          <Card sx={{ p: 3, mb: 3 }}>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems="center" justifyContent="space-between">
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Box sx={{ position: "relative" }}>
+                  <Avatar src="https://i.pravatar.cc/150?img=5" sx={{ width: 80, height: 80 }} />
+                  <Box
+                    sx={{
+                      position: "absolute",
+                      bottom: -4,
+                      right: -4,
+                      width: 24,
+                      height: 24,
+                      borderRadius: "50%",
+                      bgcolor: "error.main",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      border: "2px solid",
+                      borderColor: "common.white",
+                    }}
                   >
-                    {tab}
-                  </button>
-                ))}
-              </div>
-            </div>
+                    <CheckCircle size={14} color="white" />
+                  </Box>
+                </Box>
+                <Box>
+                  <Typography variant="h6" fontWeight={700} color="text.primary">
+                    Sarah Johnson
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    sarah.johnson@company.com
+                  </Typography>
+                  <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
+                    <Chip label="Deactivated" size="small" color="error" />
+                    <Typography variant="caption" color="text.secondary">
+                      Employee ID: 0156
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      Tech Group
+                    </Typography>
+                  </Stack>
+                </Box>
+              </Stack>
+              <Stack direction="row" spacing={2}>
+                <Button variant="contained" color="success" startIcon={<RefreshCw size={16} />}>
+                  Reactivate User
+                </Button>
+                <Button variant="outlined" startIcon={<Edit size={16} />}>
+                  Edit Profile
+                </Button>
+              </Stack>
+            </Stack>
+          </Card>
 
-            <div className="p-6">
-              <h3 className="font-bold text-gray-900 mb-4">Personal Information</h3>
+          <Card sx={{ p: 0 }}>
+            <Stack direction="row" spacing={2} sx={{ px: 3, borderBottom: "1px solid", borderColor: "divider" }}>
+              {["Account Details", "Activity Log", "Permissions", "Security"].map((tab, i) => (
+                <Button key={tab} variant={i === 0 ? "contained" : "text"} sx={{ borderRadius: 0 }}>
+                  {tab}
+                </Button>
+              ))}
+            </Stack>
+            <Box sx={{ p: 3 }}>
+              <Typography variant="subtitle1" fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                Personal Information
+              </Typography>
+              <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ mb: 3 }}>
+                <TextField label="Full Name" value="Sarah Johnson" disabled fullWidth />
+                <TextField label="Email Address" value="sarah.johnson@company.com" disabled fullWidth />
+              </Stack>
+              <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ mb: 3 }}>
+                <TextField label="Phone Number" value="+1 (555) 123-4567" disabled fullWidth />
+                <TextField label="Job Title" value="Marketing Manager" disabled fullWidth />
+              </Stack>
+              <Typography variant="subtitle1" fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                Assigned Roles (2)
+              </Typography>
+              <Stack direction="row" spacing={2}>
+                <Chip label="Marketing Manager" color="primary" variant="outlined" />
+              </Stack>
+            </Box>
+          </Card>
+        </Box>
 
-              <div className="grid grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm text-gray-600 mb-2">Full Name</label>
-                  <input
-                    type="text"
-                    defaultValue="Sarah Johnson"
-                    disabled
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50"
-                  />
-                </div>
+        <Box sx={{ flex: 1 }}>
+          <Card sx={{ p: 3 }}>
+            <Typography variant="subtitle1" fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+              Deactivation Information
+            </Typography>
+            <Stack spacing={2}>
+              {[
+                { label: "Employee ID", value: "0156" },
+                { label: "Joined Date", value: "April 15, 2024" },
+                { label: "Deactivated On", value: "January 12, 2026 at 4:45 PM" },
+                { label: "Last Login", value: "January 11, 2026" },
+              ].map((item) => (
+                <Box key={item.label}>
+                  <Typography variant="caption" color="text.secondary">
+                    {item.label}
+                  </Typography>
+                  <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                    {item.value}
+                  </Typography>
+                </Box>
+              ))}
+              <Chip label="Deactivated" size="small" color="error" />
+            </Stack>
+          </Card>
+        </Box>
+      </Stack>
 
-                <div>
-                  <label className="block text-sm text-gray-600 mb-2">Email Address</label>
-                  <input
-                    type="email"
-                    defaultValue="sarah.johnson@company.com"
-                    disabled
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50"
-                  />
-                </div>
+      <Dialog open maxWidth="sm" fullWidth>
+        <DialogContent sx={{ textAlign: "center", py: 4 }}>
+          <Box
+            sx={{
+              width: 64,
+              height: 64,
+              borderRadius: "50%",
+              bgcolor: "success.light",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              mx: "auto",
+              mb: 2,
+            }}
+          >
+            <CheckCircle size={28} color="#16a34a" />
+          </Box>
+          <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 1 }}>
+            User Deactivated Successfully
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+            Sarah Johnson's account has been deactivated. All active sessions have been terminated and access permissions have been revoked.
+          </Typography>
 
-                <div>
-                  <label className="block text-sm text-gray-600 mb-2">Phone Number</label>
-                  <input
-                    type="tel"
-                    defaultValue="+1 (555) 123-4567"
-                    disabled
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50"
-                  />
-                </div>
+          <Card variant="outlined" sx={{ p: 2, mb: 2, textAlign: "left" }}>
+            <Stack spacing={1}>
+              <Stack direction="row" justifyContent="space-between">
+                <Typography variant="caption" color="text.secondary">
+                  Deactivated on:
+                </Typography>
+                <Typography variant="caption" color="text.primary">
+                  February 21, 2026 at 07:25 PM
+                </Typography>
+              </Stack>
+              <Stack direction="row" justifyContent="space-between">
+                <Typography variant="caption" color="text.secondary">
+                  Reason:
+                </Typography>
+                <Typography variant="caption" color="text.primary">
+                  Employee departure
+                </Typography>
+              </Stack>
+              <Stack direction="row" justifyContent="space-between">
+                <Typography variant="caption" color="text.secondary">
+                  Sessions terminated:
+                </Typography>
+                <Typography variant="caption" color="error.main">
+                  3 active sessions
+                </Typography>
+              </Stack>
+            </Stack>
+          </Card>
 
-                <div>
-                  <label className="block text-sm text-gray-600 mb-2">Job Title</label>
-                  <input
-                    type="text"
-                    defaultValue="Marketing Manager"
-                    disabled
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50"
-                  />
-                </div>
-              </div>
+          <Card variant="outlined" sx={{ p: 2, mb: 2, textAlign: "left", bgcolor: "error.light", borderColor: "error.main" }}>
+            <Stack direction="row" spacing={2} alignItems="flex-start">
+              <Box
+                sx={{
+                  width: 32,
+                  height: 32,
+                  borderRadius: "50%",
+                  bgcolor: "error.main",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "common.white",
+                }}
+              >
+                <AlertTriangle size={16} />
+              </Box>
+              <Box>
+                <Typography variant="subtitle2" fontWeight={700} color="error.dark" sx={{ mb: 1 }}>
+                  Active Sessions Terminated
+                </Typography>
+                <Typography variant="caption" color="text.secondary" display="block">
+                  Web Browser (Chrome, Windows) Terminated
+                </Typography>
+                <Typography variant="caption" color="text.secondary" display="block">
+                  Mobile App (iOS 17.2) Terminated
+                </Typography>
+                <Typography variant="caption" color="text.secondary" display="block">
+                  Web Browser (Safari, MacOS) Terminated
+                </Typography>
+              </Box>
+            </Stack>
+          </Card>
 
-              <div className="mt-6">
-                <h4 className="font-bold text-gray-900 mb-3">Assigned Roles (2)</h4>
-                <div className="flex gap-3">
-                  <div className="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg flex items-center gap-2">
-                    <span className="text-xl">👤</span>
-                    <span className="font-medium">Marketing Manager</span>
-                    <span className="text-blue-600">Employee</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Deactivation Info Sidebar */}
-        <div className="space-y-6">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Deactivation Information</h3>
-
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm text-gray-600 mb-1">Employee ID</label>
-                <p className="font-medium text-gray-900">0156</p>
-              </div>
-
-              <div>
-                <label className="block text-sm text-gray-600 mb-1">Joined Date</label>
-                <p className="font-medium text-gray-900">April 15, 2024</p>
-              </div>
-
-              <div>
-                <label className="block text-sm text-gray-600 mb-1">Deactivated On</label>
-                <p className="font-medium text-gray-900">January 12, 2026 at 4:45 PM</p>
-              </div>
-
-              <div>
-                <label className="block text-sm text-gray-600 mb-1">Last Login</label>
-                <p className="font-medium text-gray-900">January 11, 2026</p>
-              </div>
-
-              <div>
-                <label className="block text-sm text-gray-600 mb-1">Status</label>
-                <span className="px-2 py-1 bg-red-100 text-red-700 rounded text-xs font-medium inline-block">
-                  Deactivated
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* User Deactivated Modal */}
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-        <div className="bg-white rounded-xl shadow-xl w-full max-w-md">
-          <div className="p-6">
-            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <span className="text-green-600 text-3xl">✓</span>
-            </div>
-
-            <h2 className="text-xl font-bold text-gray-900 text-center mb-2">User Deactivated Successfully</h2>
-            <p className="text-gray-600 text-center mb-6">
-              Sarah Johnson's account has been deactivated. All active sessions have been terminated and access permissions have been revoked.
-            </p>
-
-            <div className="bg-gray-50 rounded-lg p-4 mb-6">
-              <div className="space-y-3 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Deactivated on:</span>
-                  <span className="font-medium text-gray-900">February 21, 2026 at 07:25 PM</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Reason:</span>
-                  <span className="font-medium text-gray-900">Employee departure</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Sessions terminated:</span>
-                  <span className="font-medium text-red-600">3 active sessions</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center text-white flex-shrink-0">
-                  ⚠️
-                </div>
-                <div>
-                  <p className="font-bold text-red-900 text-sm mb-1">Active Sessions Terminated</p>
-                  <div className="space-y-1 text-xs">
-                    <p className="text-gray-700">Web Browser (Chrome, Windows) <span className="text-red-600 font-medium">Terminated</span></p>
-                    <p className="text-gray-700">Mobile App (iOS 17.2) <span className="text-red-600 font-medium">Terminated</span></p>
-                    <p className="text-gray-700">Web Browser (Safari, MacOS) <span className="text-red-600 font-medium">Terminated</span></p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-6">
-              <div className="flex items-center gap-2">
-                <span className="text-green-600">✓</span>
-                <p className="text-sm text-gray-700">An audit log entry has been created for this action.</p>
-              </div>
-            </div>
-
-            <button className="w-full px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium">
-              Continue
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+          <Card variant="outlined" sx={{ p: 2, bgcolor: "success.light", borderColor: "success.main", textAlign: "left" }}>
+            <Stack direction="row" spacing={1} alignItems="center">
+              <CheckCircle size={16} color="#16a34a" />
+              <Typography variant="caption" color="text.secondary">
+                An audit log entry has been created for this action.
+              </Typography>
+            </Stack>
+          </Card>
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 3 }}>
+          <Button variant="contained" fullWidth>
+            Continue
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </Box>
   );
 }

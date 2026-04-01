@@ -1,86 +1,174 @@
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Chip,
+  Grid,
+  Stack,
+  Tab,
+  Tabs,
+  Typography,
+} from "@mui/material";
+import EmailIcon from "@mui/icons-material/Email";
+import PhoneIcon from "@mui/icons-material/Phone";
+import PlaceIcon from "@mui/icons-material/Place";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import DescriptionIcon from "@mui/icons-material/Description";
+import BeachAccessIcon from "@mui/icons-material/BeachAccess";
+
+const stats = [
+  { label: "Years", value: "2.5", color: "#1d4ed8", bg: "#e3f2fd" },
+  { label: "Projects", value: "15", color: "#15803d", bg: "#dcfce7" },
+  { label: "Rating", value: "4.8", color: "#6b21a8", bg: "#f3e8ff" },
+  { label: "Team Size", value: "5", color: "#c2410c", bg: "#ffedd5" },
+];
+
 export function EmployeeProfileOverview() {
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Employee Profile</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <span className="text-blue-600">Home</span> / <span className="text-blue-600">Employee Directory</span> / <span className="text-gray-900">John Smith</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">✏️ Edit Profile</button>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700} color="text.primary">
+            Employee Profile
+          </Typography>
+          <Breadcrumbs sx={{ mt: 0.5 }}>
+            <Typography color="primary">Home</Typography>
+            <Typography color="primary">Employee Directory</Typography>
+            <Typography color="text.primary">John Smith</Typography>
+          </Breadcrumbs>
+        </Box>
+        <Button variant="contained">Edit Profile</Button>
+      </Stack>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <div className="flex items-center gap-4 mb-6">
-          <div className="w-20 h-20 bg-gray-200 rounded-lg overflow-hidden">
-            <img src="https://i.pravatar.cc/150?img=7" alt="John Smith" className="w-full h-full object-cover" />
-          </div>
-          <div>
-            <h2 className="text-xl font-bold text-gray-900">John Smith</h2>
-            <p className="text-gray-600">Senior Software Engineer</p>
-            <p className="text-sm text-gray-500">Engineering Department</p>
-            <div className="flex items-center gap-4 mt-2 text-sm text-gray-600">
-              <span>✉️ john.smith@karnovate.com</span>
-              <span>📱 +1 (555) 123-4567</span>
-              <span>📍 San Francisco, CA</span>
-              <span>Joined: Jan 15, 2022</span>
-            </div>
-          </div>
-          <div className="ml-auto">
-            <span className="px-3 py-1 bg-green-100 text-green-700 rounded font-medium">Active</span>
-          </div>
-        </div>
+      <Box sx={{ bgcolor: "#fff", borderRadius: 3, border: "1px solid", borderColor: "divider", p: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems={{ md: "center" }} sx={{ mb: 3 }}>
+          <Avatar src="https://i.pravatar.cc/150?img=7" alt="John Smith" sx={{ width: 80, height: 80, borderRadius: 2 }} />
+          <Box>
+            <Typography variant="h6" fontWeight={700} color="text.primary">
+              John Smith
+            </Typography>
+            <Typography color="text.secondary">Senior Software Engineer</Typography>
+            <Typography variant="body2" color="text.secondary">
+              Engineering Department
+            </Typography>
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mt: 1 }}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <EmailIcon fontSize="small" color="action" />
+                <Typography variant="body2" color="text.secondary">
+                  john.smith@karnovate.com
+                </Typography>
+              </Stack>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <PhoneIcon fontSize="small" color="action" />
+                <Typography variant="body2" color="text.secondary">
+                  +1 (555) 123-4567
+                </Typography>
+              </Stack>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <PlaceIcon fontSize="small" color="action" />
+                <Typography variant="body2" color="text.secondary">
+                  San Francisco, CA
+                </Typography>
+              </Stack>
+              <Typography variant="body2" color="text.secondary">
+                Joined: Jan 15, 2022
+              </Typography>
+            </Stack>
+          </Box>
+          <Box sx={{ ml: { md: "auto" } }}>
+            <Chip label="Active" sx={{ bgcolor: "#dcfce7", color: "#15803d", fontWeight: 600 }} />
+          </Box>
+        </Stack>
 
-        <div className="border-b border-gray-200 mb-6">
-          <nav className="flex gap-6">
-            {["Overview", "Personal Info", "Employment", "Performance", "Documents", "Activity Log"].map((tab) => (
-              <button key={tab} className={`pb-3 text-sm font-medium border-b-2 ${tab === "Overview" ? "border-blue-500 text-blue-600" : "border-transparent text-gray-500 hover:text-gray-700"}`}>
-                {tab}
-              </button>
-            ))}
-          </nav>
-        </div>
+        <Tabs value={0} sx={{ borderBottom: "1px solid", borderColor: "divider", mb: 3 }}>
+          {[
+            "Overview",
+            "Personal Info",
+            "Employment",
+            "Performance",
+            "Documents",
+            "Activity Log",
+          ].map((tab) => (
+            <Tab key={tab} label={tab} />
+          ))}
+        </Tabs>
 
-        <div className="grid grid-cols-4 gap-6 mb-6">
-          <div className="bg-blue-50 rounded-lg p-4 text-center">
-            <p className="text-3xl font-bold text-blue-600">2.5</p>
-            <p className="text-sm text-gray-600">Years</p>
-          </div>
-          <div className="bg-green-50 rounded-lg p-4 text-center">
-            <p className="text-3xl font-bold text-green-600">15</p>
-            <p className="text-sm text-gray-600">Projects</p>
-          </div>
-          <div className="bg-purple-50 rounded-lg p-4 text-center">
-            <p className="text-3xl font-bold text-purple-600">4.8</p>
-            <p className="text-sm text-gray-600">Rating</p>
-          </div>
-          <div className="bg-orange-50 rounded-lg p-4 text-center">
-            <p className="text-3xl font-bold text-orange-600">5</p>
-            <p className="text-sm text-gray-600">Team Size</p>
-          </div>
-        </div>
+        <Grid container spacing={3} sx={{ mb: 3 }}>
+          {stats.map((stat) => (
+            <Grid item xs={12} sm={6} md={3} key={stat.label}>
+              <Box sx={{ bgcolor: stat.bg, borderRadius: 2, p: 2, textAlign: "center" }}>
+                <Typography variant="h4" fontWeight={700} sx={{ color: stat.color }}>
+                  {stat.value}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {stat.label}
+                </Typography>
+              </Box>
+            </Grid>
+          ))}
+        </Grid>
 
-        <div className="grid grid-cols-2 gap-6">
-          <div>
-            <h3 className="font-bold text-gray-900 mb-4">Recent Activity</h3>
-            <div className="space-y-3">
-              <div className="flex items-center gap-3"><span className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">✓</span><div><p className="text-sm font-medium text-gray-900">Completed quarterly review</p><p className="text-xs text-gray-500">2 hours ago</p></div></div>
-              <div className="flex items-center gap-3"><span className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">📄</span><div><p className="text-sm font-medium text-gray-900">Submitted expense report</p><p className="text-xs text-gray-500">1 day ago</p></div></div>
-              <div className="flex items-center gap-3"><span className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">🏖️</span><div><p className="text-sm font-medium text-gray-900">Requested time off for vacation</p><p className="text-xs text-gray-500">3 days ago</p></div></div>
-            </div>
-          </div>
+        <Grid container spacing={3}>
+          <Grid item xs={12} md={6}>
+            <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+              Recent Activity
+            </Typography>
+            <Stack spacing={2}>
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Box sx={{ width: 32, height: 32, bgcolor: "#dcfce7", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <CheckCircleIcon fontSize="small" sx={{ color: "#15803d" }} />
+                </Box>
+                <Box>
+                  <Typography variant="body2" fontWeight={600} color="text.primary">
+                    Completed quarterly review
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    2 hours ago
+                  </Typography>
+                </Box>
+              </Stack>
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Box sx={{ width: 32, height: 32, bgcolor: "#e3f2fd", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <DescriptionIcon fontSize="small" sx={{ color: "#1d4ed8" }} />
+                </Box>
+                <Box>
+                  <Typography variant="body2" fontWeight={600} color="text.primary">
+                    Submitted expense report
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    1 day ago
+                  </Typography>
+                </Box>
+              </Stack>
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Box sx={{ width: 32, height: 32, bgcolor: "#f3e8ff", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <BeachAccessIcon fontSize="small" sx={{ color: "#6b21a8" }} />
+                </Box>
+                <Box>
+                  <Typography variant="body2" fontWeight={600} color="text.primary">
+                    Requested time off for vacation
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    3 days ago
+                  </Typography>
+                </Box>
+              </Stack>
+            </Stack>
+          </Grid>
 
-          <div>
-            <h3 className="font-bold text-gray-900 mb-4">Skills</h3>
-            <div className="flex flex-wrap gap-2">
+          <Grid item xs={12} md={6}>
+            <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+              Skills
+            </Typography>
+            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
               {["JavaScript", "React", "Node.js", "Python", "AWS", "Docker"].map((skill) => (
-                <span key={skill} className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">{skill}</span>
+                <Chip key={skill} label={skill} sx={{ bgcolor: "#e3f2fd", color: "#1d4ed8", fontWeight: 600 }} />
               ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            </Stack>
+          </Grid>
+        </Grid>
+      </Box>
+    </Box>
   );
 }

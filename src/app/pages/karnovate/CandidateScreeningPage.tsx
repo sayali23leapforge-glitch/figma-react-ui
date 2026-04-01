@@ -1,25 +1,66 @@
+import { Box, Grid, Paper, Stack, Typography } from "@mui/material";
+import { CheckCircle2, XCircle, Clock } from "lucide-react";
+
 export function CandidateScreeningPage() {
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold text-gray-900 mb-4">Candidate Screening</h1>
-      <p className="text-gray-600">Screening progress: 12 of 18 candidates screened</p>
-      <div className="grid grid-cols-3 gap-6 mt-6">
-        <div className="bg-green-50 border border-green-200 rounded-xl p-6">
-          <p className="text-green-700 font-bold text-lg mb-2">✓ Passed Screening</p>
-          <p className="text-3xl font-bold text-gray-900">8</p>
-          <p className="text-sm text-gray-600">Ready for next stage</p>
-        </div>
-        <div className="bg-red-50 border border-red-200 rounded-xl p-6">
-          <p className="text-red-700 font-bold text-lg mb-2">✗ Not Qualified</p>
-          <p className="text-3xl font-bold text-gray-900">4</p>
-          <p className="text-sm text-gray-600">Did not meet requirements</p>
-        </div>
-        <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-6">
-          <p className="text-yellow-700 font-bold text-lg mb-2">⏳ Pending Review</p>
-          <p className="text-3xl font-bold text-gray-900">6</p>
-          <p className="text-sm text-gray-600">Awaiting evaluation</p>
-        </div>
-      </div>
-    </div>
+    <Box sx={{ p: 4 }}>
+      <Typography variant="h5" fontWeight={700} sx={{ mb: 1 }}>
+        Candidate Screening
+      </Typography>
+      <Typography variant="body2" color="text.secondary">
+        Screening progress: 12 of 18 candidates screened
+      </Typography>
+
+      <Grid container spacing={3} sx={{ mt: 1 }}>
+        {[
+          {
+            title: "Passed Screening",
+            value: "8",
+            subtitle: "Ready for next stage",
+            icon: CheckCircle2,
+            color: "success.light",
+            text: "success.dark",
+          },
+          {
+            title: "Not Qualified",
+            value: "4",
+            subtitle: "Did not meet requirements",
+            icon: XCircle,
+            color: "error.light",
+            text: "error.dark",
+          },
+          {
+            title: "Pending Review",
+            value: "6",
+            subtitle: "Awaiting evaluation",
+            icon: Clock,
+            color: "warning.light",
+            text: "warning.dark",
+          },
+        ].map((card) => {
+          const Icon = card.icon;
+          return (
+            <Grid item xs={12} md={4} key={card.title}>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, bgcolor: card.color }}>
+                <Stack spacing={1}>
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <Icon size={18} />
+                    <Typography fontWeight={700} color={card.text}>
+                      {card.title}
+                    </Typography>
+                  </Stack>
+                  <Typography variant="h3" fontWeight={700}>
+                    {card.value}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {card.subtitle}
+                  </Typography>
+                </Stack>
+              </Paper>
+            </Grid>
+          );
+        })}
+      </Grid>
+    </Box>
   );
 }

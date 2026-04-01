@@ -1,96 +1,122 @@
+import { Box, Button, Grid, IconButton, Paper, Stack, TextField, Typography, Chip } from "@mui/material";
+import { Briefcase, Monitor, User, Search, Filter, MoreHorizontal, Eye } from "lucide-react";
+
+const roles = [
+  { icon: Briefcase, name: "Senior Developer", subtitle: "Development Team Lead", users: 24, permissions: 18, status: "Active", color: "primary.light" },
+  { icon: User, name: "Project Manager", subtitle: "Project Oversight", users: 12, permissions: 14, status: "Active", color: "secondary.light" },
+  { icon: Monitor, name: "QA Engineer", subtitle: "Quality Assurance", users: 8, permissions: 10, status: "Active", color: "success.light" },
+];
+
 export function CloneRolePage() {
-  const roles = [
-    { icon: "👨‍💼", name: "Senior Developer", subtitle: "Development Team Lead", users: 24, permissions: 18, status: "Active", color: "bg-blue-100" },
-    { icon: "👨‍💼", name: "Project Manager", subtitle: "Project Oversight", users: 12, permissions: 14, status: "Active", color: "bg-purple-100" },
-    { icon: "👨‍💻", name: "QA Engineer", subtitle: "Quality Assurance", users: 8, permissions: 10, status: "Active", color: "bg-green-100" },
-  ];
-
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Role Management</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <span className="text-blue-600">Home</span>
-            <span>/</span>
-            <span className="text-blue-600">IAM</span>
-            <span>/</span>
-            <span className="text-blue-600">Roles</span>
-            <span>/</span>
-            <span className="text-gray-900">Clone Role</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+    <Box sx={{ p: 4 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700}>
+            Role Management
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+            Home / IAM / Roles / Clone Role
+          </Typography>
+        </Box>
+        <Button variant="contained" color="warning">
           + New Role
-        </button>
-      </div>
+        </Button>
+      </Stack>
 
-      {/* All Roles */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-        <div className="p-6 border-b border-gray-200 flex items-center justify-between">
-          <div>
-            <h2 className="font-bold text-gray-900">All Roles</h2>
-            <p className="text-sm text-gray-600">Manage system roles and permissions</p>
-          </div>
-          <div className="flex gap-2">
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Search roles..."
-                className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg"
-              />
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
-            </div>
-            <button className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
-              🔍 Filter
-            </button>
-          </div>
-        </div>
+      <Paper variant="outlined" sx={{ borderRadius: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" sx={{ p: 3, borderBottom: "1px solid", borderColor: "grey.200" }}>
+          <Box>
+            <Typography fontWeight={700}>All Roles</Typography>
+            <Typography variant="body2" color="text.secondary">
+              Manage system roles and permissions
+            </Typography>
+          </Box>
+          <Stack direction="row" spacing={1.5}>
+            <TextField
+              placeholder="Search roles..."
+              size="small"
+              InputProps={{
+                startAdornment: (
+                  <Box sx={{ mr: 1 }}>
+                    <Search size={16} />
+                  </Box>
+                ),
+              }}
+            />
+            <Button variant="outlined" startIcon={<Filter size={16} />}>
+              Filter
+            </Button>
+          </Stack>
+        </Stack>
 
-        <div className="p-6">
-          <div className="grid grid-cols-3 gap-6">
-            {roles.map((role, i) => (
-              <div key={i} className="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow">
-                <div className="flex items-start justify-between mb-4">
-                  <div className={`w-12 h-12 ${role.color} rounded-lg flex items-center justify-center text-2xl`}>
-                    {role.icon}
-                  </div>
-                  <button className="text-blue-600 hover:text-blue-700 text-xl">⋯</button>
-                </div>
+        <Box sx={{ p: 3 }}>
+          <Grid container spacing={3}>
+            {roles.map((role) => {
+              const Icon = role.icon;
+              return (
+                <Grid item xs={12} md={4} key={role.name}>
+                  <Paper variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
+                    <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+                      <Box
+                        sx={{
+                          width: 48,
+                          height: 48,
+                          borderRadius: 2,
+                          bgcolor: role.color,
+                          display: "grid",
+                          placeItems: "center",
+                        }}
+                      >
+                        <Icon size={20} />
+                      </Box>
+                      <IconButton size="small">
+                        <MoreHorizontal size={16} />
+                      </IconButton>
+                    </Stack>
 
-                <h3 className="font-bold text-gray-900 mb-1">{role.name}</h3>
-                <p className="text-sm text-gray-600 mb-4">{role.subtitle}</p>
+                    <Typography fontWeight={700}>{role.name}</Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                      {role.subtitle}
+                    </Typography>
 
-                <div className="space-y-2 mb-4">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Users</span>
-                    <span className="font-bold text-gray-900">{role.users}</span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Permissions</span>
-                    <span className="font-bold text-gray-900">{role.permissions}</span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Status</span>
-                    <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">
-                      {role.status}
-                    </span>
-                  </div>
-                </div>
+                    <Stack spacing={1.2} sx={{ mb: 2 }}>
+                      {[
+                        { label: "Users", value: role.users },
+                        { label: "Permissions", value: role.permissions },
+                      ].map((row) => (
+                        <Stack key={row.label} direction="row" justifyContent="space-between">
+                          <Typography variant="body2" color="text.secondary">
+                            {row.label}
+                          </Typography>
+                          <Typography variant="body2" fontWeight={700}>
+                            {row.value}
+                          </Typography>
+                        </Stack>
+                      ))}
+                      <Stack direction="row" justifyContent="space-between" alignItems="center">
+                        <Typography variant="body2" color="text.secondary">
+                          Status
+                        </Typography>
+                        <Chip label={role.status} size="small" color="success" />
+                      </Stack>
+                    </Stack>
 
-                <div className="flex gap-2">
-                  <button className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium">
-                    Edit Role
-                  </button>
-                  <button className="p-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
-                    👁️
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
+                    <Stack direction="row" spacing={1}>
+                      <Button variant="contained" fullWidth size="small">
+                        Edit Role
+                      </Button>
+                      <IconButton size="small" sx={{ border: "1px solid", borderColor: "grey.300" }}>
+                        <Eye size={16} />
+                      </IconButton>
+                    </Stack>
+                  </Paper>
+                </Grid>
+              );
+            })}
+          </Grid>
+        </Box>
+      </Paper>
+    </Box>
   );
 }

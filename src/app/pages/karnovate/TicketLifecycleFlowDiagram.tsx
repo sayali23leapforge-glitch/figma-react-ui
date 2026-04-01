@@ -1,85 +1,62 @@
-import { Shield, Users, Ticket, ArrowRight, CheckCircle, MessageSquare, AlertCircle } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Link } from "react-router";
+import { Link as RouterLink } from "react-router";
+import { Box, Stack, Typography, Card, Link } from "@mui/material";
+import { Ticket, ArrowRight, CheckCircle, MessageSquare, Users } from "lucide-react";
 
 export function TicketLifecycleFlowDiagram() {
   const lifecycleSteps = [
-    { name: "Created", color: "bg-blue-600", icon: Ticket },
-    { name: "Assigned", color: "bg-purple-600", icon: Users },
-    { name: "In Progress", color: "bg-yellow-600", icon: MessageSquare },
-    { name: "Resolved", color: "bg-green-600", icon: CheckCircle },
-    { name: "Closed", color: "bg-gray-600", icon: CheckCircle },
+    { name: "Created", color: "primary.main", icon: Ticket },
+    { name: "Assigned", color: "secondary.main", icon: Users },
+    { name: "In Progress", color: "warning.main", icon: MessageSquare },
+    { name: "Resolved", color: "success.main", icon: CheckCircle },
+    { name: "Closed", color: "grey.600", icon: CheckCircle },
   ];
 
   return (
-    <div className="flex h-screen bg-gray-50">
-      {/* Sidebar */}
-      <div className="w-64 bg-slate-900 text-white flex flex-col">
-        <div className="p-4 border-b border-slate-800">
-          <div className="flex items-center gap-3">
-            <div className="bg-orange-500 p-2 rounded-lg">
-              <Shield className="w-5 h-5" />
-            </div>
-            <div>
-              <h1 className="font-bold">HelpDesk Pro</h1>
-              <p className="text-xs text-slate-400">Support Center</p>
-            </div>
-          </div>
-        </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f5f7fb" }}>
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "divider" }}>
+        <Box sx={{ px: { xs: 3, md: 8 }, py: 3 }}>
+          <Typography variant="h5" fontWeight={800} color="text.primary">
+            Ticket Lifecycle Flow
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+            Complete workflow from ticket creation to resolution
+          </Typography>
+        </Box>
+      </Box>
 
-        <nav className="flex-1 p-4">
-          <Link to="/helpdesk" className="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800">
-            <Ticket className="w-4 h-4" />
-            <span className="text-sm">Tickets</span>
-          </Link>
-        </nav>
-
-        <div className="p-4 border-t border-slate-800">
-          <div className="flex items-center gap-3">
-            <Avatar className="w-10 h-10">
-              <AvatarImage src="https://i.pravatar.cc/150?img=33" />
-              <AvatarFallback>MC</AvatarFallback>
-            </Avatar>
-            <div>
-              <p className="text-sm font-semibold">Michael Chen</p>
-              <p className="text-xs text-slate-400">Admin</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <div className="bg-white border-b border-gray-200 px-8 py-6">
-          <h1 className="text-2xl font-bold text-gray-900">TICKET LIFECYCLE FLOW</h1>
-          <p className="text-gray-600 mt-2">Complete workflow from ticket creation to resolution</p>
-        </div>
-
-        <div className="flex-1 overflow-auto p-8">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-            <div className="flex items-center justify-between mb-8">
-              {lifecycleSteps.map((step, index) => {
-                const Icon = step.icon;
-                return (
-                  <div key={index} className="flex items-center">
-                    <div className="flex flex-col items-center">
-                      <div className={`w-16 h-16 rounded-full ${step.color} flex items-center justify-center mb-2`}>
-                        <Icon className="w-8 h-8 text-white" />
-                      </div>
-                      <p className="font-bold text-gray-900">{step.name}</p>
-                    </div>
-                    {index < lifecycleSteps.length - 1 && (
-                      <ArrowRight className="w-8 h-8 text-gray-400 mx-4" />
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+      <Box sx={{ px: { xs: 3, md: 8 }, py: 4 }}>
+        <Card sx={{ p: { xs: 3, md: 4 } }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems="center" justifyContent="space-between">
+            {lifecycleSteps.map((step, index) => {
+              const Icon = step.icon;
+              return (
+                <Stack key={step.name} direction="row" spacing={3} alignItems="center" sx={{ flex: 1 }}>
+                  <Stack alignItems="center" spacing={1} sx={{ minWidth: 120 }}>
+                    <Box
+                      sx={{
+                        width: 64,
+                        height: 64,
+                        borderRadius: "50%",
+                        bgcolor: step.color,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        color: "common.white",
+                      }}
+                    >
+                      <Icon size={28} />
+                    </Box>
+                    <Typography variant="subtitle1" fontWeight={700} color="text.primary">
+                      {step.name}
+                    </Typography>
+                  </Stack>
+                  {index < lifecycleSteps.length - 1 && <ArrowRight size={28} color="#9ca3af" />}
+                </Stack>
+              );
+            })}
+          </Stack>
+        </Card>
+      </Box>
+    </Box>
   );
 }

@@ -1,75 +1,81 @@
-import { MessageSquare, Mail, Phone, Video, Slack, Share2, Users, TrendingUp, Clock } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Link } from "react-router";
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Chip,
+  Grid,
+  Link as MuiLink,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
+import MailIcon from "@mui/icons-material/Mail";
+import ChatIcon from "@mui/icons-material/Chat";
+import PhoneIcon from "@mui/icons-material/Phone";
+import VideocamIcon from "@mui/icons-material/Videocam";
+import ShareIcon from "@mui/icons-material/Share";
+import PeopleIcon from "@mui/icons-material/People";
+import TrendingUpIcon from "@mui/icons-material/TrendingUp";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
 
 export function OmnichannelFlow() {
   const channels = [
     {
       id: "email",
       name: "Email",
-      icon: Mail,
-      color: "bg-blue-500",
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      icon: <MailIcon />,
+      iconBg: "#e3f2fd",
+      iconColor: "#1d4ed8",
       active: 24,
       pending: 8,
       resolved: 156,
       avgResponseTime: "2.4 hours",
-      status: "active",
     },
     {
       id: "chat",
       name: "Live Chat",
-      icon: MessageSquare,
-      color: "bg-green-500",
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      icon: <ChatIcon />,
+      iconBg: "#dcfce7",
+      iconColor: "#15803d",
       active: 12,
       pending: 3,
       resolved: 89,
       avgResponseTime: "5 minutes",
-      status: "active",
     },
     {
       id: "phone",
       name: "Phone",
-      icon: Phone,
-      color: "bg-purple-500",
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      icon: <PhoneIcon />,
+      iconBg: "#f3e8ff",
+      iconColor: "#6b21a8",
       active: 7,
       pending: 2,
       resolved: 43,
       avgResponseTime: "10 minutes",
-      status: "active",
     },
     {
       id: "video",
       name: "Video Call",
-      icon: Video,
-      color: "bg-red-500",
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      icon: <VideocamIcon />,
+      iconBg: "#fee2e2",
+      iconColor: "#b91c1c",
       active: 2,
       pending: 1,
       resolved: 15,
       avgResponseTime: "15 minutes",
-      status: "active",
     },
     {
       id: "slack",
       name: "Slack",
-      icon: Share2,
-      color: "bg-purple-500",
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      icon: <ShareIcon />,
+      iconBg: "#f3e8ff",
+      iconColor: "#6b21a8",
       active: 18,
       pending: 5,
       resolved: 67,
       avgResponseTime: "8 minutes",
-      status: "active",
     },
   ];
 
@@ -79,12 +85,13 @@ export function OmnichannelFlow() {
       customer: "Sarah Johnson",
       avatar: "https://i.pravatar.cc/150?img=1",
       channel: "Email",
-      channelIcon: Mail,
+      channelIcon: <MailIcon fontSize="small" />,
       subject: "Account access issue",
       lastMessage: "Thank you for your help! The issue is now resolved.",
       timestamp: "5 minutes ago",
       status: "Resolved",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#dcfce7",
+      statusText: "#15803d",
       agent: "John Smith",
     },
     {
@@ -92,12 +99,13 @@ export function OmnichannelFlow() {
       customer: "Michael Chen",
       avatar: "https://i.pravatar.cc/150?img=2",
       channel: "Live Chat",
-      channelIcon: MessageSquare,
+      channelIcon: <ChatIcon fontSize="small" />,
       subject: "Product inquiry",
       lastMessage: "I'm interested in the enterprise plan features",
       timestamp: "12 minutes ago",
       status: "Active",
-      statusColor: "bg-blue-100 text-blue-700",
+      statusColor: "#e3f2fd",
+      statusText: "#1d4ed8",
       agent: "Emily Davis",
     },
     {
@@ -105,153 +113,169 @@ export function OmnichannelFlow() {
       customer: "Lisa Rodriguez",
       avatar: "https://i.pravatar.cc/150?img=3",
       channel: "Phone",
-      channelIcon: Phone,
+      channelIcon: <PhoneIcon fontSize="small" />,
       subject: "Billing question",
       lastMessage: "Call ended - Issue resolved",
       timestamp: "1 hour ago",
       status: "Resolved",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#dcfce7",
+      statusText: "#15803d",
       agent: "David Park",
     },
   ];
 
   const stats = [
-    { label: "Total Active", value: "63", icon: Users, color: "text-blue-600", bg: "bg-blue-50", iconBg: "bg-blue-100" },
-    { label: "Pending", value: "19", icon: Clock, color: "text-yellow-600", bg: "bg-yellow-50", iconBg: "bg-yellow-100" },
-    { label: "Resolved Today", value: "147", icon: TrendingUp, color: "text-green-600", bg: "bg-green-50", iconBg: "bg-green-100" },
-    { label: "Avg Response", value: "8m", icon: Clock, color: "text-purple-600", bg: "bg-purple-50", iconBg: "bg-purple-100" },
+    { label: "Total Active", value: "63", icon: <PeopleIcon />, color: "#1d4ed8", bg: "#eff6ff" },
+    { label: "Pending", value: "19", icon: <AccessTimeIcon />, color: "#b45309", bg: "#fef3c7" },
+    { label: "Resolved Today", value: "147", icon: <TrendingUpIcon />, color: "#15803d", bg: "#dcfce7" },
+    { label: "Avg Response", value: "8m", icon: <AccessTimeIcon />, color: "#6b21a8", bg: "#f3e8ff" },
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Omnichannel Communication</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/helpdesk" className="hover:text-gray-700">HelpDesk</Link>
-              <span>/</span>
-              <span className="text-gray-900">Omnichannel</span>
-            </nav>
-          </div>
-          <Button className="bg-orange-500 hover:bg-orange-600 text-white">
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f8fafc" }}>
+      <Box sx={{ bgcolor: "#fff", borderBottom: "1px solid", borderColor: "divider", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h4" fontWeight={700} color="text.primary">
+              Omnichannel Communication
+            </Typography>
+            <Breadcrumbs sx={{ mt: 1 }}>
+              <MuiLink component={RouterLink} to="/karnovate" underline="hover" color="text.secondary">
+                Home
+              </MuiLink>
+              <MuiLink component={RouterLink} to="/karnovate/helpdesk" underline="hover" color="text.secondary">
+                HelpDesk
+              </MuiLink>
+              <Typography color="text.primary">Omnichannel</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Button variant="contained" color="warning">
             View All Conversations
           </Button>
-        </div>
-      </div>
+        </Stack>
+      </Box>
 
-      <div className="p-8">
-        {/* Stats Cards */}
-        <div className="grid grid-cols-4 gap-6 mb-8">
-          {stats.map((stat, index) => {
-            const Icon = stat.icon;
-            return (
-              <div key={index} className={`${stat.bg} rounded-xl shadow-sm border border-gray-200 p-6`}>
-                <div className="flex items-start justify-between mb-3">
-                  <div className={`${stat.iconBg} p-3 rounded-lg`}>
-                    <Icon className={`w-6 h-6 ${stat.color}`} />
-                  </div>
-                </div>
-                <h3 className="text-3xl font-bold text-gray-900 mb-1">{stat.value}</h3>
-                <p className="text-sm text-gray-600">{stat.label}</p>
-              </div>
-            );
-          })}
-        </div>
+      <Box sx={{ p: 4 }}>
+        <Grid container spacing={3} sx={{ mb: 4 }}>
+          {stats.map((stat) => (
+            <Grid item xs={12} sm={6} md={3} key={stat.label}>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Box sx={{ width: 48, height: 48, bgcolor: stat.bg, color: stat.color, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center", mb: 2 }}>
+                  {stat.icon}
+                </Box>
+                <Typography variant="h4" fontWeight={700} color="text.primary">
+                  {stat.value}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {stat.label}
+                </Typography>
+              </Paper>
+            </Grid>
+          ))}
+        </Grid>
 
-        {/* Channel Cards */}
-        <div className="mb-8">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">Communication Channels</h2>
-          <div className="grid grid-cols-5 gap-4">
-            {channels.map((channel) => {
-              const Icon = channel.icon;
-              return (
-                <div key={channel.id} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
-                  <div className="flex flex-col items-center text-center mb-4">
-                    <div className={`${channel.iconBg} p-4 rounded-full mb-3`}>
-                      <Icon className={`w-8 h-8 ${channel.iconColor}`} />
-                    </div>
-                    <h3 className="font-semibold text-gray-900 mb-1">{channel.name}</h3>
-                    <Badge className="bg-green-100 text-green-700 text-xs">Active</Badge>
-                  </div>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Active:</span>
-                      <span className="font-semibold text-gray-900">{channel.active}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Pending:</span>
-                      <span className="font-semibold text-gray-900">{channel.pending}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Resolved:</span>
-                      <span className="font-semibold text-gray-900">{channel.resolved}</span>
-                    </div>
-                    <div className="pt-2 border-t border-gray-200">
-                      <div className="flex items-center gap-1 text-xs text-gray-600">
-                        <Clock className="w-3 h-3" />
-                        <span>{channel.avgResponseTime}</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <Box sx={{ mb: 4 }}>
+          <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+            Communication Channels
+          </Typography>
+          <Grid container spacing={2}>
+            {channels.map((channel) => (
+              <Grid item xs={12} sm={6} md={2.4} key={channel.id}>
+                <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, textAlign: "center" }}>
+                  <Box sx={{ width: 56, height: 56, bgcolor: channel.iconBg, color: channel.iconColor, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", mx: "auto", mb: 2 }}>
+                    {channel.icon}
+                  </Box>
+                  <Typography fontWeight={700} color="text.primary" sx={{ mb: 1 }}>
+                    {channel.name}
+                  </Typography>
+                  <Chip label="Active" size="small" sx={{ bgcolor: "#dcfce7", color: "#15803d", mb: 2 }} />
+                  <Stack spacing={0.5}>
+                    <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
+                      <Typography variant="body2" color="text.secondary">
+                        Active:
+                      </Typography>
+                      <Typography fontWeight={600}>{channel.active}</Typography>
+                    </Stack>
+                    <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
+                      <Typography variant="body2" color="text.secondary">
+                        Pending:
+                      </Typography>
+                      <Typography fontWeight={600}>{channel.pending}</Typography>
+                    </Stack>
+                    <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
+                      <Typography variant="body2" color="text.secondary">
+                        Resolved:
+                      </Typography>
+                      <Typography fontWeight={600}>{channel.resolved}</Typography>
+                    </Stack>
+                    <Stack direction="row" spacing={1} alignItems="center" justifyContent="center" sx={{ pt: 1 }}>
+                      <AccessTimeIcon sx={{ fontSize: 14, color: "#94a3b8" }} />
+                      <Typography variant="caption" color="text.secondary">
+                        {channel.avgResponseTime}
+                      </Typography>
+                    </Stack>
+                  </Stack>
+                </Paper>
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
 
-        {/* Recent Conversations */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="px-6 py-4 border-b border-gray-200">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-gray-900">Recent Conversations</h2>
-              <Link to="/karnovate/helpdesk/omnichannel/all" className="text-sm text-blue-600 hover:text-blue-700">
-                View All
-              </Link>
-            </div>
-          </div>
-          <div className="divide-y divide-gray-200">
-            {recentConversations.map((conversation) => {
-              const ChannelIcon = conversation.channelIcon;
-              return (
-                <div key={conversation.id} className="p-6 hover:bg-gray-50 transition-colors cursor-pointer">
-                  <div className="flex items-start gap-4">
-                    <Avatar className="w-12 h-12">
-                      <AvatarImage src={conversation.avatar} />
-                      <AvatarFallback>{conversation.customer.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <div className="flex-1">
-                      <div className="flex items-start justify-between mb-2">
-                        <div>
-                          <h3 className="font-medium text-gray-900">{conversation.customer}</h3>
-                          <div className="flex items-center gap-2 mt-1">
-                            <div className="flex items-center gap-1 text-sm text-gray-600">
-                              <ChannelIcon className="w-4 h-4" />
-                              <span>{conversation.channel}</span>
-                            </div>
-                            <span className="text-gray-300">â€¢</span>
-                            <span className="text-sm text-gray-600">{conversation.subject}</span>
-                          </div>
-                        </div>
-                        <Badge className={conversation.statusColor}>{conversation.status}</Badge>
-                      </div>
-                      <p className="text-sm text-gray-600 mb-2">{conversation.lastMessage}</p>
-                      <div className="flex items-center gap-4 text-xs text-gray-500">
-                        <span>Agent: {conversation.agent}</span>
-                        <span>â€¢</span>
-                        <span>{conversation.timestamp}</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </div>
+        <Paper variant="outlined" sx={{ borderRadius: 3, overflow: "hidden" }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ px: 3, py: 2, borderBottom: "1px solid", borderColor: "divider" }}>
+            <Typography variant="h6" fontWeight={700} color="text.primary">
+              Recent Conversations
+            </Typography>
+            <MuiLink component={RouterLink} to="/karnovate/helpdesk/omnichannel/all" underline="hover" color="primary">
+              View All
+            </MuiLink>
+          </Stack>
+          <Stack divider={<Box sx={{ height: 1, bgcolor: "divider" }} />}>
+            {recentConversations.map((conversation) => (
+              <Box key={conversation.id} sx={{ p: 3 }}>
+                <Stack direction="row" spacing={2} alignItems="flex-start">
+                  <Avatar src={conversation.avatar} sx={{ width: 48, height: 48 }} />
+                  <Box sx={{ flex: 1 }}>
+                    <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
+                      <Box>
+                        <Typography fontWeight={600} color="text.primary">
+                          {conversation.customer}
+                        </Typography>
+                        <Stack direction="row" spacing={1} alignItems="center">
+                          <Stack direction="row" spacing={0.5} alignItems="center">
+                            {conversation.channelIcon}
+                            <Typography variant="body2" color="text.secondary">
+                              {conversation.channel}
+                            </Typography>
+                          </Stack>
+                          <Typography variant="body2" color="text.secondary">
+                            •
+                          </Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            {conversation.subject}
+                          </Typography>
+                        </Stack>
+                      </Box>
+                      <Chip label={conversation.status} sx={{ bgcolor: conversation.statusColor, color: conversation.statusText }} />
+                    </Stack>
+                    <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                      {conversation.lastMessage}
+                    </Typography>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Typography variant="caption" color="text.secondary">
+                        Agent: {conversation.agent}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        • {conversation.timestamp}
+                      </Typography>
+                    </Stack>
+                  </Box>
+                </Stack>
+              </Box>
+            ))}
+          </Stack>
+        </Paper>
+      </Box>
+    </Box>
   );
 }

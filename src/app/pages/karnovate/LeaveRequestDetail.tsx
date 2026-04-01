@@ -1,9 +1,25 @@
-import { Calendar, Clock, User, FileText, MessageSquare, CheckCircle, XCircle, AlertCircle } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Textarea } from "../../components/ui/textarea";
-import { Link } from "react-router";
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Chip,
+  Grid,
+  Link as MuiLink,
+  Paper,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import PersonIcon from "@mui/icons-material/Person";
+import DescriptionIcon from "@mui/icons-material/Description";
+import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import CancelIcon from "@mui/icons-material/Cancel";
+import WarningAmberIcon from "@mui/icons-material/WarningAmber";
 
 export function LeaveRequestDetail() {
   const leaveRequest = {
@@ -20,7 +36,8 @@ export function LeaveRequestDetail() {
     duration: "5 days",
     appliedOn: "March 20, 2026",
     status: "pending",
-    reason: "I would like to request time off for a family vacation. I have completed all my current tasks and have briefed my team about ongoing projects.",
+    reason:
+      "I would like to request time off for a family vacation. I have completed all my current tasks and have briefed my team about ongoing projects.",
     remainingBalance: {
       total: 20,
       used: 8,
@@ -51,28 +68,28 @@ export function LeaveRequestDetail() {
 
   const timeline = [
     {
-      icon: FileText,
+      icon: <DescriptionIcon />,
       title: "Leave request submitted",
       description: "Application submitted by Sarah Johnson",
       time: "Mar 20, 2026, 10:00 AM",
       status: "completed",
     },
     {
-      icon: User,
+      icon: <PersonIcon />,
       title: "Manager review",
       description: "Approved by Michael Chen",
       time: "Mar 20, 2026, 2:30 PM",
       status: "completed",
     },
     {
-      icon: Clock,
+      icon: <AccessTimeIcon />,
       title: "HR review pending",
       description: "Awaiting approval from HR Manager",
       time: "Pending",
       status: "pending",
     },
     {
-      icon: CheckCircle,
+      icon: <CheckCircleIcon />,
       title: "Final approval",
       description: "System notification will be sent",
       time: "Pending",
@@ -85,259 +102,329 @@ export function LeaveRequestDetail() {
       name: "E-commerce Platform Redesign",
       impact: "Low",
       coverage: "John Doe (Backup)",
-      impactColor: "text-green-600",
-      impactBg: "bg-green-100",
+      impactColor: "#15803d",
+      impactBg: "#dcfce7",
     },
     {
       name: "Mobile App Development",
       impact: "Medium",
       coverage: "Emily Davis (Backup)",
-      impactColor: "text-yellow-600",
-      impactBg: "bg-yellow-100",
+      impactColor: "#b45309",
+      impactBg: "#fef3c7",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div>
-          <div className="flex items-center justify-between mb-2">
-            <h1 className="text-3xl font-bold text-gray-900">Leave Request Details</h1>
-            <Badge className="bg-yellow-100 text-yellow-700 text-base px-3 py-1">Pending</Badge>
-          </div>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-            <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-            <span>/</span>
-            <Link to="/karnovate/hrm/leave-management" className="hover:text-gray-700">Leave Management</Link>
-            <span>/</span>
-            <span className="text-gray-900">{leaveRequest.id}</span>
-          </nav>
-        </div>
-      </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f8fafc" }}>
+      <Box sx={{ bgcolor: "#fff", borderBottom: "1px solid", borderColor: "divider", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1 }}>
+              <Typography variant="h4" fontWeight={700} color="text.primary">
+                Leave Request Details
+              </Typography>
+              <Chip label="Pending" sx={{ bgcolor: "#fef3c7", color: "#b45309", fontWeight: 600 }} />
+            </Stack>
+            <Breadcrumbs>
+              <MuiLink component={RouterLink} to="/karnovate" underline="hover" color="text.secondary">
+                Home
+              </MuiLink>
+              <MuiLink component={RouterLink} to="/karnovate/hrm/leave-management" underline="hover" color="text.secondary">
+                Leave Management
+              </MuiLink>
+              <Typography color="text.primary">{leaveRequest.id}</Typography>
+            </Breadcrumbs>
+          </Box>
+        </Stack>
+      </Box>
 
-      <div className="max-w-7xl mx-auto p-8">
-        <div className="grid grid-cols-3 gap-6">
-          {/* Main Content */}
-          <div className="col-span-2 space-y-6">
-            {/* Employee Information */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">Employee Information</h2>
-              <div className="flex items-start gap-4">
-                <Avatar className="w-16 h-16">
-                  <AvatarImage src={leaveRequest.employee.avatar} />
-                  <AvatarFallback>{leaveRequest.employee.name.charAt(0)}</AvatarFallback>
-                </Avatar>
-                <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-gray-900">{leaveRequest.employee.name}</h3>
-                  <p className="text-gray-600">{leaveRequest.employee.position}</p>
-                  <p className="text-sm text-gray-500">{leaveRequest.employee.department}</p>
-                </div>
-              </div>
-            </div>
+      <Box sx={{ maxWidth: 1200, mx: "auto", p: 4 }}>
+        <Grid container spacing={3}>
+          <Grid item xs={12} lg={8}>
+            <Stack spacing={3}>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                  Employee Information
+                </Typography>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <Avatar src={leaveRequest.employee.avatar} sx={{ width: 64, height: 64 }} />
+                  <Box>
+                    <Typography variant="h6" fontWeight={700} color="text.primary">
+                      {leaveRequest.employee.name}
+                    </Typography>
+                    <Typography color="text.secondary">{leaveRequest.employee.position}</Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {leaveRequest.employee.department}
+                    </Typography>
+                  </Box>
+                </Stack>
+              </Paper>
 
-            {/* Leave Details */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">Leave Details</h2>
-              <div className="grid grid-cols-2 gap-6">
-                <div>
-                  <label className="text-sm text-gray-600 block mb-1">Request ID</label>
-                  <p className="font-medium text-gray-900">{leaveRequest.id}</p>
-                </div>
-                <div>
-                  <label className="text-sm text-gray-600 block mb-1">Leave Type</label>
-                  <Badge className="bg-blue-100 text-blue-700">{leaveRequest.leaveType}</Badge>
-                </div>
-                <div>
-                  <label className="text-sm text-gray-600 block mb-1">Start Date</label>
-                  <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-gray-400" />
-                    <p className="font-medium text-gray-900">{leaveRequest.startDate}</p>
-                  </div>
-                </div>
-                <div>
-                  <label className="text-sm text-gray-600 block mb-1">End Date</label>
-                  <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-gray-400" />
-                    <p className="font-medium text-gray-900">{leaveRequest.endDate}</p>
-                  </div>
-                </div>
-                <div>
-                  <label className="text-sm text-gray-600 block mb-1">Duration</label>
-                  <p className="font-medium text-gray-900">{leaveRequest.duration}</p>
-                </div>
-                <div>
-                  <label className="text-sm text-gray-600 block mb-1">Applied On</label>
-                  <div className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-gray-400" />
-                    <p className="font-medium text-gray-900">{leaveRequest.appliedOn}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                  Leave Details
+                </Typography>
+                <Grid container spacing={2}>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="caption" color="text.secondary">
+                      Request ID
+                    </Typography>
+                    <Typography fontWeight={600} color="text.primary">
+                      {leaveRequest.id}
+                    </Typography>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="caption" color="text.secondary">
+                      Leave Type
+                    </Typography>
+                    <Chip label={leaveRequest.leaveType} sx={{ bgcolor: "#e3f2fd", color: "#1d4ed8" }} />
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <CalendarMonthIcon sx={{ color: "#94a3b8" }} />
+                      <Box>
+                        <Typography variant="caption" color="text.secondary">
+                          Start Date
+                        </Typography>
+                        <Typography fontWeight={600} color="text.primary">
+                          {leaveRequest.startDate}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <CalendarMonthIcon sx={{ color: "#94a3b8" }} />
+                      <Box>
+                        <Typography variant="caption" color="text.secondary">
+                          End Date
+                        </Typography>
+                        <Typography fontWeight={600} color="text.primary">
+                          {leaveRequest.endDate}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="caption" color="text.secondary">
+                      Duration
+                    </Typography>
+                    <Typography fontWeight={600} color="text.primary">
+                      {leaveRequest.duration}
+                    </Typography>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <AccessTimeIcon sx={{ color: "#94a3b8" }} />
+                      <Box>
+                        <Typography variant="caption" color="text.secondary">
+                          Applied On
+                        </Typography>
+                        <Typography fontWeight={600} color="text.primary">
+                          {leaveRequest.appliedOn}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  </Grid>
+                </Grid>
+              </Paper>
 
-            {/* Reason */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">Reason for Leave</h2>
-              <p className="text-gray-700 leading-relaxed">{leaveRequest.reason}</p>
-            </div>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                  Reason for Leave
+                </Typography>
+                <Typography color="text.secondary">{leaveRequest.reason}</Typography>
+              </Paper>
 
-            {/* Affected Projects */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">Affected Projects</h2>
-              <div className="space-y-3">
-                {affectedProjects.map((project, index) => (
-                  <div key={index} className="border border-gray-200 rounded-lg p-4">
-                    <div className="flex items-start justify-between mb-2">
-                      <h3 className="font-medium text-gray-900">{project.name}</h3>
-                      <Badge className={`${project.impactBg} ${project.impactColor}`}>
-                        {project.impact} Impact
-                      </Badge>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-gray-600">
-                      <User className="w-4 h-4" />
-                      <span>Coverage: {project.coverage}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                  Affected Projects
+                </Typography>
+                <Stack spacing={2}>
+                  {affectedProjects.map((project) => (
+                    <Paper key={project.name} variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
+                      <Stack direction="row" spacing={2} alignItems="flex-start" justifyContent="space-between">
+                        <Box>
+                          <Typography fontWeight={600} color="text.primary">
+                            {project.name}
+                          </Typography>
+                          <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 0.5 }}>
+                            <PersonIcon fontSize="small" />
+                            <Typography variant="body2" color="text.secondary">
+                              Coverage: {project.coverage}
+                            </Typography>
+                          </Stack>
+                        </Box>
+                        <Chip label={`${project.impact} Impact`} sx={{ bgcolor: project.impactBg, color: project.impactColor }} />
+                      </Stack>
+                    </Paper>
+                  ))}
+                </Stack>
+              </Paper>
 
-            {/* Approval Workflow */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">Approval Workflow</h2>
-              <div className="space-y-4">
-                {approvalWorkflow.map((approver, index) => (
-                  <div key={index} className="flex items-start gap-4 pb-4 border-b border-gray-100 last:border-0">
-                    <Avatar className="w-12 h-12">
-                      <AvatarImage src={approver.avatar} />
-                      <AvatarFallback>{approver.name.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <div className="flex-1">
-                      <div className="flex items-start justify-between mb-1">
-                        <div>
-                          <h4 className="font-medium text-gray-900">{approver.name}</h4>
-                          <p className="text-sm text-gray-600">{approver.role} â€¢ Step {approver.step}</p>
-                        </div>
-                        {approver.status === "approved" && (
-                          <Badge className="bg-green-100 text-green-700">Approved</Badge>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                  Approval Workflow
+                </Typography>
+                <Stack spacing={2}>
+                  {approvalWorkflow.map((approver) => (
+                    <Stack key={approver.name} direction="row" spacing={2} alignItems="flex-start" sx={{ pb: 2, borderBottom: "1px solid", borderColor: "divider" }}>
+                      <Avatar src={approver.avatar} sx={{ width: 48, height: 48 }} />
+                      <Box sx={{ flex: 1 }}>
+                        <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
+                          <Box>
+                            <Typography fontWeight={600} color="text.primary">
+                              {approver.name}
+                            </Typography>
+                            <Typography variant="body2" color="text.secondary">
+                              {approver.role} • Step {approver.step}
+                            </Typography>
+                          </Box>
+                          <Chip
+                            label={approver.status === "approved" ? "Approved" : "Pending"}
+                            sx={{ bgcolor: approver.status === "approved" ? "#dcfce7" : "#fef3c7", color: approver.status === "approved" ? "#15803d" : "#b45309" }}
+                          />
+                        </Stack>
+                        {approver.date && (
+                          <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+                            {approver.date}
+                          </Typography>
                         )}
-                        {approver.status === "pending" && (
-                          <Badge className="bg-yellow-100 text-yellow-700">Pending</Badge>
+                        {approver.comment && (
+                          <Paper variant="outlined" sx={{ mt: 1.5, p: 2, borderRadius: 2, bgcolor: "#f8fafc" }}>
+                            <Typography variant="body2" color="text.secondary">
+                              {approver.comment}
+                            </Typography>
+                          </Paper>
                         )}
-                      </div>
-                      {approver.date && (
-                        <p className="text-xs text-gray-500 mb-2">{approver.date}</p>
-                      )}
-                      {approver.comment && (
-                        <div className="bg-gray-50 rounded-lg p-3 mt-2">
-                          <p className="text-sm text-gray-700">{approver.comment}</p>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+                      </Box>
+                    </Stack>
+                  ))}
+                </Stack>
+              </Paper>
 
-            {/* HR Decision Form (if pending) */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">HR Review</h2>
-              <div className="space-y-4">
-                <div>
-                  <label className="text-sm font-medium text-gray-700 block mb-2">Comments</label>
-                  <Textarea
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                  HR Review
+                </Typography>
+                <Stack spacing={2}>
+                  <TextField
+                    label="Comments"
                     placeholder="Add your comments or notes about this leave request..."
+                    multiline
                     rows={4}
-                    className="resize-none"
+                    fullWidth
                   />
-                </div>
-                <div className="flex gap-3">
-                  <Button className="flex-1 bg-green-600 hover:bg-green-700 text-white">
-                    <CheckCircle className="w-4 h-4 mr-2" />
-                    Approve
-                  </Button>
-                  <Button variant="outline" className="flex-1 text-red-600 border-red-300 hover:bg-red-50">
-                    <XCircle className="w-4 h-4 mr-2" />
-                    Reject
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
+                  <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+                    <Button variant="contained" color="success" startIcon={<CheckCircleIcon />} fullWidth>
+                      Approve
+                    </Button>
+                    <Button variant="outlined" color="error" startIcon={<CancelIcon />} fullWidth>
+                      Reject
+                    </Button>
+                  </Stack>
+                </Stack>
+              </Paper>
+            </Stack>
+          </Grid>
 
-          {/* Sidebar */}
-          <div className="space-y-6">
-            {/* Leave Balance */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Leave Balance</h3>
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Total</span>
-                  <span className="font-semibold text-gray-900">{leaveRequest.remainingBalance.total} days</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Used</span>
-                  <span className="font-semibold text-gray-900">{leaveRequest.remainingBalance.used} days</span>
-                </div>
-                <div className="flex items-center justify-between pt-3 border-t border-gray-200">
-                  <span className="text-sm font-medium text-gray-900">Remaining</span>
-                  <span className="text-xl font-bold text-green-600">{leaveRequest.remainingBalance.remaining} days</span>
-                </div>
-              </div>
-            </div>
+          <Grid item xs={12} lg={4}>
+            <Stack spacing={3}>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                  Leave Balance
+                </Typography>
+                <Stack spacing={1.5}>
+                  <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
+                    <Typography variant="body2" color="text.secondary">
+                      Total
+                    </Typography>
+                    <Typography fontWeight={600} color="text.primary">
+                      {leaveRequest.remainingBalance.total} days
+                    </Typography>
+                  </Stack>
+                  <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
+                    <Typography variant="body2" color="text.secondary">
+                      Used
+                    </Typography>
+                    <Typography fontWeight={600} color="text.primary">
+                      {leaveRequest.remainingBalance.used} days
+                    </Typography>
+                  </Stack>
+                  <Divider />
+                  <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
+                    <Typography fontWeight={700} color="text.primary">
+                      Remaining
+                    </Typography>
+                    <Typography variant="h5" fontWeight={700} sx={{ color: "#15803d" }}>
+                      {leaveRequest.remainingBalance.remaining} days
+                    </Typography>
+                  </Stack>
+                </Stack>
+              </Paper>
 
-            {/* Timeline */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Timeline</h3>
-              <div className="space-y-4">
-                {timeline.map((event, index) => {
-                  const Icon = event.icon;
-                  return (
-                    <div key={index} className="flex gap-3">
-                      <div className="flex flex-col items-center">
-                        <div className={`
-                          p-2 rounded-full
-                          ${event.status === "completed" ? "bg-green-100" : "bg-gray-100"}
-                        `}>
-                          <Icon className={`w-4 h-4 ${event.status === "completed" ? "text-green-600" : "text-gray-400"}`} />
-                        </div>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                  Timeline
+                </Typography>
+                <Stack spacing={2}>
+                  {timeline.map((event, index) => (
+                    <Stack key={event.title} direction="row" spacing={2} alignItems="flex-start">
+                      <Stack alignItems="center" spacing={1}>
+                        <Box
+                          sx={{
+                            width: 32,
+                            height: 32,
+                            borderRadius: "50%",
+                            bgcolor: event.status === "completed" ? "#dcfce7" : "#f1f5f9",
+                            color: event.status === "completed" ? "#15803d" : "#94a3b8",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          }}
+                        >
+                          {event.icon}
+                        </Box>
                         {index < timeline.length - 1 && (
-                          <div className={`w-0.5 h-12 ${event.status === "completed" ? "bg-green-200" : "bg-gray-200"}`} />
+                          <Box sx={{ width: 2, height: 40, bgcolor: event.status === "completed" ? "#bbf7d0" : "#e2e8f0" }} />
                         )}
-                      </div>
-                      <div className="flex-1 pb-4">
-                        <h4 className="font-medium text-gray-900 text-sm">{event.title}</h4>
-                        <p className="text-sm text-gray-600 mt-1">{event.description}</p>
-                        <p className="text-xs text-gray-500 mt-1">{event.time}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+                      </Stack>
+                      <Box sx={{ pb: 2 }}>
+                        <Typography fontWeight={600} color="text.primary" sx={{ fontSize: 14 }}>
+                          {event.title}
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary">
+                          {event.description}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {event.time}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  ))}
+                </Stack>
+              </Paper>
 
-            {/* Actions */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Actions</h3>
-              <div className="space-y-2">
-                <Button variant="outline" className="w-full justify-start">
-                  <MessageSquare className="w-4 h-4 mr-2" />
-                  Add Comment
-                </Button>
-                <Button variant="outline" className="w-full justify-start">
-                  <FileText className="w-4 h-4 mr-2" />
-                  View History
-                </Button>
-                <Button variant="outline" className="w-full justify-start">
-                  <AlertCircle className="w-4 h-4 mr-2" />
-                  Request More Info
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                  Actions
+                </Typography>
+                <Stack spacing={1.5}>
+                  <Button variant="outlined" startIcon={<ChatBubbleOutlineIcon />} sx={{ justifyContent: "flex-start" }}>
+                    Add Comment
+                  </Button>
+                  <Button variant="outlined" startIcon={<DescriptionIcon />} sx={{ justifyContent: "flex-start" }}>
+                    View History
+                  </Button>
+                  <Button variant="outlined" startIcon={<WarningAmberIcon />} sx={{ justifyContent: "flex-start" }}>
+                    Request More Info
+                  </Button>
+                </Stack>
+              </Paper>
+            </Stack>
+          </Grid>
+        </Grid>
+      </Box>
+    </Box>
   );
 }

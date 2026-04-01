@@ -1,6 +1,38 @@
-import { Ticket, CheckCircle, Clock, Star } from "lucide-react";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar } from "recharts";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  Grid,
+  MenuItem,
+  Select,
+  Stack,
+  TextField,
+  Typography,
+  Avatar,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+} from "@mui/material";
+import { Ticket, CheckCircle, Clock, Star, Search } from "lucide-react";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  BarChart,
+  Bar,
+} from "recharts";
 
 export function ReportsAnalyticsHelpDesk() {
   const ticketTrends = [
@@ -34,274 +66,275 @@ export function ReportsAnalyticsHelpDesk() {
   ];
 
   const topAgents = [
-    { rank: 1, name: "Alex Morgan", tickets: 245, avatar: "https://i.pravatar.cc/150?img=7", rating: "98%", dept: "CHAT" },
-    { rank: 2, name: "Sarah Wilson", tickets: 232, avatar: "https://i.pravatar.cc/150?img=5", rating: "96%", dept: "CHAT" },
-    { rank: 3, name: "Mike Johnson", tickets: 219, avatar: "https://i.pravatar.cc/150?img=11", rating: "95%", dept: "CHAT" },
-    { rank: 4, name: "Emma Davis", tickets: 210, avatar: "https://i.pravatar.cc/150?img=9", rating: "94%", dept: "CHAT" },
-    { rank: 5, name: "James Taylor", tickets: 198, avatar: "https://i.pravatar.cc/150?img=12", rating: "93%", dept: "CHAT" },
+    { rank: 1, name: "Alex Morgan", tickets: 245, avatar: "https://i.pravatar.cc/150?img=7", rating: "98%" },
+    { rank: 2, name: "Sarah Wilson", tickets: 232, avatar: "https://i.pravatar.cc/150?img=5", rating: "96%" },
+    { rank: 3, name: "Mike Johnson", tickets: 219, avatar: "https://i.pravatar.cc/150?img=11", rating: "95%" },
+    { rank: 4, name: "Emma Davis", tickets: 210, avatar: "https://i.pravatar.cc/150?img=9", rating: "94%" },
+    { rank: 5, name: "James Taylor", tickets: 198, avatar: "https://i.pravatar.cc/150?img=12", rating: "93%" },
   ];
 
   const recentTickets = [
-    { id: "#TKT-10247", customer: "John Smith", subject: "Payment processing issue", channel: "Email", agent: "Alex Morgan", status: "Resolved", statusBadge: "bg-green-100 text-green-700", priority: "High", priorityBadge: "bg-red-100 text-red-700", created: "2 hours ago" },
-    { id: "#TKT-10246", customer: "Lisa Anderson", subject: "Account access problem", channel: "WhatsApp", agent: "Sarah Wilson", status: "Open", statusBadge: "bg-yellow-100 text-yellow-700", priority: "Medium", priorityBadge: "bg-orange-100 text-orange-700", created: "4 hours ago" },
-    { id: "#TKT-10245", customer: "Robert Chen", subject: "Feature request inquiry", channel: "Chat", agent: "Mike Johnson", status: "Pending", statusBadge: "bg-yellow-100 text-yellow-700", priority: "Low", priorityBadge: "bg-blue-100 text-blue-700", created: "6 hours ago" },
+    { id: "#TKT-10247", customer: "John Smith", subject: "Payment processing issue", channel: "Email", agent: "Alex Morgan", status: "Resolved", priority: "High", created: "2 hours ago" },
+    { id: "#TKT-10246", customer: "Lisa Anderson", subject: "Account access problem", channel: "WhatsApp", agent: "Sarah Wilson", status: "Open", priority: "Medium", created: "4 hours ago" },
+    { id: "#TKT-10245", customer: "Robert Chen", subject: "Feature request inquiry", channel: "Chat", agent: "Mike Johnson", status: "Pending", priority: "Low", created: "6 hours ago" },
   ];
 
+  const statusChip = (status: string) => {
+    if (status === "Resolved") return { label: status, color: "success" as const };
+    if (status === "Open") return { label: status, color: "warning" as const };
+    return { label: status, color: "info" as const };
+  };
+
+  const priorityChip = (priority: string) => {
+    if (priority === "High") return { label: priority, color: "error" as const };
+    if (priority === "Medium") return { label: priority, color: "warning" as const };
+    return { label: priority, color: "info" as const };
+  };
+
+  const channelChip = (channel: string) => {
+    if (channel === "Email") return { label: channel, color: "info" as const };
+    if (channel === "WhatsApp") return { label: channel, color: "success" as const };
+    return { label: channel, color: "secondary" as const };
+  };
+
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Reports & Analytics</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <span className="text-blue-600">Home</span>
-            <span>/</span>
-            <span className="text-blue-600">Helpdesk</span>
-            <span>/</span>
-            <span className="text-gray-900">Reports</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">📊 Export Report</button>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mb={3}>
+        <Box>
+          <Typography variant="h5" fontWeight={700}>Reports & Analytics</Typography>
+          <Stack direction="row" spacing={1} mt={1}>
+            <Typography variant="body2" color="primary">Home</Typography>
+            <Typography variant="body2" color="text.secondary">/</Typography>
+            <Typography variant="body2" color="primary">Helpdesk</Typography>
+            <Typography variant="body2" color="text.secondary">/</Typography>
+            <Typography variant="body2" color="text.primary">Reports</Typography>
+          </Stack>
+        </Box>
+        <Button variant="contained">Export Report</Button>
+      </Stack>
 
-      {/* Filters */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6 flex items-center gap-4">
-        <div className="flex-1">
-          <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-            <option>Last 7 Days</option>
-            <option>Last 30 Days</option>
-            <option>Last 3 Months</option>
-          </select>
-        </div>
-        <div className="flex-1">
-          <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-            <option>All Channels</option>
-            <option>Email</option>
-            <option>Chat</option>
-            <option>Phone</option>
-          </select>
-        </div>
-        <div className="flex-1">
-          <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-            <option>All Agents</option>
-            <option>Alex Morgan</option>
-            <option>Sarah Wilson</option>
-          </select>
-        </div>
-        <div className="flex-1">
-          <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-            <option>All Status</option>
-            <option>Open</option>
-            <option>Resolved</option>
-          </select>
-        </div>
-        <button className="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">Apply Filters</button>
-      </div>
+      <Card variant="outlined" sx={{ borderRadius: 2, p: 2, mb: 3 }}>
+        <Grid container spacing={2} alignItems="center">
+          <Grid item xs={12} md={3}>
+            <Select fullWidth size="small" defaultValue="Last 7 Days">
+              <MenuItem value="Last 7 Days">Last 7 Days</MenuItem>
+              <MenuItem value="Last 30 Days">Last 30 Days</MenuItem>
+              <MenuItem value="Last 3 Months">Last 3 Months</MenuItem>
+            </Select>
+          </Grid>
+          <Grid item xs={12} md={3}>
+            <Select fullWidth size="small" defaultValue="All Channels">
+              <MenuItem value="All Channels">All Channels</MenuItem>
+              <MenuItem value="Email">Email</MenuItem>
+              <MenuItem value="Chat">Chat</MenuItem>
+              <MenuItem value="Phone">Phone</MenuItem>
+            </Select>
+          </Grid>
+          <Grid item xs={12} md={3}>
+            <Select fullWidth size="small" defaultValue="All Agents">
+              <MenuItem value="All Agents">All Agents</MenuItem>
+              <MenuItem value="Alex Morgan">Alex Morgan</MenuItem>
+              <MenuItem value="Sarah Wilson">Sarah Wilson</MenuItem>
+            </Select>
+          </Grid>
+          <Grid item xs={12} md={2}>
+            <Select fullWidth size="small" defaultValue="All Status">
+              <MenuItem value="All Status">All Status</MenuItem>
+              <MenuItem value="Open">Open</MenuItem>
+              <MenuItem value="Resolved">Resolved</MenuItem>
+            </Select>
+          </Grid>
+          <Grid item xs={12} md={1}>
+            <Button variant="contained" fullWidth>Apply</Button>
+          </Grid>
+        </Grid>
+      </Card>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-4 gap-6 mb-8">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-              <Ticket className="w-6 h-6 text-blue-600" />
-            </div>
-            <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">+12%</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">1,247</p>
-          <p className="text-sm text-gray-600 mb-1">Total Tickets</p>
-          <p className="text-xs text-gray-500">vs last period 1/1/13</p>
-        </div>
+      <Grid container spacing={3} mb={4}>
+        {[
+          { label: "Total Tickets", value: "1,247", icon: Ticket, change: "+12%", footer: "vs last period 1/1/13", color: "#3b82f6" },
+          { label: "Resolved Tickets", value: "1,089", icon: CheckCircle, change: "+8%", footer: "87.3% resolution rate", color: "#22c55e" },
+          { label: "Avg Response Time", value: "2.4h", icon: Clock, change: "-5%", footer: "Target: 2h", color: "#8b5cf6" },
+          { label: "Satisfaction Score", value: "4.8", icon: Star, change: "+3%", footer: "Based on 892 ratings", color: "#f59e0b" },
+        ].map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Grid item xs={12} md={6} lg={3} key={stat.label}>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
+                    <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#f8fafc", color: stat.color, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <Icon size={22} />
+                    </Box>
+                    <Chip label={stat.change} size="small" color={stat.change.startsWith("-") ? "error" : "success"} />
+                  </Stack>
+                  <Typography variant="h4" fontWeight={700}>{stat.value}</Typography>
+                  <Typography variant="body2" color="text.secondary">{stat.label}</Typography>
+                  <Typography variant="caption" color="text.secondary">{stat.footer}</Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          );
+        })}
+      </Grid>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-              <CheckCircle className="w-6 h-6 text-green-600" />
-            </div>
-            <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">+8%</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">1,089</p>
-          <p className="text-sm text-gray-600 mb-1">Resolved Tickets</p>
-          <p className="text-xs text-gray-500">87.3% resolution rate</p>
-        </div>
+      <Grid container spacing={3} mb={3}>
+        <Grid item xs={12} md={6}>
+          <Card variant="outlined" sx={{ borderRadius: 2, p: 3 }}>
+            <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
+              <Typography fontWeight={700}>Ticket Trends</Typography>
+              <Stack direction="row" spacing={1}>
+                <Button variant="contained" size="small">Week</Button>
+                <Button variant="outlined" size="small">Month</Button>
+                <Button variant="outlined" size="small">Year</Button>
+              </Stack>
+            </Stack>
+            <ResponsiveContainer width="100%" height={200}>
+              <LineChart data={ticketTrends}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                <XAxis dataKey="day" stroke="#666" style={{ fontSize: "12px" }} />
+                <YAxis stroke="#666" style={{ fontSize: "12px" }} />
+                <Tooltip />
+                <Line type="monotone" dataKey="resolved" stroke="#3b82f6" strokeWidth={2} name="Resolved" />
+                <Line type="monotone" dataKey="open" stroke="#10b981" strokeWidth={2} name="Open" />
+              </LineChart>
+            </ResponsiveContainer>
+          </Card>
+        </Grid>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-              <Clock className="w-6 h-6 text-purple-600" />
-            </div>
-            <span className="px-2 py-1 bg-red-100 text-red-700 rounded text-xs font-medium">-5%</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">2.4h</p>
-          <p className="text-sm text-gray-600 mb-1">Avg Response Time</p>
-          <p className="text-xs text-gray-500">Target: 2h</p>
-        </div>
+        <Grid item xs={12} md={6}>
+          <Card variant="outlined" sx={{ borderRadius: 2, p: 3 }}>
+            <Typography fontWeight={700} mb={2}>Channel Distribution</Typography>
+            <ResponsiveContainer width="100%" height={200}>
+              <PieChart>
+                <Pie data={channelDist} cx="50%" cy="50%" labelLine={false} label={(entry) => `${entry.value}%`} outerRadius={80} dataKey="value">
+                  {channelDist.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={entry.color} />
+                  ))}
+                </Pie>
+              </PieChart>
+            </ResponsiveContainer>
+          </Card>
+        </Grid>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
-              <Star className="w-6 h-6 text-yellow-600" />
-            </div>
-            <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">+3%</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">4.8</p>
-          <p className="text-sm text-gray-600 mb-1">Satisfaction Score</p>
-          <p className="text-xs text-gray-500">Based on 892 ratings</p>
-        </div>
-      </div>
+        <Grid item xs={12} md={6}>
+          <Card variant="outlined" sx={{ borderRadius: 2, p: 3 }}>
+            <Typography fontWeight={700} mb={2}>Avg Response Time</Typography>
+            <ResponsiveContainer width="100%" height={200}>
+              <BarChart data={avgResponseTime}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                <XAxis dataKey="period" stroke="#666" style={{ fontSize: "12px" }} />
+                <YAxis stroke="#666" style={{ fontSize: "12px" }} />
+                <Tooltip />
+                <Bar dataKey="time" fill="#8b5cf6" radius={[8, 8, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </Card>
+        </Grid>
 
-      <div className="grid grid-cols-2 gap-6 mb-6">
-        {/* Ticket Trends */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-bold text-gray-900">Ticket Trends</h2>
-            <div className="flex gap-2">
-              <button className="px-3 py-1 bg-blue-500 text-white rounded text-sm">Week</button>
-              <button className="px-3 py-1 text-gray-700 hover:bg-gray-100 rounded text-sm">Month</button>
-              <button className="px-3 py-1 text-gray-700 hover:bg-gray-100 rounded text-sm">Year</button>
-            </div>
-          </div>
-          <ResponsiveContainer width="100%" height={200}>
-            <LineChart data={ticketTrends}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-              <XAxis dataKey="day" stroke="#666" style={{ fontSize: "12px" }} />
-              <YAxis stroke="#666" style={{ fontSize: "12px" }} />
-              <Tooltip />
-              <Line type="monotone" dataKey="resolved" stroke="#3b82f6" strokeWidth={2} name="Resolved" />
-              <Line type="monotone" dataKey="open" stroke="#10b981" strokeWidth={2} name="Open" />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
+        <Grid item xs={12} md={6}>
+          <Card variant="outlined" sx={{ borderRadius: 2, p: 3 }}>
+            <Typography fontWeight={700} mb={2}>Resolution Rate</Typography>
+            <ResponsiveContainer width="100%" height={200}>
+              <BarChart data={resolutionRate}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                <XAxis dataKey="period" stroke="#666" style={{ fontSize: "12px" }} />
+                <YAxis stroke="#666" style={{ fontSize: "12px" }} />
+                <Tooltip />
+                <Bar dataKey="rate" fill="#10b981" radius={[8, 8, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </Card>
+        </Grid>
+      </Grid>
 
-        {/* Channel Distribution */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-6">Channel Distribution</h2>
-          <ResponsiveContainer width="100%" height={200}>
-            <PieChart>
-              <Pie data={channelDist} cx="50%" cy="50%" labelLine={false} label={(entry) => `${entry.value}%`} outerRadius={80} dataKey="value">
-                {channelDist.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={entry.color} />
-                ))}
-              </Pie>
-            </PieChart>
-          </ResponsiveContainer>
-        </div>
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={8}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" p={3} borderBottom="1px solid" borderColor="divider">
+              <Typography fontWeight={700}>Recent Tickets</Typography>
+              <Box sx={{ position: "relative" }}>
+                <TextField size="small" placeholder="Search tickets..." />
+                <Search size={16} style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: "#9ca3af" }} />
+              </Box>
+            </Stack>
+            <Box sx={{ overflowX: "auto" }}>
+              <Table>
+                <TableHead>
+                  <TableRow sx={{ backgroundColor: "#f8fafc" }}>
+                    <TableCell>Ticket ID</TableCell>
+                    <TableCell>Customer</TableCell>
+                    <TableCell>Subject</TableCell>
+                    <TableCell>Channel</TableCell>
+                    <TableCell>Agent</TableCell>
+                    <TableCell>Status</TableCell>
+                    <TableCell>Priority</TableCell>
+                    <TableCell>Created</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {recentTickets.map((ticket) => {
+                    const status = statusChip(ticket.status);
+                    const priority = priorityChip(ticket.priority);
+                    const channel = channelChip(ticket.channel);
+                    return (
+                      <TableRow key={ticket.id} hover>
+                        <TableCell><Typography color="primary" fontWeight={600}>{ticket.id}</Typography></TableCell>
+                        <TableCell>{ticket.customer}</TableCell>
+                        <TableCell>{ticket.subject}</TableCell>
+                        <TableCell><Chip label={channel.label} color={channel.color} size="small" /></TableCell>
+                        <TableCell>{ticket.agent}</TableCell>
+                        <TableCell><Chip label={status.label} color={status.color} size="small" /></TableCell>
+                        <TableCell><Chip label={priority.label} color={priority.color} size="small" /></TableCell>
+                        <TableCell><Typography variant="body2" color="text.secondary">{ticket.created}</Typography></TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </Box>
+            <Divider />
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" p={2}>
+              <Typography variant="body2" color="text.secondary">Showing 1 to 3 of 1,247 tickets</Typography>
+              <Stack direction="row" spacing={1}>
+                <Button size="small" variant="outlined">Previous</Button>
+                <Button size="small" variant="contained">1</Button>
+                <Button size="small" variant="outlined">2</Button>
+                <Button size="small" variant="outlined">3</Button>
+                <Button size="small" variant="outlined">Next</Button>
+              </Stack>
+            </Stack>
+          </Card>
+        </Grid>
 
-        {/* Avg Response Time */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-6">Avg Response Time</h2>
-          <ResponsiveContainer width="100%" height={200}>
-            <BarChart data={avgResponseTime}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-              <XAxis dataKey="period" stroke="#666" style={{ fontSize: "12px" }} />
-              <YAxis stroke="#666" style={{ fontSize: "12px" }} />
-              <Tooltip />
-              <Bar dataKey="time" fill="#8b5cf6" radius={[8, 8, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-
-        {/* Resolution Rate */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-6">Resolution Rate</h2>
-          <ResponsiveContainer width="100%" height={200}>
-            <BarChart data={resolutionRate}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-              <XAxis dataKey="period" stroke="#666" style={{ fontSize: "12px" }} />
-              <YAxis stroke="#666" style={{ fontSize: "12px" }} />
-              <Tooltip />
-              <Bar dataKey="rate" fill="#10b981" radius={[8, 8, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-3 gap-6">
-        {/* Recent Tickets */}
-        <div className="col-span-2 bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-gray-900">Recent Tickets</h2>
-            <div className="relative">
-              <input type="text" placeholder="Search tickets..." className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm" />
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
-            </div>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
-                <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ticket ID</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Customer</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Subject</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Channel</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Agent</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Priority</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Created</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
-                {recentTickets.map((ticket, i) => (
-                  <tr key={i} className="hover:bg-gray-50">
-                    <td className="px-6 py-4"><span className="font-medium text-blue-600">{ticket.id}</span></td>
-                    <td className="px-6 py-4"><span className="text-gray-900">{ticket.customer}</span></td>
-                    <td className="px-6 py-4"><span className="text-gray-900">{ticket.subject}</span></td>
-                    <td className="px-6 py-4">
-                      <span className={`px-2 py-1 ${ticket.channel === "Email" ? "bg-blue-100 text-blue-700" : ticket.channel === "WhatsApp" ? "bg-green-100 text-green-700" : "bg-purple-100 text-purple-700"} rounded text-xs`}>
-                        {ticket.channel}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4"><span className="text-gray-900">{ticket.agent}</span></td>
-                    <td className="px-6 py-4"><span className={`px-2 py-1 rounded text-xs font-medium ${ticket.statusBadge}`}>{ticket.status}</span></td>
-                    <td className="px-6 py-4"><span className={`px-2 py-1 rounded text-xs font-medium ${ticket.priorityBadge}`}>{ticket.priority}</span></td>
-                    <td className="px-6 py-4"><span className="text-gray-600 text-sm">{ticket.created}</span></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="p-4 border-t border-gray-200 flex items-center justify-between">
-            <span className="text-sm text-gray-600">Showing 1 to 3 of 1,247 tickets</span>
-            <div className="flex gap-2">
-              <button className="px-3 py-1 border border-gray-300 rounded text-sm">Previous</button>
-              <button className="px-3 py-1 bg-blue-500 text-white rounded text-sm">1</button>
-              <button className="px-3 py-1 border border-gray-300 rounded text-sm">2</button>
-              <button className="px-3 py-1 border border-gray-300 rounded text-sm">3</button>
-              <button className="px-3 py-1 border border-gray-300 rounded text-sm">Next</button>
-            </div>
-          </div>
-        </div>
-
-        {/* Top Agents */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-bold text-gray-900 mb-6">Top Agents</h2>
-          <div className="space-y-4">
-            {topAgents.map((agent) => (
-              <div key={agent.rank} className="flex items-center gap-3">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold ${agent.rank === 1 ? "bg-yellow-500" : agent.rank === 2 ? "bg-gray-400" : agent.rank === 3 ? "bg-orange-400" : "bg-gray-300"}`}>
-                  {agent.rank}
-                </div>
-                <Avatar>
-                  <AvatarImage src={agent.avatar} />
-                  <AvatarFallback>{agent.name[0]}</AvatarFallback>
-                </Avatar>
-                <div className="flex-1">
-                  <p className="font-medium text-gray-900 text-sm">{agent.name}</p>
-                  <p className="text-xs text-gray-600">{agent.tickets} tickets resolved</p>
-                </div>
-                <div className="text-right">
-                  <p className="font-bold text-green-600 text-sm">{agent.rating}</p>
-                  <div className="flex">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star key={star} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
+        <Grid item xs={12} lg={4}>
+          <Card variant="outlined" sx={{ borderRadius: 2, p: 3 }}>
+            <Typography fontWeight={700} mb={3}>Top Agents</Typography>
+            <Stack spacing={2}>
+              {topAgents.map((agent) => (
+                <Stack key={agent.rank} direction="row" spacing={2} alignItems="center">
+                  <Box sx={{ width: 32, height: 32, borderRadius: "50%", backgroundColor: agent.rank === 1 ? "#f59e0b" : agent.rank === 2 ? "#9ca3af" : agent.rank === 3 ? "#f97316" : "#e5e7eb", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700 }}>
+                    {agent.rank}
+                  </Box>
+                  <Avatar src={agent.avatar} />
+                  <Box flex={1}>
+                    <Typography variant="body2" fontWeight={600}>{agent.name}</Typography>
+                    <Typography variant="caption" color="text.secondary">{agent.tickets} tickets resolved</Typography>
+                  </Box>
+                  <Box textAlign="right">
+                    <Typography variant="body2" color="#16a34a" fontWeight={700}>{agent.rating}</Typography>
+                    <Stack direction="row" spacing={0.5} justifyContent="flex-end">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <Star key={star} size={12} color="#facc15" />
+                      ))}
+                    </Stack>
+                  </Box>
+                </Stack>
+              ))}
+            </Stack>
+          </Card>
+        </Grid>
+      </Grid>
+    </Box>
   );
 }

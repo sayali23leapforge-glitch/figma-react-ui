@@ -1,72 +1,40 @@
 import { Shield, Users, Crown, Eye, BarChart3, AlertCircle, CheckCircle, XCircle, Download, Filter, Maximize2 } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Link } from "react-router";
 import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Link,
+  MenuItem,
   Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../components/ui/select";
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
 
 export function RolePermissionMatrix() {
   const stats = [
-    { label: "Active Roles", value: "12", color: "text-blue-600", bg: "bg-blue-50" },
-    { label: "Permissions", value: "156", color: "text-green-600", bg: "bg-green-50" },
-    { label: "Users Assigned", value: "1,247", color: "text-purple-600", bg: "bg-purple-50" },
-    { label: "Conflicts", value: "3", color: "text-orange-600", bg: "bg-orange-50" },
+    { label: "Active Roles", value: "12", color: "#2563EB", bg: "#EFF6FF" },
+    { label: "Permissions", value: "156", color: "#16A34A", bg: "#ECFDF3" },
+    { label: "Users Assigned", value: "1,247", color: "#7C3AED", bg: "#F5F3FF" },
+    { label: "Conflicts", value: "3", color: "#EA580C", bg: "#FFF7ED" },
   ];
 
   const roles = [
-    {
-      id: "super-admin",
-      name: "Super Admin",
-      description: "Full system access",
-      icon: Crown,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
-    },
-    {
-      id: "admin",
-      name: "Admin",
-      description: "Administrative access",
-      icon: Shield,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
-    },
-    {
-      id: "user-manager",
-      name: "User Manager",
-      description: "User management only",
-      icon: Users,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
-    },
-    {
-      id: "security-officer",
-      name: "Security Officer",
-      description: "Security & audit access",
-      icon: Shield,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
-    },
-    {
-      id: "analyst",
-      name: "Analyst",
-      description: "Reports & analytics",
-      icon: BarChart3,
-      iconBg: "bg-orange-100",
-      iconColor: "text-orange-600",
-    },
-    {
-      id: "viewer",
-      name: "Viewer",
-      description: "Read-only access",
-      icon: Eye,
-      iconBg: "bg-gray-100",
-      iconColor: "text-gray-600",
-    },
+    { id: "super-admin", name: "Super Admin", description: "Full system access", icon: Crown, iconBg: "#FEE2E2", iconColor: "#DC2626" },
+    { id: "admin", name: "Admin", description: "Administrative access", icon: Shield, iconBg: "#DBEAFE", iconColor: "#2563EB" },
+    { id: "user-manager", name: "User Manager", description: "User management only", icon: Users, iconBg: "#DCFCE7", iconColor: "#16A34A" },
+    { id: "security-officer", name: "Security Officer", description: "Security & audit access", icon: Shield, iconBg: "#EDE9FE", iconColor: "#7C3AED" },
+    { id: "analyst", name: "Analyst", description: "Reports & analytics", icon: BarChart3, iconBg: "#FFEDD5", iconColor: "#EA580C" },
+    { id: "viewer", name: "Viewer", description: "Read-only access", icon: Eye, iconBg: "#F3F4F6", iconColor: "#6B7280" },
   ];
 
   const permissions = [
@@ -80,184 +48,203 @@ export function RolePermissionMatrix() {
     { id: "api-access", name: "API Access" },
   ];
 
-  // Access levels: full = green checkmark, read = yellow circle, none = red X
   const accessMatrix = {
     "super-admin": ["full", "full", "full", "full", "full", "full", "full", "full"],
-    "admin": ["full", "full", "read", "full", "full", "full", "none", "none"],
+    admin: ["full", "full", "read", "full", "full", "full", "none", "none"],
     "user-manager": ["full", "none", "none", "none", "read", "read", "none", "none"],
     "security-officer": ["read", "read", "none", "full", "full", "full", "none", "none"],
-    "analyst": ["read", "read", "none", "none", "read", "full", "none", "none"],
-    "viewer": ["read", "read", "read", "read", "read", "read", "none", "none"],
-  };
+    analyst: ["read", "read", "none", "none", "read", "full", "none", "none"],
+    viewer: ["read", "read", "read", "read", "read", "read", "none", "none"],
+  } as const;
 
   const getAccessIcon = (level: string) => {
     if (level === "full") {
-      return <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-        <CheckCircle className="w-5 h-5 text-white" />
-      </div>;
-    } else if (level === "read") {
-      return <div className="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center">
-        <AlertCircle className="w-5 h-5 text-white" />
-      </div>;
-    } else {
-      return <div className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center">
-        <XCircle className="w-5 h-5 text-white" />
-      </div>;
+      return (
+        <Box sx={{ width: 28, height: 28, bgcolor: "#22C55E", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <CheckCircle size={16} color="#FFFFFF" />
+        </Box>
+      );
     }
+    if (level === "read") {
+      return (
+        <Box sx={{ width: 28, height: 28, bgcolor: "#EAB308", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <AlertCircle size={16} color="#FFFFFF" />
+        </Box>
+      );
+    }
+    return (
+      <Box sx={{ width: 28, height: 28, bgcolor: "#EF4444", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <XCircle size={16} color="#FFFFFF" />
+      </Box>
+    );
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Permission Matrix</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/iam" className="hover:text-gray-700">IAM</Link>
-              <span>/</span>
-              <Link to="/karnovate/roles" className="hover:text-gray-700">Roles & Permissions</Link>
-              <span>/</span>
-              <span className="text-gray-900">Permission Matrix</span>
-            </nav>
-          </div>
-          <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-            + New Role
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F9FAFB" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h4" fontWeight={700} color="#111827">
+              Permission Matrix
+            </Typography>
+            <Breadcrumbs sx={{ mt: 1, color: "#6B7280" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Link component={RouterLink} to="/karnovate/iam" underline="hover" color="inherit">
+                IAM
+              </Link>
+              <Link component={RouterLink} to="/karnovate/roles" underline="hover" color="inherit">
+                Roles & Permissions
+              </Link>
+              <Typography color="#111827">Permission Matrix</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
+            New Role
           </Button>
-        </div>
-      </div>
+        </Stack>
+      </Box>
 
-      <div className="p-8">
-        {/* Page Info */}
-        <div className="mb-6">
-          <h2 className="text-xl font-semibold text-gray-900 mb-2">Permission Matrix</h2>
-          <p className="text-gray-600">Manage role-based permissions across all system modules</p>
-        </div>
+      <Box sx={{ px: 4, py: 4 }}>
+        <Box sx={{ mb: 3 }}>
+          <Typography variant="h6" fontWeight={600} color="#111827" sx={{ mb: 0.5 }}>
+            Permission Matrix
+          </Typography>
+          <Typography variant="body2" color="#6B7280">
+            Manage role-based permissions across all system modules
+          </Typography>
+        </Box>
 
-        {/* Stats Cards */}
-        <div className="grid grid-cols-4 gap-6 mb-6">
-          {stats.map((stat, index) => (
-            <div key={index} className={`${stat.bg} rounded-xl shadow-sm border border-gray-200 p-6`}>
-              <h3 className="text-3xl font-bold text-gray-900 mb-1">{stat.value}</h3>
-              <p className="text-sm text-gray-600">{stat.label}</p>
-            </div>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3} sx={{ mb: 3 }}>
+          {stats.map((stat) => (
+            <Card key={stat.label} sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB", bgcolor: stat.bg }}>
+              <CardContent>
+                <Typography variant="h4" fontWeight={700} color="#111827">
+                  {stat.value}
+                </Typography>
+                <Typography variant="body2" color="#6B7280">
+                  {stat.label}
+                </Typography>
+              </CardContent>
+            </Card>
           ))}
-        </div>
+        </Stack>
 
-        {/* Search & Filter */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
-          <div className="flex items-center gap-4">
-            <div className="flex-1 relative">
-              <input
-                type="text"
-                placeholder="Search roles..."
-                className="w-full pl-4 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              />
-            </div>
-            <Select defaultValue="all-modules">
-              <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="All Modules" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all-modules">All Modules</SelectItem>
-                <SelectItem value="iam">IAM</SelectItem>
-                <SelectItem value="hrm">HRM</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }}>
+              <TextField fullWidth placeholder="Search roles..." />
+              <Select defaultValue="all-modules" sx={{ minWidth: 180 }}>
+                <MenuItem value="all-modules">All Modules</MenuItem>
+                <MenuItem value="iam">IAM</MenuItem>
+                <MenuItem value="hrm">HRM</MenuItem>
+              </Select>
+            </Stack>
+          </CardContent>
+        </Card>
 
-        {/* Role Permission Matrix */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-          <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
-            <h3 className="font-semibold text-gray-900">Role Permission Matrix</h3>
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm">
-                <Download className="w-4 h-4 mr-2" />
-                Export
-              </Button>
-              <Button variant="outline" size="sm">
-                <Filter className="w-4 h-4 mr-2" />
-                Filter
-              </Button>
-              <Button variant="outline" size="sm">
-                <Maximize2 className="w-4 h-4" />
-              </Button>
-            </div>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
-                <tr>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sticky left-0 bg-gray-50">
-                    Role / Permission
-                  </th>
-                  {permissions.map((permission) => (
-                    <th key={permission.id} className="px-6 py-4 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      {permission.name}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
-                {roles.map((role, roleIdx) => {
-                  const Icon = role.icon;
-                  return (
-                    <tr key={role.id} className="hover:bg-gray-50">
-                      <td className="px-6 py-4 sticky left-0 bg-white">
-                        <div className="flex items-center gap-3">
-                          <div className={`${role.iconBg} p-2 rounded-lg`}>
-                            <Icon className={`w-5 h-5 ${role.iconColor}`} />
-                          </div>
-                          <div>
-                            <div className="font-medium text-gray-900">{role.name}</div>
-                            <div className="text-sm text-gray-500">{role.description}</div>
-                          </div>
-                        </div>
-                      </td>
-                      {accessMatrix[role.id as keyof typeof accessMatrix].map((level, idx) => (
-                        <td key={idx} className="px-6 py-4 text-center">
-                          <div className="flex items-center justify-center">
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <CardContent sx={{ borderBottom: "1px solid #E5E7EB" }}>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+              <Typography fontWeight={700} color="#111827">
+                Role Permission Matrix
+              </Typography>
+              <Stack direction="row" spacing={1}>
+                <Button variant="outlined" startIcon={<Download size={16} />}>
+                  Export
+                </Button>
+                <Button variant="outlined" startIcon={<Filter size={16} />}>
+                  Filter
+                </Button>
+                <Button variant="outlined">
+                  <Maximize2 size={16} />
+                </Button>
+              </Stack>
+            </Stack>
+          </CardContent>
+          <CardContent sx={{ p: 0 }}>
+            <Box sx={{ overflowX: "auto" }}>
+              <Table stickyHeader>
+                <TableHead>
+                  <TableRow>
+                    <TableCell sx={{ position: "sticky", left: 0, bgcolor: "#F9FAFB", zIndex: 1, fontWeight: 600, color: "#6B7280" }}>
+                      Role / Permission
+                    </TableCell>
+                    {permissions.map((permission) => (
+                      <TableCell key={permission.id} align="center" sx={{ fontWeight: 600, color: "#6B7280" }}>
+                        {permission.name}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {roles.map((role) => {
+                    const Icon = role.icon;
+                    return (
+                      <TableRow key={role.id} hover>
+                        <TableCell sx={{ position: "sticky", left: 0, bgcolor: "#FFFFFF", zIndex: 1 }}>
+                          <Stack direction="row" spacing={2} alignItems="center">
+                            <Box sx={{ bgcolor: role.iconBg, p: 1, borderRadius: 2 }}>
+                              <Icon size={18} color={role.iconColor} />
+                            </Box>
+                            <Box>
+                              <Typography fontWeight={600} color="#111827">
+                                {role.name}
+                              </Typography>
+                              <Typography variant="body2" color="#6B7280">
+                                {role.description}
+                              </Typography>
+                            </Box>
+                          </Stack>
+                        </TableCell>
+                        {accessMatrix[role.id].map((level, idx) => (
+                          <TableCell key={idx} align="center">
                             {getAccessIcon(level)}
-                          </div>
-                        </td>
-                      ))}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Legend */}
-          <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
-            <div className="flex items-center gap-6">
-              <h4 className="font-semibold text-gray-900">Permission Legend</h4>
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
-                  <CheckCircle className="w-4 h-4 text-white" />
-                </div>
-                <span className="text-sm text-gray-700">Full Access</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center">
-                  <AlertCircle className="w-4 h-4 text-white" />
-                </div>
-                <span className="text-sm text-gray-700">Read Only</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center">
-                  <XCircle className="w-4 h-4 text-white" />
-                </div>
-                <span className="text-sm text-gray-700">No Access</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+                          </TableCell>
+                        ))}
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </Box>
+          </CardContent>
+          <CardContent sx={{ bgcolor: "#F9FAFB", borderTop: "1px solid #E5E7EB" }}>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }}>
+              <Typography fontWeight={700} color="#111827">
+                Permission Legend
+              </Typography>
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <Box sx={{ width: 20, height: 20, bgcolor: "#22C55E", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <CheckCircle size={12} color="#FFFFFF" />
+                  </Box>
+                  <Typography variant="body2" color="#374151">
+                    Full Access
+                  </Typography>
+                </Stack>
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <Box sx={{ width: 20, height: 20, bgcolor: "#EAB308", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <AlertCircle size={12} color="#FFFFFF" />
+                  </Box>
+                  <Typography variant="body2" color="#374151">
+                    Read Only
+                  </Typography>
+                </Stack>
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <Box sx={{ width: 20, height: 20, bgcolor: "#EF4444", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <XCircle size={12} color="#FFFFFF" />
+                  </Box>
+                  <Typography variant="body2" color="#374151">
+                    No Access
+                  </Typography>
+                </Stack>
+              </Stack>
+            </Stack>
+          </CardContent>
+        </Card>
+      </Box>
+    </Box>
   );
 }

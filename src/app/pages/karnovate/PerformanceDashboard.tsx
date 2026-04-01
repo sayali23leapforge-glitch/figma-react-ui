@@ -1,6 +1,28 @@
 import { TrendingUp, Award, Users, Star } from "lucide-react";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar } from "recharts";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  BarChart,
+  Bar,
+} from "recharts";
+import {
+  Avatar,
+  Box,
+  Card,
+  CardContent,
+  Chip,
+  Grid,
+  Stack,
+  Typography,
+} from "@mui/material";
 
 export function PerformanceDashboard() {
   const performanceTrends = [
@@ -33,174 +55,131 @@ export function PerformanceDashboard() {
   ];
 
   const recentUpdates = [
-    { icon: "🎯", iconBg: "bg-green-100", text: "Quarterly goals exceeded", detail: "Engineering team achieved 103% of Q4 targets", time: "16 minutes ago" },
-    { icon: "⭐", iconBg: "bg-blue-100", text: "Performance review completed", detail: "18 team members received their quarterly performance reviews", time: "1 hour ago" },
-    { icon: "📊", iconBg: "bg-purple-100", text: "Performance metrics updated", detail: "Overall company performance score increased to 92.4%", time: "3 hours ago" },
-    { icon: "🎓", iconBg: "bg-orange-100", text: "Training program launched", detail: "New leadership development program started with 25 participants", time: "5 hours ago" },
+    { icon: "🎯", text: "Quarterly goals exceeded", detail: "Engineering team achieved 103% of Q4 targets", time: "16 minutes ago" },
+    { icon: "⭐", text: "Performance review completed", detail: "18 team members received their quarterly performance reviews", time: "1 hour ago" },
+    { icon: "📊", text: "Performance metrics updated", detail: "Overall company performance score increased to 92.4%", time: "3 hours ago" },
+    { icon: "🎓", text: "Training program launched", detail: "New leadership development program started with 25 participants", time: "5 hours ago" },
   ];
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Performance Dashboard</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-            <span className="text-blue-600">Home</span>
-            <span>/</span>
-            <span className="text-blue-600">Performance</span>
-            <span>/</span>
-            <span className="text-gray-900">Dashboard</span>
-          </nav>
-        </div>
-        <div className="flex items-center gap-3">
-          <button className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center relative">
-            <span className="text-lg">🔔</span>
-            <span className="absolute top-0 right-0 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">2</span>
-          </button>
-          <button className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">📊 Export Report</button>
-        </div>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Typography variant="h4" fontWeight={700} sx={{ mb: 1 }}>
+        Performance Dashboard
+      </Typography>
+      <Typography color="text.secondary" sx={{ mb: 3 }}>
+        Company performance overview
+      </Typography>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-4 gap-6 mb-8">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-              <TrendingUp className="w-6 h-6 text-purple-600" />
-            </div>
-            <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">+12.5%</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">92.4%</p>
-          <p className="text-sm text-gray-600">Overall Performance Score</p>
-        </div>
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={8}>
+          <Card variant="outlined" sx={{ borderRadius: 3, mb: 3 }}>
+            <CardContent>
+              <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+                Performance Trend
+              </Typography>
+              <Box sx={{ height: 260 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={performanceTrends}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="month" />
+                    <YAxis />
+                    <Tooltip />
+                    <Line type="monotone" dataKey="score" stroke="#3b82f6" strokeWidth={2} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </Box>
+            </CardContent>
+          </Card>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-              <Award className="w-6 h-6 text-blue-600" />
-            </div>
-            <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-medium">18/23</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">78.3%</p>
-          <p className="text-sm text-gray-600">Goals Achieved</p>
-        </div>
+          <Card variant="outlined" sx={{ borderRadius: 3 }}>
+            <CardContent>
+              <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+                Department Performance
+              </Typography>
+              <Box sx={{ height: 240 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={departmentPerformance}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="dept" />
+                    <YAxis />
+                    <Tooltip />
+                    <Bar dataKey="score" fill="#10b981" />
+                  </BarChart>
+                </ResponsiveContainer>
+              </Box>
+            </CardContent>
+          </Card>
+        </Grid>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-              <Users className="w-6 h-6 text-green-600" />
-            </div>
-            <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">+5</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">247</p>
-          <p className="text-sm text-gray-600">Active Team Members</p>
-        </div>
+        <Grid item xs={12} lg={4}>
+          <Stack spacing={3}>
+            <Card variant="outlined" sx={{ borderRadius: 3 }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+                  Goal Completion
+                </Typography>
+                <Box sx={{ height: 220 }}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie data={goalCompletion} dataKey="value" nameKey="name" outerRadius={85}>
+                        {goalCompletion.map((entry) => (
+                          <Cell key={entry.name} fill={entry.color} />
+                        ))}
+                      </Pie>
+                      <Tooltip />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </Box>
+              </CardContent>
+            </Card>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
-              <Star className="w-6 h-6 text-yellow-600" />
-            </div>
-            <span className="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-xs font-medium">10</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">4.6/5</p>
-          <p className="text-sm text-gray-600">Average Rating</p>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-3 gap-6 mb-6">
-        {/* Performance Trends */}
-        <div className="col-span-2 space-y-6">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-bold text-gray-900 mb-6">Performance Trends</h2>
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={performanceTrends}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                <XAxis dataKey="month" stroke="#666" style={{ fontSize: "12px" }} />
-                <YAxis stroke="#666" style={{ fontSize: "12px" }} domain={[70, 100]} />
-                <Tooltip />
-                <Line type="monotone" dataKey="score" stroke="#8b5cf6" strokeWidth={3} dot={{ fill: "#8b5cf6", r: 5 }} />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-
-          {/* Department Performance */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-bold text-gray-900 mb-6">Department Performance</h2>
-            <ResponsiveContainer width="100%" height={250}>
-              <BarChart data={departmentPerformance}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                <XAxis dataKey="dept" stroke="#666" style={{ fontSize: "12px" }} />
-                <YAxis stroke="#666" style={{ fontSize: "12px" }} domain={[0, 100]} />
-                <Tooltip />
-                <Bar dataKey="score" fill="#3b82f6" radius={[8, 8, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        {/* Goal Completion & Top Performers */}
-        <div className="space-y-6">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="font-bold text-gray-900">Goal Completion Rate</h3>
-              <button className="text-sm text-blue-600 hover:underline">May</button>
-            </div>
-            <ResponsiveContainer width="100%" height={200}>
-              <PieChart>
-                <Pie data={goalCompletion} cx="50%" cy="50%" labelLine={false} label={(entry) => `${entry.value}%`} outerRadius={80} dataKey="value">
-                  {goalCompletion.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
+            <Card variant="outlined" sx={{ borderRadius: 3 }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+                  Top Performers
+                </Typography>
+                <Stack spacing={2}>
+                  {topPerformers.map((performer) => (
+                    <Stack key={performer.name} direction="row" spacing={2} alignItems="center">
+                      <Avatar src={performer.avatar} />
+                      <Box>
+                        <Typography fontWeight={600}>{performer.name}</Typography>
+                        <Typography variant="body2" color="text.secondary">
+                          {performer.dept} · {performer.score}
+                        </Typography>
+                      </Box>
+                    </Stack>
                   ))}
-                </Pie>
-              </PieChart>
-            </ResponsiveContainer>
-          </div>
+                </Stack>
+              </CardContent>
+            </Card>
 
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-6">Top Performers</h3>
-            <div className="space-y-4">
-              {topPerformers.map((performer, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <Avatar>
-                    <AvatarImage src={performer.avatar} />
-                    <AvatarFallback>{performer.name[0]}</AvatarFallback>
-                  </Avatar>
-                  <div className="flex-1">
-                    <p className="font-medium text-gray-900 text-sm">{performer.name}</p>
-                    <p className="text-xs text-gray-600">{performer.dept}</p>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <p className="font-bold text-green-600 text-sm">{performer.score}</p>
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star key={star} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Recent Performance Updates */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <h2 className="text-lg font-bold text-gray-900 mb-6">Recent Performance Updates</h2>
-        <div className="grid grid-cols-2 gap-4">
-          {recentUpdates.map((update, i) => (
-            <div key={i} className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg">
-              <div className={`w-10 h-10 ${update.iconBg} rounded-full flex items-center justify-center text-lg flex-shrink-0`}>
-                {update.icon}
-              </div>
-              <div className="flex-1">
-                <p className="font-medium text-gray-900 mb-1">{update.text}</p>
-                <p className="text-sm text-gray-600 mb-1">{update.detail}</p>
-                <p className="text-xs text-gray-500">{update.time}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+            <Card variant="outlined" sx={{ borderRadius: 3 }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+                  Recent Updates
+                </Typography>
+                <Stack spacing={2}>
+                  {recentUpdates.map((update) => (
+                    <Stack key={update.text} direction="row" spacing={2} alignItems="center">
+                      <Box sx={{ fontSize: 20 }}>{update.icon}</Box>
+                      <Box>
+                        <Typography fontWeight={600}>{update.text}</Typography>
+                        <Typography variant="body2" color="text.secondary">
+                          {update.detail}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {update.time}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  ))}
+                </Stack>
+              </CardContent>
+            </Card>
+          </Stack>
+        </Grid>
+      </Grid>
+    </Box>
   );
 }

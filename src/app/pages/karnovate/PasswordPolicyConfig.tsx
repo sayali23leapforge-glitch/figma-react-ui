@@ -1,287 +1,290 @@
-import { Shield, Eye, Key, Clock, AlertCircle, CheckCircle, Hash, Lock } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Switch } from "../../components/ui/switch";
-import { Input } from "../../components/ui/input";
-import { Label } from "../../components/ui/label";
-import { Link } from "react-router";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Chip,
+  Grid,
+  Link as MuiLink,
+  Paper,
+  Stack,
+  Switch,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
+import SecurityIcon from "@mui/icons-material/Security";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import KeyIcon from "@mui/icons-material/Key";
+import WarningAmberIcon from "@mui/icons-material/WarningAmber";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import NumbersIcon from "@mui/icons-material/Numbers";
+import LockIcon from "@mui/icons-material/Lock";
 
 export function PasswordPolicyConfig() {
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Password Policy Configuration</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate/security-policies" className="text-blue-600 hover:text-blue-700">
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f8fafc" }}>
+      <Box sx={{ bgcolor: "#fff", borderBottom: "1px solid", borderColor: "divider", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h4" fontWeight={700} color="text.primary">
+              Password Policy Configuration
+            </Typography>
+            <Breadcrumbs sx={{ mt: 1 }}>
+              <MuiLink component={RouterLink} to="/karnovate/security-policies" underline="hover" color="primary">
                 Security Policies
-              </Link>
-              <span>/</span>
-              <span className="text-gray-900">Password Policy</span>
-            </nav>
-          </div>
-          <Button className="bg-orange-500 hover:bg-orange-600 text-white">
+              </MuiLink>
+              <Typography color="text.primary">Password Policy</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Button variant="contained" color="warning">
             Save Changes
           </Button>
-        </div>
-      </div>
+        </Stack>
+      </Box>
 
-      <div className="max-w-5xl mx-auto p-8">
-        {/* Policy Header */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-          <div className="flex items-start justify-between">
-            <div className="flex items-start gap-4">
-              <div className="bg-blue-100 p-3 rounded-lg">
-                <Shield className="w-6 h-6 text-blue-600" />
-              </div>
-              <div>
-                <h2 className="text-xl font-semibold text-gray-900">Password Policy</h2>
-                <p className="text-sm text-gray-600 mt-1">Configure password complexity and security requirements</p>
-                <div className="flex items-center gap-3 mt-3">
-                  <Badge className="bg-green-100 text-green-700">Active</Badge>
-                  <span className="text-sm text-gray-500">Affects 247 users</span>
-                  <span className="text-sm text-gray-500">â€¢</span>
-                  <span className="text-sm text-gray-500">Last updated 2 days ago</span>
-                </div>
-              </div>
-            </div>
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm">
-                <Eye className="w-4 h-4 mr-2" />
+      <Box sx={{ maxWidth: 1000, mx: "auto", p: 4 }}>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, mb: 3 }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Box sx={{ width: 48, height: 48, bgcolor: "#e3f2fd", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <SecurityIcon sx={{ color: "#1d4ed8" }} />
+              </Box>
+              <Box>
+                <Typography variant="h6" fontWeight={700} color="text.primary">
+                  Password Policy
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  Configure password complexity and security requirements
+                </Typography>
+                <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1 }}>
+                  <Chip label="Active" sx={{ bgcolor: "#dcfce7", color: "#15803d" }} />
+                  <Typography variant="body2" color="text.secondary">
+                    Affects 247 users • Last updated 2 days ago
+                  </Typography>
+                </Stack>
+              </Box>
+            </Stack>
+            <Stack direction="row" spacing={1.5}>
+              <Button variant="outlined" startIcon={<VisibilityIcon />}>
                 Preview Impact
               </Button>
-              <Button variant="outline" size="sm" className="text-blue-600 border-blue-300 hover:bg-blue-50">
-                Apply Policy
-              </Button>
-            </div>
-          </div>
-        </div>
+              <Button variant="outlined">Apply Policy</Button>
+            </Stack>
+          </Stack>
+        </Paper>
 
-        {/* Password Requirements */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-          <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-            <Key className="w-5 h-5 text-blue-600" />
-            Password Requirements
-          </h3>
-          <p className="text-sm text-gray-600 mb-6">Define the complexity and security rules for user passwords</p>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, mb: 3 }}>
+          <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+            <KeyIcon sx={{ color: "#1d4ed8" }} />
+            <Typography fontWeight={700} color="text.primary">
+              Password Requirements
+            </Typography>
+          </Stack>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+            Define the complexity and security rules for user passwords
+          </Typography>
 
-          {/* Basic Requirements */}
-          <div className="mb-6 pb-6 border-b border-gray-200">
-            <div className="flex items-center gap-2 mb-4">
-              <Hash className="w-4 h-4 text-blue-600" />
-              <h4 className="font-medium text-gray-900">Basic Requirements</h4>
-            </div>
-            <div className="grid grid-cols-2 gap-6">
-              <div>
-                <Label className="text-sm font-medium text-gray-700 mb-2 block">Minimum Length</Label>
-                <div className="flex items-center gap-2">
-                  <Input type="number" defaultValue="8" className="w-24" />
-                  <span className="text-sm text-gray-600">characters</span>
-                </div>
-                <p className="text-xs text-gray-500 mt-1">Minimum: Minimum 12 characters</p>
-              </div>
-              <div>
-                <Label className="text-sm font-medium text-gray-700 mb-2 block">Maximum Length</Label>
-                <div className="flex items-center gap-2">
-                  <Input type="number" defaultValue="128" className="w-24" />
-                  <span className="text-sm text-gray-600">characters</span>
-                </div>
-                <p className="text-xs text-gray-500 mt-1">Maximum allowed password length</p>
-              </div>
-            </div>
-          </div>
+          <Box sx={{ mb: 3, pb: 3, borderBottom: "1px solid", borderColor: "divider" }}>
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
+              <NumbersIcon sx={{ color: "#1d4ed8" }} />
+              <Typography fontWeight={600} color="text.primary">
+                Basic Requirements
+              </Typography>
+            </Stack>
+            <Grid container spacing={2}>
+              <Grid item xs={12} md={6}>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                  Minimum Length
+                </Typography>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <TextField type="number" defaultValue="8" size="small" sx={{ width: 100 }} />
+                  <Typography variant="body2" color="text.secondary">
+                    characters
+                  </Typography>
+                </Stack>
+                <Typography variant="caption" color="text.secondary">
+                  Minimum: Minimum 12 characters
+                </Typography>
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                  Maximum Length
+                </Typography>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <TextField type="number" defaultValue="128" size="small" sx={{ width: 100 }} />
+                  <Typography variant="body2" color="text.secondary">
+                    characters
+                  </Typography>
+                </Stack>
+                <Typography variant="caption" color="text.secondary">
+                  Maximum allowed password length
+                </Typography>
+              </Grid>
+            </Grid>
+          </Box>
 
-          {/* Complexity Rules */}
-          <div className="mb-6 pb-6 border-b border-gray-200">
-            <div className="flex items-center gap-2 mb-4">
-              <Shield className="w-4 h-4 text-green-600" />
-              <h4 className="font-medium text-gray-900">Complexity Rules</h4>
-            </div>
-            <div className="space-y-4">
-              <div className="flex items-start justify-between p-4 bg-blue-50 rounded-lg">
-                <div className="flex items-start gap-3">
-                  <div className="bg-blue-100 p-1 rounded">
-                    <span className="text-blue-600 font-bold text-lg">A</span>
-                  </div>
-                  <div>
-                    <p className="font-medium text-gray-900">Uppercase Letters</p>
-                    <p className="text-sm text-gray-600">Require at least one uppercase letter (A-Z)</p>
-                  </div>
-                </div>
-                <Switch defaultChecked className="data-[state=checked]:bg-blue-600" />
-              </div>
+          <Box sx={{ mb: 3, pb: 3, borderBottom: "1px solid", borderColor: "divider" }}>
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
+              <SecurityIcon sx={{ color: "#16a34a" }} />
+              <Typography fontWeight={600} color="text.primary">
+                Complexity Rules
+              </Typography>
+            </Stack>
+            <Stack spacing={2}>
+              {[
+                { title: "Uppercase Letters", desc: "Require at least one uppercase letter (A-Z)", color: "#1d4ed8", bg: "#e3f2fd" },
+                { title: "Lowercase Letters", desc: "Require at least one lowercase letter (a-z)", color: "#6b21a8", bg: "#f3e8ff" },
+                { title: "Numbers", desc: "Require at least one numeric digit (0-9)", color: "#15803d", bg: "#dcfce7" },
+                { title: "Special Characters", desc: "Require at least one special character (!@#$%^&*)", color: "#b91c1c", bg: "#fee2e2" },
+              ].map((rule) => (
+                <Paper key={rule.title} variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: rule.bg }}>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+                    <Box>
+                      <Typography fontWeight={600} color="text.primary">
+                        {rule.title}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {rule.desc}
+                      </Typography>
+                    </Box>
+                    <Switch defaultChecked />
+                  </Stack>
+                </Paper>
+              ))}
+            </Stack>
+          </Box>
 
-              <div className="flex items-start justify-between p-4 bg-purple-50 rounded-lg">
-                <div className="flex items-start gap-3">
-                  <div className="bg-purple-100 p-1 rounded">
-                    <span className="text-purple-600 font-bold text-lg">a</span>
-                  </div>
-                  <div>
-                    <p className="font-medium text-gray-900">Lowercase Letters</p>
-                    <p className="text-sm text-gray-600">Require at least one lowercase letter (a-z)</p>
-                  </div>
-                </div>
-                <Switch defaultChecked className="data-[state=checked]:bg-purple-600" />
-              </div>
+          <Box>
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
+              <LockIcon sx={{ color: "#c2410c" }} />
+              <Typography fontWeight={600} color="text.primary">
+                Security Settings
+              </Typography>
+            </Stack>
+            <Grid container spacing={2}>
+              <Grid item xs={12} md={6}>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                  Password Expiration
+                </Typography>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <TextField type="number" defaultValue="90" size="small" sx={{ width: 100 }} />
+                  <Typography variant="body2" color="text.secondary">
+                    days
+                  </Typography>
+                </Stack>
+                <Typography variant="caption" color="text.secondary">
+                  How often users must change passwords
+                </Typography>
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                  Password History
+                </Typography>
+                <TextField defaultValue="Last 5 passwords" size="small" fullWidth />
+                <Typography variant="caption" color="text.secondary">
+                  Prevent reusing recent passwords
+                </Typography>
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                  Account Lockout
+                </Typography>
+                <TextField defaultValue="After 5 failed attempts" size="small" fullWidth />
+                <Typography variant="caption" color="text.secondary">
+                  Lock account after failed login attempts
+                </Typography>
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                  Lockout Duration
+                </Typography>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <TextField type="number" defaultValue="30" size="small" sx={{ width: 100 }} />
+                  <Typography variant="body2" color="text.secondary">
+                    minutes
+                  </Typography>
+                </Stack>
+                <Typography variant="caption" color="text.secondary">
+                  How long accounts remain locked
+                </Typography>
+              </Grid>
+            </Grid>
+          </Box>
+        </Paper>
 
-              <div className="flex items-start justify-between p-4 bg-green-50 rounded-lg">
-                <div className="flex items-start gap-3">
-                  <div className="bg-green-100 p-1 rounded">
-                    <span className="text-green-600 font-bold text-lg">#</span>
-                  </div>
-                  <div>
-                    <p className="font-medium text-gray-900">Numbers</p>
-                    <p className="text-sm text-gray-600">Require at least one numeric digit (0-9)</p>
-                  </div>
-                </div>
-                <Switch defaultChecked className="data-[state=checked]:bg-green-600" />
-              </div>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, mb: 3 }}>
+          <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+            <WarningAmberIcon sx={{ color: "#7c3aed" }} />
+            <Typography fontWeight={700} color="text.primary">
+              Advanced Options
+            </Typography>
+          </Stack>
+          <Stack spacing={2}>
+            {[
+              { title: "Common Password Detection", desc: "Block commonly used passwords and dictionary words" },
+              { title: "Personal Information Check", desc: "Prevent passwords containing user's personal information" },
+              { title: "Breach Database Check", desc: "Check passwords against known breach databases", disabled: true },
+            ].map((option) => (
+              <Paper key={option.title} variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: option.disabled ? "#f8fafc" : "#fff" }}>
+                <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+                  <Box>
+                    <Typography fontWeight={600} color="text.primary">
+                      {option.title}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {option.desc}
+                    </Typography>
+                  </Box>
+                  <Switch defaultChecked={!option.disabled} />
+                </Stack>
+              </Paper>
+            ))}
+          </Stack>
+        </Paper>
 
-              <div className="flex items-start justify-between p-4 bg-red-50 rounded-lg">
-                <div className="flex items-start gap-3">
-                  <div className="bg-red-100 p-1 rounded">
-                    <span className="text-red-600 font-bold text-lg">@</span>
-                  </div>
-                  <div>
-                    <p className="font-medium text-gray-900">Special Characters</p>
-                    <p className="text-sm text-gray-600">Require at least one special character (!@#$%^&*)</p>
-                  </div>
-                </div>
-                <Switch defaultChecked className="data-[state=checked]:bg-red-600" />
-              </div>
-            </div>
-          </div>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, bgcolor: "#eff6ff", borderColor: "#bfdbfe", mb: 3 }}>
+          <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+            <VisibilityIcon sx={{ color: "#2563eb" }} />
+            <Typography fontWeight={700} color="text.primary">
+              Policy Impact Preview
+            </Typography>
+          </Stack>
+          <Grid container spacing={2}>
+            {[
+              { label: "Affected Users", value: "247", icon: <CheckCircleIcon />, color: "#1d4ed8", bg: "#e3f2fd" },
+              { label: "Password Resets Required", value: "89", icon: <WarningAmberIcon />, color: "#c2410c", bg: "#ffedd5" },
+              { label: "Estimated Compliance", value: "64%", icon: <CheckCircleIcon />, color: "#15803d", bg: "#dcfce7" },
+            ].map((stat) => (
+              <Grid item xs={12} md={4} key={stat.label}>
+                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "#fff" }}>
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <Box sx={{ width: 40, height: 40, bgcolor: stat.bg, color: stat.color, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      {stat.icon}
+                    </Box>
+                    <Box>
+                      <Typography variant="h5" fontWeight={700} color="text.primary">
+                        {stat.value}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {stat.label}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                </Paper>
+              </Grid>
+            ))}
+          </Grid>
+        </Paper>
 
-          {/* Security Settings */}
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <Lock className="w-4 h-4 text-orange-600" />
-              <h4 className="font-medium text-gray-900">Security Settings</h4>
-            </div>
-            <div className="grid grid-cols-2 gap-6">
-              <div>
-                <Label className="text-sm font-medium text-gray-700 mb-2 block">Password Expiration</Label>
-                <div className="flex items-center gap-2">
-                  <Input type="number" defaultValue="90" className="w-24" />
-                  <span className="text-sm text-gray-600">days</span>
-                </div>
-                <p className="text-xs text-gray-500 mt-1">How often users must change passwords</p>
-              </div>
-              <div>
-                <Label className="text-sm font-medium text-gray-700 mb-2 block">Password History</Label>
-                <div className="flex items-center gap-2">
-                  <Input defaultValue="Last 5 passwords" className="flex-1" />
-                </div>
-                <p className="text-xs text-gray-500 mt-1">Prevent reusing recent passwords</p>
-              </div>
-              <div>
-                <Label className="text-sm font-medium text-gray-700 mb-2 block">Account Lockout</Label>
-                <div className="flex items-center gap-2">
-                  <Input defaultValue="After 5 failed attempts" className="flex-1" />
-                </div>
-                <p className="text-xs text-gray-500 mt-1">Lock account after failed login attempts</p>
-              </div>
-              <div>
-                <Label className="text-sm font-medium text-gray-700 mb-2 block">Lockout Duration</Label>
-                <div className="flex items-center gap-2">
-                  <Input type="number" defaultValue="30" className="w-24" />
-                  <span className="text-sm text-gray-600">minutes</span>
-                </div>
-                <p className="text-xs text-gray-500 mt-1">How long accounts remain locked</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Advanced Options */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-          <div className="flex items-center gap-2 mb-4">
-            <AlertCircle className="w-5 h-5 text-purple-600" />
-            <h3 className="font-semibold text-gray-900">Advanced Options</h3>
-          </div>
-          <div className="space-y-4">
-            <div className="flex items-start justify-between p-4 border border-gray-200 rounded-lg">
-              <div>
-                <p className="font-medium text-gray-900">Common Password Detection</p>
-                <p className="text-sm text-gray-600">Block commonly used passwords and dictionary words</p>
-              </div>
-              <Switch defaultChecked className="data-[state=checked]:bg-blue-600" />
-            </div>
-            <div className="flex items-start justify-between p-4 border border-gray-200 rounded-lg">
-              <div>
-                <p className="font-medium text-gray-900">Personal Information Check</p>
-                <p className="text-sm text-gray-600">Prevent passwords containing user's personal information</p>
-              </div>
-              <Switch defaultChecked className="data-[state=checked]:bg-blue-600" />
-            </div>
-            <div className="flex items-start justify-between p-4 border border-gray-200 rounded-lg bg-gray-50">
-              <div>
-                <p className="font-medium text-gray-900">Breach Database Check</p>
-                <p className="text-sm text-gray-600">Check passwords against known breach databases</p>
-              </div>
-              <Switch className="data-[state=checked]:bg-blue-600" />
-            </div>
-          </div>
-        </div>
-
-        {/* Policy Impact Preview */}
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-6">
-          <div className="flex items-center gap-2 mb-4">
-            <Eye className="w-5 h-5 text-blue-600" />
-            <h3 className="font-semibold text-gray-900">Policy Impact Preview</h3>
-          </div>
-          <div className="grid grid-cols-3 gap-6">
-            <div className="bg-white rounded-lg p-4 border border-blue-200">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="bg-blue-100 p-2 rounded-lg">
-                  <CheckCircle className="w-5 h-5 text-blue-600" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold text-gray-900">247</p>
-                  <p className="text-sm text-gray-600">Affected Users</p>
-                </div>
-              </div>
-              <p className="text-xs text-gray-600">All active users</p>
-            </div>
-            <div className="bg-white rounded-lg p-4 border border-blue-200">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="bg-orange-100 p-2 rounded-lg">
-                  <AlertCircle className="w-5 h-5 text-orange-600" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold text-gray-900">89</p>
-                  <p className="text-sm text-gray-600">Passwords Resets Required</p>
-                </div>
-              </div>
-              <p className="text-xs text-gray-600">Non-compliant passwords</p>
-            </div>
-            <div className="bg-white rounded-lg p-4 border border-blue-200">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="bg-green-100 p-2 rounded-lg">
-                  <CheckCircle className="w-5 h-5 text-green-600" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold text-gray-900">64%</p>
-                  <p className="text-sm text-gray-600">Estimated Compliance</p>
-                </div>
-              </div>
-              <p className="text-xs text-gray-600">Current password strength</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex items-center gap-3">
-          <Button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white">
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
+          <Button variant="contained" fullWidth>
             Save Policy
           </Button>
-          <Button className="flex-1 bg-green-600 hover:bg-green-700 text-white">
+          <Button variant="contained" color="success" fullWidth>
             Save & Apply Now
           </Button>
-        </div>
-      </div>
-    </div>
+        </Stack>
+      </Box>
+    </Box>
   );
 }

@@ -1,78 +1,80 @@
-import { Shield, AlertTriangle } from "lucide-react";
+import {
+  Box,
+  Button,
+  Paper,
+  Skeleton,
+  Stack,
+  Typography,
+} from "@mui/material";
+import ShieldIcon from "@mui/icons-material/Shield";
+import WarningAmberIcon from "@mui/icons-material/WarningAmber";
+import LockIcon from "@mui/icons-material/Lock";
+import CheckIcon from "@mui/icons-material/Check";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 
 export function LoadingPermissionsDesktop() {
   return (
-    <div className="min-h-screen bg-white flex flex-col">
-      {/* Header */}
-      <div className="bg-white border-b px-6 py-4 flex items-center gap-3">
-        <div className="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center">
-          <Shield className="w-6 h-6 text-orange-500" />
-        </div>
-        <span className="text-lg font-semibold text-slate-800">Karnovate</span>
-      </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#fff", display: "flex", flexDirection: "column" }}>
+      <Stack direction="row" spacing={2} alignItems="center" sx={{ px: 3, py: 2, borderBottom: "1px solid", borderColor: "divider" }}>
+        <Box sx={{ width: 40, height: 40, bgcolor: "#1f2937", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <ShieldIcon sx={{ color: "#f97316" }} />
+        </Box>
+        <Typography variant="h6" fontWeight={700} color="text.primary">
+          Karnovate
+        </Typography>
+      </Stack>
 
-      {/* Content */}
-      <div className="flex-1 flex flex-col items-center justify-center p-8">
-        {/* Shield Icon */}
-        <div className="relative mb-12">
-          <div className="w-32 h-32 bg-slate-800 rounded-full flex items-center justify-center">
-            <Shield className="w-16 h-16 text-orange-500" />
-          </div>
-          <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-green-500 rounded-full flex items-center justify-center border-4 border-white">
-            <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-            </svg>
-          </div>
-        </div>
+      <Box sx={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", p: 4 }}>
+        <Box sx={{ position: "relative", mb: 6 }}>
+          <Box sx={{ width: 128, height: 128, bgcolor: "#1f2937", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <ShieldIcon sx={{ color: "#f97316", fontSize: 64 }} />
+          </Box>
+          <Box sx={{ position: "absolute", bottom: -6, right: -6, width: 48, height: 48, bgcolor: "#22c55e", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", border: "4px solid #fff" }}>
+            <CheckIcon sx={{ color: "#fff" }} />
+          </Box>
+        </Box>
 
-        {/* Title */}
-        <h1 className="text-4xl font-bold text-gray-900 mb-8">Loading Your Access Permissions</h1>
+        <Typography variant="h4" fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+          Loading Your Access Permissions
+        </Typography>
+        <Typography color="text.secondary" sx={{ mb: 3 }}>
+          Fetching access policies...
+        </Typography>
 
-        {/* Subtitle */}
-        <p className="text-gray-600 mb-8">Fetching access policies...</p>
-
-        {/* Skeleton Loaders */}
-        <div className="w-full max-w-2xl space-y-4 mb-8">
+        <Stack spacing={2} sx={{ width: "100%", maxWidth: 520, mb: 3 }}>
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="flex items-center gap-4 animate-pulse">
-              <div className="w-12 h-12 bg-gray-200 rounded-full"></div>
-              <div className="flex-1 space-y-3">
-                <div className="h-4 bg-gray-200 rounded w-3/4"></div>
-                <div className="h-3 bg-gray-200 rounded w-1/2"></div>
-              </div>
-            </div>
+            <Stack key={i} direction="row" spacing={2} alignItems="center">
+              <Skeleton variant="circular" width={48} height={48} />
+              <Box sx={{ flex: 1 }}>
+                <Skeleton variant="text" width="75%" height={18} />
+                <Skeleton variant="text" width="50%" height={14} />
+              </Box>
+            </Stack>
           ))}
-        </div>
+        </Stack>
 
-        {/* Status */}
-        <div className="flex items-center gap-2 text-sm text-gray-500 mb-12">
-          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-            <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
-          </svg>
-          <span>Establishing secure session...</span>
-        </div>
+        <Stack direction="row" spacing={1} alignItems="center" sx={{ color: "text.secondary", mb: 4 }}>
+          <LockIcon fontSize="small" />
+          <Typography variant="body2">Establishing secure session...</Typography>
+        </Stack>
 
-        {/* Warning Alert */}
-        <div className="w-full max-w-2xl bg-yellow-50 border border-yellow-200 rounded-xl p-6">
-          <div className="flex gap-4">
-            <div className="flex-shrink-0">
-              <AlertTriangle className="w-6 h-6 text-yellow-600" />
-            </div>
-            <div className="flex-1">
-              <h3 className="font-semibold text-yellow-900 mb-2">Taking longer than expected</h3>
-              <p className="text-sm text-yellow-800 mb-4">
+        <Paper variant="outlined" sx={{ width: "100%", maxWidth: 520, p: 3, borderRadius: 3, bgcolor: "#fefce8", borderColor: "#fde68a" }}>
+          <Stack direction="row" spacing={2} alignItems="flex-start">
+            <WarningAmberIcon sx={{ color: "#ca8a04" }} />
+            <Box>
+              <Typography fontWeight={700} sx={{ color: "#78350f", mb: 1 }}>
+                Taking longer than expected
+              </Typography>
+              <Typography variant="body2" sx={{ color: "#854d0e", mb: 2 }}>
                 We're still loading your permissions. This may take a moment.
-              </p>
-              <button className="text-sm text-yellow-700 hover:text-yellow-800 font-medium flex items-center gap-2">
+              </Typography>
+              <Button variant="text" color="warning" endIcon={<ChevronRightIcon />}>
                 Contact Support
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+              </Button>
+            </Box>
+          </Stack>
+        </Paper>
+      </Box>
+    </Box>
   );
 }

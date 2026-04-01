@@ -1,25 +1,43 @@
 import { useState } from "react";
-import { Search, Download, Filter, Grid3x3, List, MoreVertical, UserPlus, Users } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Link } from "react-router";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "../../components/ui/dropdown-menu";
-import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Chip,
+  Grid,
+  IconButton,
+  Link as MuiLink,
+  Menu,
+  MenuItem,
+  OutlinedInput,
+  Paper,
   Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../components/ui/select";
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  ToggleButton,
+  ToggleButtonGroup,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
+import SearchIcon from "@mui/icons-material/Search";
+import DownloadIcon from "@mui/icons-material/Download";
+import FilterListIcon from "@mui/icons-material/FilterList";
+import ViewListIcon from "@mui/icons-material/ViewList";
+import GridViewIcon from "@mui/icons-material/GridView";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
+import PersonAddIcon from "@mui/icons-material/PersonAdd";
+import GroupsIcon from "@mui/icons-material/Groups";
 
 export function EmployeeDirectoryList() {
   const [viewMode, setViewMode] = useState<"list" | "grid">("list");
+  const [menuAnchor, setMenuAnchor] = useState<null | HTMLElement>(null);
+  const [activeEmployeeId, setActiveEmployeeId] = useState<string | null>(null);
 
   const employees = [
     {
@@ -27,11 +45,13 @@ export function EmployeeDirectoryList() {
       name: "Sarah Johnson",
       email: "sarah.johnson@company.com",
       department: "Engineering",
-      departmentColor: "bg-blue-100 text-blue-700",
+      departmentColor: "#e3f2fd",
+      departmentText: "#1d4ed8",
       position: "Senior Developer",
       location: "San Francisco",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#dcfce7",
+      statusText: "#15803d",
       avatar: "https://i.pravatar.cc/150?img=1",
     },
     {
@@ -39,11 +59,13 @@ export function EmployeeDirectoryList() {
       name: "Mark Wilson",
       email: "mark.wilson@company.com",
       department: "Product",
-      departmentColor: "bg-purple-100 text-purple-700",
+      departmentColor: "#f3e8ff",
+      departmentText: "#6b21a8",
       position: "Product Manager",
       location: "New York",
       status: "Onboarding",
-      statusColor: "bg-yellow-100 text-yellow-700",
+      statusColor: "#fef3c7",
+      statusText: "#b45309",
       avatar: "https://i.pravatar.cc/150?img=2",
     },
     {
@@ -51,11 +73,13 @@ export function EmployeeDirectoryList() {
       name: "Emily Davis",
       email: "emily.davis@company.com",
       department: "Design",
-      departmentColor: "bg-pink-100 text-pink-700",
+      departmentColor: "#fce7f3",
+      departmentText: "#be185d",
       position: "UX Designer",
       location: "London",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#dcfce7",
+      statusText: "#15803d",
       avatar: "https://i.pravatar.cc/150?img=3",
     },
     {
@@ -63,11 +87,13 @@ export function EmployeeDirectoryList() {
       name: "David Rodriguez",
       email: "david.rodriguez@company.com",
       department: "Marketing",
-      departmentColor: "bg-green-100 text-green-700",
+      departmentColor: "#dcfce7",
+      departmentText: "#15803d",
       position: "Marketing Director",
       location: "Remote",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#dcfce7",
+      statusText: "#15803d",
       avatar: "https://i.pravatar.cc/150?img=4",
     },
     {
@@ -75,236 +101,201 @@ export function EmployeeDirectoryList() {
       name: "Lisa Chen",
       email: "lisa.chen@company.com",
       department: "Sales",
-      departmentColor: "bg-orange-100 text-orange-700",
+      departmentColor: "#ffedd5",
+      departmentText: "#c2410c",
       position: "Sales Manager",
       location: "San Francisco",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#dcfce7",
+      statusText: "#15803d",
       avatar: "https://i.pravatar.cc/150?img=5",
     },
   ];
 
+  const handleMenuOpen = (event: React.MouseEvent<HTMLElement>, employeeId: string) => {
+    setMenuAnchor(event.currentTarget);
+    setActiveEmployeeId(employeeId);
+  };
+
+  const handleMenuClose = () => {
+    setMenuAnchor(null);
+    setActiveEmployeeId(null);
+  };
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Employee Directory</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <span className="hover:text-gray-700">HRM</span>
-              <span>/</span>
-              <span className="text-gray-900">Employee Directory</span>
-            </nav>
-          </div>
-          <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-            <UserPlus className="w-4 h-4 mr-2" />
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f8fafc" }}>
+      <Box sx={{ bgcolor: "#fff", borderBottom: "1px solid", borderColor: "divider", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h4" fontWeight={700} color="text.primary">
+              Employee Directory
+            </Typography>
+            <Breadcrumbs sx={{ mt: 1 }}>
+              <MuiLink component={RouterLink} to="/karnovate" underline="hover" color="text.secondary">
+                Home
+              </MuiLink>
+              <Typography color="text.secondary">HRM</Typography>
+              <Typography color="text.primary">Employee Directory</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Button variant="contained" color="warning" startIcon={<PersonAddIcon />}>
             New Employee
           </Button>
-        </div>
-      </div>
+        </Stack>
+      </Box>
 
-      <div className="p-8">
-        {/* Stats Cards */}
-        <div className="grid grid-cols-4 gap-6 mb-6">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-2">
-              <div className="bg-blue-100 p-2 rounded-lg">
-                <Users className="w-5 h-5 text-blue-600" />
-              </div>
-              <h3 className="text-3xl font-bold text-gray-900">247</h3>
-            </div>
-            <p className="text-sm text-gray-600">Total Employees</p>
-          </div>
+      <Box sx={{ p: 4 }}>
+        <Grid container spacing={3} sx={{ mb: 3 }}>
+          {[
+            { label: "Total Employees", value: "247", icon: <GroupsIcon sx={{ color: "#1d4ed8" }} />, bg: "#e3f2fd" },
+            { label: "Active", value: "234", icon: <PersonAddIcon sx={{ color: "#15803d" }} />, bg: "#dcfce7" },
+            { label: "On Leave", value: "8", icon: <GroupsIcon sx={{ color: "#b45309" }} />, bg: "#fef3c7" },
+            { label: "Onboarding", value: "5", icon: <GroupsIcon sx={{ color: "#6b21a8" }} />, bg: "#f3e8ff" },
+          ].map((stat) => (
+            <Grid item xs={12} sm={6} lg={3} key={stat.label}>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
+                <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1 }}>
+                  <Box sx={{ bgcolor: stat.bg, p: 1.5, borderRadius: 2 }}>{stat.icon}</Box>
+                  <Typography variant="h4" fontWeight={700} color="text.primary">
+                    {stat.value}
+                  </Typography>
+                </Stack>
+                <Typography variant="body2" color="text.secondary">
+                  {stat.label}
+                </Typography>
+              </Paper>
+            </Grid>
+          ))}
+        </Grid>
 
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-2">
-              <div className="bg-green-100 p-2 rounded-lg">
-                <UserPlus className="w-5 h-5 text-green-600" />
-              </div>
-              <h3 className="text-3xl font-bold text-gray-900">234</h3>
-            </div>
-            <p className="text-sm text-gray-600">Active</p>
-          </div>
+        <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, mb: 3 }}>
+          <Stack direction={{ xs: "column", lg: "row" }} spacing={2} alignItems={{ lg: "center" }} justifyContent="space-between">
+            <OutlinedInput
+              placeholder="Search employees..."
+              startAdornment={<SearchIcon sx={{ mr: 1, color: "text.secondary" }} />}
+              sx={{ maxWidth: 420, width: "100%" }}
+            />
 
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-2">
-              <div className="bg-yellow-100 p-2 rounded-lg">
-                <Users className="w-5 h-5 text-yellow-600" />
-              </div>
-              <h3 className="text-3xl font-bold text-gray-900">8</h3>
-            </div>
-            <p className="text-sm text-gray-600">On Leave</p>
-          </div>
-
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-2">
-              <div className="bg-purple-100 p-2 rounded-lg">
-                <Users className="w-5 h-5 text-purple-600" />
-              </div>
-              <h3 className="text-3xl font-bold text-gray-900">5</h3>
-            </div>
-            <p className="text-sm text-gray-600">Onboarding</p>
-          </div>
-        </div>
-
-        {/* Toolbar */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex-1 max-w-md relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <input
-                type="text"
-                placeholder="Search employees..."
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-              />
-            </div>
-            
-            <div className="flex items-center gap-3">
-              <Select defaultValue="all">
-                <SelectTrigger className="w-[180px]">
-                  <SelectValue placeholder="All Departments" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Departments</SelectItem>
-                  <SelectItem value="engineering">Engineering</SelectItem>
-                  <SelectItem value="product">Product</SelectItem>
-                  <SelectItem value="design">Design</SelectItem>
-                  <SelectItem value="marketing">Marketing</SelectItem>
-                  <SelectItem value="sales">Sales</SelectItem>
-                </SelectContent>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }}>
+              <Select defaultValue="all" sx={{ width: 180 }}>
+                <MenuItem value="all">All Departments</MenuItem>
+                <MenuItem value="engineering">Engineering</MenuItem>
+                <MenuItem value="product">Product</MenuItem>
+                <MenuItem value="design">Design</MenuItem>
+                <MenuItem value="marketing">Marketing</MenuItem>
+                <MenuItem value="sales">Sales</MenuItem>
               </Select>
 
-              <Select defaultValue="all">
-                <SelectTrigger className="w-[180px]">
-                  <SelectValue placeholder="All Locations" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Locations</SelectItem>
-                  <SelectItem value="sf">San Francisco</SelectItem>
-                  <SelectItem value="ny">New York</SelectItem>
-                  <SelectItem value="london">London</SelectItem>
-                  <SelectItem value="remote">Remote</SelectItem>
-                </SelectContent>
+              <Select defaultValue="all" sx={{ width: 180 }}>
+                <MenuItem value="all">All Locations</MenuItem>
+                <MenuItem value="sf">San Francisco</MenuItem>
+                <MenuItem value="ny">New York</MenuItem>
+                <MenuItem value="london">London</MenuItem>
+                <MenuItem value="remote">Remote</MenuItem>
               </Select>
 
-              <Button variant="outline" size="icon">
-                <Download className="w-4 h-4" />
-              </Button>
+              <IconButton color="inherit">
+                <DownloadIcon />
+              </IconButton>
+              <IconButton color="inherit">
+                <FilterListIcon />
+              </IconButton>
 
-              <Button variant="outline" size="icon">
-                <Filter className="w-4 h-4" />
-              </Button>
+              <ToggleButtonGroup
+                value={viewMode}
+                exclusive
+                onChange={(_, value) => value && setViewMode(value)}
+                size="small"
+              >
+                <ToggleButton value="list">
+                  <ViewListIcon fontSize="small" />
+                </ToggleButton>
+                <ToggleButton value="grid">
+                  <GridViewIcon fontSize="small" />
+                </ToggleButton>
+              </ToggleButtonGroup>
+            </Stack>
+          </Stack>
+        </Paper>
 
-              <div className="flex border border-gray-300 rounded-lg overflow-hidden">
-                <button
-                  onClick={() => setViewMode("list")}
-                  className={`p-2 ${viewMode === "list" ? "bg-blue-50 text-blue-600" : "text-gray-600 hover:bg-gray-50"}`}
-                >
-                  <List className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => setViewMode("grid")}
-                  className={`p-2 ${viewMode === "grid" ? "bg-blue-50 text-blue-600" : "text-gray-600 hover:bg-gray-50"}`}
-                >
-                  <Grid3x3 className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <Paper variant="outlined" sx={{ borderRadius: 2, overflow: "hidden" }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ px: 3, py: 2, borderBottom: "1px solid", borderColor: "divider" }}>
+            <Typography variant="h6" fontWeight={600} color="text.primary">
+              All Employees
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              Showing 1-20 of 247
+            </Typography>
+          </Stack>
 
-        {/* Employee Table */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-          <div className="px-6 py-4 border-b border-gray-200">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-gray-900">All Employees</h2>
-              <p className="text-sm text-gray-500">Showing 1-20 of 247</p>
-            </div>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
-                <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Employee
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Department
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Position
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Location
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Status
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+          <TableContainer>
+            <Table>
+              <TableHead sx={{ bgcolor: "#f8fafc" }}>
+                <TableRow>
+                  <TableCell>Employee</TableCell>
+                  <TableCell>Department</TableCell>
+                  <TableCell>Position</TableCell>
+                  <TableCell>Location</TableCell>
+                  <TableCell>Status</TableCell>
+                  <TableCell>Actions</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
                 {employees.map((employee) => (
-                  <tr key={employee.id} className="hover:bg-gray-50 transition-colors">
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center gap-3">
-                        <Avatar className="w-10 h-10">
-                          <AvatarImage src={employee.avatar} />
-                          <AvatarFallback>{employee.name.charAt(0)}</AvatarFallback>
-                        </Avatar>
-                        <div>
-                          <div className="font-medium text-gray-900">{employee.name}</div>
-                          <div className="text-sm text-gray-500">{employee.email}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <Badge className={employee.departmentColor}>{employee.department}</Badge>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                      {employee.position}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                      {employee.location}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <Badge className={employee.statusColor}>{employee.status}</Badge>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center gap-2">
-                        <Link to={`/karnovate/hrm/employee/${employee.id}`}>
-                          <Button variant="link" size="sm" className="text-blue-600 hover:text-blue-700">
-                            View
-                          </Button>
-                        </Link>
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon" className="h-8 w-8">
-                              <MoreVertical className="w-4 h-4" />
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end">
-                            <DropdownMenuItem>Edit Profile</DropdownMenuItem>
-                            <DropdownMenuItem>View Performance</DropdownMenuItem>
-                            <DropdownMenuItem>Manage Leave</DropdownMenuItem>
-                            <DropdownMenuItem className="text-red-600">Deactivate</DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </div>
-                    </td>
-                  </tr>
+                  <TableRow key={employee.id} hover>
+                    <TableCell>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Avatar src={employee.avatar} alt={employee.name} />
+                        <Box>
+                          <Typography fontWeight={600} color="text.primary">
+                            {employee.name}
+                          </Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            {employee.email}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    </TableCell>
+                    <TableCell>
+                      <Chip
+                        label={employee.department}
+                        sx={{ bgcolor: employee.departmentColor, color: employee.departmentText, fontWeight: 600 }}
+                      />
+                    </TableCell>
+                    <TableCell>{employee.position}</TableCell>
+                    <TableCell>{employee.location}</TableCell>
+                    <TableCell>
+                      <Chip
+                        label={employee.status}
+                        sx={{ bgcolor: employee.statusColor, color: employee.statusText, fontWeight: 600 }}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Button component={RouterLink} to={`/karnovate/hrm/employee/${employee.id}`} size="small">
+                          View
+                        </Button>
+                        <IconButton onClick={(event) => handleMenuOpen(event, employee.id)}>
+                          <MoreVertIcon fontSize="small" />
+                        </IconButton>
+                      </Stack>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </Paper>
+
+        <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={handleMenuClose}>
+          <MenuItem onClick={handleMenuClose}>Edit Profile</MenuItem>
+          <MenuItem onClick={handleMenuClose}>View Performance</MenuItem>
+          <MenuItem onClick={handleMenuClose}>Manage Leave</MenuItem>
+          <MenuItem onClick={handleMenuClose} sx={{ color: "error.main" }}>
+            Deactivate
+          </MenuItem>
+        </Menu>
+      </Box>
+    </Box>
   );
 }

@@ -1,9 +1,33 @@
-import { Download, Send, DollarSign, TrendingUp, TrendingDown, Clock, CheckCircle, AlertCircle } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Link } from "react-router";
-import { Progress } from "../../components/ui/progress";
+import {
+  Download,
+  DollarSign,
+  TrendingUp,
+  TrendingDown,
+  Clock,
+  CheckCircle,
+  AlertCircle,
+} from "lucide-react";
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  LinearProgress,
+  Link,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
 
 export function PayrollSummaryDetail() {
   const payrollCycle = {
@@ -20,55 +44,55 @@ export function PayrollSummaryDetail() {
   };
 
   const stats = [
-    { 
-      label: "Total Gross Pay", 
-      value: "$1.84M", 
-      change: "+3.2%", 
+    {
+      label: "Total Gross Pay",
+      value: "$1.84M",
+      change: "+3.2%",
       trend: "up",
-      icon: DollarSign, 
-      color: "text-blue-600", 
-      bg: "bg-blue-50",
-      iconBg: "bg-blue-100"
+      icon: DollarSign,
+      color: "#2563EB",
+      bg: "#EFF6FF",
+      iconBg: "#DBEAFE",
     },
-    { 
-      label: "Total Deductions", 
-      value: "$387K", 
-      change: "+1.5%", 
+    {
+      label: "Total Deductions",
+      value: "$387K",
+      change: "+1.5%",
       trend: "up",
-      icon: TrendingDown, 
-      color: "text-red-600", 
-      bg: "bg-red-50",
-      iconBg: "bg-red-100"
+      icon: TrendingDown,
+      color: "#DC2626",
+      bg: "#FEF2F2",
+      iconBg: "#FEE2E2",
     },
-    { 
-      label: "Total Net Pay", 
-      value: "$1.46M", 
-      change: "+3.8%", 
+    {
+      label: "Total Net Pay",
+      value: "$1.46M",
+      change: "+3.8%",
       trend: "up",
-      icon: TrendingUp, 
-      color: "text-green-600", 
-      bg: "bg-green-50",
-      iconBg: "bg-green-100"
+      icon: TrendingUp,
+      color: "#16A34A",
+      bg: "#ECFDF3",
+      iconBg: "#DCFCE7",
     },
-    { 
-      label: "Processing Time", 
-      value: "18 mins", 
-      change: "-12%", 
+    {
+      label: "Processing Time",
+      value: "18 mins",
+      change: "-12%",
       trend: "down",
-      icon: Clock, 
-      color: "text-purple-600", 
-      bg: "bg-purple-50",
-      iconBg: "bg-purple-100"
+      icon: Clock,
+      color: "#7C3AED",
+      bg: "#F5F3FF",
+      iconBg: "#EDE9FE",
     },
   ];
 
   const departmentBreakdown = [
-    { department: "Engineering", employees: 82, gross: "$652,400", net: "$489,300", color: "bg-blue-500" },
-    { department: "Sales", employees: 45, gross: "$387,250", net: "$290,437", color: "bg-green-500" },
-    { department: "Marketing", employees: 35, gross: "$298,500", net: "$223,875", color: "bg-yellow-500" },
-    { department: "Design", employees: 28, gross: "$224,000", net: "$168,000", color: "bg-pink-500" },
-    { department: "Product", employees: 32, gross: "$185,100", net: "$138,825", color: "bg-purple-500" },
-    { department: "HR & Admin", expenses: 25, gross: "$100,000", net: "$75,000", color: "bg-cyan-500" },
+    { department: "Engineering", employees: 82, gross: "$652,400", net: "$489,300", color: "#3B82F6" },
+    { department: "Sales", employees: 45, gross: "$387,250", net: "$290,437", color: "#22C55E" },
+    { department: "Marketing", employees: 35, gross: "$298,500", net: "$223,875", color: "#FACC15" },
+    { department: "Design", employees: 28, gross: "$224,000", net: "$168,000", color: "#EC4899" },
+    { department: "Product", employees: 32, gross: "$185,100", net: "$138,825", color: "#8B5CF6" },
+    { department: "HR & Admin", employees: 25, gross: "$100,000", net: "$75,000", color: "#06B6D4" },
   ];
 
   const deductionBreakdown = [
@@ -143,218 +167,292 @@ export function PayrollSummaryDetail() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="flex items-center gap-3 mb-2">
-              <h1 className="text-3xl font-bold text-gray-900">Payroll Summary</h1>
-              <Badge className="bg-yellow-100 text-yellow-700">Pending Approval</Badge>
-            </div>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/hrm/payroll" className="hover:text-gray-700">Payroll</Link>
-              <span>/</span>
-              <span className="text-gray-900">{payrollCycle.id}</span>
-            </nav>
-          </div>
-          <div className="flex gap-3">
-            <Button variant="outline">
-              <Download className="w-4 h-4 mr-2" />
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F9FAFB" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1 }}>
+              <Typography variant="h4" fontWeight={700} color="#111827">
+                Payroll Summary
+              </Typography>
+              <Chip label="Pending Approval" sx={{ bgcolor: "#FEF9C3", color: "#854D0E", fontWeight: 600 }} />
+            </Stack>
+            <Breadcrumbs sx={{ color: "#6B7280" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Link component={RouterLink} to="/karnovate/hrm/payroll" underline="hover" color="inherit">
+                Payroll
+              </Link>
+              <Typography color="#111827">{payrollCycle.id}</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Stack direction="row" spacing={2}>
+            <Button variant="outlined" startIcon={<Download size={16} />}>
               Export Report
             </Button>
-            <Link to="/karnovate/hrm/payroll/approval-success">
-              <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-                <CheckCircle className="w-4 h-4 mr-2" />
-                Approve & Submit
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </div>
+            <Button component={RouterLink} to="/karnovate/hrm/payroll/approval-success" variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }} startIcon={<CheckCircle size={16} />}>
+              Approve & Submit
+            </Button>
+          </Stack>
+        </Stack>
+      </Box>
 
-      <div className="p-8">
-        {/* Stats Cards */}
-        <div className="grid grid-cols-4 gap-6 mb-6">
-          {stats.map((stat, index) => {
-            const Icon = stat.icon;
+      <Box sx={{ px: 4, py: 4 }}>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3} sx={{ mb: 3 }}>
+          {stats.map((stat) => {
+            const StatIcon = stat.icon;
             return (
-              <div key={index} className={`${stat.bg} rounded-xl shadow-sm border border-gray-200 p-6`}>
-                <div className="flex items-start justify-between mb-4">
-                  <div>
-                    <p className="text-sm text-gray-600 mb-1">{stat.label}</p>
-                    <div className="flex items-baseline gap-2">
-                      <h3 className="text-3xl font-bold text-gray-900">{stat.value}</h3>
-                      <span className={`text-sm font-medium ${stat.trend === "up" ? "text-green-600" : "text-red-600"}`}>
-                        {stat.change}
-                      </span>
-                    </div>
-                  </div>
-                  <div className={`${stat.iconBg} p-3 rounded-lg`}>
-                    <Icon className={`w-6 h-6 ${stat.color}`} />
-                  </div>
-                </div>
-              </div>
+              <Card key={stat.label} sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB", bgcolor: stat.bg }}>
+                <CardContent>
+                  <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
+                    <Box>
+                      <Typography variant="body2" color="#6B7280">
+                        {stat.label}
+                      </Typography>
+                      <Stack direction="row" spacing={1} alignItems="baseline" sx={{ mt: 0.5 }}>
+                        <Typography variant="h4" fontWeight={700} color="#111827">
+                          {stat.value}
+                        </Typography>
+                        <Typography variant="body2" fontWeight={600} color={stat.trend === "up" ? "#16A34A" : "#DC2626"}>
+                          {stat.change}
+                        </Typography>
+                      </Stack>
+                    </Box>
+                    <Box sx={{ bgcolor: stat.iconBg, p: 1.5, borderRadius: 2 }}>
+                      <StatIcon size={24} color={stat.color} />
+                    </Box>
+                  </Stack>
+                </CardContent>
+              </Card>
             );
           })}
-        </div>
+        </Stack>
 
-        {/* Payroll Details */}
-        <div className="grid grid-cols-3 gap-6 mb-6">
-          <div className="col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">Payroll Period Details</h2>
-            <div className="grid grid-cols-3 gap-6">
-              <div>
-                <label className="text-sm text-gray-600 block mb-1">Period</label>
-                <p className="font-semibold text-gray-900">{payrollCycle.period}</p>
-              </div>
-              <div>
-                <label className="text-sm text-gray-600 block mb-1">Pay Date</label>
-                <p className="font-semibold text-gray-900">{payrollCycle.payDate}</p>
-              </div>
-              <div>
-                <label className="text-sm text-gray-600 block mb-1">Employees</label>
-                <p className="font-semibold text-gray-900">{payrollCycle.totalEmployees}</p>
-              </div>
-              <div>
-                <label className="text-sm text-gray-600 block mb-1">Total Gross Pay</label>
-                <p className="font-semibold text-gray-900">{payrollCycle.totalGrossPay}</p>
-              </div>
-              <div>
-                <label className="text-sm text-gray-600 block mb-1">Total Deductions</label>
-                <p className="font-semibold text-gray-900">{payrollCycle.totalDeductions}</p>
-              </div>
-              <div>
-                <label className="text-sm text-gray-600 block mb-1">Total Net Pay</label>
-                <p className="font-semibold text-green-600 text-xl">{payrollCycle.totalNetPay}</p>
-              </div>
-            </div>
-
-            {/* Progress */}
-            <div className="mt-6 pt-6 border-t border-gray-200">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-sm text-gray-600">Processing Progress</span>
-                <span className="text-sm font-medium text-gray-900">
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3} sx={{ mb: 3 }}>
+          <Card sx={{ flex: 2, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+            <CardContent>
+              <Typography variant="h6" fontWeight={600} color="#111827" sx={{ mb: 2 }}>
+                Payroll Period Details
+              </Typography>
+              <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ mb: 3 }}>
+                <Box sx={{ flex: 1 }}>
+                  <Typography variant="caption" color="#6B7280">
+                    Period
+                  </Typography>
+                  <Typography fontWeight={600} color="#111827">
+                    {payrollCycle.period}
+                  </Typography>
+                </Box>
+                <Box sx={{ flex: 1 }}>
+                  <Typography variant="caption" color="#6B7280">
+                    Pay Date
+                  </Typography>
+                  <Typography fontWeight={600} color="#111827">
+                    {payrollCycle.payDate}
+                  </Typography>
+                </Box>
+                <Box sx={{ flex: 1 }}>
+                  <Typography variant="caption" color="#6B7280">
+                    Employees
+                  </Typography>
+                  <Typography fontWeight={600} color="#111827">
+                    {payrollCycle.totalEmployees}
+                  </Typography>
+                </Box>
+              </Stack>
+              <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
+                <Box sx={{ flex: 1 }}>
+                  <Typography variant="caption" color="#6B7280">
+                    Total Gross Pay
+                  </Typography>
+                  <Typography fontWeight={600} color="#111827">
+                    {payrollCycle.totalGrossPay}
+                  </Typography>
+                </Box>
+                <Box sx={{ flex: 1 }}>
+                  <Typography variant="caption" color="#6B7280">
+                    Total Deductions
+                  </Typography>
+                  <Typography fontWeight={600} color="#111827">
+                    {payrollCycle.totalDeductions}
+                  </Typography>
+                </Box>
+                <Box sx={{ flex: 1 }}>
+                  <Typography variant="caption" color="#6B7280">
+                    Total Net Pay
+                  </Typography>
+                  <Typography variant="h6" fontWeight={700} color="#16A34A">
+                    {payrollCycle.totalNetPay}
+                  </Typography>
+                </Box>
+              </Stack>
+              <Divider sx={{ my: 3 }} />
+              <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1 }}>
+                <Typography variant="body2" color="#6B7280">
+                  Processing Progress
+                </Typography>
+                <Typography variant="body2" fontWeight={600} color="#111827">
                   {payrollCycle.processedEmployees}/{payrollCycle.totalEmployees} employees
-                </span>
-              </div>
-              <Progress value={100} className="h-2" />
-            </div>
-          </div>
+                </Typography>
+              </Stack>
+              <LinearProgress variant="determinate" value={100} sx={{ height: 8, borderRadius: 5 }} />
+            </CardContent>
+          </Card>
 
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Approval Status</h3>
-            <div className="space-y-3">
-              {approvalSteps.map((step, index) => (
-                <div key={index} className="flex items-center gap-3">
-                  {step.status === "completed" && (
-                    <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0" />
-                  )}
-                  {step.status === "pending" && (
-                    <Clock className="w-5 h-5 text-gray-400 flex-shrink-0" />
-                  )}
-                  <div className="flex-1">
-                    <p className="text-sm font-medium text-gray-900">{step.step}</p>
-                    {step.date && <p className="text-xs text-gray-500">{step.date}</p>}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Department Breakdown */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Department Breakdown</h2>
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="border-b border-gray-200">
-                <tr>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Department</th>
-                  <th className="text-right py-3 px-4 text-sm font-medium text-gray-600">Employees</th>
-                  <th className="text-right py-3 px-4 text-sm font-medium text-gray-600">Gross Pay</th>
-                  <th className="text-right py-3 px-4 text-sm font-medium text-gray-600">Net Pay</th>
-                  <th className="text-right py-3 px-4 text-sm font-medium text-gray-600">% of Total</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {departmentBreakdown.map((dept, index) => (
-                  <tr key={index} className="hover:bg-gray-50">
-                    <td className="py-3 px-4">
-                      <div className="flex items-center gap-2">
-                        <div className={`w-3 h-3 rounded-full ${dept.color}`} />
-                        <span className="font-medium text-gray-900">{dept.department}</span>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4 text-right text-gray-900">{dept.employees}</td>
-                    <td className="py-3 px-4 text-right text-gray-900">{dept.gross}</td>
-                    <td className="py-3 px-4 text-right font-medium text-gray-900">{dept.net}</td>
-                    <td className="py-3 px-4 text-right text-gray-600">
-                      {((dept.employees / payrollCycle.totalEmployees) * 100).toFixed(1)}%
-                    </td>
-                  </tr>
+          <Card sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+            <CardContent>
+              <Typography variant="h6" fontWeight={600} color="#111827" sx={{ mb: 2 }}>
+                Approval Status
+              </Typography>
+              <Stack spacing={2}>
+                {approvalSteps.map((step) => (
+                  <Stack key={step.step} direction="row" spacing={2} alignItems="center">
+                    {step.status === "completed" ? (
+                      <CheckCircle size={20} color="#16A34A" />
+                    ) : (
+                      <Clock size={20} color="#9CA3AF" />
+                    )}
+                    <Box sx={{ flex: 1 }}>
+                      <Typography variant="body2" fontWeight={600} color="#111827">
+                        {step.step}
+                      </Typography>
+                      {step.date && (
+                        <Typography variant="caption" color="#6B7280">
+                          {step.date}
+                        </Typography>
+                      )}
+                    </Box>
+                  </Stack>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+              </Stack>
+            </CardContent>
+          </Card>
+        </Stack>
 
-        {/* Deduction Breakdown */}
-        <div className="grid grid-cols-2 gap-6 mb-6">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">Deduction Breakdown</h2>
-            <div className="space-y-3">
-              {deductionBreakdown.map((deduction, index) => (
-                <div key={index} className="flex items-center justify-between py-2 border-b border-gray-100 last:border-0">
-                  <span className="text-sm text-gray-700">{deduction.type}</span>
-                  <div className="text-right">
-                    <p className="font-semibold text-gray-900">{deduction.amount}</p>
-                    <p className="text-xs text-gray-500">{deduction.percentage}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Typography variant="h6" fontWeight={600} color="#111827" sx={{ mb: 2 }}>
+              Department Breakdown
+            </Typography>
+            <TableContainer>
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableCell sx={{ fontWeight: 600, color: "#6B7280" }}>Department</TableCell>
+                    <TableCell align="right" sx={{ fontWeight: 600, color: "#6B7280" }}>
+                      Employees
+                    </TableCell>
+                    <TableCell align="right" sx={{ fontWeight: 600, color: "#6B7280" }}>
+                      Gross Pay
+                    </TableCell>
+                    <TableCell align="right" sx={{ fontWeight: 600, color: "#6B7280" }}>
+                      Net Pay
+                    </TableCell>
+                    <TableCell align="right" sx={{ fontWeight: 600, color: "#6B7280" }}>
+                      % of Total
+                    </TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {departmentBreakdown.map((dept) => (
+                    <TableRow key={dept.department} hover>
+                      <TableCell>
+                        <Stack direction="row" spacing={1} alignItems="center">
+                          <Box sx={{ width: 10, height: 10, borderRadius: "999px", bgcolor: dept.color }} />
+                          <Typography fontWeight={600} color="#111827">
+                            {dept.department}
+                          </Typography>
+                        </Stack>
+                      </TableCell>
+                      <TableCell align="right">{dept.employees}</TableCell>
+                      <TableCell align="right">{dept.gross}</TableCell>
+                      <TableCell align="right" sx={{ fontWeight: 600 }}>
+                        {dept.net}
+                      </TableCell>
+                      <TableCell align="right" sx={{ color: "#6B7280" }}>
+                        {((dept.employees / payrollCycle.totalEmployees) * 100).toFixed(1)}%
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </CardContent>
+        </Card>
 
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">Recent Payments</h2>
-            <div className="space-y-3 max-h-[400px] overflow-y-auto">
-              {recentPayments.map((payment, index) => (
-                <div key={index} className="flex items-center gap-3 pb-3 border-b border-gray-100 last:border-0">
-                  <Avatar className="w-10 h-10">
-                    <AvatarImage src={payment.avatar} />
-                    <AvatarFallback>{payment.name.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                  <div className="flex-1">
-                    <h4 className="font-medium text-gray-900 text-sm">{payment.name}</h4>
-                    <p className="text-xs text-gray-600">{payment.position}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="font-semibold text-gray-900 text-sm">{payment.net}</p>
-                    <Badge className="bg-green-100 text-green-700 text-xs">Processed</Badge>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3} sx={{ mb: 3 }}>
+          <Card sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+            <CardContent>
+              <Typography variant="h6" fontWeight={600} color="#111827" sx={{ mb: 2 }}>
+                Deduction Breakdown
+              </Typography>
+              <Stack spacing={1}>
+                {deductionBreakdown.map((deduction) => (
+                  <Stack key={deduction.type} direction="row" justifyContent="space-between" alignItems="center" sx={{ py: 1, borderBottom: "1px solid #F3F4F6" }}>
+                    <Typography variant="body2" color="#374151">
+                      {deduction.type}
+                    </Typography>
+                    <Box sx={{ textAlign: "right" }}>
+                      <Typography fontWeight={600} color="#111827">
+                        {deduction.amount}
+                      </Typography>
+                      <Typography variant="caption" color="#6B7280">
+                        {deduction.percentage}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                ))}
+              </Stack>
+            </CardContent>
+          </Card>
 
-        {/* Alert */}
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6">
-          <div className="flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-            <div>
-              <h4 className="font-medium text-gray-900 mb-1">Important Notice</h4>
-              <p className="text-sm text-gray-700">
-                This payroll requires HR approval before it can be submitted for disbursement. 
-                Please review all details carefully before approving.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+          <Card sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+            <CardContent>
+              <Typography variant="h6" fontWeight={600} color="#111827" sx={{ mb: 2 }}>
+                Recent Payments
+              </Typography>
+              <Stack spacing={2} sx={{ maxHeight: 400, overflow: "auto" }}>
+                {recentPayments.map((payment) => (
+                  <Stack key={payment.name} direction="row" spacing={2} alignItems="center" sx={{ pb: 2, borderBottom: "1px solid #F3F4F6" }}>
+                    <Avatar src={payment.avatar} sx={{ width: 40, height: 40 }} />
+                    <Box sx={{ flex: 1 }}>
+                      <Typography variant="body2" fontWeight={600} color="#111827">
+                        {payment.name}
+                      </Typography>
+                      <Typography variant="caption" color="#6B7280">
+                        {payment.position}
+                      </Typography>
+                    </Box>
+                    <Box sx={{ textAlign: "right" }}>
+                      <Typography fontWeight={600} color="#111827">
+                        {payment.net}
+                      </Typography>
+                      <Chip label="Processed" size="small" sx={{ bgcolor: "#DCFCE7", color: "#166534", fontWeight: 600 }} />
+                    </Box>
+                  </Stack>
+                ))}
+              </Stack>
+            </CardContent>
+          </Card>
+        </Stack>
+
+        <Card sx={{ borderRadius: 3, border: "1px solid #BFDBFE", bgcolor: "#EFF6FF" }}>
+          <CardContent>
+            <Stack direction="row" spacing={2} alignItems="flex-start">
+              <AlertCircle size={20} color="#2563EB" />
+              <Box>
+                <Typography fontWeight={600} color="#111827" sx={{ mb: 0.5 }}>
+                  Important Notice
+                </Typography>
+                <Typography variant="body2" color="#374151">
+                  This payroll requires HR approval before it can be submitted for disbursement. Please review all details carefully before approving.
+                </Typography>
+              </Box>
+            </Stack>
+          </CardContent>
+        </Card>
+      </Box>
+    </Box>
   );
 }

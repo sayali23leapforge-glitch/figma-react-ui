@@ -1,148 +1,227 @@
-import { Link } from "react-router";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Chip,
+  Grid,
+  Link as MuiLink,
+  List,
+  ListItem,
+  ListItemIcon,
+  ListItemText,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
+import PeopleIcon from "@mui/icons-material/People";
+import PersonAddIcon from "@mui/icons-material/PersonAdd";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import ShowChartIcon from "@mui/icons-material/ShowChart";
+import PaymentsIcon from "@mui/icons-material/Payments";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import WarningAmberIcon from "@mui/icons-material/WarningAmber";
+import BoltIcon from "@mui/icons-material/Bolt";
+import MenuBookIcon from "@mui/icons-material/MenuBook";
+import SupportAgentIcon from "@mui/icons-material/SupportAgent";
 
 export function EnableProduct() {
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Enable Product</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <Link to="/karnovate" className="text-blue-600 hover:underline">Home</Link>
-            <span>/</span>
-            <Link to="/karnovate/apps" className="text-blue-600 hover:underline">Products & Apps</Link>
-            <span>/</span>
-            <span className="text-gray-900">Enable Product</span>
-          </nav>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 bg-red-500 rounded-full"></span>
-          <span className="text-sm text-gray-600">5 notifications</span>
-        </div>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700} color="text.primary">
+            Enable Product
+          </Typography>
+          <Breadcrumbs sx={{ mt: 0.5 }}>
+            <MuiLink component={RouterLink} to="/karnovate" underline="hover" color="primary">
+              Home
+            </MuiLink>
+            <MuiLink component={RouterLink} to="/karnovate/apps" underline="hover" color="primary">
+              Products & Apps
+            </MuiLink>
+            <Typography color="text.primary">Enable Product</Typography>
+          </Breadcrumbs>
+        </Box>
+        <Stack direction="row" spacing={1} alignItems="center">
+          <Box sx={{ width: 8, height: 8, bgcolor: "#ef4444", borderRadius: "50%" }} />
+          <Typography variant="body2" color="text.secondary">
+            5 notifications
+          </Typography>
+        </Stack>
+      </Stack>
 
-      <div className="max-w-4xl mx-auto">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-          {/* Product Header */}
-          <div className="flex items-center gap-4 mb-8">
-            <div className="w-20 h-20 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 text-3xl">
-              👥
-            </div>
-            <div>
-              <h2 className="text-2xl font-bold text-gray-900">Human Resource Management</h2>
-              <p className="text-gray-600">Employee management and HR workflows</p>
-              <div className="flex items-center gap-2 mt-2">
-                <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">Business</span>
-                <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">HR</span>
-                <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Management</span>
-              </div>
-            </div>
-          </div>
+      <Box sx={{ maxWidth: 900, mx: "auto" }}>
+        <Paper variant="outlined" sx={{ p: 4, borderRadius: 3 }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems={{ md: "center" }} sx={{ mb: 4 }}>
+            <Box sx={{ width: 80, height: 80, bgcolor: "#ede9fe", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <PeopleIcon sx={{ fontSize: 36, color: "#7c3aed" }} />
+            </Box>
+            <Box>
+              <Typography variant="h5" fontWeight={700} color="text.primary">
+                Human Resource Management
+              </Typography>
+              <Typography color="text.secondary">Employee management and HR workflows</Typography>
+              <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
+                <Chip label="Business" sx={{ bgcolor: "#ede9fe", color: "#6d28d9", fontWeight: 600 }} />
+                <Chip label="HR" sx={{ bgcolor: "#e3f2fd", color: "#1d4ed8", fontWeight: 600 }} />
+                <Chip label="Management" sx={{ bgcolor: "#dcfce7", color: "#15803d", fontWeight: 600 }} />
+              </Stack>
+            </Box>
+          </Stack>
 
-          {/* Product Overview */}
-          <div className="mb-8">
-            <h3 className="font-bold text-gray-900 mb-4">Product Overview</h3>
-            <p className="text-gray-700 mb-6">
+          <Box sx={{ mb: 4 }}>
+            <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+              Product Overview
+            </Typography>
+            <Typography color="text.secondary" sx={{ mb: 3 }}>
               The Human Resource Management system provides comprehensive tools for managing your organization's workforce. It includes employee onboarding, attendance tracking, leave management, performance reviews, and payroll integration capabilities.
-            </p>
+            </Typography>
 
-            <div className="grid grid-cols-2 gap-4">
+            <Grid container spacing={2}>
               {[
-                { icon: "👤", title: "Employee Onboarding", desc: "Streamlined hiring process" },
-                { icon: "📅", title: "Attendance Tracking", desc: "Real-time monitoring" },
-                { icon: "📈", title: "Performance Reviews", desc: "360-degree feedback" },
-                { icon: "💰", title: "Payroll Integration", desc: "Automated processing" },
-              ].map((feature, i) => (
-                <div key={i} className="p-4 bg-gray-50 rounded-lg">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-xl">
-                      {feature.icon}
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-gray-900">{feature.title}</h4>
-                      <p className="text-sm text-gray-600">{feature.desc}</p>
-                    </div>
-                  </div>
-                </div>
+                { icon: <PersonAddIcon />, title: "Employee Onboarding", desc: "Streamlined hiring process" },
+                { icon: <AccessTimeIcon />, title: "Attendance Tracking", desc: "Real-time monitoring" },
+                { icon: <ShowChartIcon />, title: "Performance Reviews", desc: "360-degree feedback" },
+                { icon: <PaymentsIcon />, title: "Payroll Integration", desc: "Automated processing" },
+              ].map((feature) => (
+                <Grid item xs={12} md={6} key={feature.title}>
+                  <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "#f8fafc" }}>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Box sx={{ width: 40, height: 40, bgcolor: "#fff", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 1px 2px rgba(0,0,0,0.05)" }}>
+                        {feature.icon}
+                      </Box>
+                      <Box>
+                        <Typography fontWeight={700} color="text.primary">
+                          {feature.title}
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary">
+                          {feature.desc}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  </Paper>
+                </Grid>
               ))}
-            </div>
-          </div>
+            </Grid>
+          </Box>
 
-          {/* Configuration Requirements */}
-          <div className="mb-8">
-            <h3 className="font-bold text-gray-900 mb-4">Configuration Requirements</h3>
-
-            <div className="space-y-3">
+          <Box sx={{ mb: 4 }}>
+            <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+              Configuration Requirements
+            </Typography>
+            <Stack spacing={1.5}>
               {[
-                { icon: "✓", title: "Database Schema", desc: "Required tables will be created automatically", color: "text-green-600" },
-                { icon: "✓", title: "Default Permissions", desc: "HR Manager, HR Staff, and Employee roles will be configured", color: "text-green-600" },
-                { icon: "✓", title: "Integration Points", desc: "IAM integration for user authentication", color: "text-green-600" },
-                { icon: "!", title: "Email Configuration", desc: "SMTP settings required for notifications", color: "text-yellow-600" },
-              ].map((req, i) => (
-                <div key={i} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                  <span className={`text-xl ${req.color}`}>{req.icon}</span>
-                  <div className="flex-1">
-                    <h4 className="font-bold text-gray-900">{req.title}</h4>
-                    <p className="text-sm text-gray-600">{req.desc}</p>
-                  </div>
-                </div>
+                {
+                  title: "Database Schema",
+                  desc: "Required tables will be created automatically",
+                  color: "#16a34a",
+                  icon: <CheckCircleIcon sx={{ color: "#16a34a" }} />,
+                },
+                {
+                  title: "Default Permissions",
+                  desc: "HR Manager, HR Staff, and Employee roles will be configured",
+                  color: "#16a34a",
+                  icon: <CheckCircleIcon sx={{ color: "#16a34a" }} />,
+                },
+                {
+                  title: "Integration Points",
+                  desc: "IAM integration for user authentication",
+                  color: "#16a34a",
+                  icon: <CheckCircleIcon sx={{ color: "#16a34a" }} />,
+                },
+                {
+                  title: "Email Configuration",
+                  desc: "SMTP settings required for notifications",
+                  color: "#ca8a04",
+                  icon: <WarningAmberIcon sx={{ color: "#ca8a04" }} />,
+                },
+              ].map((req) => (
+                <Paper key={req.title} variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "#f8fafc" }}>
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    {req.icon}
+                    <Box>
+                      <Typography fontWeight={700} color="text.primary">
+                        {req.title}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {req.desc}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                </Paper>
               ))}
-            </div>
-          </div>
+            </Stack>
+          </Box>
 
-          {/* Important Notice */}
-          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-8">
-            <div className="flex items-start gap-3">
-              <span className="text-yellow-600 text-xl">⚠️</span>
-              <div>
-                <h4 className="font-bold text-yellow-900 mb-2">Important Notice</h4>
-                <p className="text-sm text-yellow-900 mb-3">Enabling this product will:</p>
-                <ul className="text-sm text-yellow-900 space-y-1">
-                  <li>• Create necessary database tables and schema</li>
-                  <li>• Configure default roles and permissions</li>
-                  <li>• Enable product-specific features for all tenants</li>
-                  <li>• Send activation notifications to administrators</li>
-                </ul>
-              </div>
-            </div>
-          </div>
+          <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "#fef9c3", borderColor: "#fde68a", mb: 4 }}>
+            <Stack direction="row" spacing={2} alignItems="flex-start">
+              <WarningAmberIcon sx={{ color: "#a16207" }} />
+              <Box>
+                <Typography fontWeight={700} sx={{ color: "#78350f", mb: 1 }}>
+                  Important Notice
+                </Typography>
+                <Typography variant="body2" sx={{ color: "#78350f", mb: 1 }}>
+                  Enabling this product will:
+                </Typography>
+                <List dense>
+                  {[
+                    "Create necessary database tables and schema",
+                    "Configure default roles and permissions",
+                    "Enable product-specific features for all tenants",
+                    "Send activation notifications to administrators",
+                  ].map((item) => (
+                    <ListItem key={item} sx={{ py: 0 }}>
+                      <ListItemIcon sx={{ minWidth: 24 }}>
+                        <Box sx={{ width: 6, height: 6, borderRadius: "50%", bgcolor: "#a16207" }} />
+                      </ListItemIcon>
+                      <ListItemText primaryTypographyProps={{ variant: "body2", sx: { color: "#78350f" } }} primary={item} />
+                    </ListItem>
+                  ))}
+                </List>
+              </Box>
+            </Stack>
+          </Paper>
 
-          {/* Action Buttons */}
-          <div className="flex gap-3">
-            <Link
-              to="/karnovate/apps"
-              className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 text-center font-medium"
-            >
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mb: 3 }}>
+            <Button component={RouterLink} to="/karnovate/apps" variant="outlined" color="inherit" fullWidth>
               Cancel
-            </Link>
-            <Link
-              to="/karnovate/product-enabled-success"
-              className="flex-1 px-6 py-3 bg-orange-500 text-white rounded-lg hover:bg-orange-600 text-center font-medium flex items-center justify-center gap-2"
-            >
-              <span>⚡</span>
+            </Button>
+            <Button component={RouterLink} to="/karnovate/product-enabled-success" variant="contained" color="warning" fullWidth startIcon={<BoltIcon />}>
               Enable Product
-            </Link>
-          </div>
+            </Button>
+          </Stack>
 
-          {/* Footer Links */}
-          <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-gray-200">
-            <div className="p-4 bg-blue-50 rounded-lg">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="text-blue-600">📚</span>
-                <h4 className="font-bold text-gray-900">Documentation</h4>
-              </div>
-              <p className="text-sm text-gray-600">Learn about HRM features and setup</p>
-            </div>
-
-            <div className="p-4 bg-green-50 rounded-lg">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="text-green-600">💬</span>
-                <h4 className="font-bold text-gray-900">Support</h4>
-              </div>
-              <p className="text-sm text-gray-600">Get help with product enablement</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+          <Grid container spacing={2} sx={{ pt: 2, borderTop: "1px solid", borderColor: "divider" }}>
+            <Grid item xs={12} md={6}>
+              <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "#eff6ff" }}>
+                <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1 }}>
+                  <MenuBookIcon sx={{ color: "#1d4ed8" }} />
+                  <Typography fontWeight={700} color="text.primary">
+                    Documentation
+                  </Typography>
+                </Stack>
+                <Typography variant="body2" color="text.secondary">
+                  Learn about HRM features and setup
+                </Typography>
+              </Paper>
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "#ecfdf3" }}>
+                <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1 }}>
+                  <SupportAgentIcon sx={{ color: "#15803d" }} />
+                  <Typography fontWeight={700} color="text.primary">
+                    Support
+                  </Typography>
+                </Stack>
+                <Typography variant="body2" color="text.secondary">
+                  Get help with product enablement
+                </Typography>
+              </Paper>
+            </Grid>
+          </Grid>
+        </Paper>
+      </Box>
+    </Box>
   );
 }

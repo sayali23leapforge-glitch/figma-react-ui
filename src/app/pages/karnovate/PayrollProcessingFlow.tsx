@@ -1,8 +1,27 @@
-import { CheckCircle, Circle, Clock, DollarSign, Users, FileText, Send, AlertCircle } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Progress } from "../../components/ui/progress";
-import { Link } from "react-router";
+import {
+  CheckCircle,
+  Circle,
+  Clock,
+  DollarSign,
+  Users,
+  FileText,
+  Send,
+  AlertCircle,
+} from "lucide-react";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  LinearProgress,
+  Link,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
 
 export function PayrollProcessingFlow() {
   const flowSteps = [
@@ -62,202 +81,251 @@ export function PayrollProcessingFlow() {
     status: "Pending HR Approval",
   };
 
-  const getStepIcon = (status: string, Icon: any) => {
+  const getStepIcon = (status: string) => {
     if (status === "completed") {
       return (
-        <div className="bg-green-100 p-3 rounded-full">
-          <CheckCircle className="w-6 h-6 text-green-600" />
-        </div>
-      );
-    } else if (status === "in-progress") {
-      return (
-        <div className="bg-blue-100 p-3 rounded-full">
-          <Clock className="w-6 h-6 text-blue-600 animate-pulse" />
-        </div>
-      );
-    } else {
-      return (
-        <div className="bg-gray-100 p-3 rounded-full">
-          <Circle className="w-6 h-6 text-gray-400" />
-        </div>
+        <Box sx={{ bgcolor: "#DCFCE7", p: 1.5, borderRadius: "999px" }}>
+          <CheckCircle size={24} color="#16A34A" />
+        </Box>
       );
     }
+    if (status === "in-progress") {
+      return (
+        <Box sx={{ bgcolor: "#DBEAFE", p: 1.5, borderRadius: "999px" }}>
+          <Clock size={24} color="#2563EB" />
+        </Box>
+      );
+    }
+    return (
+      <Box sx={{ bgcolor: "#F3F4F6", p: 1.5, borderRadius: "999px" }}>
+        <Circle size={24} color="#9CA3AF" />
+      </Box>
+    );
   };
 
-  const currentStep = flowSteps.find(step => step.status === "in-progress");
-  const completedSteps = flowSteps.filter(step => step.status === "completed").length;
+  const currentStep = flowSteps.find((step) => step.status === "in-progress");
+  const completedSteps = flowSteps.filter((step) => step.status === "completed").length;
   const progressPercentage = (completedSteps / flowSteps.length) * 100;
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Payroll Processing Flow</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/hrm" className="hover:text-gray-700">HRM</Link>
-              <span>/</span>
-              <Link to="/karnovate/hrm/payroll" className="hover:text-gray-700">Payroll</Link>
-              <span>/</span>
-              <span className="text-gray-900">Processing Flow</span>
-            </nav>
-          </div>
-          <Badge className="bg-yellow-100 text-yellow-700 text-base px-4 py-2">
-            {payrollSummary.status}
-          </Badge>
-        </div>
-      </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F9FAFB" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h4" fontWeight={700} color="#111827">
+              Payroll Processing Flow
+            </Typography>
+            <Breadcrumbs sx={{ mt: 1, color: "#6B7280" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Link component={RouterLink} to="/karnovate/hrm" underline="hover" color="inherit">
+                HRM
+              </Link>
+              <Link component={RouterLink} to="/karnovate/hrm/payroll" underline="hover" color="inherit">
+                Payroll
+              </Link>
+              <Typography color="#111827">Processing Flow</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Chip
+            label={payrollSummary.status}
+            sx={{ bgcolor: "#FEF9C3", color: "#854D0E", fontWeight: 600, fontSize: 14, px: 1.5, py: 0.5 }}
+          />
+        </Stack>
+      </Box>
 
-      <div className="max-w-6xl mx-auto p-8">
-        {/* Payroll Summary Card */}
-        <div className="bg-gradient-to-r from-orange-500 to-orange-600 rounded-xl shadow-lg text-white p-8 mb-8">
-          <div className="flex items-start justify-between mb-6">
-            <div>
-              <h2 className="text-2xl font-bold mb-2">Payroll Period: {payrollSummary.period}</h2>
-              <p className="text-orange-100">Processing payroll for {payrollSummary.totalEmployees} employees</p>
-            </div>
-            <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4">
-              <p className="text-sm text-orange-100 mb-1">Net Pay Total</p>
-              <p className="text-3xl font-bold">{payrollSummary.totalNetPay}</p>
-            </div>
-          </div>
-          <div className="grid grid-cols-3 gap-6">
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-              <p className="text-sm text-orange-100 mb-1">Gross Pay</p>
-              <p className="text-2xl font-bold">{payrollSummary.totalGrossPay}</p>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-              <p className="text-sm text-orange-100 mb-1">Total Deductions</p>
-              <p className="text-2xl font-bold">{payrollSummary.totalDeductions}</p>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-              <p className="text-sm text-orange-100 mb-1">Employees</p>
-              <p className="text-2xl font-bold">{payrollSummary.totalEmployees}</p>
-            </div>
-          </div>
-        </div>
+      <Box sx={{ maxWidth: 1100, mx: "auto", px: 4, py: 4 }}>
+        <Box sx={{ bgcolor: "#F97316", color: "#FFFFFF", borderRadius: 3, p: 4, mb: 4, boxShadow: "0 10px 30px rgba(15, 23, 42, 0.15)" }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} justifyContent="space-between">
+            <Box>
+              <Typography variant="h5" fontWeight={700} sx={{ mb: 1 }}>
+                Payroll Period: {payrollSummary.period}
+              </Typography>
+              <Typography variant="body2" sx={{ color: "#FFEDD5" }}>
+                Processing payroll for {payrollSummary.totalEmployees} employees
+              </Typography>
+            </Box>
+            <Box sx={{ bgcolor: "rgba(255,255,255,0.2)", borderRadius: 2, p: 2, minWidth: 220 }}>
+              <Typography variant="caption" sx={{ color: "#FFEDD5" }}>
+                Net Pay Total
+              </Typography>
+              <Typography variant="h4" fontWeight={700}>
+                {payrollSummary.totalNetPay}
+              </Typography>
+            </Box>
+          </Stack>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ mt: 3 }}>
+            <Box sx={{ bgcolor: "rgba(255,255,255,0.15)", borderRadius: 2, p: 2, flex: 1 }}>
+              <Typography variant="caption" sx={{ color: "#FFEDD5" }}>
+                Gross Pay
+              </Typography>
+              <Typography variant="h6" fontWeight={700}>
+                {payrollSummary.totalGrossPay}
+              </Typography>
+            </Box>
+            <Box sx={{ bgcolor: "rgba(255,255,255,0.15)", borderRadius: 2, p: 2, flex: 1 }}>
+              <Typography variant="caption" sx={{ color: "#FFEDD5" }}>
+                Total Deductions
+              </Typography>
+              <Typography variant="h6" fontWeight={700}>
+                {payrollSummary.totalDeductions}
+              </Typography>
+            </Box>
+            <Box sx={{ bgcolor: "rgba(255,255,255,0.15)", borderRadius: 2, p: 2, flex: 1 }}>
+              <Typography variant="caption" sx={{ color: "#FFEDD5" }}>
+                Employees
+              </Typography>
+              <Typography variant="h6" fontWeight={700}>
+                {payrollSummary.totalEmployees}
+              </Typography>
+            </Box>
+          </Stack>
+        </Box>
 
-        {/* Overall Progress */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-semibold text-gray-900">Overall Progress</h3>
-            <span className="text-sm font-medium text-gray-600">
-              Step {completedSteps + 1} of {flowSteps.length}
-            </span>
-          </div>
-          <Progress value={progressPercentage} className="h-3 mb-2" />
-          <p className="text-sm text-gray-600">
-            {completedSteps} of {flowSteps.length} steps completed ({Math.round(progressPercentage)}%)
-          </p>
-        </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 4 }}>
+          <CardContent>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 2 }}>
+              <Typography fontWeight={600} color="#111827">
+                Overall Progress
+              </Typography>
+              <Typography variant="body2" fontWeight={600} color="#6B7280">
+                Step {completedSteps + 1} of {flowSteps.length}
+              </Typography>
+            </Stack>
+            <LinearProgress variant="determinate" value={progressPercentage} sx={{ height: 10, borderRadius: 5, mb: 1 }} />
+            <Typography variant="body2" color="#6B7280">
+              {completedSteps} of {flowSteps.length} steps completed ({Math.round(progressPercentage)}%)
+            </Typography>
+          </CardContent>
+        </Card>
 
-        {/* Current Step Highlight */}
         {currentStep && (
-          <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-6 mb-8">
-            <div className="flex items-start gap-4">
-              <div className="bg-blue-100 p-3 rounded-lg">
-                <Clock className="w-6 h-6 text-blue-600 animate-pulse" />
-              </div>
-              <div className="flex-1">
-                <h3 className="text-lg font-semibold text-gray-900 mb-1">Current Step: {currentStep.title}</h3>
-                <p className="text-gray-700 mb-3">{currentStep.description}</p>
-                <div className="flex items-center gap-4 text-sm text-gray-600">
-                  <span>{currentStep.details}</span>
-                  <span>•</span>
-                  <span>{currentStep.date}</span>
-                </div>
-              </div>
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white">
-                Take Action
-              </Button>
-            </div>
-          </div>
+          <Card sx={{ borderRadius: 3, border: "2px solid #BFDBFE", bgcolor: "#EFF6FF", mb: 4 }}>
+            <CardContent>
+              <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+                <Stack direction="row" spacing={2} alignItems="center" flex={1}>
+                  <Box sx={{ bgcolor: "#DBEAFE", p: 1.5, borderRadius: 2 }}>
+                    <Clock size={24} color="#2563EB" />
+                  </Box>
+                  <Box>
+                    <Typography variant="h6" fontWeight={700} color="#111827">
+                      Current Step: {currentStep.title}
+                    </Typography>
+                    <Typography variant="body2" color="#4B5563" sx={{ mt: 0.5 }}>
+                      {currentStep.description}
+                    </Typography>
+                    <Stack direction="row" spacing={2} sx={{ mt: 1 }}>
+                      <Typography variant="body2" color="#6B7280">
+                        {currentStep.details}
+                      </Typography>
+                      <Typography variant="body2" color="#9CA3AF">
+                        {currentStep.date}
+                      </Typography>
+                    </Stack>
+                  </Box>
+                </Stack>
+                <Button variant="contained" sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }}>
+                  Take Action
+                </Button>
+              </Stack>
+            </CardContent>
+          </Card>
         )}
 
-        {/* Process Flow Steps */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-          <h2 className="text-xl font-semibold text-gray-900 mb-8">Payroll Processing Steps</h2>
-          <div className="space-y-0">
-            {flowSteps.map((step, index) => {
-              const Icon = step.icon;
-              const isLast = index === flowSteps.length - 1;
-              
-              return (
-                <div key={step.id} className="relative">
-                  <div className="flex items-start gap-6">
-                    {/* Icon and Connector */}
-                    <div className="flex flex-col items-center">
-                      {getStepIcon(step.status, Icon)}
-                      {!isLast && (
-                        <div className={`w-0.5 h-24 mt-2 ${
-                          step.status === "completed" ? "bg-green-300" : "bg-gray-200"
-                        }`} />
-                      )}
-                    </div>
-
-                    {/* Content */}
-                    <div className={`flex-1 pb-${isLast ? '0' : '12'}`}>
-                      <div className="bg-gray-50 rounded-lg p-6 border-2 border-gray-200 hover:border-orange-300 transition-colors">
-                        <div className="flex items-start justify-between mb-3">
-                          <div>
-                            <h3 className="text-lg font-semibold text-gray-900 mb-1">
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <CardContent>
+            <Typography variant="h6" fontWeight={600} color="#111827" sx={{ mb: 3 }}>
+              Payroll Processing Steps
+            </Typography>
+            <Stack spacing={3}>
+              {flowSteps.map((step, index) => {
+                const isLast = index === flowSteps.length - 1;
+                return (
+                  <Stack key={step.id} direction="row" spacing={3} alignItems="flex-start">
+                    <Stack alignItems="center" spacing={1}>
+                      {getStepIcon(step.status)}
+                      {!isLast && <Box sx={{ width: 2, height: 80, bgcolor: step.status === "completed" ? "#86EFAC" : "#E5E7EB" }} />}
+                    </Stack>
+                    <Box sx={{ flex: 1 }}>
+                      <Box sx={{ bgcolor: "#F9FAFB", borderRadius: 2, p: 3, border: "2px solid #E5E7EB" }}>
+                        <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between">
+                          <Box>
+                            <Typography variant="h6" fontWeight={600} color="#111827">
                               {step.title}
-                            </h3>
-                            <p className="text-gray-600 mb-2">{step.description}</p>
-                          </div>
-                          {step.status === "completed" && (
-                            <Badge className="bg-green-100 text-green-700">Completed</Badge>
-                          )}
-                          {step.status === "in-progress" && (
-                            <Badge className="bg-blue-100 text-blue-700">In Progress</Badge>
-                          )}
-                          {step.status === "pending" && (
-                            <Badge className="bg-gray-100 text-gray-700">Pending</Badge>
-                          )}
-                        </div>
-                        <div className="flex items-center gap-4 text-sm">
-                          <span className="text-gray-600">{step.date}</span>
-                          {step.details && (
-                            <>
-                              <span className="text-gray-300">•</span>
-                              <span className="text-gray-600">{step.details}</span>
-                            </>
-                          )}
-                        </div>
+                            </Typography>
+                            <Typography variant="body2" color="#6B7280" sx={{ mt: 0.5 }}>
+                              {step.description}
+                            </Typography>
+                          </Box>
+                          <Chip
+                            label={step.status === "completed" ? "Completed" : step.status === "in-progress" ? "In Progress" : "Pending"}
+                            sx={{
+                              bgcolor:
+                                step.status === "completed"
+                                  ? "#DCFCE7"
+                                  : step.status === "in-progress"
+                                  ? "#DBEAFE"
+                                  : "#F3F4F6",
+                              color:
+                                step.status === "completed"
+                                  ? "#166534"
+                                  : step.status === "in-progress"
+                                  ? "#1D4ED8"
+                                  : "#374151",
+                              fontWeight: 600,
+                            }}
+                          />
+                        </Stack>
+                        <Stack direction="row" spacing={2} sx={{ mt: 2 }}>
+                          <Typography variant="body2" color="#6B7280">
+                            {step.date}
+                          </Typography>
+                          <Typography variant="body2" color="#9CA3AF">
+                            {step.details}
+                          </Typography>
+                        </Stack>
                         {step.status === "in-progress" && (
-                          <div className="mt-4 pt-4 border-t border-gray-200">
-                            <Button className="bg-orange-500 hover:bg-orange-600 text-white">
+                          <>
+                            <Divider sx={{ my: 2 }} />
+                            <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
                               Continue Processing
                             </Button>
-                          </div>
+                          </>
                         )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+                      </Box>
+                    </Box>
+                  </Stack>
+                );
+              })}
+            </Stack>
+          </CardContent>
+        </Card>
 
-        {/* Important Notes */}
-        <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-6 mt-8">
-          <div className="flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
-            <div>
-              <h3 className="font-semibold text-gray-900 mb-2">Important Notes</h3>
-              <ul className="space-y-1 text-sm text-gray-700">
-                <li>• All approvals must be completed before the scheduled disbursement date</li>
-                <li>• Once disbursement begins, the process cannot be reversed</li>
-                <li>• Payroll processing typically takes 2-3 business days for completion</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #FDE68A", bgcolor: "#FFFBEB", mt: 4 }}>
+          <CardContent>
+            <Stack direction="row" spacing={2} alignItems="flex-start">
+              <AlertCircle size={20} color="#D97706" />
+              <Box>
+                <Typography fontWeight={600} color="#111827" sx={{ mb: 1 }}>
+                  Important Notes
+                </Typography>
+                <Stack spacing={0.5}>
+                  <Typography variant="body2" color="#374151">
+                    - All approvals must be completed before the scheduled disbursement date
+                  </Typography>
+                  <Typography variant="body2" color="#374151">
+                    - Once disbursement begins, the process cannot be reversed
+                  </Typography>
+                  <Typography variant="body2" color="#374151">
+                    - Payroll processing typically takes 2-3 business days for completion
+                  </Typography>
+                </Stack>
+              </Box>
+            </Stack>
+          </CardContent>
+        </Card>
+      </Box>
+    </Box>
   );
 }

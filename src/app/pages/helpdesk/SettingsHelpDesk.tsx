@@ -1,257 +1,239 @@
-import { Save } from "lucide-react";
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Grid,
+  Stack,
+  TextField,
+  Typography,
+  Select,
+  MenuItem,
+  Chip,
+  Switch,
+  FormControlLabel,
+} from "@mui/material";
+import { Save, Settings, Users, Smartphone, Bot, Bell, Lock, CreditCard, Link as LinkIcon, Building, Clock, Palette, Globe } from "lucide-react";
 
 export function SettingsHelpDesk() {
+  const navItems = [
+    { icon: Settings, label: "General", active: true },
+    { icon: Users, label: "Users & Roles", active: false },
+    { icon: Smartphone, label: "Channels", active: false },
+    { icon: Bot, label: "Automation", active: false },
+    { icon: Bell, label: "Notifications", active: false },
+    { icon: Lock, label: "Security", active: false },
+    { icon: CreditCard, label: "Billing", active: false },
+    { icon: LinkIcon, label: "Integrations", active: false },
+  ];
+
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Settings</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <span className="text-blue-600">Home</span>
-            <span>/</span>
-            <span className="text-blue-600">Helpdesk</span>
-            <span>/</span>
-            <span className="text-gray-900">Settings</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 flex items-center gap-2">
-          <Save className="w-4 h-4" />
-          Save Changes
-        </button>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mb={3}>
+        <Box>
+          <Typography variant="h5" fontWeight={700}>Settings</Typography>
+          <Stack direction="row" spacing={1} mt={1}>
+            <Typography variant="body2" color="primary">Home</Typography>
+            <Typography variant="body2" color="text.secondary">/</Typography>
+            <Typography variant="body2" color="primary">Helpdesk</Typography>
+            <Typography variant="body2" color="text.secondary">/</Typography>
+            <Typography variant="body2" color="text.primary">Settings</Typography>
+          </Stack>
+        </Box>
+        <Button variant="contained" startIcon={<Save size={16} />}>Save Changes</Button>
+      </Stack>
 
-      <div className="grid grid-cols-4 gap-6">
-        {/* Settings Sidebar */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
-          <h3 className="font-bold text-gray-900 mb-4">Settings</h3>
-          <nav className="space-y-1">
-            {[
-              { icon: "⚙️", label: "General", active: true },
-              { icon: "👥", label: "Users & Roles", active: false },
-              { icon: "📱", label: "Channels", active: false },
-              { icon: "🤖", label: "Automation", active: false },
-              { icon: "🔔", label: "Notifications", active: false },
-              { icon: "🔒", label: "Security", active: false },
-              { icon: "💳", label: "Billing", active: false },
-              { icon: "🔗", label: "Integrations", active: false },
-            ].map((item) => (
-              <button
-                key={item.label}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left ${
-                  item.active ? "bg-blue-50 text-blue-600" : "text-gray-700 hover:bg-gray-50"
-                }`}
-              >
-                <span className="text-lg">{item.icon}</span>
-                <span className="font-medium text-sm">{item.label}</span>
-              </button>
-            ))}
-          </nav>
-        </div>
+      <Grid container spacing={3}>
+        <Grid item xs={12} md={3}>
+          <Card variant="outlined" sx={{ borderRadius: 2, p: 2 }}>
+            <Typography fontWeight={700} mb={2}>Settings</Typography>
+            <Stack spacing={1}>
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Button
+                    key={item.label}
+                    variant={item.active ? "contained" : "text"}
+                    startIcon={<Icon size={16} />}
+                    sx={{ justifyContent: "flex-start" }}
+                  >
+                    {item.label}
+                  </Button>
+                );
+              })}
+            </Stack>
+          </Card>
+        </Grid>
 
-        {/* Settings Content */}
-        <div className="col-span-3 space-y-6">
-          {/* Company Information */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-xl">
-                🏢
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-gray-900">Company Information</h2>
-                <p className="text-sm text-gray-600">Update your company details and branding</p>
-              </div>
-            </div>
+        <Grid item xs={12} md={9}>
+          <Stack spacing={3}>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Stack direction="row" spacing={2} alignItems="center" mb={3}>
+                  <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#dbeafe", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Building size={20} color="#2563eb" />
+                  </Box>
+                  <Box>
+                    <Typography variant="h6" fontWeight={700}>Company Information</Typography>
+                    <Typography variant="body2" color="text.secondary">Update your company details and branding</Typography>
+                  </Box>
+                </Stack>
 
-            <div className="grid grid-cols-2 gap-6 mb-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
-                <input
-                  type="text"
-                  defaultValue="HelpDesk Pro"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Website</label>
-                <input
-                  type="text"
-                  defaultValue="https://helpdeskpro.com"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Support Email</label>
-                <input
-                  type="email"
-                  defaultValue="support@helpdeskpro.com"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
-                <input
-                  type="tel"
-                  defaultValue="+1 (555) 123-4567"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-            </div>
+                <Grid container spacing={2} mb={3}>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" fontWeight={600} mb={1}>Company Name</Typography>
+                    <TextField fullWidth size="small" defaultValue="HelpDesk Pro" />
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" fontWeight={600} mb={1}>Website</Typography>
+                    <TextField fullWidth size="small" defaultValue="https://helpdeskpro.com" />
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" fontWeight={600} mb={1}>Support Email</Typography>
+                    <TextField fullWidth size="small" defaultValue="support@helpdeskpro.com" />
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" fontWeight={600} mb={1}>Phone Number</Typography>
+                    <TextField fullWidth size="small" defaultValue="+1 (555) 123-4567" />
+                  </Grid>
+                </Grid>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Company Logo</label>
-              <div className="flex items-center gap-4">
-                <div className="w-16 h-16 bg-blue-500 rounded-lg flex items-center justify-center text-white text-2xl">
-                  🎫
-                </div>
-                <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
-                  Upload New Logo
-                </button>
-                <p className="text-sm text-gray-500">PNG, JPG up to 2MB. Recommended size: 200×200px</p>
-              </div>
-            </div>
-          </div>
+                <Box>
+                  <Typography variant="body2" fontWeight={600} mb={1}>Company Logo</Typography>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }}>
+                    <Box sx={{ width: 64, height: 64, borderRadius: 2, backgroundColor: "#3b82f6", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      HD
+                    </Box>
+                    <Button variant="contained">Upload New Logo</Button>
+                    <Typography variant="body2" color="text.secondary">PNG, JPG up to 2MB. Recommended size: 200x200px</Typography>
+                  </Stack>
+                </Box>
+              </CardContent>
+            </Card>
 
-          {/* Business Hours */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 text-xl">
-                🕒
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-gray-900">Business Hours</h2>
-                <p className="text-sm text-gray-600">Set your support team availability</p>
-              </div>
-            </div>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Stack direction="row" spacing={2} alignItems="center" mb={3}>
+                  <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#dcfce7", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Clock size={20} color="#16a34a" />
+                  </Box>
+                  <Box>
+                    <Typography variant="h6" fontWeight={700}>Business Hours</Typography>
+                    <Typography variant="body2" color="text.secondary">Set your support team availability</Typography>
+                  </Box>
+                </Stack>
 
-            <div className="grid grid-cols-2 gap-6 mb-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Timezone</label>
-                <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-                  <option>UTC -05:00 (Eastern Time)</option>
-                  <option>UTC -08:00 (Pacific Time)</option>
-                  <option>UTC +00:00 (GMT)</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Working Days</label>
-                <div className="flex gap-2">
-                  {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => (
-                    <button
-                      key={day}
-                      className={`px-3 py-2 rounded-lg text-sm font-medium ${
-                        day !== "Sat" && day !== "Sun"
-                          ? "bg-blue-500 text-white"
-                          : "bg-gray-100 text-gray-600"
-                      }`}
-                    >
-                      {day}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
+                <Grid container spacing={2} mb={3}>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" fontWeight={600} mb={1}>Timezone</Typography>
+                    <Select fullWidth size="small" defaultValue="UTC -05:00 (Eastern Time)">
+                      <MenuItem value="UTC -05:00 (Eastern Time)">UTC -05:00 (Eastern Time)</MenuItem>
+                      <MenuItem value="UTC -08:00 (Pacific Time)">UTC -08:00 (Pacific Time)</MenuItem>
+                      <MenuItem value="UTC +00:00 (GMT)">UTC +00:00 (GMT)</MenuItem>
+                    </Select>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" fontWeight={600} mb={1}>Working Days</Typography>
+                    <Stack direction="row" spacing={1} flexWrap="wrap">
+                      {"Mon Tue Wed Thu Fri Sat Sun".split(" ").map((day) => (
+                        <Chip key={day} label={day} color={day === "Sat" || day === "Sun" ? "default" : "primary"} size="small" />
+                      ))}
+                    </Stack>
+                  </Grid>
+                </Grid>
 
-            <div className="grid grid-cols-2 gap-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Start Time</label>
-                <input
-                  type="time"
-                  defaultValue="09:00"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">End Time</label>
-                <input
-                  type="time"
-                  defaultValue="18:00"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-            </div>
-          </div>
+                <Grid container spacing={2}>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" fontWeight={600} mb={1}>Start Time</Typography>
+                    <TextField type="time" fullWidth size="small" defaultValue="09:00" />
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" fontWeight={600} mb={1}>End Time</Typography>
+                    <TextField type="time" fullWidth size="small" defaultValue="18:00" />
+                  </Grid>
+                </Grid>
+              </CardContent>
+            </Card>
 
-          {/* Appearance */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 text-xl">
-                🎨
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-gray-900">Appearance</h2>
-                <p className="text-sm text-gray-600">Customize your helpdesk appearance</p>
-              </div>
-            </div>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Stack direction="row" spacing={2} alignItems="center" mb={3}>
+                  <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#ede9fe", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Palette size={20} color="#7c3aed" />
+                  </Box>
+                  <Box>
+                    <Typography variant="h6" fontWeight={700}>Appearance</Typography>
+                    <Typography variant="body2" color="text.secondary">Customize your helpdesk appearance</Typography>
+                  </Box>
+                </Stack>
 
-            <div className="grid grid-cols-2 gap-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Theme</label>
-                <div className="grid grid-cols-2 gap-3">
-                  <button className="p-4 border-2 border-blue-500 bg-blue-50 rounded-lg">
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-4 h-4 bg-blue-500 rounded-full"></div>
-                      <span className="font-medium text-gray-900">Light</span>
-                    </div>
-                    <div className="h-20 bg-white rounded border border-gray-200"></div>
-                  </button>
-                  <button className="p-4 border-2 border-gray-200 rounded-lg hover:border-gray-300">
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-4 h-4 border-2 border-gray-300 rounded-full"></div>
-                      <span className="font-medium text-gray-900">Dark</span>
-                    </div>
-                    <div className="h-20 bg-gray-900 rounded border border-gray-700"></div>
-                  </button>
-                </div>
-              </div>
+                <Grid container spacing={2}>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" fontWeight={600} mb={1}>Theme</Typography>
+                    <Grid container spacing={2}>
+                      {[
+                        { label: "Light", selected: true, preview: "#ffffff" },
+                        { label: "Dark", selected: false, preview: "#111827" },
+                      ].map((theme) => (
+                        <Grid item xs={6} key={theme.label}>
+                          <Box sx={{ p: 2, borderRadius: 2, border: theme.selected ? "2px solid #3b82f6" : "1px solid #e5e7eb", backgroundColor: theme.selected ? "#eff6ff" : "transparent" }}>
+                            <Stack direction="row" spacing={1} alignItems="center" mb={1}>
+                              <Box sx={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: theme.selected ? "#3b82f6" : "#e5e7eb" }} />
+                              <Typography variant="body2" fontWeight={600}>{theme.label}</Typography>
+                            </Stack>
+                            <Box sx={{ height: 60, borderRadius: 1, backgroundColor: theme.preview, border: "1px solid #e5e7eb" }} />
+                          </Box>
+                        </Grid>
+                      ))}
+                    </Grid>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" fontWeight={600} mb={1}>Primary Color</Typography>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#3b82f6", border: "2px solid #e5e7eb" }} />
+                      <TextField fullWidth size="small" defaultValue="#3B82F6" />
+                    </Stack>
+                  </Grid>
+                </Grid>
+              </CardContent>
+            </Card>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Primary Color</label>
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-blue-500 rounded-lg border-2 border-gray-200"></div>
-                  <input
-                    type="text"
-                    defaultValue="#3B82F6"
-                    className="flex-1 px-4 py-2 border border-gray-300 rounded-lg"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Stack direction="row" spacing={2} alignItems="center" mb={3}>
+                  <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#ffedd5", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Globe size={20} color="#f97316" />
+                  </Box>
+                  <Box>
+                    <Typography variant="h6" fontWeight={700}>Localization</Typography>
+                    <Typography variant="body2" color="text.secondary">Set language and regional preferences</Typography>
+                  </Box>
+                </Stack>
 
-          {/* Localization */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 text-xl">
-                🌐
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-gray-900">Localization</h2>
-                <p className="text-sm text-gray-600">Set language and regional preferences</p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Default Language</label>
-                <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-                  <option>English (US)</option>
-                  <option>Spanish (ES)</option>
-                  <option>French (FR)</option>
-                  <option>German (DE)</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Date Format</label>
-                <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-                  <option>MM/DD/YYYY</option>
-                  <option>DD/MM/YYYY</option>
-                  <option>YYYY-MM-DD</option>
-                </select>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+                <Grid container spacing={2}>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" fontWeight={600} mb={1}>Default Language</Typography>
+                    <Select fullWidth size="small" defaultValue="English (US)">
+                      <MenuItem value="English (US)">English (US)</MenuItem>
+                      <MenuItem value="Spanish (ES)">Spanish (ES)</MenuItem>
+                      <MenuItem value="French (FR)">French (FR)</MenuItem>
+                      <MenuItem value="German (DE)">German (DE)</MenuItem>
+                    </Select>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" fontWeight={600} mb={1}>Date Format</Typography>
+                    <Select fullWidth size="small" defaultValue="MM/DD/YYYY">
+                      <MenuItem value="MM/DD/YYYY">MM/DD/YYYY</MenuItem>
+                      <MenuItem value="DD/MM/YYYY">DD/MM/YYYY</MenuItem>
+                      <MenuItem value="YYYY-MM-DD">YYYY-MM-DD</MenuItem>
+                    </Select>
+                  </Grid>
+                </Grid>
+              </CardContent>
+            </Card>
+          </Stack>
+        </Grid>
+      </Grid>
+    </Box>
   );
 }

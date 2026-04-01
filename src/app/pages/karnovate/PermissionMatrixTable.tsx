@@ -1,15 +1,46 @@
-import { Shield, Users, Key, AlertTriangle, Download, Filter, Maximize2, Crown, User, Eye } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Link } from "react-router";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import {
+  Shield,
+  Users,
+  Key,
+  AlertTriangle,
+  Download,
+  Filter,
+  Maximize2,
+  Crown,
+  User,
+  Eye,
+  Bell,
+  Check,
+  Minus,
+  X,
+  MoreHorizontal,
+} from "lucide-react";
+import {
+  Badge,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  IconButton,
+  Link,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
 
 export function PermissionMatrixTable() {
   const stats = [
-    { icon: Users, iconBg: "bg-blue-100", iconColor: "text-blue-600", value: "12", label: "Active Roles" },
-    { icon: Key, iconBg: "bg-green-100", iconColor: "text-green-600", value: "156", label: "Permissions" },
-    { icon: Users, iconBg: "bg-purple-100", iconColor: "text-purple-600", value: "1,247", label: "Users Assigned" },
-    { icon: AlertTriangle, iconBg: "bg-orange-100", iconColor: "text-orange-600", value: "3", label: "Conflicts" },
+    { icon: Users, iconBg: "#DBEAFE", iconColor: "#2563EB", value: "12", label: "Active Roles" },
+    { icon: Key, iconBg: "#DCFCE7", iconColor: "#16A34A", value: "156", label: "Permissions" },
+    { icon: Users, iconBg: "#EDE9FE", iconColor: "#7C3AED", value: "1,247", label: "Users Assigned" },
+    { icon: AlertTriangle, iconBg: "#FFEDD5", iconColor: "#EA580C", value: "3", label: "Conflicts" },
   ];
 
   const permissions = [
@@ -28,85 +59,85 @@ export function PermissionMatrixTable() {
       name: "Super Admin",
       type: "Full system access",
       icon: Crown,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      iconBg: "#FEE2E2",
+      iconColor: "#DC2626",
       permissions: [
-        { type: "full", color: "bg-green-500" },
-        { type: "full", color: "bg-green-500" },
-        { type: "full", color: "bg-green-500" },
-        { type: "full", color: "bg-green-500" },
-        { type: "full", color: "bg-green-500" },
-        { type: "full", color: "bg-green-500" },
-        { type: "full", color: "bg-green-500" },
-        { type: "dots", color: "bg-gray-300" },
+        { type: "full", color: "#22C55E" },
+        { type: "full", color: "#22C55E" },
+        { type: "full", color: "#22C55E" },
+        { type: "full", color: "#22C55E" },
+        { type: "full", color: "#22C55E" },
+        { type: "full", color: "#22C55E" },
+        { type: "full", color: "#22C55E" },
+        { type: "dots", color: "#D1D5DB" },
       ],
     },
     {
       name: "Admin",
       type: "Administrative access",
       icon: Shield,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "#DBEAFE",
+      iconColor: "#2563EB",
       permissions: [
-        { type: "full", color: "bg-green-500" },
-        { type: "full", color: "bg-green-500" },
-        { type: "partial", color: "bg-yellow-500" },
-        { type: "full", color: "bg-green-500" },
-        { type: "full", color: "bg-green-500" },
-        { type: "full", color: "bg-green-500" },
-        { type: "none", color: "bg-red-500" },
-        { type: "dots", color: "bg-gray-300" },
+        { type: "full", color: "#22C55E" },
+        { type: "full", color: "#22C55E" },
+        { type: "partial", color: "#EAB308" },
+        { type: "full", color: "#22C55E" },
+        { type: "full", color: "#22C55E" },
+        { type: "full", color: "#22C55E" },
+        { type: "none", color: "#EF4444" },
+        { type: "dots", color: "#D1D5DB" },
       ],
     },
     {
       name: "User Manager",
       type: "User management only",
       icon: Users,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "#DCFCE7",
+      iconColor: "#16A34A",
       permissions: [
-        { type: "full", color: "bg-green-500" },
-        { type: "none", color: "bg-red-500" },
-        { type: "none", color: "bg-red-500" },
-        { type: "none", color: "bg-red-500" },
-        { type: "partial", color: "bg-yellow-500" },
-        { type: "partial", color: "bg-yellow-500" },
-        { type: "none", color: "bg-red-500" },
-        { type: "dots", color: "bg-gray-300" },
+        { type: "full", color: "#22C55E" },
+        { type: "none", color: "#EF4444" },
+        { type: "none", color: "#EF4444" },
+        { type: "none", color: "#EF4444" },
+        { type: "partial", color: "#EAB308" },
+        { type: "partial", color: "#EAB308" },
+        { type: "none", color: "#EF4444" },
+        { type: "dots", color: "#D1D5DB" },
       ],
     },
     {
       name: "Viewer",
       type: "Read-only access",
       icon: Eye,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      iconBg: "#EDE9FE",
+      iconColor: "#7C3AED",
       permissions: [
-        { type: "partial", color: "bg-yellow-500" },
-        { type: "partial", color: "bg-yellow-500" },
-        { type: "partial", color: "bg-yellow-500" },
-        { type: "none", color: "bg-red-500" },
-        { type: "partial", color: "bg-yellow-500" },
-        { type: "partial", color: "bg-yellow-500" },
-        { type: "none", color: "bg-red-500" },
-        { type: "dots", color: "bg-gray-300" },
+        { type: "partial", color: "#EAB308" },
+        { type: "partial", color: "#EAB308" },
+        { type: "partial", color: "#EAB308" },
+        { type: "none", color: "#EF4444" },
+        { type: "partial", color: "#EAB308" },
+        { type: "partial", color: "#EAB308" },
+        { type: "none", color: "#EF4444" },
+        { type: "dots", color: "#D1D5DB" },
       ],
     },
     {
       name: "Basic User",
       type: "Limited access",
       icon: User,
-      iconBg: "bg-orange-100",
-      iconColor: "text-orange-600",
+      iconBg: "#FFEDD5",
+      iconColor: "#EA580C",
       permissions: [
-        { type: "none", color: "bg-red-500" },
-        { type: "none", color: "bg-red-500" },
-        { type: "none", color: "bg-red-500" },
-        { type: "none", color: "bg-red-500" },
-        { type: "none", color: "bg-red-500" },
-        { type: "none", color: "bg-red-500" },
-        { type: "none", color: "bg-red-500" },
-        { type: "dots", color: "bg-gray-300" },
+        { type: "none", color: "#EF4444" },
+        { type: "none", color: "#EF4444" },
+        { type: "none", color: "#EF4444" },
+        { type: "none", color: "#EF4444" },
+        { type: "none", color: "#EF4444" },
+        { type: "none", color: "#EF4444" },
+        { type: "none", color: "#EF4444" },
+        { type: "dots", color: "#D1D5DB" },
       ],
     },
   ];
@@ -114,216 +145,222 @@ export function PermissionMatrixTable() {
   const recentChanges = [
     {
       icon: Shield,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "#DBEAFE",
+      iconColor: "#2563EB",
       title: "Admin role updated",
       description: "2 hours ago by Michael Chen",
     },
     {
       icon: Users,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "#DCFCE7",
+      iconColor: "#16A34A",
       title: "New role created: Content Editor",
       description: "5 hours ago by Sarah Johnson",
     },
     {
       icon: AlertTriangle,
-      iconBg: "bg-yellow-100",
-      iconColor: "text-yellow-600",
+      iconBg: "#FEF9C3",
+      iconColor: "#CA8A04",
       title: "Permission conflict resolved",
       description: "Yesterday by System",
     },
   ];
 
+  const renderPermissionIcon = (type: string, color: string) => {
+    if (type === "dots") {
+      return (
+        <Box sx={{ display: "flex", justifyContent: "center" }}>
+          <MoreHorizontal size={16} color="#9CA3AF" />
+        </Box>
+      );
+    }
+
+    const iconProps = { size: 14, color: "#FFFFFF" };
+    const icon = type === "full" ? <Check {...iconProps} /> : type === "partial" ? <Minus {...iconProps} /> : <X {...iconProps} />;
+
+    return (
+      <Box sx={{ width: 24, height: 24, bgcolor: color, borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", mx: "auto" }}>
+        {icon}
+      </Box>
+    );
+  };
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Permission Matrix</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="text-blue-600 hover:text-blue-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/iam" className="text-blue-600 hover:text-blue-700">IAM</Link>
-              <span>/</span>
-              <Link to="/karnovate/roles" className="text-blue-600 hover:text-blue-700">Roles & Permissions</Link>
-              <span>/</span>
-              <span className="text-gray-900">Permission Matrix</span>
-            </nav>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="relative">
-              <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
-                <span className="text-white text-xs font-semibold">3</span>
-              </div>
-              <Button variant="outline" size="icon" className="w-10 h-10">
-                <span className="text-xl">🔔</span>
-              </Button>
-            </div>
-            <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-              + New Role
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F9FAFB" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h4" fontWeight={700} color="#111827">
+              Permission Matrix
+            </Typography>
+            <Breadcrumbs sx={{ mt: 1, color: "#6B7280" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="#2563EB">
+                Home
+              </Link>
+              <Link component={RouterLink} to="/karnovate/iam" underline="hover" color="#2563EB">
+                IAM
+              </Link>
+              <Link component={RouterLink} to="/karnovate/roles" underline="hover" color="#2563EB">
+                Roles & Permissions
+              </Link>
+              <Typography color="#111827">Permission Matrix</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Box sx={{ position: "relative" }}>
+              <Badge badgeContent={3} color="error">
+                <IconButton sx={{ border: "1px solid #E5E7EB" }}>
+                  <Bell size={18} />
+                </IconButton>
+              </Badge>
+            </Box>
+            <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
+              New Role
             </Button>
-          </div>
-        </div>
-      </div>
+          </Stack>
+        </Stack>
+      </Box>
 
-      <div className="p-8">
-        {/* Page Header */}
-        <div className="mb-6">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Permission Matrix</h2>
-          <p className="text-gray-600">Manage role-based permissions across all system modules</p>
-        </div>
+      <Box sx={{ px: 4, py: 4 }}>
+        <Box sx={{ mb: 3 }}>
+          <Typography variant="h5" fontWeight={700} color="#111827" sx={{ mb: 0.5 }}>
+            Permission Matrix
+          </Typography>
+          <Typography variant="body2" color="#6B7280">
+            Manage role-based permissions across all system modules
+          </Typography>
+        </Box>
 
-        <div className="flex items-center gap-4 mb-6">
-          <input
-            type="text"
-            placeholder="Search roles..."
-            className="flex-1 max-w-md px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-          />
-          <Button variant="outline">All Modules</Button>
-        </div>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ mb: 3 }}>
+          <TextField placeholder="Search roles..." sx={{ maxWidth: 360, flex: 1 }} />
+          <Button variant="outlined">All Modules</Button>
+        </Stack>
 
-        {/* Stats Cards */}
-        <div className="grid grid-cols-4 gap-6 mb-6">
-          {stats.map((stat, index) => {
-            const Icon = stat.icon;
-            return (
-              <div key={index} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-                <div className={`${stat.iconBg} w-12 h-12 rounded-lg flex items-center justify-center mb-3`}>
-                  <Icon className={`w-6 h-6 ${stat.iconColor}`} />
-                </div>
-                <h3 className="text-3xl font-bold text-gray-900 mb-1">{stat.value}</h3>
-                <p className="text-sm text-gray-600">{stat.label}</p>
-              </div>
-            );
-          })}
-        </div>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3}>
+          <Card sx={{ flex: 2, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+            <CardContent>
+              <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+                <Typography variant="h6" fontWeight={600} color="#111827">
+                  Role Permission Matrix
+                </Typography>
+                <Stack direction="row" spacing={1}>
+                  <IconButton sx={{ border: "1px solid #E5E7EB" }}>
+                    <Download size={16} />
+                  </IconButton>
+                  <IconButton sx={{ border: "1px solid #E5E7EB" }}>
+                    <Filter size={16} />
+                  </IconButton>
+                  <IconButton sx={{ border: "1px solid #E5E7EB" }}>
+                    <Maximize2 size={16} />
+                  </IconButton>
+                </Stack>
+              </Stack>
 
-        <div className="grid grid-cols-3 gap-6">
-          {/* Permission Matrix */}
-          <div className="col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-lg font-semibold text-gray-900">Role Permission Matrix</h3>
-              <div className="flex items-center gap-2">
-                <Button variant="outline" size="icon">
-                  <Download className="w-4 h-4" />
-                </Button>
-                <Button variant="outline" size="icon">
-                  <Filter className="w-4 h-4" />
-                </Button>
-                <Button variant="outline" size="icon">
-                  <Maximize2 className="w-4 h-4" />
-                </Button>
-              </div>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead>
-                  <tr className="border-b border-gray-200">
-                    <th className="text-left py-3 px-4 font-medium text-gray-700">Role / Permission</th>
-                    {permissions.map((permission, index) => (
-                      <th key={index} className="text-center py-3 px-2">
-                        <div className="text-xs font-medium text-gray-700 transform -rotate-0 whitespace-nowrap">
-                          {permission}
-                        </div>
-                      </th>
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableCell sx={{ fontWeight: 600, color: "#374151" }}>Role / Permission</TableCell>
+                    {permissions.map((permission) => (
+                      <TableCell key={permission} align="center" sx={{ fontWeight: 600, color: "#374151" }}>
+                        <Typography variant="caption">{permission}</Typography>
+                      </TableCell>
                     ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {roles.map((role, roleIndex) => {
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {roles.map((role) => {
                     const Icon = role.icon;
                     return (
-                      <tr key={roleIndex} className="border-b border-gray-100 hover:bg-gray-50">
-                        <td className="py-4 px-4">
-                          <div className="flex items-center gap-3">
-                            <div className={`${role.iconBg} p-2 rounded-lg`}>
-                              <Icon className={`w-5 h-5 ${role.iconColor}`} />
-                            </div>
-                            <div>
-                              <p className="font-medium text-gray-900">{role.name}</p>
-                              <p className="text-xs text-gray-600">{role.type}</p>
-                            </div>
-                          </div>
-                        </td>
+                      <TableRow key={role.name} hover>
+                        <TableCell>
+                          <Stack direction="row" spacing={2} alignItems="center">
+                            <Box sx={{ bgcolor: role.iconBg, p: 1, borderRadius: 2 }}>
+                              <Icon size={18} color={role.iconColor} />
+                            </Box>
+                            <Box>
+                              <Typography fontWeight={600} color="#111827">
+                                {role.name}
+                              </Typography>
+                              <Typography variant="caption" color="#6B7280">
+                                {role.type}
+                              </Typography>
+                            </Box>
+                          </Stack>
+                        </TableCell>
                         {role.permissions.map((permission, permIndex) => (
-                          <td key={permIndex} className="py-4 px-2 text-center">
-                            {permission.type === "dots" ? (
-                              <button className="text-gray-400 hover:text-gray-600">
-                                <span className="text-xl">•••</span>
-                              </button>
-                            ) : permission.type === "full" ? (
-                              <div className={`w-6 h-6 ${permission.color} rounded-full mx-auto flex items-center justify-center`}>
-                                <span className="text-white text-xs">✓</span>
-                              </div>
-                            ) : permission.type === "partial" ? (
-                              <div className={`w-6 h-6 ${permission.color} rounded-full mx-auto flex items-center justify-center`}>
-                                <span className="text-white text-xs">○</span>
-                              </div>
-                            ) : (
-                              <div className={`w-6 h-6 ${permission.color} rounded-full mx-auto flex items-center justify-center`}>
-                                <span className="text-white text-xs">✕</span>
-                              </div>
-                            )}
-                          </td>
+                          <TableCell key={`${role.name}-${permIndex}`} align="center">
+                            {renderPermissionIcon(permission.type, permission.color)}
+                          </TableCell>
                         ))}
-                      </tr>
+                      </TableRow>
                     );
                   })}
-                </tbody>
-              </table>
-            </div>
+                </TableBody>
+              </Table>
 
-            {/* Legend */}
-            <div className="mt-6 pt-6 border-t border-gray-200">
-              <h4 className="font-semibold text-gray-900 mb-3">Permission Legend</h4>
-              <div className="space-y-2">
-                <div className="flex items-center gap-3">
-                  <div className="w-4 h-4 bg-green-500 rounded-full flex items-center justify-center">
-                    <span className="text-white text-xs">✓</span>
-                  </div>
-                  <span className="text-sm text-gray-700">Full Access - Create, Read, Update, Delete</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-4 h-4 bg-yellow-500 rounded-full flex items-center justify-center">
-                    <span className="text-white text-xs">○</span>
-                  </div>
-                  <span className="text-sm text-gray-700">Read Only - View permissions only</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
-                    <span className="text-white text-xs">✕</span>
-                  </div>
-                  <span className="text-sm text-gray-700">No Access - Permission denied</span>
-                </div>
-              </div>
-            </div>
-          </div>
+              <Box sx={{ mt: 3, pt: 3, borderTop: "1px solid #E5E7EB" }}>
+                <Typography fontWeight={600} color="#111827" sx={{ mb: 2 }}>
+                  Permission Legend
+                </Typography>
+                <Stack spacing={1}>
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <Box sx={{ width: 16, height: 16, bgcolor: "#22C55E", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <Check size={10} color="#FFFFFF" />
+                    </Box>
+                    <Typography variant="body2" color="#374151">
+                      Full Access - Create, Read, Update, Delete
+                    </Typography>
+                  </Stack>
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <Box sx={{ width: 16, height: 16, bgcolor: "#EAB308", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <Minus size={10} color="#FFFFFF" />
+                    </Box>
+                    <Typography variant="body2" color="#374151">
+                      Read Only - View permissions only
+                    </Typography>
+                  </Stack>
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <Box sx={{ width: 16, height: 16, bgcolor: "#EF4444", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <X size={10} color="#FFFFFF" />
+                    </Box>
+                    <Typography variant="body2" color="#374151">
+                      No Access - Permission denied
+                    </Typography>
+                  </Stack>
+                </Stack>
+              </Box>
+            </CardContent>
+          </Card>
 
-          {/* Recent Changes */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Changes</h3>
-            <div className="space-y-4">
-              {recentChanges.map((change, index) => {
-                const Icon = change.icon;
-                return (
-                  <div key={index} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                    <div className={`${change.iconBg} p-2 rounded-lg flex-shrink-0`}>
-                      <Icon className={`w-4 h-4 ${change.iconColor}`} />
-                    </div>
-                    <div>
-                      <p className="font-medium text-gray-900 text-sm">{change.title}</p>
-                      <p className="text-xs text-gray-600 mt-1">{change.description}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+          <Card sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+            <CardContent>
+              <Typography variant="h6" fontWeight={600} color="#111827" sx={{ mb: 2 }}>
+                Recent Changes
+              </Typography>
+              <Stack spacing={2}>
+                {recentChanges.map((change) => {
+                  const Icon = change.icon;
+                  return (
+                    <Box key={change.title} sx={{ p: 2, bgcolor: "#F9FAFB", borderRadius: 2, display: "flex", gap: 2, alignItems: "flex-start" }}>
+                      <Box sx={{ bgcolor: change.iconBg, p: 1, borderRadius: 2 }}>
+                        <Icon size={16} color={change.iconColor} />
+                      </Box>
+                      <Box>
+                        <Typography variant="body2" fontWeight={600} color="#111827">
+                          {change.title}
+                        </Typography>
+                        <Typography variant="caption" color="#6B7280">
+                          {change.description}
+                        </Typography>
+                      </Box>
+                    </Box>
+                  );
+                })}
+              </Stack>
+            </CardContent>
+          </Card>
+        </Stack>
+      </Box>
+    </Box>
   );
 }

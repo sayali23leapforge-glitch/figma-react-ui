@@ -1,257 +1,200 @@
-import { Outlet, Link, useLocation } from "react-router";
+import { Outlet, Link as RouterLink, useLocation } from "react-router";
 import { useState } from "react";
-import { 
-  LayoutDashboard, 
-  Users, 
-  Shield, 
-  UserPlus,
-  Calendar,
-  Clock,
-  DollarSign,
-  BarChart3,
-  Settings,
-  HelpCircle,
-  FileText,
-  Bell,
-  Home,
-  ChevronDown,
-  ChevronRight,
-  Briefcase,
-  Lock,
-  Key,
-  AlertCircle
-} from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import { Headset, Shield } from "lucide-react";
+import {
+  Avatar,
+  Box,
+  Button,
+  Chip,
+  Collapse,
+  Divider,
+  IconButton,
+  Link as MuiLink,
+  List,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
+  Stack,
+  Typography,
+} from "@mui/material";
+import DashboardIcon from "@mui/icons-material/Dashboard";
+import PeopleIcon from "@mui/icons-material/People";
+import SecurityIcon from "@mui/icons-material/Security";
+import PersonAddIcon from "@mui/icons-material/PersonAdd";
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import PaymentsIcon from "@mui/icons-material/Payments";
+import BarChartIcon from "@mui/icons-material/BarChart";
+import SettingsIcon from "@mui/icons-material/Settings";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import DescriptionIcon from "@mui/icons-material/Description";
+import NotificationsIcon from "@mui/icons-material/Notifications";
+import HomeIcon from "@mui/icons-material/Home";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import BusinessCenterIcon from "@mui/icons-material/BusinessCenter";
+import VpnKeyIcon from "@mui/icons-material/VpnKey";
 
 export function KarnovateLayout() {
   const location = useLocation();
   const [expandedSections, setExpandedSections] = useState<string[]>(["roles"]);
-  
+
   const toggleSection = (section: string) => {
-    setExpandedSections(prev => 
-      prev.includes(section) 
-        ? prev.filter(s => s !== section)
-        : [...prev, section]
+    setExpandedSections((prev) =>
+      prev.includes(section) ? prev.filter((item) => item !== section) : [...prev, section]
     );
   };
-  
-  const navigation = [
-    { 
-      section: "IAM Admin",
+
+  const navSections = [
+    {
+      title: "Overview",
       items: [
-        { name: "Dashboard", path: "/karnovate", icon: LayoutDashboard, badge: 17, exact: true },
-      ]
+        { label: "Dashboard", icon: DashboardIcon, to: "/karnovate" },
+        { label: "IAM", icon: VpnKeyIcon, to: "/karnovate/iam" },
+        { label: "HRM", icon: PeopleIcon, to: "/karnovate/hrm" },
+        { label: "Helpdesk", icon: Headset, to: "/karnovate/helpdesk" },
+      ],
     },
     {
-      section: "CORE MANAGEMENT",
+      title: "Administration",
       items: [
-        { name: "Tenants", path: "/karnovate/tenants", icon: Briefcase, badge: 8 },
-        { name: "Users", path: "/karnovate/users", icon: Users, badge: 247 },
-        { 
-          name: "Roles & Permissions", 
-          path: "/karnovate/roles", 
-          icon: Shield,
-          expandable: true,
-          expanded: expandedSections.includes("roles"),
-          subItems: [
-            { name: "Role Management", path: "/karnovate/role-management" },
-            { name: "Permission Matrix", path: "/karnovate/permission-matrix" },
-            { name: "Access Policies", path: "/karnovate/access-policies" },
-          ]
-        },
-        { name: "Products & Apps", path: "/karnovate/apps", icon: Briefcase },
-      ]
+        { label: "Users", icon: PersonAddIcon, to: "/karnovate/users" },
+        { label: "Roles", icon: SecurityIcon, to: "/karnovate/roles" },
+        { label: "Applications", icon: BusinessCenterIcon, to: "/karnovate/apps" },
+        { label: "Settings", icon: SettingsIcon, to: "/karnovate/settings" },
+      ],
     },
     {
-      section: "SECURITY",
+      title: "Operations",
       items: [
-        { name: "Security Policies", path: "/karnovate/security-alerts-page", icon: Shield, badge: "🔥" },
-        { name: "Sessions & Tokens", path: "/karnovate/session-management", icon: Key },
-        { name: "Audit Logs", path: "/karnovate/audit-log-detail-view", icon: FileText, badge: 5 },
-      ]
-    },
-    {
-      section: "ANALYTICS",
-      items: [
-        { name: "Reports", path: "/karnovate/reports-analytics", icon: BarChart3 },
-        { name: "Alerts", path: "/karnovate/security-alerts-page", icon: Bell, badge: 3 },
-      ]
+        { label: "Attendance", icon: AccessTimeIcon, to: "/karnovate/attendance" },
+        { label: "Payroll", icon: PaymentsIcon, to: "/karnovate/payroll" },
+        { label: "Analytics", icon: BarChartIcon, to: "/karnovate/analytics" },
+        { label: "Reports", icon: DescriptionIcon, to: "/karnovate/reports" },
+      ],
     },
   ];
 
-  const hrNavigation = [
-    { name: "Employee Directory", path: "/karnovate/employees", icon: Users, badge: "247" },
-    { name: "Onboarding", path: "/karnovate/onboarding", icon: UserPlus, badge: "5" },
-    { name: "Attendance", path: "/karnovate/attendance", icon: Calendar },
-    { name: "Leave Management", path: "/karnovate/leave", icon: Calendar, badge: "12" },
-    { name: "Pending Approval", path: "/karnovate/pending", icon: Clock, badge: "23" },
-    { name: "Payroll", path: "/karnovate/payroll", icon: DollarSign },
+  const quickLinks = [
+    { label: "Home", icon: HomeIcon, to: "/" },
+    { label: "Notifications", icon: NotificationsIcon, to: "/karnovate/notifications" },
+    { label: "Support", icon: HelpOutlineIcon, to: "/karnovate/support" },
+    { label: "Calendar", icon: CalendarMonthIcon, to: "/karnovate/calendar" },
   ];
 
-  const isActive = (path: string, exact?: boolean) => {
-    if (exact) {
-      return location.pathname === path;
-    }
-    return location.pathname.startsWith(path);
-  };
+  const isActive = (path: string) => location.pathname === path;
 
   return (
-    <div className="flex h-screen bg-gray-50">
-      {/* Sidebar */}
-      <div className="w-64 bg-gray-900 text-white flex flex-col">
-        {/* Header */}
-        <div className="p-4 border-b border-gray-800">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
-              <Home className="w-6 h-6" />
-            </div>
-            <div>
-              <h1 className="font-bold text-lg">Karnovate</h1>
-              <p className="text-xs text-gray-400">Enterprise Suite</p>
-            </div>
-          </div>
-        </div>
+    <Box sx={{ display: "flex", minHeight: "100vh", backgroundColor: "#f8fafc" }}>
+      <Box
+        component="aside"
+        sx={{
+          width: 280,
+          backgroundColor: "#0f172a",
+          color: "#e2e8f0",
+          display: { xs: "none", lg: "flex" },
+          flexDirection: "column",
+          px: 2.5,
+          py: 3,
+        }}
+      >
+        <Box mb={3}>
+          <Stack direction="row" spacing={1.5} alignItems="center">
+            <Box sx={{ width: 36, height: 36, borderRadius: 2, backgroundColor: "#1e293b", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Shield size={18} color="#e2e8f0" />
+            </Box>
+            <Box>
+              <Typography variant="subtitle1" fontWeight={700}>Karnovate</Typography>
+              <Typography variant="caption" color="#94a3b8">Enterprise Console</Typography>
+            </Box>
+          </Stack>
+        </Box>
 
-        {/* Environment Badge */}
-        <div className="px-4 py-2 bg-green-900/30 border-b border-gray-800">
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span className="text-xs text-green-400">Production</span>
-          </div>
-        </div>
+        <Stack spacing={2} flex={1}>
+          {navSections.map((section) => (
+            <Box key={section.title}>
+              <Typography variant="caption" color="#94a3b8" sx={{ px: 1, letterSpacing: 1 }}>
+                {section.title}
+              </Typography>
+              <Stack spacing={0.5} mt={1}>
+                {section.items.map((item) => (
+                  <Button
+                    key={item.label}
+                    component={RouterLink}
+                    to={item.to}
+                    startIcon={<item.icon style={{ fontSize: 18 }} />}
+                    sx={{
+                      justifyContent: "flex-start",
+                      textTransform: "none",
+                      color: isActive(item.to) ? "#0ea5e9" : "#e2e8f0",
+                      backgroundColor: isActive(item.to) ? "rgba(14,165,233,0.12)" : "transparent",
+                      "&:hover": { backgroundColor: "rgba(148,163,184,0.12)" },
+                    }}
+                  >
+                    {item.label}
+                  </Button>
+                ))}
+              </Stack>
+            </Box>
+          ))}
+        </Stack>
 
-        {/* User Profile */}
-        <div className="p-4 border-b border-gray-800">
-          <div className="flex items-center gap-3">
-            <Avatar>
-              <AvatarImage src="https://i.pravatar.cc/150?img=7" />
-              <AvatarFallback>MC</AvatarFallback>
-            </Avatar>
-            <div className="flex-1">
-              <p className="text-sm font-medium">Michael Chen</p>
-              <p className="text-xs text-gray-400">HR Manager</p>
-            </div>
-            <ChevronDown className="w-4 h-4 text-gray-400" />
-          </div>
-        </div>
+        <Divider sx={{ borderColor: "#1f2937", my: 2 }} />
 
-        {/* Navigation */}
-        <nav className="flex-1 p-4 overflow-y-auto">
-          <div className="space-y-6">
-            {navigation.map((group) => (
-              <div key={group.section}>
-                <p className="text-xs font-medium text-gray-400 mb-2 uppercase">
-                  {group.section}
-                </p>
-                <div className="space-y-1">
-                  {group.items.map((item) => (
-                    <div key={item.path}>
-                      {item.expandable ? (
-                        <>
-                          <button
-                            onClick={() => toggleSection("roles")}
-                            className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
-                              isActive(item.path)
-                                ? "bg-orange-500 text-white"
-                                : "text-gray-300 hover:bg-gray-800"
-                            }`}
-                          >
-                            <item.icon className="w-5 h-5" />
-                            <span className="flex-1 text-sm text-left">{item.name}</span>
-                            {item.expanded ? (
-                              <ChevronDown className="w-4 h-4" />
-                            ) : (
-                              <ChevronRight className="w-4 h-4" />
-                            )}
-                          </button>
-                          {item.expanded && item.subItems && (
-                            <div className="ml-8 mt-1 space-y-1">
-                              {item.subItems.map((subItem) => (
-                                <Link
-                                  key={subItem.path}
-                                  to={subItem.path}
-                                  className={`block px-3 py-1.5 rounded-lg text-sm transition-colors ${
-                                    isActive(subItem.path)
-                                      ? "bg-gray-700 text-white"
-                                      : "text-gray-400 hover:bg-gray-800 hover:text-gray-200"
-                                  }`}
-                                >
-                                  {subItem.name}
-                                </Link>
-                              ))}
-                            </div>
-                          )}
-                        </>
-                      ) : (
-                        <Link
-                          to={item.path}
-                          className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
-                            isActive(item.path, item.exact)
-                              ? "bg-orange-500 text-white"
-                              : "text-gray-300 hover:bg-gray-800"
-                          }`}
-                        >
-                          <item.icon className="w-5 h-5" />
-                          <span className="flex-1 text-sm">{item.name}</span>
-                          {item.badge && (
-                            <span className="bg-gray-700 text-xs px-2 py-0.5 rounded-full">
-                              {item.badge}
-                            </span>
-                          )}
-                        </Link>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </nav>
+        <Stack spacing={1}>
+          {quickLinks.map((link) => (
+            <Button
+              key={link.label}
+              component={RouterLink}
+              to={link.to}
+              startIcon={<link.icon style={{ fontSize: 18 }} />}
+              sx={{
+                justifyContent: "flex-start",
+                textTransform: "none",
+                color: "#94a3b8",
+                "&:hover": { color: "#e2e8f0", backgroundColor: "rgba(148,163,184,0.12)" },
+              }}
+            >
+              {link.label}
+            </Button>
+          ))}
+        </Stack>
+      </Box>
 
-        {/* Footer */}
-        <div className="p-4 border-t border-gray-800 space-y-1">
-          <Link
-            to="/karnovate/help"
-            className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 transition-colors"
-          >
-            <HelpCircle className="w-5 h-5" />
-            <span className="text-sm">Help Center</span>
-          </Link>
-          <Link
-            to="/karnovate/settings"
-            className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 transition-colors"
-          >
-            <Settings className="w-5 h-5" />
-            <span className="text-sm">Advanced Settings</span>
-          </Link>
-        </div>
-      </div>
+      <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
+        <Box
+          component="header"
+          sx={{
+            px: 3,
+            py: 2,
+            borderBottom: "1px solid",
+            borderColor: "divider",
+            backgroundColor: "#ffffff",
+          }}
+        >
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }}>
+            <Box>
+              <Typography variant="h6" fontWeight={700}>Karnovate</Typography>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <MuiLink component={RouterLink} to="/" underline="hover" color="text.secondary">
+                  Home
+                </MuiLink>
+                <Typography variant="body2" color="text.secondary">/</Typography>
+                <Typography variant="body2" color="text.primary">Karnovate</Typography>
+              </Stack>
+            </Box>
+            <Stack direction="row" spacing={1.5} alignItems="center">
+              <Chip label="Enterprise" color="info" size="small" variant="outlined" />
+              <Button variant="outlined" size="small">Switch App</Button>
+              <Avatar src="https://i.pravatar.cc/80?img=12" alt="User" />
+            </Stack>
+          </Stack>
+        </Box>
 
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Top Bar */}
-        <div className="bg-white border-b border-gray-200 px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <Link to="/" className="text-sm text-gray-500 hover:text-gray-700">
-                ← Back to Home
-              </Link>
-            </div>
-            <div className="flex items-center gap-4">
-              <button className="relative p-2 text-gray-400 hover:text-gray-600">
-                <Bell className="w-5 h-5" />
-                <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-              </button>
-              <span className="text-sm text-gray-600">Active Session</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Page Content */}
-        <div className="flex-1 overflow-auto">
+        <Box component="main" sx={{ flex: 1, p: 3 }}>
           <Outlet />
-        </div>
-      </div>
-    </div>
+        </Box>
+      </Box>
+    </Box>
   );
 }

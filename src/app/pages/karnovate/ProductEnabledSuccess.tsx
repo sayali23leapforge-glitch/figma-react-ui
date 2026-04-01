@@ -1,193 +1,256 @@
-import { Link } from "react-router";
+import { CheckCircle, Settings, Users, BarChart3, Lightbulb } from "lucide-react";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Link,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
 
 export function ProductEnabledSuccess() {
+  const configurationSummary = [
+    { title: "Database Schema Created", desc: "12 tables initialized successfully" },
+    { title: "Default Permissions Set", desc: "HR Manager, HR Staff, and Employee roles configured" },
+    { title: "IAM Integration Complete", desc: "User authentication and SSO enabled" },
+    { title: "Email Notifications Active", desc: "SMTP configured and tested" },
+    { title: "Admin Notifications Sent", desc: "247 administrators notified" },
+  ];
+
+  const nextSteps = [
+    { num: 1, title: "Configure Product Settings", desc: "Customize features for your organization" },
+    { num: 2, title: "Assign User Roles", desc: "Give employees access to HRM features" },
+    { num: 3, title: "Import Employee Data", desc: "Bulk import existing employee records" },
+    { num: 4, title: "Set Up Workflows", desc: "Configure leave, payroll, and review processes" },
+  ];
+
+  const quickActions = [
+    {
+      title: "Configure Settings",
+      desc: "Customize product features and permissions",
+      icon: Settings,
+      path: "/karnovate/product-access-management",
+      color: "#DBEAFE",
+      iconColor: "#2563EB",
+    },
+    {
+      title: "Manage Users",
+      desc: "Assign roles and permissions to users",
+      icon: Users,
+      path: "/karnovate/users",
+      color: "#EDE9FE",
+      iconColor: "#7C3AED",
+    },
+    {
+      title: "Go to HRM Dashboard",
+      desc: "Start managing your workforce",
+      icon: BarChart3,
+      path: "/karnovate/hrm-dashboard",
+      color: "#DCFCE7",
+      iconColor: "#16A34A",
+    },
+  ];
+
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Product Enabled Successfully</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <Link to="/karnovate" className="text-blue-600 hover:underline">Home</Link>
-            <span>/</span>
-            <Link to="/karnovate/apps" className="text-blue-600 hover:underline">Products & Apps</Link>
-            <span>/</span>
-            <span className="text-gray-900">Product Enabled</span>
-          </nav>
-        </div>
-        <Link
-          to="/karnovate/apps"
-          className="px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg flex items-center gap-2"
-        >
-          ← Back to Products
-        </Link>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700} color="#111827">
+            Product Enabled Successfully
+          </Typography>
+          <Breadcrumbs sx={{ color: "#6B7280", mt: 0.5 }}>
+            <Link component={RouterLink} to="/karnovate" underline="hover" color="#2563EB">
+              Home
+            </Link>
+            <Link component={RouterLink} to="/karnovate/apps" underline="hover" color="#2563EB">
+              Products & Apps
+            </Link>
+            <Typography color="#111827">Product Enabled</Typography>
+          </Breadcrumbs>
+        </Box>
+        <Button component={RouterLink} to="/karnovate/apps" variant="outlined">
+          Back to Products
+        </Button>
+      </Stack>
 
-      <div className="max-w-4xl mx-auto">
-        {/* Success Banner */}
-        <div className="bg-green-50 border border-green-200 rounded-lg p-6 mb-6">
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-3xl">
-              ✓
-            </div>
-            <div className="flex-1">
-              <h2 className="font-bold text-green-900 text-xl mb-1">Product Enabled Successfully!</h2>
-              <p className="text-green-800">Human Resource Management has been activated for your organization.</p>
-            </div>
-          </div>
-        </div>
+      <Box sx={{ maxWidth: 900, mx: "auto" }}>
+        <Card sx={{ borderRadius: 3, border: "1px solid #BBF7D0", bgcolor: "#ECFDF3", mb: 3 }}>
+          <CardContent>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems="center">
+              <Box sx={{ width: 64, height: 64, bgcolor: "#22C55E", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <CheckCircle size={28} color="#FFFFFF" />
+              </Box>
+              <Box>
+                <Typography variant="h6" fontWeight={700} color="#14532D">
+                  Product Enabled Successfully!
+                </Typography>
+                <Typography variant="body2" color="#166534">
+                  Human Resource Management has been activated for your organization.
+                </Typography>
+              </Box>
+            </Stack>
+          </CardContent>
+        </Card>
 
-        {/* Product Card */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="w-20 h-20 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 text-3xl">
-              👥
-            </div>
-            <div className="flex-1">
-              <h3 className="text-2xl font-bold text-gray-900">Human Resource Management</h3>
-              <p className="text-gray-600">Employee management and HR workflows</p>
-              <div className="flex items-center gap-2 mt-2">
-                <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs flex items-center gap-1">
-                  ● Active
-                </span>
-                <span className="text-sm text-gray-600">Version 1.0.0</span>
-                <span className="text-sm text-gray-600">Just enabled</span>
-              </div>
-            </div>
-          </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems={{ md: "center" }} sx={{ mb: 3 }}>
+              <Box sx={{ width: 72, height: 72, bgcolor: "#EDE9FE", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Users size={30} color="#7C3AED" />
+              </Box>
+              <Box sx={{ flex: 1 }}>
+                <Typography variant="h5" fontWeight={700} color="#111827">
+                  Human Resource Management
+                </Typography>
+                <Typography variant="body2" color="#6B7280">
+                  Employee management and HR workflows
+                </Typography>
+                <Stack direction="row" spacing={2} sx={{ mt: 1 }}>
+                  <Chip label="Active" size="small" sx={{ bgcolor: "#DCFCE7", color: "#166534", fontWeight: 600 }} />
+                  <Typography variant="body2" color="#6B7280">
+                    Version 1.0.0
+                  </Typography>
+                  <Typography variant="body2" color="#6B7280">
+                    Just enabled
+                  </Typography>
+                </Stack>
+              </Box>
+            </Stack>
 
-          <div className="grid grid-cols-3 gap-4">
-            <div className="p-4 bg-blue-50 rounded-lg">
-              <p className="text-sm text-blue-900 mb-1">Database Tables</p>
-              <p className="text-2xl font-bold text-blue-600">12</p>
-              <p className="text-xs text-blue-700">Successfully created</p>
-            </div>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
+              <Box sx={{ flex: 1, bgcolor: "#EFF6FF", borderRadius: 2, p: 2 }}>
+                <Typography variant="body2" color="#1E3A8A">
+                  Database Tables
+                </Typography>
+                <Typography variant="h4" fontWeight={700} color="#2563EB">
+                  12
+                </Typography>
+                <Typography variant="caption" color="#1D4ED8">
+                  Successfully created
+                </Typography>
+              </Box>
+              <Box sx={{ flex: 1, bgcolor: "#F5F3FF", borderRadius: 2, p: 2 }}>
+                <Typography variant="body2" color="#4C1D95">
+                  Default Roles
+                </Typography>
+                <Typography variant="h4" fontWeight={700} color="#7C3AED">
+                  5
+                </Typography>
+                <Typography variant="caption" color="#6D28D9">
+                  Configured
+                </Typography>
+              </Box>
+              <Box sx={{ flex: 1, bgcolor: "#ECFDF3", borderRadius: 2, p: 2 }}>
+                <Typography variant="body2" color="#14532D">
+                  Features
+                </Typography>
+                <Typography variant="h4" fontWeight={700} color="#16A34A">
+                  8
+                </Typography>
+                <Typography variant="caption" color="#15803D">
+                  Enabled
+                </Typography>
+              </Box>
+            </Stack>
+          </CardContent>
+        </Card>
 
-            <div className="p-4 bg-purple-50 rounded-lg">
-              <p className="text-sm text-purple-900 mb-1">Default Roles</p>
-              <p className="text-2xl font-bold text-purple-600">5</p>
-              <p className="text-xs text-purple-700">Configured</p>
-            </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Typography fontWeight={700} color="#111827" sx={{ mb: 2 }}>
+              Configuration Summary
+            </Typography>
+            <Stack spacing={1.5}>
+              {configurationSummary.map((item) => (
+                <Box key={item.title} sx={{ display: "flex", gap: 2, alignItems: "center", p: 2, bgcolor: "#F9FAFB", borderRadius: 2 }}>
+                  <CheckCircle size={18} color="#16A34A" />
+                  <Box>
+                    <Typography fontWeight={700} color="#111827">
+                      {item.title}
+                    </Typography>
+                    <Typography variant="body2" color="#6B7280">
+                      {item.desc}
+                    </Typography>
+                  </Box>
+                </Box>
+              ))}
+            </Stack>
+          </CardContent>
+        </Card>
 
-            <div className="p-4 bg-green-50 rounded-lg">
-              <p className="text-sm text-green-900 mb-1">Features</p>
-              <p className="text-2xl font-bold text-green-600">8</p>
-              <p className="text-xs text-green-700">Enabled</p>
-            </div>
-          </div>
-        </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #BFDBFE", bgcolor: "#EFF6FF", mb: 3 }}>
+          <CardContent>
+            <Stack direction="row" spacing={2} alignItems="flex-start" sx={{ mb: 2 }}>
+              <Box sx={{ width: 32, height: 32, bgcolor: "#2563EB", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Lightbulb size={18} color="#FFFFFF" />
+              </Box>
+              <Box sx={{ flex: 1 }}>
+                <Typography fontWeight={700} color="#1E3A8A" sx={{ mb: 2 }}>
+                  Next Steps
+                </Typography>
+                <Stack direction={{ xs: "column", md: "row" }} spacing={2} flexWrap="wrap">
+                  {nextSteps.map((step) => (
+                    <Stack key={step.num} direction="row" spacing={1.5} sx={{ flex: "1 1 45%" }}>
+                      <Box sx={{ width: 24, height: 24, bgcolor: "#2563EB", borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "center", color: "#FFFFFF", fontSize: 12, fontWeight: 700 }}>
+                        {step.num}
+                      </Box>
+                      <Box>
+                        <Typography fontWeight={700} color="#1E3A8A" variant="body2">
+                          {step.title}
+                        </Typography>
+                        <Typography variant="body2" color="#1D4ED8">
+                          {step.desc}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  ))}
+                </Stack>
+              </Box>
+            </Stack>
+          </CardContent>
+        </Card>
 
-        {/* Configuration Summary */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-          <h3 className="font-bold text-gray-900 mb-4">Configuration Summary</h3>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ mb: 3 }}>
+          {quickActions.map((action) => {
+            const Icon = action.icon;
+            return (
+              <Card
+                key={action.title}
+                component={RouterLink}
+                to={action.path}
+                sx={{ flex: 1, borderRadius: 2, border: "1px solid #E5E7EB", textDecoration: "none" }}
+              >
+                <CardContent>
+                  <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+                    <Box sx={{ width: 40, height: 40, bgcolor: action.color, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <Icon size={18} color={action.iconColor} />
+                    </Box>
+                    <Typography fontWeight={700} color="#111827">
+                      {action.title}
+                    </Typography>
+                  </Stack>
+                  <Typography variant="body2" color="#6B7280">
+                    {action.desc}
+                  </Typography>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </Stack>
 
-          <div className="space-y-3">
-            {[
-              { icon: "✓", title: "Database Schema Created", desc: "12 tables initialized successfully", color: "text-green-600" },
-              { icon: "✓", title: "Default Permissions Set", desc: "HR Manager, HR Staff, and Employee roles configured", color: "text-green-600" },
-              { icon: "✓", title: "IAM Integration Complete", desc: "User authentication and SSO enabled", color: "text-green-600" },
-              { icon: "✓", title: "Email Notifications Active", desc: "SMTP configured and tested", color: "text-green-600" },
-              { icon: "✓", title: "Admin Notifications Sent", desc: "247 administrators notified", color: "text-green-600" },
-            ].map((item, i) => (
-              <div key={i} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                <span className={`text-xl ${item.color}`}>{item.icon}</span>
-                <div className="flex-1">
-                  <h4 className="font-bold text-gray-900">{item.title}</h4>
-                  <p className="text-sm text-gray-600">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Next Steps */}
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-6">
-          <div className="flex items-start gap-3 mb-4">
-            <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white flex-shrink-0">
-              💡
-            </div>
-            <div className="flex-1">
-              <h3 className="font-bold text-blue-900 mb-3">Next Steps</h3>
-
-              <div className="grid grid-cols-2 gap-4">
-                {[
-                  { num: 1, title: "Configure Product Settings", desc: "Customize features for your organization" },
-                  { num: 2, title: "Assign User Roles", desc: "Give employees access to HRM features" },
-                  { num: 3, title: "Import Employee Data", desc: "Bulk import existing employee records" },
-                  { num: 4, title: "Set Up Workflows", desc: "Configure leave, payroll, and review processes" },
-                ].map((step) => (
-                  <div key={step.num} className="flex items-start gap-2">
-                    <div className="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center text-white text-xs flex-shrink-0">
-                      {step.num}
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-blue-900 text-sm mb-1">{step.title}</h4>
-                      <p className="text-sm text-blue-800">{step.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Quick Actions */}
-        <div className="grid grid-cols-3 gap-4">
-          <Link
-            to="/karnovate/product-access-management"
-            className="p-4 bg-white border border-gray-200 rounded-lg hover:shadow-md transition-shadow"
-          >
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
-                ⚙️
-              </div>
-              <h4 className="font-bold text-gray-900">Configure Settings</h4>
-            </div>
-            <p className="text-sm text-gray-600">Customize product features and permissions</p>
-          </Link>
-
-          <Link
-            to="/karnovate/users"
-            className="p-4 bg-white border border-gray-200 rounded-lg hover:shadow-md transition-shadow"
-          >
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600">
-                👥
-              </div>
-              <h4 className="font-bold text-gray-900">Manage Users</h4>
-            </div>
-            <p className="text-sm text-gray-600">Assign roles and permissions to users</p>
-          </Link>
-
-          <Link
-            to="/karnovate/hrm-dashboard"
-            className="p-4 bg-white border border-gray-200 rounded-lg hover:shadow-md transition-shadow"
-          >
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
-                📊
-              </div>
-              <h4 className="font-bold text-gray-900">Go to HRM Dashboard</h4>
-            </div>
-            <p className="text-sm text-gray-600">Start managing your workforce</p>
-          </Link>
-        </div>
-
-        {/* Footer Actions */}
-        <div className="flex gap-3 mt-6">
-          <Link
-            to="/karnovate/apps"
-            className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 text-center font-medium"
-          >
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
+          <Button component={RouterLink} to="/karnovate/apps" variant="outlined" fullWidth>
             Back to Products
-          </Link>
-          <Link
-            to="/karnovate/hrm-dashboard"
-            className="flex-1 px-6 py-3 bg-orange-500 text-white rounded-lg hover:bg-orange-600 text-center font-medium"
-          >
+          </Button>
+          <Button component={RouterLink} to="/karnovate/hrm-dashboard" variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }} fullWidth>
             Get Started
-          </Link>
-        </div>
-      </div>
-    </div>
+          </Button>
+        </Stack>
+      </Box>
+    </Box>
   );
 }

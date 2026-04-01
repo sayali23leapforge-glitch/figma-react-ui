@@ -1,51 +1,70 @@
-import { UserPlus, CheckCircle, Clock, TrendingUp, Filter, Download } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Progress } from "../../components/ui/progress";
-import { Link } from "react-router";
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Chip,
+  Grid,
+  IconButton,
+  Link as MuiLink,
+  Paper,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+  LinearProgress,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
+import PersonAddIcon from "@mui/icons-material/PersonAdd";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import TrendingUpIcon from "@mui/icons-material/TrendingUp";
+import FilterListIcon from "@mui/icons-material/FilterList";
+import DownloadIcon from "@mui/icons-material/Download";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 
 export function OnboardingDashboardEnhanced() {
   const stats = [
-    { 
-      label: "Active Onboarding", 
-      value: "5", 
-      icon: UserPlus, 
-      badge: "",
-      change: "",
-      color: "text-blue-600", 
-      bg: "bg-blue-50",
-      iconBg: "bg-blue-100"
+    {
+      label: "Active Onboarding",
+      value: "5",
+      icon: <PersonAddIcon />,
+      color: "#1d4ed8",
+      bg: "#eff6ff",
     },
-    { 
-      label: "Completed This Month", 
+    {
+      label: "Completed This Month",
       value: "23",
       badge: "+2",
-      badgeColor: "bg-green-100 text-green-700",
-      icon: CheckCircle, 
-      color: "text-green-600", 
-      bg: "bg-green-50",
-      iconBg: "bg-green-100"
+      badgeColor: "#dcfce7",
+      badgeText: "#15803d",
+      icon: <CheckCircleIcon />,
+      color: "#15803d",
+      bg: "#dcfce7",
     },
-    { 
-      label: "Avg. Days to Complete", 
-      value: "6.8", 
+    {
+      label: "Avg. Days to Complete",
+      value: "6.8",
       badge: "7.2 days",
-      badgeColor: "bg-yellow-100 text-yellow-700",
-      icon: Clock, 
-      color: "text-yellow-600", 
-      bg: "bg-yellow-50",
-      iconBg: "bg-yellow-100"
+      badgeColor: "#fef3c7",
+      badgeText: "#b45309",
+      icon: <AccessTimeIcon />,
+      color: "#b45309",
+      bg: "#fef3c7",
     },
-    { 
-      label: "Completion Rate", 
-      value: "94%", 
+    {
+      label: "Completion Rate",
+      value: "94%",
       badge: "+5%",
-      badgeColor: "bg-purple-100 text-purple-700",
-      icon: TrendingUp, 
-      color: "text-purple-600", 
-      bg: "bg-purple-50",
-      iconBg: "bg-purple-100"
+      badgeColor: "#f3e8ff",
+      badgeText: "#6b21a8",
+      icon: <TrendingUpIcon />,
+      color: "#6b21a8",
+      bg: "#f3e8ff",
     },
   ];
 
@@ -58,7 +77,6 @@ export function OnboardingDashboardEnhanced() {
       startDate: "Started 3 days ago",
       currentPhase: "Current: IT Setup & Equipment",
       progress: 75,
-      progressColor: "bg-blue-600",
     },
     {
       name: "James Rodriguez",
@@ -68,7 +86,6 @@ export function OnboardingDashboardEnhanced() {
       startDate: "Started 1 day ago",
       currentPhase: "Current: Documentation Review",
       progress: 45,
-      progressColor: "bg-green-600",
     },
     {
       name: "Anna Thompson",
@@ -78,7 +95,6 @@ export function OnboardingDashboardEnhanced() {
       startDate: "Started 5 days ago",
       currentPhase: "Current: Final Review & Feedback",
       progress: 90,
-      progressColor: "bg-purple-600",
     },
   ];
 
@@ -97,9 +113,9 @@ export function OnboardingDashboardEnhanced() {
       department: "Design",
       startDate: "Jan 15, 2024",
       progress: 75,
-      progressColor: "bg-blue-600",
       status: "In Progress",
-      statusColor: "bg-blue-100 text-blue-700",
+      statusColor: "#e3f2fd",
+      statusText: "#1d4ed8",
       avatar: "https://i.pravatar.cc/150?img=1",
     },
     {
@@ -107,9 +123,9 @@ export function OnboardingDashboardEnhanced() {
       department: "Engineering",
       startDate: "Jan 17, 2024",
       progress: 45,
-      progressColor: "bg-green-600",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#dcfce7",
+      statusText: "#15803d",
       avatar: "https://i.pravatar.cc/150?img=2",
     },
     {
@@ -117,9 +133,9 @@ export function OnboardingDashboardEnhanced() {
       department: "Product",
       startDate: "Jan 13, 2024",
       progress: 90,
-      progressColor: "bg-purple-600",
       status: "Near Complete",
-      statusColor: "bg-purple-100 text-purple-700",
+      statusColor: "#f3e8ff",
+      statusText: "#6b21a8",
       avatar: "https://i.pravatar.cc/150?img=3",
     },
     {
@@ -127,9 +143,9 @@ export function OnboardingDashboardEnhanced() {
       department: "Marketing",
       startDate: "Jan 16, 2024",
       progress: 60,
-      progressColor: "bg-yellow-600",
       status: "In Progress",
-      statusColor: "bg-yellow-100 text-yellow-700",
+      statusColor: "#fef3c7",
+      statusText: "#b45309",
       avatar: "https://i.pravatar.cc/150?img=4",
     },
     {
@@ -137,204 +153,202 @@ export function OnboardingDashboardEnhanced() {
       department: "Sales",
       startDate: "Jan 14, 2024",
       progress: 55,
-      progressColor: "bg-orange-600",
       status: "In Progress",
-      statusColor: "bg-orange-100 text-orange-700",
+      statusColor: "#ffedd5",
+      statusText: "#c2410c",
       avatar: "https://i.pravatar.cc/150?img=5",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Onboarding</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/hrm" className="hover:text-gray-700">HRM</Link>
-              <span>/</span>
-              <span className="text-gray-900">Onboarding</span>
-            </nav>
-          </div>
-          <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-            + Start Onboarding
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f8fafc" }}>
+      <Box sx={{ bgcolor: "#fff", borderBottom: "1px solid", borderColor: "divider", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h4" fontWeight={700} color="text.primary">
+              Onboarding
+            </Typography>
+            <Breadcrumbs sx={{ mt: 1 }}>
+              <MuiLink component={RouterLink} to="/karnovate" underline="hover" color="text.secondary">
+                Home
+              </MuiLink>
+              <MuiLink component={RouterLink} to="/karnovate/hrm" underline="hover" color="text.secondary">
+                HRM
+              </MuiLink>
+              <Typography color="text.primary">Onboarding</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Button variant="contained" color="warning">
+            Start Onboarding
           </Button>
-        </div>
-      </div>
+        </Stack>
+      </Box>
 
-      <div className="p-8">
-        {/* Stats Cards */}
-        <div className="grid grid-cols-4 gap-6 mb-6">
-          {stats.map((stat, index) => {
-            const Icon = stat.icon;
-            return (
-              <div key={index} className={`${stat.bg} rounded-xl shadow-sm border border-gray-200 p-6`}>
-                <div className="flex items-start justify-between mb-3">
-                  <div className={`${stat.iconBg} p-3 rounded-lg`}>
-                    <Icon className={`w-6 h-6 ${stat.color}`} />
-                  </div>
+      <Box sx={{ p: 4 }}>
+        <Grid container spacing={3} sx={{ mb: 3 }}>
+          {stats.map((stat) => (
+            <Grid item xs={12} sm={6} md={3} key={stat.label}>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
+                  <Box sx={{ width: 48, height: 48, bgcolor: stat.bg, color: stat.color, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    {stat.icon}
+                  </Box>
                   {stat.badge && (
-                    <Badge className={stat.badgeColor}>{stat.badge}</Badge>
+                    <Chip label={stat.badge} size="small" sx={{ bgcolor: stat.badgeColor, color: stat.badgeText }} />
                   )}
-                </div>
-                <h3 className="text-3xl font-bold text-gray-900 mb-1">{stat.value}</h3>
-                <p className="text-sm text-gray-600">{stat.label}</p>
-              </div>
-            );
-          })}
-        </div>
+                </Stack>
+                <Typography variant="h4" fontWeight={700} color="text.primary">
+                  {stat.value}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {stat.label}
+                </Typography>
+              </Paper>
+            </Grid>
+          ))}
+        </Grid>
 
-        <div className="grid grid-cols-3 gap-6">
-          {/* Main Content */}
-          <div className="col-span-2 space-y-6">
-            {/* Onboarding Progress */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-semibold text-gray-900">Onboarding Progress</h2>
-                <Link to="/karnovate/hrm/onboarding/all" className="text-sm text-blue-600 hover:text-blue-700">
-                  View All
-                </Link>
-              </div>
-              <div className="space-y-4">
-                {onboardingProgress.map((person, index) => (
-                  <div key={index} className="border border-gray-200 rounded-lg p-4">
-                    <div className="flex items-start gap-4 mb-3">
-                      <Avatar className="w-12 h-12">
-                        <AvatarImage src={person.avatar} />
-                        <AvatarFallback>{person.name.charAt(0)}</AvatarFallback>
-                      </Avatar>
-                      <div className="flex-1">
-                        <h3 className="font-medium text-gray-900">{person.name}</h3>
-                        <p className="text-sm text-gray-600">{person.position} â€¢ {person.startDate}</p>
-                        <p className="text-sm text-green-600 mt-1">{person.currentPhase}</p>
-                      </div>
-                      <button className="text-gray-400 hover:text-gray-600">
-                        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 16 16">
-                          <circle cx="8" cy="2" r="1.5" />
-                          <circle cx="8" cy="8" r="1.5" />
-                          <circle cx="8" cy="14" r="1.5" />
-                        </svg>
-                      </button>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <Progress value={person.progress} className="flex-1 h-2" />
-                      <span className="text-sm font-medium text-gray-900 min-w-[40px] text-right">
-                        {person.progress}%
-                      </span>
-                    </div>
-                  </div>
+        <Grid container spacing={3}>
+          <Grid item xs={12} lg={8}>
+            <Stack spacing={3}>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
+                  <Typography fontWeight={700} color="text.primary">
+                    Onboarding Progress
+                  </Typography>
+                  <MuiLink component={RouterLink} to="/karnovate/hrm/onboarding/all" underline="hover" color="primary">
+                    View All
+                  </MuiLink>
+                </Stack>
+                <Stack spacing={2}>
+                  {onboardingProgress.map((person) => (
+                    <Paper key={person.name} variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
+                      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }}>
+                        <Avatar src={person.avatar} sx={{ width: 48, height: 48 }} />
+                        <Box sx={{ flex: 1 }}>
+                          <Typography fontWeight={600} color="text.primary">
+                            {person.name}
+                          </Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            {person.position} • {person.startDate}
+                          </Typography>
+                          <Typography variant="body2" color="success.main" sx={{ mt: 0.5 }}>
+                            {person.currentPhase}
+                          </Typography>
+                        </Box>
+                        <Box sx={{ width: "100%", maxWidth: 220 }}>
+                          <Stack direction="row" spacing={2} alignItems="center">
+                            <LinearProgress variant="determinate" value={person.progress} sx={{ flex: 1, height: 6, borderRadius: 999 }} />
+                            <Typography variant="body2" fontWeight={600} color="text.primary">
+                              {person.progress}%
+                            </Typography>
+                          </Stack>
+                        </Box>
+                        <IconButton size="small">
+                          <MoreVertIcon fontSize="small" />
+                        </IconButton>
+                      </Stack>
+                    </Paper>
+                  ))}
+                </Stack>
+              </Paper>
+
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
+                  <Typography fontWeight={700} color="text.primary">
+                    Recent Onboarding Activity
+                  </Typography>
+                  <Stack direction="row" spacing={1}>
+                    <Button variant="outlined" size="small" startIcon={<FilterListIcon />}>
+                      Filter
+                    </Button>
+                    <Button variant="outlined" size="small" startIcon={<DownloadIcon />}>
+                      Export
+                    </Button>
+                  </Stack>
+                </Stack>
+                <TableContainer>
+                  <Table>
+                    <TableHead>
+                      <TableRow>
+                        <TableCell>Employee</TableCell>
+                        <TableCell>Start Date</TableCell>
+                        <TableCell>Department</TableCell>
+                        <TableCell>Progress</TableCell>
+                        <TableCell>Status</TableCell>
+                        <TableCell>Actions</TableCell>
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      {recentActivity.map((activity) => (
+                        <TableRow key={activity.employee} hover>
+                          <TableCell>
+                            <Stack direction="row" spacing={1.5} alignItems="center">
+                              <Avatar src={activity.avatar} sx={{ width: 32, height: 32 }} />
+                              <Typography fontWeight={600} color="text.primary">
+                                {activity.employee}
+                              </Typography>
+                            </Stack>
+                          </TableCell>
+                          <TableCell>{activity.startDate}</TableCell>
+                          <TableCell>{activity.department}</TableCell>
+                          <TableCell>
+                            <Stack direction="row" spacing={1} alignItems="center">
+                              <LinearProgress variant="determinate" value={activity.progress} sx={{ width: 120, height: 6, borderRadius: 999 }} />
+                              <Typography variant="body2" fontWeight={600} color="text.primary">
+                                {activity.progress}%
+                              </Typography>
+                            </Stack>
+                          </TableCell>
+                          <TableCell>
+                            <Chip label={activity.status} sx={{ bgcolor: activity.statusColor, color: activity.statusText }} />
+                          </TableCell>
+                          <TableCell>
+                            <IconButton size="small">
+                              <MoreVertIcon fontSize="small" />
+                            </IconButton>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </TableContainer>
+              </Paper>
+            </Stack>
+          </Grid>
+
+          <Grid item xs={12} lg={4}>
+            <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+              <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                Onboarding Checklist
+              </Typography>
+              <Stack spacing={2}>
+                {checklistItems.map((item) => (
+                  <Paper key={item.title} variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: item.status === "completed" ? "#ecfdf3" : item.status === "in-progress" ? "#eff6ff" : "#f8fafc" }}>
+                    <Stack direction="row" spacing={2} alignItems="flex-start">
+                      {item.status === "completed" && <CheckCircleIcon sx={{ color: "#16a34a" }} />}
+                      {item.status === "in-progress" && (
+                        <Box sx={{ width: 20, height: 20, border: "2px solid #2563eb", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <Box sx={{ width: 8, height: 8, bgcolor: "#2563eb", borderRadius: "50%" }} />
+                        </Box>
+                      )}
+                      {item.status === "pending" && <Box sx={{ width: 20, height: 20, border: "2px solid #cbd5f5", borderRadius: "50%" }} />}
+                      <Box>
+                        <Typography fontWeight={600} color="text.primary" sx={{ fontSize: 14 }}>
+                          {item.title}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {item.assignee}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  </Paper>
                 ))}
-              </div>
-            </div>
-
-            {/* Recent Onboarding Activity */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-semibold text-gray-900">Recent Onboarding Activity</h2>
-                <div className="flex gap-2">
-                  <Button variant="outline" size="sm">
-                    <Filter className="w-4 h-4 mr-2" />
-                    Filter
-                  </Button>
-                  <Button variant="outline" size="sm">
-                    <Download className="w-4 h-4 mr-2" />
-                    Export
-                  </Button>
-                </div>
-              </div>
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead className="border-b border-gray-200">
-                    <tr>
-                      <th className="text-left py-3 px-2 text-xs font-medium text-gray-500 uppercase">Employee</th>
-                      <th className="text-left py-3 px-2 text-xs font-medium text-gray-500 uppercase">Start Date</th>
-                      <th className="text-left py-3 px-2 text-xs font-medium text-gray-500 uppercase">Department</th>
-                      <th className="text-left py-3 px-2 text-xs font-medium text-gray-500 uppercase">Progress</th>
-                      <th className="text-left py-3 px-2 text-xs font-medium text-gray-500 uppercase">Status</th>
-                      <th className="text-left py-3 px-2 text-xs font-medium text-gray-500 uppercase">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100">
-                    {recentActivity.map((activity, index) => (
-                      <tr key={index} className="hover:bg-gray-50">
-                        <td className="py-3 px-2">
-                          <div className="flex items-center gap-2">
-                            <Avatar className="w-8 h-8">
-                              <AvatarImage src={activity.avatar} />
-                              <AvatarFallback>{activity.employee.charAt(0)}</AvatarFallback>
-                            </Avatar>
-                            <span className="text-sm font-medium text-gray-900">{activity.employee}</span>
-                          </div>
-                        </td>
-                        <td className="py-3 px-2 text-sm text-gray-600">{activity.startDate}</td>
-                        <td className="py-3 px-2 text-sm text-gray-600">{activity.department}</td>
-                        <td className="py-3 px-2">
-                          <div className="flex items-center gap-2">
-                            <div className="w-24 bg-gray-200 rounded-full h-2">
-                              <div 
-                                className={`${activity.progressColor} h-2 rounded-full`} 
-                                style={{ width: `${activity.progress}%` }}
-                              />
-                            </div>
-                            <span className="text-sm font-medium text-gray-900">{activity.progress}%</span>
-                          </div>
-                        </td>
-                        <td className="py-3 px-2">
-                          <Badge className={activity.statusColor}>{activity.status}</Badge>
-                        </td>
-                        <td className="py-3 px-2">
-                          <button className="text-gray-400 hover:text-gray-600">
-                            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
-                              <circle cx="8" cy="2" r="1.5" />
-                              <circle cx="8" cy="8" r="1.5" />
-                              <circle cx="8" cy="14" r="1.5" />
-                            </svg>
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          {/* Sidebar */}
-          <div className="space-y-6">
-            {/* Onboarding Checklist */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="font-semibold text-gray-900 mb-4">Onboarding Checklist</h3>
-              <div className="space-y-3">
-                {checklistItems.map((item, index) => (
-                  <div key={index} className={`flex items-start gap-3 p-3 rounded-lg ${
-                    item.status === 'completed' ? 'bg-green-50' : 
-                    item.status === 'in-progress' ? 'bg-blue-50' : 'bg-gray-50'
-                  }`}>
-                    {item.status === 'completed' && (
-                      <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                    )}
-                    {item.status === 'in-progress' && (
-                      <div className="w-5 h-5 border-2 border-blue-600 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <div className="w-2 h-2 bg-blue-600 rounded-full" />
-                      </div>
-                    )}
-                    {item.status === 'pending' && (
-                      <div className="w-5 h-5 border-2 border-gray-300 rounded-full flex-shrink-0 mt-0.5" />
-                    )}
-                    <div className="flex-1">
-                      <p className="text-sm font-medium text-gray-900">{item.title}</p>
-                      <p className="text-xs text-gray-600 mt-0.5">{item.assignee}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+              </Stack>
+            </Paper>
+          </Grid>
+        </Grid>
+      </Box>
+    </Box>
   );
 }

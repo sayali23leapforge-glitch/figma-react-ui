@@ -1,6 +1,24 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link as RouterLink } from "react-router";
 import { Settings, Save, Search, Filter, UserPlus, Edit2, Eye, Trash2 } from "lucide-react";
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Checkbox,
+  Chip,
+  FormControl,
+  MenuItem,
+  Select,
+  Stack,
+  Tab,
+  Tabs,
+  TextField,
+  Typography,
+} from "@mui/material";
 
 interface UserAccess {
   id: string;
@@ -62,235 +80,224 @@ export function ProductUserAccessManagement() {
   ];
 
   const stats = [
-    { label: "Total Users", value: "247", color: "text-blue-600" },
-    { label: "Active", value: "198", color: "text-green-600" },
-    { label: "Pending", value: "32", color: "text-yellow-600" },
-    { label: "Inactive", value: "17", color: "text-red-600" },
+    { label: "Total Users", value: "247", color: "#2563EB" },
+    { label: "Active", value: "198", color: "#16A34A" },
+    { label: "Pending", value: "32", color: "#CA8A04" },
+    { label: "Inactive", value: "17", color: "#DC2626" },
   ];
 
-  const getRoleIcon = (role: string) => {
+  const getRoleColor = (role: string) => {
     const colors: { [key: string]: string } = {
-      Admin: "bg-blue-100 text-blue-600",
-      Manager: "bg-green-100 text-green-600",
-      User: "bg-gray-100 text-gray-600",
-      Viewer: "bg-purple-100 text-purple-600",
+      Admin: "#DBEAFE",
+      Manager: "#DCFCE7",
+      User: "#F3F4F6",
+      Viewer: "#EDE9FE",
     };
-    return colors[role] || "bg-gray-100 text-gray-600";
+    return colors[role] || "#F3F4F6";
   };
 
-  const getAccessLevelColor = (level: string) => {
-    if (level === "Full Access") return "bg-green-100 text-green-700";
-    if (level === "Read/Write") return "bg-blue-100 text-blue-700";
-    return "bg-gray-100 text-gray-700";
+  const getAccessColor = (level: string) => {
+    if (level === "Full Access") return "#DCFCE7";
+    if (level === "Read/Write") return "#DBEAFE";
+    return "#F3F4F6";
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold text-gray-900">Product Access Management</h1>
-            <div className="flex items-center gap-2 mt-1 text-sm text-gray-500">
-              <Link to="/karnovate" className="hover:text-blue-600">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/products-apps-grid-view" className="hover:text-blue-600">Products</Link>
-              <span>/</span>
-              <span className="text-gray-900">Access Management</span>
-            </div>
-          </div>
-          <button className="flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
-            <UserPlus className="w-4 h-4" />
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F9FAFB" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h5" fontWeight={700} color="#111827">
+              Product Access Management
+            </Typography>
+            <Breadcrumbs sx={{ mt: 1, color: "#6B7280" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Link component={RouterLink} to="/karnovate/products-apps-grid-view" underline="hover" color="inherit">
+                Products
+              </Link>
+              <Typography color="#111827">Access Management</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }} startIcon={<UserPlus size={16} />}>
             New Product
-          </button>
-        </div>
-      </div>
+          </Button>
+        </Stack>
+      </Box>
 
-      <div className="px-8 py-6">
-        {/* Product Info Card */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center">
-                <Settings className="w-8 h-8 text-white" />
-              </div>
-              <div>
-                <h2 className="text-xl font-semibold text-gray-900">IAM Security Suite</h2>
-                <p className="text-gray-600">Identity and Access Management Platform</p>
-                <div className="flex items-center gap-4 mt-2">
-                  <span className="flex items-center gap-1 text-sm">
-                    <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                    <span className="text-gray-600">Active</span>
-                  </span>
-                  <span className="text-sm text-gray-600">Version 2.1.0</span>
-                  <span className="text-sm text-gray-600">247 Users</span>
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-                <Settings className="w-4 h-4" />
-                Configure
-              </button>
-              <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-                <Save className="w-4 h-4" />
-                Save Changes
-              </button>
-            </div>
-          </div>
-        </div>
+      <Box sx={{ px: 4, py: 4 }}>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems={{ md: "center" }} justifyContent="space-between">
+              <Stack direction="row" spacing={3} alignItems="center">
+                <Box sx={{ width: 64, height: 64, bgcolor: "#3B82F6", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Settings size={28} color="#FFFFFF" />
+                </Box>
+                <Box>
+                  <Typography variant="h6" fontWeight={700} color="#111827">
+                    IAM Security Suite
+                  </Typography>
+                  <Typography variant="body2" color="#6B7280">
+                    Identity and Access Management Platform
+                  </Typography>
+                  <Stack direction="row" spacing={2} sx={{ mt: 1 }}>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Box sx={{ width: 8, height: 8, bgcolor: "#22C55E", borderRadius: "999px" }} />
+                      <Typography variant="body2" color="#6B7280">
+                        Active
+                      </Typography>
+                    </Stack>
+                    <Typography variant="body2" color="#6B7280">
+                      Version 2.1.0
+                    </Typography>
+                    <Typography variant="body2" color="#6B7280">
+                      247 Users
+                    </Typography>
+                  </Stack>
+                </Box>
+              </Stack>
+              <Stack direction="row" spacing={2}>
+                <Button variant="outlined" startIcon={<Settings size={16} />}>
+                  Configure
+                </Button>
+                <Button variant="contained" sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }} startIcon={<Save size={16} />}>
+                  Save Changes
+                </Button>
+              </Stack>
+            </Stack>
+          </CardContent>
+        </Card>
 
-        {/* Tabs */}
-        <div className="bg-white border-b border-gray-200 mb-6">
-          <div className="flex items-center gap-8 px-6">
-            <button className="px-4 py-3 text-gray-600 hover:text-gray-900 border-b-2 border-transparent">
-              Overview
-            </button>
-            <button className="px-4 py-3 text-blue-600 border-b-2 border-blue-600 font-medium">
-              Users
-            </button>
-            <button className="px-4 py-3 text-gray-600 hover:text-gray-900 border-b-2 border-transparent">
-              Roles
-            </button>
-            <button className="px-4 py-3 text-gray-600 hover:text-gray-900 border-b-2 border-transparent">
-              Features
-            </button>
-            <button className="px-4 py-3 text-gray-600 hover:text-gray-900 border-b-2 border-transparent">
-              Access
-            </button>
-          </div>
-        </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <Tabs value="users" sx={{ px: 2, borderBottom: "1px solid #E5E7EB" }}>
+            {["Overview", "Users", "Roles", "Features", "Access"].map((tab) => (
+              <Tab key={tab} value={tab.toLowerCase()} label={tab} />
+            ))}
+          </Tabs>
+          <CardContent>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+              <Box>
+                <Typography variant="h6" fontWeight={700} color="#111827">
+                  User Access Management
+                </Typography>
+                <Typography variant="body2" color="#6B7280">
+                  Manage user access and permissions for IAM Security Suite
+                </Typography>
+              </Box>
+              <Button variant="contained" sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }} startIcon={<UserPlus size={16} />}>
+                Assign User Access
+              </Button>
+            </Stack>
 
-        {/* User Access Management Section */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h3 className="text-lg font-semibold text-gray-900">User Access Management</h3>
-              <p className="text-sm text-gray-600 mt-1">Manage user access and permissions for IAM Security Suite</p>
-            </div>
-            <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-              <UserPlus className="w-4 h-4" />
-              Assign User Access
-            </button>
-          </div>
-
-          {/* Search and Filters */}
-          <div className="flex items-center gap-4 mb-6">
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <input
-                type="text"
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ mb: 3 }}>
+              <TextField
+                fullWidth
                 placeholder="Search users by name, email, or role..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                InputProps={{ startAdornment: <Search size={18} color="#9CA3AF" /> }}
               />
-            </div>
-            <select
-              value={roleFilter}
-              onChange={(e) => setRoleFilter(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option>All Roles</option>
-              <option>Admin</option>
-              <option>Manager</option>
-              <option>User</option>
-              <option>Viewer</option>
-            </select>
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option>All Status</option>
-              <option>Active</option>
-              <option>Pending</option>
-            </select>
-            <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-              <Filter className="w-4 h-4" />
-              Filter
-            </button>
-          </div>
+              <FormControl sx={{ minWidth: 160 }}>
+                <Select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)}>
+                  <MenuItem value="All Roles">All Roles</MenuItem>
+                  <MenuItem value="Admin">Admin</MenuItem>
+                  <MenuItem value="Manager">Manager</MenuItem>
+                  <MenuItem value="User">User</MenuItem>
+                  <MenuItem value="Viewer">Viewer</MenuItem>
+                </Select>
+              </FormControl>
+              <FormControl sx={{ minWidth: 160 }}>
+                <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+                  <MenuItem value="All Status">All Status</MenuItem>
+                  <MenuItem value="Active">Active</MenuItem>
+                  <MenuItem value="Pending">Pending</MenuItem>
+                </Select>
+              </FormControl>
+              <Button variant="outlined" startIcon={<Filter size={16} />}>
+                Filter
+              </Button>
+            </Stack>
 
-          {/* Stats */}
-          <div className="grid grid-cols-4 gap-4 mb-6">
-            {stats.map((stat, index) => (
-              <div key={index} className="bg-gray-50 rounded-lg p-4 text-center">
-                <div className={`text-3xl font-bold ${stat.color} mb-1`}>{stat.value}</div>
-                <div className="text-sm text-gray-600">{stat.label}</div>
-              </div>
-            ))}
-          </div>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ mb: 3 }}>
+              {stats.map((stat) => (
+                <Box key={stat.label} sx={{ flex: 1, bgcolor: "#F9FAFB", borderRadius: 2, p: 2, textAlign: "center" }}>
+                  <Typography variant="h4" fontWeight={700} sx={{ color: stat.color }}>
+                    {stat.value}
+                  </Typography>
+                  <Typography variant="body2" color="#6B7280">
+                    {stat.label}
+                  </Typography>
+                </Box>
+              ))}
+            </Stack>
 
-          {/* User Table */}
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
-                <tr>
-                  <th className="px-6 py-3 text-left">
-                    <input type="checkbox" className="w-4 h-4 rounded border-gray-300" />
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Access Level</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Activity</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
-                {users.map((user) => (
-                  <tr key={user.id} className="hover:bg-gray-50">
-                    <td className="px-6 py-4">
-                      <input type="checkbox" className="w-4 h-4 rounded border-gray-300" />
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <img src={user.avatar} alt={user.name} className="w-10 h-10 rounded-full" />
-                        <div>
-                          <div className="font-medium text-gray-900">{user.name}</div>
-                          <div className="text-sm text-gray-500">{user.email}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getRoleIcon(user.role)}`}>
-                        {user.role}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getAccessLevelColor(user.accessLevel)}`}>
-                        {user.accessLevel}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                        user.status === "Active" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"
-                      }`}>
-                        ● {user.status}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-sm text-gray-600">{user.lastActivity}</td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-2">
-                        <button className="p-1 hover:bg-blue-50 text-blue-600 rounded" title="Edit">
-                          <Edit2 className="w-4 h-4" />
-                        </button>
-                        <button className="p-1 hover:bg-blue-50 text-blue-600 rounded" title="View">
-                          <Eye className="w-4 h-4" />
-                        </button>
-                        <button className="p-1 hover:bg-red-50 text-red-600 rounded" title="Remove">
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
+            <Box sx={{ overflowX: "auto" }}>
+              <Box component="table" sx={{ width: "100%", borderCollapse: "collapse" }}>
+                <Box component="thead" sx={{ bgcolor: "#F9FAFB" }}>
+                  <Box component="tr">
+                    <Box component="th" sx={{ px: 2, py: 1.5, textAlign: "left" }}>
+                      <Checkbox />
+                    </Box>
+                    {["User", "Role", "Access Level", "Status", "Last Activity", "Actions"].map((header) => (
+                      <Box key={header} component="th" sx={{ px: 2, py: 1.5, textAlign: "left", fontSize: 12, color: "#6B7280", textTransform: "uppercase" }}>
+                        {header}
+                      </Box>
+                    ))}
+                  </Box>
+                </Box>
+                <Box component="tbody">
+                  {users.map((user) => (
+                    <Box key={user.id} component="tr" sx={{ borderBottom: "1px solid #E5E7EB" }}>
+                      <Box component="td" sx={{ px: 2, py: 2 }}>
+                        <Checkbox />
+                      </Box>
+                      <Box component="td" sx={{ px: 2, py: 2 }}>
+                        <Stack direction="row" spacing={2} alignItems="center">
+                          <Avatar src={user.avatar} />
+                          <Box>
+                            <Typography fontWeight={600} color="#111827">
+                              {user.name}
+                            </Typography>
+                            <Typography variant="body2" color="#6B7280">
+                              {user.email}
+                            </Typography>
+                          </Box>
+                        </Stack>
+                      </Box>
+                      <Box component="td" sx={{ px: 2, py: 2 }}>
+                        <Chip label={user.role} size="small" sx={{ bgcolor: getRoleColor(user.role), fontWeight: 600 }} />
+                      </Box>
+                      <Box component="td" sx={{ px: 2, py: 2 }}>
+                        <Chip label={user.accessLevel} size="small" sx={{ bgcolor: getAccessColor(user.accessLevel), fontWeight: 600 }} />
+                      </Box>
+                      <Box component="td" sx={{ px: 2, py: 2 }}>
+                        <Chip label={user.status} size="small" sx={{ bgcolor: user.status === "Active" ? "#DCFCE7" : "#FEF9C3", color: user.status === "Active" ? "#166534" : "#854D0E", fontWeight: 600 }} />
+                      </Box>
+                      <Box component="td" sx={{ px: 2, py: 2, color: "#6B7280" }}>
+                        {user.lastActivity}
+                      </Box>
+                      <Box component="td" sx={{ px: 2, py: 2 }}>
+                        <Stack direction="row" spacing={1}>
+                          <IconButton size="small" sx={{ color: "#2563EB" }}>
+                            <Edit2 size={16} />
+                          </IconButton>
+                          <IconButton size="small" sx={{ color: "#2563EB" }}>
+                            <Eye size={16} />
+                          </IconButton>
+                          <IconButton size="small" sx={{ color: "#DC2626" }}>
+                            <Trash2 size={16} />
+                          </IconButton>
+                        </Stack>
+                      </Box>
+                    </Box>
+                  ))}
+                </Box>
+              </Box>
+            </Box>
+          </CardContent>
+        </Card>
+      </Box>
+    </Box>
   );
 }

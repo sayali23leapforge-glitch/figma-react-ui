@@ -1,6 +1,30 @@
 import { useState } from "react";
-import { Link } from "react-router";
-import { Download, Settings, Users, UserCheck, Shield, Calendar, ShieldCheck, Key, Clock, AlertCircle, UserPlus } from "lucide-react";
+import { Link as RouterLink } from "react-router";
+import {
+  Box,
+  Stack,
+  Typography,
+  Button,
+  Card,
+  Chip,
+  Divider,
+  Switch,
+  Link,
+} from "@mui/material";
+import {
+  Download,
+  Settings,
+  Users,
+  UserCheck,
+  Shield,
+  Calendar,
+  ShieldCheck,
+  Key,
+  Clock,
+  AlertCircle,
+  UserPlus,
+  BarChart,
+} from "lucide-react";
 
 export function TenantDetailsPage() {
   const [mfaEnabled, setMfaEnabled] = useState(true);
@@ -9,310 +33,391 @@ export function TenantDetailsPage() {
   const recentActivities = [
     {
       icon: UserPlus,
-      iconColor: "text-green-600",
+      iconColor: "success.main",
       title: "New user added",
       description: "john.doe@acme.com",
       time: "2 hours ago",
     },
     {
       icon: Shield,
-      iconColor: "text-blue-600",
+      iconColor: "primary.main",
       title: "Role updated",
       description: "Manager role permissions",
-      time: "1 days ago",
+      time: "1 day ago",
     },
     {
       icon: Settings,
-      iconColor: "text-orange-600",
+      iconColor: "warning.main",
       title: "Settings changed",
       description: "MFA requirements updated",
-      time: "1 days ago",
+      time: "1 day ago",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold text-gray-900">Tenant Details</h1>
-            <div className="flex items-center gap-2 mt-1 text-sm text-gray-500">
-              <Link to="/karnovate" className="hover:text-blue-600">Home</Link>
-              <span>/</span>
-              <span>IAM</span>
-              <span>/</span>
-              <Link to="/karnovate/tenants-list-view" className="hover:text-blue-600">Tenants</Link>
-              <span>/</span>
-              <span className="text-gray-900">Acme Corporation</span>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-              <Download className="w-4 h-4" />
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f5f7fb" }}>
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "divider" }}>
+        <Stack
+          direction={{ xs: "column", lg: "row" }}
+          spacing={2}
+          alignItems={{ xs: "flex-start", lg: "center" }}
+          justifyContent="space-between"
+          sx={{ px: { xs: 3, md: 8 }, py: 3 }}
+        >
+          <Box>
+            <Typography variant="h5" fontWeight={700} color="text.primary">
+              Tenant Details
+            </Typography>
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1, color: "text.secondary" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Typography variant="body2">/</Typography>
+              <Typography variant="body2">IAM</Typography>
+              <Typography variant="body2">/</Typography>
+              <Link component={RouterLink} to="/karnovate/tenants-list-view" underline="hover" color="inherit">
+                Tenants
+              </Link>
+              <Typography variant="body2">/</Typography>
+              <Typography variant="body2" color="text.primary">
+                Acme Corporation
+              </Typography>
+            </Stack>
+          </Box>
+          <Stack direction="row" spacing={2}>
+            <Button variant="outlined" startIcon={<Download size={16} />}>
               Export
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 border border-red-300 text-red-600 rounded-lg hover:bg-red-50">
-              <AlertCircle className="w-4 h-4" />
+            </Button>
+            <Button variant="outlined" color="error" startIcon={<AlertCircle size={16} />}>
               Suspend
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
-              <Settings className="w-4 h-4" />
+            </Button>
+            <Button variant="contained" color="warning" startIcon={<Settings size={16} />}>
               Edit Tenant
-            </button>
-          </div>
-        </div>
-      </div>
+            </Button>
+          </Stack>
+        </Stack>
+      </Box>
 
-      <div className="px-8 py-6">
-        {/* Tenant Header Card */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
-          <div className="flex items-start justify-between mb-6">
-            <div className="flex items-center gap-4">
-              <div className="w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center text-white text-2xl font-bold">
+      <Box sx={{ px: { xs: 3, md: 8 }, py: 4 }}>
+        <Card sx={{ p: { xs: 3, md: 4 }, mb: 4 }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems="center" justifyContent="space-between" sx={{ mb: 4 }}>
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Box
+                sx={{
+                  width: 64,
+                  height: 64,
+                  bgcolor: "primary.main",
+                  color: "common.white",
+                  borderRadius: 3,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontWeight: 700,
+                  fontSize: 20,
+                }}
+              >
                 AC
-              </div>
-              <div>
-                <h2 className="text-2xl font-semibold text-gray-900">Acme Corporation</h2>
-                <p className="text-gray-600 mt-1">ID: TNT-001</p>
-                <div className="flex items-center gap-2 mt-2">
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700">
-                    ● Active
-                  </span>
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-700">
-                    Enterprise
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
+              </Box>
+              <Box>
+                <Typography variant="h6" fontWeight={700} color="text.primary">
+                  Acme Corporation
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  ID: TNT-001
+                </Typography>
+                <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
+                  <Chip label="Active" size="small" color="success" />
+                  <Chip label="Enterprise" size="small" color="secondary" variant="outlined" />
+                </Stack>
+              </Box>
+            </Stack>
+          </Stack>
 
-          {/* Stats */}
-          <div className="grid grid-cols-4 gap-6">
-            <div className="bg-blue-50 rounded-lg p-4">
-              <div className="flex items-center gap-3 mb-2">
-                <Users className="w-5 h-5 text-blue-600" />
-                <span className="text-sm text-gray-600">Total Users</span>
-              </div>
-              <div className="text-3xl font-bold text-gray-900">47</div>
-              <div className="text-sm text-green-600 mt-1">+3 this month</div>
-            </div>
-            <div className="bg-green-50 rounded-lg p-4">
-              <div className="flex items-center gap-3 mb-2">
-                <UserCheck className="w-5 h-5 text-green-600" />
-                <span className="text-sm text-gray-600">Active Users</span>
-              </div>
-              <div className="text-3xl font-bold text-gray-900">42</div>
-              <div className="text-sm text-gray-600 mt-1">89% active rate</div>
-            </div>
-            <div className="bg-purple-50 rounded-lg p-4">
-              <div className="flex items-center gap-3 mb-2">
-                <Shield className="w-5 h-5 text-purple-600" />
-                <span className="text-sm text-gray-600">Roles</span>
-              </div>
-              <div className="text-3xl font-bold text-gray-900">8</div>
-              <div className="text-sm text-gray-600 mt-1">Custom roles</div>
-            </div>
-            <div className="bg-orange-50 rounded-lg p-4">
-              <div className="flex items-center gap-3 mb-2">
-                <Calendar className="w-5 h-5 text-orange-600" />
-                <span className="text-sm text-gray-600">Created</span>
-              </div>
-              <div className="text-3xl font-bold text-gray-900">Jan 15, 2024</div>
-              <div className="text-sm text-gray-600 mt-1">41 days ago</div>
-            </div>
-          </div>
-        </div>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
+            {[
+              { label: "Total Users", value: "47", caption: "+3 this month", icon: Users, color: "primary" },
+              { label: "Active Users", value: "42", caption: "89% active rate", icon: UserCheck, color: "success" },
+              { label: "Roles", value: "8", caption: "Custom roles", icon: Shield, color: "secondary" },
+              { label: "Created", value: "Jan 15, 2024", caption: "41 days ago", icon: Calendar, color: "warning" },
+            ].map((stat) => {
+              const Icon = stat.icon;
+              return (
+                <Card key={stat.label} variant="outlined" sx={{ p: 2.5, flex: 1, bgcolor: "grey.50" }}>
+                  <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1 }}>
+                    <Icon size={18} />
+                    <Typography variant="body2" color="text.secondary">
+                      {stat.label}
+                    </Typography>
+                  </Stack>
+                  <Typography variant="h5" fontWeight={700} color="text.primary">
+                    {stat.value}
+                  </Typography>
+                  <Typography variant="caption" color={stat.color + ".main"} sx={{ mt: 0.5, display: "block" }}>
+                    {stat.caption}
+                  </Typography>
+                </Card>
+              );
+            })}
+          </Stack>
+        </Card>
 
-        <div className="grid grid-cols-3 gap-6">
-          {/* Left Column - Basic Information & Security Settings */}
-          <div className="col-span-2 space-y-6">
-            {/* Basic Information */}
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Basic Information</h3>
-              <div className="grid grid-cols-2 gap-6">
-                <div>
-                  <label className="text-sm text-gray-600">Tenant Name</label>
-                  <p className="text-gray-900 font-medium mt-1">Acme Corporation</p>
-                </div>
-                <div>
-                  <label className="text-sm text-gray-600">Domain</label>
-                  <p className="text-gray-900 font-medium mt-1">acme.example.com</p>
-                </div>
-                <div>
-                  <label className="text-sm text-gray-600">Subscription Plan</label>
-                  <p className="text-gray-900 font-medium mt-1">Enterprise</p>
-                </div>
-                <div>
-                  <label className="text-sm text-gray-600">Status</label>
-                  <p className="text-gray-900 font-medium mt-1">Active</p>
-                </div>
-                <div>
-                  <label className="text-sm text-gray-600">Contact Email</label>
-                  <p className="text-gray-900 font-medium mt-1">admin@acme.example.com</p>
-                </div>
-                <div>
-                  <label className="text-sm text-gray-600">Phone</label>
-                  <p className="text-gray-900 font-medium mt-1">+1 (555) 123-4567</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Security Settings */}
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Security Settings</h3>
-              <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-                      <ShieldCheck className="w-5 h-5 text-green-600" />
-                    </div>
-                    <div>
-                      <h4 className="font-medium text-gray-900">Multi-Factor Authentication</h4>
-                      <p className="text-sm text-gray-600">Require MFA for all users</p>
-                    </div>
-                  </div>
-                  <label className="relative inline-flex items-center cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={mfaEnabled}
-                      onChange={(e) => setMfaEnabled(e.target.checked)}
-                      className="sr-only peer"
-                    />
-                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
-                  </label>
-                </div>
-
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
-                      <Clock className="w-5 h-5 text-orange-600" />
-                    </div>
-                    <div>
-                      <h4 className="font-medium text-gray-900">Session Timeout</h4>
-                      <p className="text-sm text-gray-600">Auto logout after 30 minutes</p>
-                    </div>
-                  </div>
-                  <span className="text-sm font-medium text-gray-900">30 min</span>
-                </div>
-
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                      <Key className="w-5 h-5 text-blue-600" />
-                    </div>
-                    <div>
-                      <h4 className="font-medium text-gray-900">Password Policy</h4>
-                      <p className="text-sm text-gray-600">Strong password requirements</p>
-                    </div>
-                  </div>
-                  <span className="text-sm font-medium text-green-600">Enabled</span>
-                </div>
-
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
-                      <Shield className="w-5 h-5 text-gray-600" />
-                    </div>
-                    <div>
-                      <h4 className="font-medium text-gray-900">IP Restrictions</h4>
-                      <p className="text-sm text-gray-600">Allow specific IP ranges only</p>
-                    </div>
-                  </div>
-                  <label className="relative inline-flex items-center cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={ipRestrictions}
-                      onChange={(e) => setIpRestrictions(e.target.checked)}
-                      className="sr-only peer"
-                    />
-                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                  </label>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column - Quick Actions, Recent Activity, Billing */}
-          <div className="space-y-6">
-            {/* Quick Actions */}
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
-              <div className="space-y-3">
-                <button className="w-full flex items-center gap-3 px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-                  <UserPlus className="w-5 h-5" />
-                  Add User
-                </button>
-                <button className="w-full flex items-center gap-3 px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50">
-                  <Shield className="w-5 h-5" />
-                  Manage Roles
-                </button>
-                <button className="w-full flex items-center gap-3 px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50">
-                  <BarChart className="w-5 h-5" />
-                  View Analytics
-                </button>
-                <button className="w-full flex items-center gap-3 px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50">
-                  <Download className="w-5 h-5" />
-                  Export Data
-                </button>
-              </div>
-            </div>
-
-            {/* Recent Activity */}
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold text-gray-900">Recent Activity</h3>
-                <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
-                  View All Activity
-                </button>
-              </div>
-              <div className="space-y-4">
-                {recentActivities.map((activity, index) => (
-                  <div key={index} className="flex items-start gap-3">
-                    <div className={`w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0`}>
-                      <activity.icon className={`w-4 h-4 ${activity.iconColor}`} />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-gray-900">{activity.title}</p>
-                      <p className="text-xs text-gray-600 mt-0.5">{activity.description}</p>
-                      <p className="text-xs text-gray-500 mt-1">{activity.time}</p>
-                    </div>
-                  </div>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3}>
+          <Stack spacing={3} sx={{ flex: 2 }}>
+            <Card sx={{ p: { xs: 3, md: 4 } }}>
+              <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 3 }}>
+                Basic Information
+              </Typography>
+              <Stack direction={{ xs: "column", md: "row" }} spacing={3} flexWrap="wrap">
+                {[
+                  { label: "Tenant Name", value: "Acme Corporation" },
+                  { label: "Domain", value: "acme.example.com" },
+                  { label: "Subscription Plan", value: "Enterprise" },
+                  { label: "Status", value: "Active" },
+                  { label: "Contact Email", value: "admin@acme.example.com" },
+                  { label: "Phone", value: "+1 (555) 123-4567" },
+                ].map((item) => (
+                  <Box key={item.label} sx={{ minWidth: { xs: "100%", md: "45%" } }}>
+                    <Typography variant="caption" color="text.secondary">
+                      {item.label}
+                    </Typography>
+                    <Typography variant="body1" fontWeight={600} color="text.primary" sx={{ mt: 0.5 }}>
+                      {item.value}
+                    </Typography>
+                  </Box>
                 ))}
-              </div>
-            </div>
+              </Stack>
+            </Card>
 
-            {/* Billing */}
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Billing</h3>
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Plan</span>
-                  <span className="text-sm font-medium text-gray-900">Enterprise</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Monthly Cost</span>
-                  <span className="text-sm font-medium text-gray-900">$299.00</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Next Billing</span>
-                  <span className="text-sm font-medium text-gray-900">Mar 15, 2024</span>
-                </div>
-                <div className="flex items-center justify-between pt-3 border-t border-gray-200">
-                  <span className="text-sm text-gray-600">Status</span>
-                  <span className="text-sm font-medium text-green-600">Paid</span>
-                </div>
-              </div>
-              <button className="w-full mt-4 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+            <Card sx={{ p: { xs: 3, md: 4 } }}>
+              <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 3 }}>
+                Security Settings
+              </Typography>
+              <Stack spacing={2}>
+                <Card variant="outlined" sx={{ p: 2.5, bgcolor: "grey.50" }}>
+                  <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2}>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Box
+                        sx={{
+                          width: 40,
+                          height: 40,
+                          bgcolor: "success.light",
+                          borderRadius: 2,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <ShieldCheck size={18} />
+                      </Box>
+                      <Box>
+                        <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                          Multi-Factor Authentication
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          Require MFA for all users
+                        </Typography>
+                      </Box>
+                    </Stack>
+                    <Switch checked={mfaEnabled} onChange={(e) => setMfaEnabled(e.target.checked)} />
+                  </Stack>
+                </Card>
+
+                <Card variant="outlined" sx={{ p: 2.5, bgcolor: "grey.50" }}>
+                  <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2}>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Box
+                        sx={{
+                          width: 40,
+                          height: 40,
+                          bgcolor: "warning.light",
+                          borderRadius: 2,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <Clock size={18} />
+                      </Box>
+                      <Box>
+                        <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                          Session Timeout
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          Auto logout after 30 minutes
+                        </Typography>
+                      </Box>
+                    </Stack>
+                    <Typography variant="body2" fontWeight={600} color="text.primary">
+                      30 min
+                    </Typography>
+                  </Stack>
+                </Card>
+
+                <Card variant="outlined" sx={{ p: 2.5, bgcolor: "grey.50" }}>
+                  <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2}>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Box
+                        sx={{
+                          width: 40,
+                          height: 40,
+                          bgcolor: "primary.light",
+                          borderRadius: 2,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <Key size={18} />
+                      </Box>
+                      <Box>
+                        <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                          Password Policy
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          Strong password requirements
+                        </Typography>
+                      </Box>
+                    </Stack>
+                    <Typography variant="body2" fontWeight={600} color="success.main">
+                      Enabled
+                    </Typography>
+                  </Stack>
+                </Card>
+
+                <Card variant="outlined" sx={{ p: 2.5, bgcolor: "grey.50" }}>
+                  <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2}>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Box
+                        sx={{
+                          width: 40,
+                          height: 40,
+                          bgcolor: "grey.200",
+                          borderRadius: 2,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <Shield size={18} />
+                      </Box>
+                      <Box>
+                        <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                          IP Restrictions
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          Allow specific IP ranges only
+                        </Typography>
+                      </Box>
+                    </Stack>
+                    <Switch checked={ipRestrictions} onChange={(e) => setIpRestrictions(e.target.checked)} />
+                  </Stack>
+                </Card>
+              </Stack>
+            </Card>
+          </Stack>
+
+          <Stack spacing={3} sx={{ flex: 1 }}>
+            <Card sx={{ p: { xs: 3, md: 4 } }}>
+              <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 3 }}>
+                Quick Actions
+              </Typography>
+              <Stack spacing={2}>
+                <Button variant="contained" startIcon={<UserPlus size={16} />} fullWidth>
+                  Add User
+                </Button>
+                <Button variant="outlined" startIcon={<Shield size={16} />} fullWidth>
+                  Manage Roles
+                </Button>
+                <Button variant="outlined" startIcon={<BarChart size={16} />} fullWidth>
+                  View Analytics
+                </Button>
+                <Button variant="outlined" startIcon={<Download size={16} />} fullWidth>
+                  Export Data
+                </Button>
+              </Stack>
+            </Card>
+
+            <Card sx={{ p: { xs: 3, md: 4 } }}>
+              <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 3 }}>
+                <Typography variant="h6" fontWeight={700} color="text.primary">
+                  Recent Activity
+                </Typography>
+                <Button variant="text" size="small">
+                  View All Activity
+                </Button>
+              </Stack>
+              <Stack spacing={2}>
+                {recentActivities.map((activity) => {
+                  const Icon = activity.icon;
+                  return (
+                    <Stack key={activity.title} direction="row" spacing={2} alignItems="flex-start">
+                      <Box
+                        sx={{
+                          width: 32,
+                          height: 32,
+                          borderRadius: "50%",
+                          bgcolor: "grey.100",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          color: activity.iconColor,
+                        }}
+                      >
+                        <Icon size={16} />
+                      </Box>
+                      <Box sx={{ flex: 1 }}>
+                        <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                          {activity.title}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary" display="block">
+                          {activity.description}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {activity.time}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  );
+                })}
+              </Stack>
+            </Card>
+
+            <Card sx={{ p: { xs: 3, md: 4 } }}>
+              <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 3 }}>
+                Billing
+              </Typography>
+              <Stack spacing={1.5}>
+                {[
+                  { label: "Plan", value: "Enterprise" },
+                  { label: "Monthly Cost", value: "$299.00" },
+                  { label: "Next Billing", value: "Mar 15, 2024" },
+                ].map((item) => (
+                  <Stack key={item.label} direction="row" justifyContent="space-between">
+                    <Typography variant="body2" color="text.secondary">
+                      {item.label}
+                    </Typography>
+                    <Typography variant="body2" fontWeight={600} color="text.primary">
+                      {item.value}
+                    </Typography>
+                  </Stack>
+                ))}
+                <Divider sx={{ my: 1 }} />
+                <Stack direction="row" justifyContent="space-between">
+                  <Typography variant="body2" color="text.secondary">
+                    Status
+                  </Typography>
+                  <Typography variant="body2" fontWeight={600} color="success.main">
+                    Paid
+                  </Typography>
+                </Stack>
+              </Stack>
+              <Button variant="outlined" fullWidth sx={{ mt: 2 }}>
                 Billing Details
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+              </Button>
+            </Card>
+          </Stack>
+        </Stack>
+      </Box>
+    </Box>
   );
 }
-
-// Import missing icon
-import { BarChart } from "lucide-react";

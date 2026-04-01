@@ -1,262 +1,215 @@
 import { Link } from "react-router";
+import { Box, Button, Chip, Divider, Grid, Paper, Stack, Typography, Avatar, TextField } from "@mui/material";
+import { AlertTriangle, Trash2 } from "lucide-react";
 
 export function EditRoleDetail() {
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Edit Role</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <Link to="/karnovate" className="text-blue-600 hover:underline">Home</Link>
-            <span>/</span>
-            <Link to="/karnovate" className="text-blue-600 hover:underline">IAM</Link>
-            <span>/</span>
-            <Link to="/karnovate/roles" className="text-blue-600 hover:underline">Roles</Link>
-            <span>/</span>
-            <span className="text-gray-900">Edit Role</span>
-          </nav>
-        </div>
-        <div className="flex gap-2">
-          <button className="px-4 py-2 text-blue-600 hover:bg-blue-50 rounded-lg flex items-center gap-2">
-            🔄 View History
-          </button>
-          <Link
-            to="/karnovate/roles"
-            className="px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg flex items-center gap-2"
-          >
+    <Box sx={{ p: 4 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700}>
+            Edit Role
+          </Typography>
+          <Stack direction="row" spacing={1} sx={{ mt: 0.5 }} alignItems="center">
+            <Typography component={Link} to="/karnovate" style={{ textDecoration: "none", color: "#1976d2" }}>
+              Home
+            </Typography>
+            <Typography color="text.secondary">/</Typography>
+            <Typography component={Link} to="/karnovate" style={{ textDecoration: "none", color: "#1976d2" }}>
+              IAM
+            </Typography>
+            <Typography color="text.secondary">/</Typography>
+            <Typography component={Link} to="/karnovate/roles" style={{ textDecoration: "none", color: "#1976d2" }}>
+              Roles
+            </Typography>
+            <Typography color="text.secondary">/</Typography>
+            <Typography color="text.primary">Edit Role</Typography>
+          </Stack>
+        </Box>
+        <Stack direction="row" spacing={1.5}>
+          <Button variant="text">View History</Button>
+          <Button component={Link} to="/karnovate/roles" variant="outlined">
             ← Back to Roles
-          </Link>
-        </div>
-      </div>
+          </Button>
+        </Stack>
+      </Stack>
 
-      <div className="grid grid-cols-3 gap-6">
-        {/* Main Content */}
-        <div className="col-span-2">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h2 className="text-xl font-bold text-gray-900 mb-2">Role Details</h2>
-            <p className="text-gray-600 mb-6">Editing: Senior Developer</p>
+      <Grid container spacing={3}>
+        <Grid item xs={12} md={8}>
+          <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>
+              Role Details
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+              Editing: Senior Developer
+            </Typography>
 
-            <div className="space-y-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Role Name <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  defaultValue="Senior Developer"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
+            <Stack spacing={3}>
+              <TextField
+                label="Role Name"
+                required
+                defaultValue="Senior Developer"
+                fullWidth
+              />
+              <TextField
+                label="Description"
+                multiline
+                rows={3}
+                fullWidth
+                defaultValue="Elevated permissions for code review, deployment, and team leadership responsibilities. Manages development workflows and code quality standards."
+              />
+              <Grid container spacing={2}>
+                <Grid item xs={12} md={6}>
+                  <TextField label="Department" defaultValue="Engineering" fullWidth />
+                </Grid>
+                <Grid item xs={12} md={6}>
+                  <TextField label="Status" defaultValue="Active" fullWidth />
+                </Grid>
+              </Grid>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Description</label>
-                <textarea
-                  rows={3}
-                  defaultValue="Elevated permissions for code review, deployment, and team leadership responsibilities. Manages development workflows and code quality standards."
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
+              <Divider />
+              <Stack direction="row" justifyContent="space-between" alignItems="center">
+                <Typography fontWeight={700}>Permissions</Typography>
+                <Button variant="contained" size="small">
+                  Modify Permissions
+                </Button>
+              </Stack>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Department</label>
-                  <input
-                    type="text"
-                    defaultValue="Engineering"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Status</label>
-                  <input
-                    type="text"
-                    defaultValue="Active"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                  />
-                </div>
-              </div>
-
-              <div className="pt-6 border-t border-gray-200">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-bold text-gray-900">Permissions</h3>
-                  <button className="px-3 py-1.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm flex items-center gap-2">
-                    ✏️ Modify Permissions
-                  </button>
-                </div>
-
-                <div className="space-y-4">
-                  {/* User Management */}
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <h4 className="font-medium text-gray-900">User Management</h4>
-                      <span className="text-sm text-gray-600">3 of 4 permissions</span>
-                    </div>
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="flex items-center gap-2 text-sm">
-                        <span className="text-green-600">✓</span>
-                        <span className="text-gray-700">View Users</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm">
-                        <span className="text-green-600">✓</span>
-                        <span className="text-gray-700">Create Users</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm">
-                        <span className="text-green-600">✓</span>
-                        <span className="text-gray-700">Edit Users</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm">
-                        <span className="text-gray-400">○</span>
-                        <span className="text-gray-400">Delete Users</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Repository Access */}
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <h4 className="font-medium text-gray-900">Repository Access</h4>
-                      <span className="text-sm text-gray-600">4 of 4 permissions</span>
-                    </div>
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="flex items-center gap-2 text-sm">
-                        <span className="text-green-600">✓</span>
-                        <span className="text-gray-700">Read Repository</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm">
-                        <span className="text-green-600">✓</span>
-                        <span className="text-gray-700">Write Repository</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm">
-                        <span className="text-green-600">✓</span>
-                        <span className="text-gray-700">Code Review</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm">
-                        <span className="text-green-600">✓</span>
-                        <span className="text-gray-700 flex items-center gap-2">
-                          Merge to Main
-                          <span className="px-1.5 py-0.5 bg-orange-100 text-orange-700 rounded text-xs">Elevated</span>
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Deployment */}
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <h4 className="font-medium text-gray-900">Deployment</h4>
-                      <span className="text-sm text-gray-600">2 of 4 permissions</span>
-                    </div>
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="flex items-center gap-2 text-sm">
-                        <span className="text-green-600">✓</span>
-                        <span className="text-gray-700">View Deployments</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm">
-                        <span className="text-gray-400">○</span>
-                        <span className="text-gray-400">Deploy to Staging</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm">
-                        <span className="text-gray-400">○</span>
-                        <span className="text-gray-400">Deploy to Production</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm">
-                        <span className="text-green-600">✓</span>
-                        <span className="text-gray-700">Rollback</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-6 border-t border-gray-200">
-                <button className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 flex items-center gap-2">
-                  🗑️ Delete Role
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Sidebar */}
-        <div className="space-y-6">
-          {/* Current Status */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Current Status</h3>
-
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Assigned Users</span>
-                <span className="font-bold text-blue-600 text-xl">24</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Total Permissions</span>
-                <span className="font-bold text-purple-600 text-xl">18</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Created</span>
-                <span className="text-sm text-gray-900">Jan 15, 2024</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Last Modified</span>
-                <span className="text-sm text-gray-900">Mar 8, 2024</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Assigned Users */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Assigned Users</h3>
-
-            <div className="space-y-3 mb-4">
               {[
-                { name: "John Smith", email: "john.smith@company.com", avatar: 12 },
-                { name: "Sarah Johnson", email: "sarah.johnson@company.com", avatar: 5 },
-                { name: "Mike Chen", email: "mike.chen@company.com", avatar: 7 },
-              ].map((user, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <img
-                    src={`https://i.pravatar.cc/150?img=${user.avatar}`}
-                    alt={user.name}
-                    className="w-8 h-8 rounded-full"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-gray-900 truncate">{user.name}</p>
-                    <p className="text-xs text-gray-600 truncate">{user.email}</p>
-                  </div>
-                </div>
+                {
+                  title: "User Management",
+                  count: "3 of 4 permissions",
+                  items: [
+                    { label: "View Users", active: true },
+                    { label: "Create Users", active: true },
+                    { label: "Edit Users", active: true },
+                    { label: "Delete Users", active: false },
+                  ],
+                },
+                {
+                  title: "Repository Access",
+                  count: "4 of 4 permissions",
+                  items: [
+                    { label: "Read Repository", active: true },
+                    { label: "Write Repository", active: true },
+                    { label: "Code Review", active: true },
+                    { label: "Merge to Main", active: true, tag: "Elevated" },
+                  ],
+                },
+                {
+                  title: "Deployment",
+                  count: "2 of 4 permissions",
+                  items: [
+                    { label: "View Deployments", active: true },
+                    { label: "Deploy to Staging", active: false },
+                    { label: "Deploy to Production", active: false },
+                    { label: "Rollback", active: true },
+                  ],
+                },
+              ].map((section) => (
+                <Box key={section.title}>
+                  <Stack direction="row" justifyContent="space-between" sx={{ mb: 1 }}>
+                    <Typography fontWeight={600}>{section.title}</Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {section.count}
+                    </Typography>
+                  </Stack>
+                  <Grid container spacing={1}>
+                    {section.items.map((item) => (
+                      <Grid item xs={12} md={6} key={item.label}>
+                        <Stack direction="row" spacing={1} alignItems="center">
+                          <Typography color={item.active ? "success.main" : "text.disabled"}>{item.active ? "✓" : "○"}</Typography>
+                          <Typography variant="body2" color={item.active ? "text.primary" : "text.disabled"}>
+                            {item.label}
+                          </Typography>
+                          {item.tag && <Chip label={item.tag} size="small" color="warning" />}
+                        </Stack>
+                      </Grid>
+                    ))}
+                  </Grid>
+                </Box>
               ))}
-            </div>
 
-            <Link
-              to="/karnovate/users"
-              className="text-sm text-blue-600 hover:underline flex items-center gap-1"
-            >
-              View All 24 Users →
-            </Link>
-          </div>
+              <Divider />
+              <Button variant="contained" color="error" startIcon={<Trash2 size={16} />}>
+                Delete Role
+              </Button>
+            </Stack>
+          </Paper>
+        </Grid>
 
-          {/* Warning */}
-          <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4">
-            <div className="flex items-start gap-2 mb-2">
-              <span className="text-yellow-600">⚠️</span>
-              <h4 className="font-bold text-yellow-900">Warning</h4>
-            </div>
-            <p className="text-sm text-yellow-900">
-              Modifying this role will affect 24 users. Changes will be logged in the audit trail.
-            </p>
-          </div>
-        </div>
-      </div>
+        <Grid item xs={12} md={4}>
+          <Stack spacing={3}>
+            <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+              <Typography fontWeight={700} sx={{ mb: 2 }}>
+                Current Status
+              </Typography>
+              <Stack spacing={1.5}>
+                {[
+                  { label: "Assigned Users", value: "24", color: "primary.main" },
+                  { label: "Total Permissions", value: "18", color: "secondary.main" },
+                  { label: "Created", value: "Jan 15, 2024" },
+                  { label: "Last Modified", value: "Mar 8, 2024" },
+                ].map((row) => (
+                  <Stack key={row.label} direction="row" justifyContent="space-between">
+                    <Typography variant="body2" color="text.secondary">
+                      {row.label}
+                    </Typography>
+                    <Typography variant="body2" fontWeight={700} color={row.color || "text.primary"}>
+                      {row.value}
+                    </Typography>
+                  </Stack>
+                ))}
+              </Stack>
+            </Paper>
 
-      <div className="flex justify-end gap-3 mt-6">
-        <button className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium">
-          Cancel
-        </button>
-        <button className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium">
-          Save Changes
-        </button>
-      </div>
-    </div>
+            <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+              <Typography fontWeight={700} sx={{ mb: 2 }}>
+                Assigned Users
+              </Typography>
+              <Stack spacing={2} sx={{ mb: 2 }}>
+                {[
+                  { name: "John Smith", email: "john.smith@company.com", avatar: 12 },
+                  { name: "Sarah Johnson", email: "sarah.johnson@company.com", avatar: 5 },
+                  { name: "Mike Chen", email: "mike.chen@company.com", avatar: 7 },
+                ].map((user) => (
+                  <Stack key={user.email} direction="row" spacing={1.5} alignItems="center">
+                    <Avatar src={`https://i.pravatar.cc/150?img=${user.avatar}`} />
+                    <Box sx={{ flex: 1 }}>
+                      <Typography variant="body2" fontWeight={600}>
+                        {user.name}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {user.email}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                ))}
+              </Stack>
+              <Button component={Link} to="/karnovate/users" size="small">
+                View All 24 Users →
+              </Button>
+            </Paper>
+
+            <Paper variant="outlined" sx={{ p: 2.5, borderRadius: 3, bgcolor: "warning.light" }}>
+              <Stack direction="row" spacing={1.5} alignItems="flex-start">
+                <AlertTriangle size={18} />
+                <Box>
+                  <Typography fontWeight={700}>Warning</Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    Modifying this role will affect 24 users. Changes will be logged in the audit trail.
+                  </Typography>
+                </Box>
+              </Stack>
+            </Paper>
+          </Stack>
+        </Grid>
+      </Grid>
+
+      <Stack direction="row" spacing={2} justifyContent="flex-end" sx={{ mt: 3 }}>
+        <Button variant="outlined">Cancel</Button>
+        <Button variant="contained">Save Changes</Button>
+      </Stack>
+    </Box>
   );
 }

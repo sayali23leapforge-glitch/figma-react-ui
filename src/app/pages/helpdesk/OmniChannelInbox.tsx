@@ -1,5 +1,29 @@
-import { Phone, Video, MoreVertical, Paperclip, Send, Smile, Mic, Search } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import {
+  Box,
+  Button,
+  Chip,
+  Divider,
+  Stack,
+  TextField,
+  Typography,
+  Avatar,
+} from "@mui/material";
+import {
+  Phone,
+  Video,
+  MoreVertical,
+  Paperclip,
+  Send,
+  Smile,
+  Mic,
+  Search,
+  MessageSquare,
+  Mail,
+  Globe,
+  Bot,
+  FileText,
+  Languages,
+} from "lucide-react";
 
 export function OmniChannelInbox() {
   const conversations = [
@@ -9,7 +33,7 @@ export function OmniChannelInbox() {
       message: "Hi, I need help with my recent order...",
       time: "2m",
       status: "Urgent",
-      statusBadge: "bg-red-100 text-red-700",
+      statusColor: "error" as const,
       unread: true,
       online: true,
     },
@@ -19,7 +43,7 @@ export function OmniChannelInbox() {
       message: "Thank you for the quick response!",
       time: "15m",
       status: "Resolved",
-      statusBadge: "bg-green-100 text-green-700",
+      statusColor: "success" as const,
       unread: false,
       online: false,
     },
@@ -29,7 +53,7 @@ export function OmniChannelInbox() {
       message: "Can I get a refund for my purchase?",
       time: "1h",
       status: "Pending",
-      statusBadge: "bg-yellow-100 text-yellow-700",
+      statusColor: "warning" as const,
       unread: true,
       online: true,
     },
@@ -39,7 +63,7 @@ export function OmniChannelInbox() {
       message: "Is a discount available?",
       time: "2h",
       status: "Open",
-      statusBadge: "bg-blue-100 text-blue-700",
+      statusColor: "info" as const,
       unread: false,
       online: false,
     },
@@ -49,7 +73,7 @@ export function OmniChannelInbox() {
       message: "When will my order be delivered?",
       time: "3h",
       status: "Open",
-      statusBadge: "bg-blue-100 text-blue-700",
+      statusColor: "info" as const,
       unread: false,
       online: false,
     },
@@ -59,7 +83,7 @@ export function OmniChannelInbox() {
       message: "Product inquiry about specifications",
       time: "5h",
       status: "Resolved",
-      statusBadge: "bg-green-100 text-green-700",
+      statusColor: "success" as const,
       unread: false,
       online: false,
     },
@@ -90,290 +114,225 @@ export function OmniChannelInbox() {
   ];
 
   return (
-    <div className="flex h-screen bg-gray-50">
-      {/* Conversations List */}
-      <div className="w-96 bg-white border-r border-gray-200 flex flex-col">
-        <div className="p-4 border-b border-gray-200">
-          <h2 className="font-bold text-gray-900 text-lg mb-4">Omnichannel Inbox</h2>
-          
-          <div className="relative mb-4">
-            <input
-              type="text"
-              placeholder="Search conversations..."
-              className="w-full px-4 py-2 pl-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            />
-            <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          </div>
+    <Box sx={{ display: "flex", height: "100vh", backgroundColor: "#f8fafc" }}>
+      <Box sx={{ width: 360, backgroundColor: "#fff", borderRight: "1px solid #e5e7eb", display: "flex", flexDirection: "column" }}>
+        <Box sx={{ p: 2, borderBottom: "1px solid #e5e7eb" }}>
+          <Typography variant="h6" fontWeight={700} mb={2}>
+            Omnichannel Inbox
+          </Typography>
+          <Box sx={{ position: "relative", mb: 2 }}>
+            <TextField fullWidth size="small" placeholder="Search conversations..." />
+            <Search size={16} style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: "#9ca3af" }} />
+          </Box>
+          <Stack direction="row" spacing={1} flexWrap="wrap">
+            <Button variant="contained" size="small">All (68)</Button>
+            <Button variant="outlined" size="small" startIcon={<MessageSquare size={14} />}>
+              WhatsApp (12)
+            </Button>
+            <Button variant="outlined" size="small" startIcon={<Mail size={14} />}>
+              Email (18)
+            </Button>
+            <Button variant="outlined" size="small" startIcon={<Globe size={14} />}>
+              Web (5)
+            </Button>
+          </Stack>
+        </Box>
 
-          <div className="flex gap-2">
-            <button className="px-3 py-1 bg-blue-500 text-white rounded text-sm">All (68)</button>
-            <button className="px-3 py-1 text-gray-700 hover:bg-gray-100 rounded text-sm flex items-center gap-1">
-              💬 WhatsApp (12)
-            </button>
-            <button className="px-3 py-1 text-gray-700 hover:bg-gray-100 rounded text-sm flex items-center gap-1">
-              ✉️ Email (18)
-            </button>
-            <button className="px-3 py-1 text-gray-700 hover:bg-gray-100 rounded text-sm">
-              💬 (5)
-            </button>
-          </div>
-        </div>
-
-        <div className="flex-1 overflow-auto">
+        <Box sx={{ flex: 1, overflow: "auto" }}>
           {conversations.map((conv, i) => (
-            <div
-              key={i}
-              className={`p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer ${
-                i === 0 ? "bg-blue-50" : ""
-              }`}
+            <Box
+              key={conv.name}
+              sx={{
+                p: 2,
+                borderBottom: "1px solid #e5e7eb",
+                backgroundColor: i === 0 ? "#eff6ff" : "transparent",
+              }}
             >
-              <div className="flex items-start gap-3">
-                <div className="relative">
-                  <Avatar>
-                    <AvatarImage src={conv.avatar} />
-                    <AvatarFallback>{conv.name[0]}</AvatarFallback>
-                  </Avatar>
+              <Stack direction="row" spacing={2} alignItems="flex-start">
+                <Box sx={{ position: "relative" }}>
+                  <Avatar src={conv.avatar} />
                   {conv.online && (
-                    <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+                    <Box sx={{ position: "absolute", bottom: 0, right: 0, width: 10, height: 10, borderRadius: "50%", backgroundColor: "#22c55e", border: "2px solid #fff" }} />
                   )}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between mb-1">
-                    <h3 className="font-medium text-gray-900 truncate">{conv.name}</h3>
-                    <span className="text-xs text-gray-500">{conv.time}</span>
-                  </div>
-                  <p className="text-sm text-gray-600 truncate mb-2">{conv.message}</p>
-                  <div className="flex items-center gap-2">
-                    <span className={`px-2 py-0.5 rounded text-xs font-medium ${conv.statusBadge}`}>
-                      {conv.status}
-                    </span>
-                    {conv.unread && <div className="w-2 h-2 bg-red-500 rounded-full"></div>}
-                  </div>
-                </div>
-              </div>
-            </div>
+                </Box>
+                <Box flex={1} minWidth={0}>
+                  <Stack direction="row" justifyContent="space-between" alignItems="center" mb={0.5}>
+                    <Typography fontWeight={600} noWrap>{conv.name}</Typography>
+                    <Typography variant="caption" color="text.secondary">{conv.time}</Typography>
+                  </Stack>
+                  <Typography variant="body2" color="text.secondary" noWrap mb={1}>
+                    {conv.message}
+                  </Typography>
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <Chip label={conv.status} color={conv.statusColor} size="small" />
+                    {conv.unread && <Box sx={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "#ef4444" }} />}
+                  </Stack>
+                </Box>
+              </Stack>
+            </Box>
           ))}
-        </div>
-      </div>
+        </Box>
+      </Box>
 
-      {/* Chat Area */}
-      <div className="flex-1 flex flex-col">
-        {/* Chat Header */}
-        <div className="bg-white border-b border-gray-200 p-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="relative">
-                <Avatar className="w-12 h-12">
-                  <AvatarImage src="https://i.pravatar.cc/150?img=5" />
-                  <AvatarFallback>SJ</AvatarFallback>
-                </Avatar>
-                <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
-              </div>
-              <div>
-                <h3 className="font-bold text-gray-900">Sarah Johnson</h3>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm text-green-600">● Online</span>
-                  <span className="text-sm text-gray-500">• Customer ID: #CUS-1234</span>
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <button className="p-2 hover:bg-gray-100 rounded-lg">
-                <Phone className="w-5 h-5 text-gray-600" />
-              </button>
-              <button className="p-2 hover:bg-gray-100 rounded-lg">
-                <Video className="w-5 h-5 text-gray-600" />
-              </button>
-              <button className="p-2 hover:bg-gray-100 rounded-lg">
-                <MoreVertical className="w-5 h-5 text-gray-600" />
-              </button>
-            </div>
-          </div>
-        </div>
+      <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
+        <Box sx={{ backgroundColor: "#fff", borderBottom: "1px solid #e5e7eb", p: 2 }}>
+          <Stack direction="row" justifyContent="space-between" alignItems="center">
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Box sx={{ position: "relative" }}>
+                <Avatar src="https://i.pravatar.cc/150?img=5" sx={{ width: 48, height: 48 }} />
+                <Box sx={{ position: "absolute", bottom: 0, right: 0, width: 10, height: 10, borderRadius: "50%", backgroundColor: "#22c55e", border: "2px solid #fff" }} />
+              </Box>
+              <Box>
+                <Typography fontWeight={700}>Sarah Johnson</Typography>
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <Typography variant="body2" color="#16a34a">Online</Typography>
+                  <Typography variant="body2" color="text.secondary">� Customer ID: #CUS-1234</Typography>
+                </Stack>
+              </Box>
+            </Stack>
+            <Stack direction="row" spacing={1}>
+              <Button variant="text" sx={{ minWidth: 40 }}><Phone size={18} /></Button>
+              <Button variant="text" sx={{ minWidth: 40 }}><Video size={18} /></Button>
+              <Button variant="text" sx={{ minWidth: 40 }}><MoreVertical size={18} /></Button>
+            </Stack>
+          </Stack>
+        </Box>
 
-        <div className="bg-gray-100 px-4 py-2">
-          <p className="text-sm text-gray-600 text-center">Today, 10:45 AM</p>
-        </div>
+        <Box sx={{ backgroundColor: "#f1f5f9", px: 2, py: 1 }}>
+          <Typography variant="body2" color="text.secondary" align="center">Today, 10:45 AM</Typography>
+        </Box>
 
-        {/* Messages */}
-        <div className="flex-1 overflow-auto p-6 space-y-4">
-          {messages.map((msg, i) => (
-            <div key={i} className={`flex ${msg.isCustomer ? "justify-start" : "justify-end"}`}>
-              {msg.isCustomer && (
-                <Avatar className="w-8 h-8 mr-2">
-                  <AvatarImage src="https://i.pravatar.cc/150?img=5" />
-                  <AvatarFallback>SJ</AvatarFallback>
-                </Avatar>
-              )}
-              <div className={`max-w-md ${msg.isCustomer ? "" : "flex flex-col items-end"}`}>
-                <div
-                  className={`rounded-lg p-3 ${
-                    msg.isCustomer ? "bg-white border border-gray-200" : "bg-blue-500 text-white"
-                  }`}
-                >
-                  <p className="text-sm">{msg.text}</p>
-                </div>
-                <span className="text-xs text-gray-500 mt-1">{msg.time}</span>
-              </div>
-              {!msg.isCustomer && (
-                <Avatar className="w-8 h-8 ml-2">
-                  <AvatarImage src="https://i.pravatar.cc/150?img=7" />
-                  <AvatarFallback>AG</AvatarFallback>
-                </Avatar>
-              )}
-            </div>
-          ))}
+        <Box sx={{ flex: 1, overflow: "auto", p: 3 }}>
+          <Stack spacing={2}>
+            {messages.map((msg, i) => (
+              <Stack key={i} direction="row" spacing={2} justifyContent={msg.isCustomer ? "flex-start" : "flex-end"}>
+                {msg.isCustomer && <Avatar src="https://i.pravatar.cc/150?img=5" sx={{ width: 32, height: 32 }} />}
+                <Box sx={{ maxWidth: 520, textAlign: msg.isCustomer ? "left" : "right" }}>
+                  <Box
+                    sx={{
+                      backgroundColor: msg.isCustomer ? "#fff" : "#3b82f6",
+                      color: msg.isCustomer ? "text.primary" : "#fff",
+                      borderRadius: 2,
+                      p: 2,
+                      border: msg.isCustomer ? "1px solid #e5e7eb" : "none",
+                    }}
+                  >
+                    <Typography variant="body2">{msg.text}</Typography>
+                  </Box>
+                  <Typography variant="caption" color="text.secondary" mt={0.5} display="block">
+                    {msg.time}
+                  </Typography>
+                </Box>
+                {!msg.isCustomer && <Avatar src="https://i.pravatar.cc/150?img=7" sx={{ width: 32, height: 32 }} />}
+              </Stack>
+            ))}
 
-          <div className="flex justify-start">
-            <Avatar className="w-8 h-8 mr-2">
-              <AvatarImage src="https://i.pravatar.cc/150?img=5" />
-              <AvatarFallback>SJ</AvatarFallback>
-            </Avatar>
-            <div className="flex items-center gap-1 bg-white border border-gray-200 rounded-lg px-3 py-2">
-              <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></span>
-              <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></span>
-              <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "0.4s" }}></span>
-              <span className="text-xs text-gray-500 ml-2">Sarah is typing...</span>
-            </div>
-          </div>
-        </div>
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Avatar src="https://i.pravatar.cc/150?img=5" sx={{ width: 32, height: 32 }} />
+              <Box sx={{ backgroundColor: "#fff", border: "1px solid #e5e7eb", borderRadius: 2, px: 2, py: 1.5, display: "flex", alignItems: "center", gap: 1 }}>
+                <Box sx={{ width: 6, height: 6, borderRadius: "50%", backgroundColor: "#9ca3af" }} />
+                <Box sx={{ width: 6, height: 6, borderRadius: "50%", backgroundColor: "#9ca3af" }} />
+                <Box sx={{ width: 6, height: 6, borderRadius: "50%", backgroundColor: "#9ca3af" }} />
+                <Typography variant="caption" color="text.secondary">Sarah is typing...</Typography>
+              </Box>
+            </Stack>
+          </Stack>
+        </Box>
 
-        {/* Message Input */}
-        <div className="bg-white border-t border-gray-200 p-4">
-          <div className="flex items-center gap-2 mb-2 text-xs text-gray-600">
-            <button className="flex items-center gap-1 hover:text-blue-600">
-              🤖 AI Suggestions
-            </button>
-            <button className="flex items-center gap-1 hover:text-blue-600">
-              📄 Templates
-            </button>
-            <button className="flex items-center gap-1 hover:text-blue-600">
-              🌐 Translate
-            </button>
-          </div>
-          <div className="flex items-center gap-2">
-            <button className="p-2 hover:bg-gray-100 rounded-lg">
-              <Paperclip className="w-5 h-5 text-gray-600" />
-            </button>
-            <button className="p-2 hover:bg-gray-100 rounded-lg">
-              <Smile className="w-5 h-5 text-gray-600" />
-            </button>
-            <input
-              type="text"
-              placeholder="Type your message..."
-              className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            />
-            <button className="p-2 hover:bg-gray-100 rounded-lg">
-              <Mic className="w-5 h-5 text-gray-600" />
-            </button>
-            <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 flex items-center gap-2">
-              <Send className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      </div>
+        <Box sx={{ backgroundColor: "#fff", borderTop: "1px solid #e5e7eb", p: 2 }}>
+          <Stack direction="row" spacing={1} alignItems="center" mb={1}>
+            <Button variant="text" startIcon={<Bot size={14} />}>
+              AI Suggestions
+            </Button>
+            <Button variant="text" startIcon={<FileText size={14} />}>
+              Templates
+            </Button>
+            <Button variant="text" startIcon={<Languages size={14} />}>
+              Translate
+            </Button>
+          </Stack>
+          <Stack direction="row" spacing={1} alignItems="center">
+            <Button variant="text" sx={{ minWidth: 40 }}><Paperclip size={18} /></Button>
+            <Button variant="text" sx={{ minWidth: 40 }}><Smile size={18} /></Button>
+            <TextField fullWidth size="small" placeholder="Type your message..." />
+            <Button variant="text" sx={{ minWidth: 40 }}><Mic size={18} /></Button>
+            <Button variant="contained" startIcon={<Send size={16} />}>
+              Send
+            </Button>
+          </Stack>
+        </Box>
+      </Box>
 
-      {/* Customer Profile Sidebar */}
-      <div className="w-80 bg-white border-l border-gray-200 p-6">
-        <div className="text-center mb-6">
-          <Avatar className="w-24 h-24 mx-auto mb-4">
-            <AvatarImage src="https://i.pravatar.cc/150?img=5" />
-            <AvatarFallback>SJ</AvatarFallback>
-          </Avatar>
-          <h3 className="font-bold text-gray-900 text-lg mb-1">Sarah Johnson</h3>
-          <p className="text-sm text-gray-600 mb-3">Premium Customer</p>
-          <div className="flex items-center justify-center gap-2">
-            <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">Active</span>
-            <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs font-medium">VIP</span>
-          </div>
-        </div>
+      <Box sx={{ width: 320, backgroundColor: "#fff", borderLeft: "1px solid #e5e7eb", p: 3, overflow: "auto" }}>
+        <Box textAlign="center" mb={3}>
+          <Avatar src="https://i.pravatar.cc/150?img=5" sx={{ width: 80, height: 80, mx: "auto", mb: 2 }} />
+          <Typography variant="h6" fontWeight={700}>Sarah Johnson</Typography>
+          <Typography variant="body2" color="text.secondary">Premium Customer</Typography>
+          <Stack direction="row" spacing={1} justifyContent="center" mt={2}>
+            <Chip label="Active" color="success" size="small" />
+            <Chip label="VIP" color="secondary" size="small" />
+          </Stack>
+        </Box>
 
-        <div className="space-y-6">
-          <div>
-            <h4 className="font-bold text-gray-900 mb-3">CONTACT INFORMATION</h4>
-            <div className="space-y-2 text-sm">
-              <div className="flex items-center gap-2">
-                <span className="text-gray-500">✉️</span>
-                <span className="text-gray-700">sarah.j@email.com</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-gray-500">📱</span>
-                <span className="text-gray-700">+1 (555) 123-4567</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-gray-500">📍</span>
-                <span className="text-gray-700">New York, USA</span>
-              </div>
-            </div>
-          </div>
+        <Stack spacing={3}>
+          <Box>
+            <Typography variant="overline">Contact Information</Typography>
+            <Stack spacing={1} mt={1}>
+              <Typography variant="body2" color="text.secondary">Email: sarah.j@email.com</Typography>
+              <Typography variant="body2" color="text.secondary">Phone: +1 (555) 123-4567</Typography>
+              <Typography variant="body2" color="text.secondary">Location: New York, USA</Typography>
+            </Stack>
+          </Box>
 
-          <div>
-            <h4 className="font-bold text-gray-900 mb-3">CUSTOMER STATS</h4>
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Total Orders</span>
-                <span className="font-bold text-gray-900">24</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Total Spent</span>
-                <span className="font-bold text-gray-900">$3,450</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Member Since</span>
-                <span className="font-bold text-gray-900">Jan 2023</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Satisfaction</span>
-                <span className="font-bold text-green-600">98%</span>
-              </div>
-            </div>
-          </div>
+          <Box>
+            <Typography variant="overline">Customer Stats</Typography>
+            <Stack spacing={1} mt={1}>
+              {[
+                { label: "Total Orders", value: "24" },
+                { label: "Total Spent", value: "$3,450" },
+                { label: "Member Since", value: "Jan 2023" },
+                { label: "Satisfaction", value: "98%" },
+              ].map((item) => (
+                <Stack direction="row" justifyContent="space-between" key={item.label}>
+                  <Typography variant="body2" color="text.secondary">{item.label}</Typography>
+                  <Typography variant="body2" fontWeight={600}>{item.value}</Typography>
+                </Stack>
+              ))}
+            </Stack>
+          </Box>
 
-          <div>
-            <h4 className="font-bold text-gray-900 mb-3">RECENT ORDERS</h4>
-            <div className="space-y-3">
-              <div className="bg-gray-50 rounded-lg p-3">
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-medium text-gray-900 text-sm">ORD-45678</span>
-                  <span className="px-2 py-0.5 bg-yellow-100 text-yellow-700 rounded text-xs">Processing</span>
-                </div>
-                <p className="text-xs text-gray-600 mb-1">Laptop + Accessories</p>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-gray-500">3 days ago</span>
-                  <span className="font-medium text-gray-900">$1,299</span>
-                </div>
-              </div>
+          <Box>
+            <Typography variant="overline">Recent Orders</Typography>
+            <Stack spacing={2} mt={1}>
+              {[
+                { id: "ORD-45678", status: "Processing", statusColor: "warning" as const, desc: "Laptop + Accessories", time: "3 days ago", amount: "$1,299" },
+                { id: "ORD-45123", status: "Delivered", statusColor: "success" as const, desc: "Wireless Mouse", time: "1 week ago", amount: "$49" },
+              ].map((order) => (
+                <Box key={order.id} sx={{ backgroundColor: "#f8fafc", borderRadius: 2, p: 2 }}>
+                  <Stack direction="row" justifyContent="space-between" alignItems="center" mb={0.5}>
+                    <Typography variant="body2" fontWeight={600}>{order.id}</Typography>
+                    <Chip label={order.status} color={order.statusColor} size="small" />
+                  </Stack>
+                  <Typography variant="caption" color="text.secondary">{order.desc}</Typography>
+                  <Stack direction="row" justifyContent="space-between" mt={1}>
+                    <Typography variant="caption" color="text.secondary">{order.time}</Typography>
+                    <Typography variant="caption" fontWeight={600}>{order.amount}</Typography>
+                  </Stack>
+                </Box>
+              ))}
+            </Stack>
+          </Box>
 
-              <div className="bg-gray-50 rounded-lg p-3">
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-medium text-gray-900 text-sm">ORD-45123</span>
-                  <span className="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs">Delivered</span>
-                </div>
-                <p className="text-xs text-gray-600 mb-1">Wireless Mouse</p>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-gray-500">1 week ago</span>
-                  <span className="font-medium text-gray-900">$49</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h4 className="font-bold text-gray-900 mb-3">QUICK ACTIONS</h4>
-            <div className="space-y-2">
-              <button className="w-full px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 text-sm">
-                View Full Profile
-              </button>
-              <button className="w-full px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 text-sm">
-                Order History
-              </button>
-              <button className="w-full px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 text-sm">
-                Add Note
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+          <Box>
+            <Typography variant="overline">Quick Actions</Typography>
+            <Stack spacing={1} mt={1}>
+              <Button variant="contained">View Full Profile</Button>
+              <Button variant="outlined">Order History</Button>
+              <Button variant="outlined">Add Note</Button>
+            </Stack>
+          </Box>
+        </Stack>
+      </Box>
+    </Box>
   );
 }

@@ -1,14 +1,17 @@
 import { useState } from "react";
-import { AlertCircle, Download, X, FileText, Users, Shield, User, Chrome, MapPin, Clock } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Link } from "react-router";
+import { AlertCircle, Download, X, FileText, Shield, User, Clock } from "lucide-react";
 import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "../../components/ui/sheet";
+  Box,
+  Button,
+  Chip,
+  Drawer,
+  Grid,
+  IconButton,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { Link } from "react-router";
 
 export function AuditLogsWithDetails() {
   const [selectedEvent, setSelectedEvent] = useState<any>(null);
@@ -21,10 +24,10 @@ export function AuditLogsWithDetails() {
   };
 
   const stats = [
-    { icon: FileText, label: "Total Events", value: "127", color: "text-blue-600", bg: "bg-blue-100" },
-    { icon: X, label: "Failed Attempts", value: "5", color: "text-red-600", bg: "bg-red-100" },
-    { icon: Shield, label: "Unique IPs", value: "3", color: "text-purple-600", bg: "bg-purple-100" },
-    { icon: Clock, label: "Time Span", value: "2m", color: "text-orange-600", bg: "bg-orange-100" },
+    { icon: FileText, label: "Total Events", value: "127", color: "primary.light" },
+    { icon: X, label: "Failed Attempts", value: "5", color: "error.light" },
+    { icon: Shield, label: "Unique IPs", value: "3", color: "secondary.light" },
+    { icon: Clock, label: "Time Span", value: "2m", color: "warning.light" },
   ];
 
   const events = [
@@ -42,7 +45,7 @@ export function AuditLogsWithDetails() {
       timestamp: "2 minutes ago",
       timestampFull: "2024-01-15 14:23:45 UTC",
       status: "FAILED",
-      statusColor: "bg-red-100 text-red-700",
+      statusColor: "error",
       failureReason: "Invalid credentials provided. Password does not match user's data.",
       sessionId: "sess_6f4a3b2c1d",
       attemptNumber: 3,
@@ -61,7 +64,7 @@ export function AuditLogsWithDetails() {
       timestamp: "3 minutes ago",
       timestampFull: "2024-01-15 14:22:30 UTC",
       status: "FAILED",
-      statusColor: "bg-red-100 text-red-700",
+      statusColor: "error",
       failureReason: "Invalid credentials provided. Password does not match user's data.",
       sessionId: "sess_5e3b2c1a9f",
       attemptNumber: 2,
@@ -80,7 +83,7 @@ export function AuditLogsWithDetails() {
       timestamp: "3 minutes ago",
       timestampFull: "2024-01-15 14:21:15 UTC",
       status: "FAILED",
-      statusColor: "bg-red-100 text-red-700",
+      statusColor: "error",
       failureReason: "Invalid credentials provided. Password does not match user's data.",
       sessionId: "sess_4d2a1b0c8e",
       attemptNumber: 1,
@@ -99,7 +102,7 @@ export function AuditLogsWithDetails() {
       timestamp: "4 minutes ago",
       timestampFull: "2024-01-15 14:20:00 UTC",
       status: "FAILED",
-      statusColor: "bg-red-100 text-red-700",
+      statusColor: "error",
       failureReason: "Invalid credentials provided. Password does not match user's data.",
       sessionId: "sess_3c1a0b9d7f",
       attemptNumber: 4,
@@ -107,274 +110,312 @@ export function AuditLogsWithDetails() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Audit Logs</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/iam" className="hover:text-gray-700">IAM</Link>
-              <span>/</span>
-              <span className="text-gray-900">Audit Logs</span>
-            </nav>
-          </div>
-          <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-            <Download className="w-4 h-4 mr-2" />
+    <Box sx={{ minHeight: "100vh", bgcolor: "grey.50" }}>
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "grey.200", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ md: "center" }}>
+          <Box>
+            <Typography variant="h4" fontWeight={700}>
+              Audit Logs
+            </Typography>
+            <Stack direction="row" spacing={1} sx={{ mt: 1 }} alignItems="center">
+              <Typography component={Link} to="/karnovate" style={{ textDecoration: "none", color: "#64748b" }}>
+                Home
+              </Typography>
+              <Typography color="text.secondary">/</Typography>
+              <Typography component={Link} to="/karnovate/iam" style={{ textDecoration: "none", color: "#64748b" }}>
+                IAM
+              </Typography>
+              <Typography color="text.secondary">/</Typography>
+              <Typography color="text.primary">Audit Logs</Typography>
+            </Stack>
+          </Box>
+          <Button variant="contained" color="warning" startIcon={<Download size={16} />}>
             Export Logs
           </Button>
-        </div>
-      </div>
+        </Stack>
+      </Box>
 
-      <div className="p-8">
-        {/* Filter Alert */}
-        <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6">
-          <div className="flex items-start gap-3">
-            <div className="bg-red-100 p-2 rounded-lg">
-              <AlertCircle className="w-5 h-5 text-red-600" />
-            </div>
-            <div className="flex-1">
-              <h3 className="font-semibold text-gray-900 mb-1">Filtered by Alert - CRITICAL</h3>
-              <p className="text-sm text-gray-700">
+      <Box sx={{ p: 4 }}>
+        <Paper variant="outlined" sx={{ p: 2.5, borderRadius: 3, mb: 3, bgcolor: "error.light" }}>
+          <Stack direction="row" spacing={2}>
+            <Box
+              sx={{
+                width: 40,
+                height: 40,
+                bgcolor: "error.main",
+                color: "common.white",
+                borderRadius: 2,
+                display: "grid",
+                placeItems: "center",
+              }}
+            >
+              <AlertCircle size={18} />
+            </Box>
+            <Box sx={{ flex: 1 }}>
+              <Typography fontWeight={700}>Filtered by Alert - CRITICAL</Typography>
+              <Typography variant="body2" sx={{ mt: 0.5 }}>
                 Showing audit logs related to: <strong>Multiple Failed Login Attempts</strong> - sarah.johnson@company.com
-              </p>
-              <Link to="/karnovate/audit-logs" className="text-sm text-blue-600 hover:text-blue-700 inline-flex items-center gap-1 mt-2">
+              </Typography>
+              <Button component={Link} to="/karnovate/audit-logs" variant="text" sx={{ mt: 1 }}>
                 ← Back to All Logs
-              </Link>
-            </div>
-          </div>
-        </div>
+              </Button>
+            </Box>
+          </Stack>
+        </Paper>
 
-        {/* Active Filters */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="font-semibold text-gray-900">Active Filters</h3>
-            <Button variant="link" className="text-blue-600 hover:text-blue-700 text-sm">
-              Clear All
-            </Button>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Badge className="bg-blue-100 text-blue-700 px-3 py-1">
-              User: {filterSummary.user}
-              <X className="w-3 h-3 ml-2" />
-            </Badge>
-            <Badge className="bg-purple-100 text-purple-700 px-3 py-1">
-              Event: {filterSummary.event}
-              <X className="w-3 h-3 ml-2" />
-            </Badge>
-            <Badge className="bg-green-100 text-green-700 px-3 py-1">
-              IP: {filterSummary.ipRange}
-              <X className="w-3 h-3 ml-2" />
-            </Badge>
-            <Badge className="bg-orange-100 text-orange-700 px-3 py-1">
-              Time: {filterSummary.timeRange}
-              <X className="w-3 h-3 ml-2" />
-            </Badge>
-            <Button variant="outline" size="sm" className="h-7">
+        <Paper variant="outlined" sx={{ p: 2.5, borderRadius: 3, mb: 3 }}>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+            <Typography fontWeight={700}>Active Filters</Typography>
+            <Button variant="text">Clear All</Button>
+          </Stack>
+          <Stack direction="row" spacing={1} flexWrap="wrap">
+            <Chip label={`User: ${filterSummary.user}`} color="info" onDelete={() => {}} />
+            <Chip label={`Event: ${filterSummary.event}`} color="secondary" onDelete={() => {}} />
+            <Chip label={`IP: ${filterSummary.ipRange}`} color="success" onDelete={() => {}} />
+            <Chip label={`Time: ${filterSummary.timeRange}`} color="warning" onDelete={() => {}} />
+            <Button variant="outlined" size="small">
               + Add Filter
             </Button>
-          </div>
-        </div>
+          </Stack>
+        </Paper>
 
-        {/* Stats Row */}
-        <div className="grid grid-cols-4 gap-6 mb-6">
-          {stats.map((stat, index) => {
+        <Grid container spacing={3} sx={{ mb: 3 }}>
+          {stats.map((stat) => {
             const Icon = stat.icon;
             return (
-              <div key={index} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-                <div className="flex items-center gap-3 mb-2">
-                  <div className={`${stat.bg} p-2 rounded-lg`}>
-                    <Icon className={`w-5 h-5 ${stat.color}`} />
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold text-gray-900">{stat.value}</p>
-                    <p className="text-sm text-gray-600">{stat.label}</p>
-                  </div>
-                </div>
-              </div>
+              <Grid item xs={12} md={3} key={stat.label}>
+                <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <Box
+                      sx={{
+                        width: 40,
+                        height: 40,
+                        bgcolor: stat.color,
+                        borderRadius: 2,
+                        display: "grid",
+                        placeItems: "center",
+                      }}
+                    >
+                      <Icon size={18} />
+                    </Box>
+                    <Box>
+                      <Typography variant="h5" fontWeight={700}>
+                        {stat.value}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {stat.label}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                </Paper>
+              </Grid>
             );
           })}
-        </div>
+        </Grid>
 
-        {/* Export Options */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
-          <div className="flex items-center gap-3">
-            <span className="text-sm font-medium text-gray-700">Export Options</span>
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm">CSV</Button>
-              <Button variant="outline" size="sm">JSON</Button>
-              <Button variant="outline" size="sm">PDF</Button>
-            </div>
-          </div>
-        </div>
+        <Paper variant="outlined" sx={{ p: 2, borderRadius: 3, mb: 3 }}>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Typography fontWeight={600}>Export Options</Typography>
+            <Stack direction="row" spacing={1}>
+              <Button variant="outlined" size="small">
+                CSV
+              </Button>
+              <Button variant="outlined" size="small">
+                JSON
+              </Button>
+              <Button variant="outlined" size="small">
+                PDF
+              </Button>
+            </Stack>
+          </Stack>
+        </Paper>
 
-        {/* Event Timeline */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <FileText className="w-5 h-5 text-gray-600" />
-              <h2 className="text-lg font-semibold text-gray-900">Event Timeline</h2>
-            </div>
-            <Button variant="ghost" size="sm">
-              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-              </svg>
+        <Paper variant="outlined" sx={{ borderRadius: 3 }}>
+          <Stack direction="row" spacing={2} alignItems="center" sx={{ px: 3, py: 2, borderBottom: "1px solid", borderColor: "grey.200" }}>
+            <FileText size={18} />
+            <Typography variant="h6" fontWeight={700}>
+              Event Timeline
+            </Typography>
+            <Button variant="text" sx={{ ml: "auto" }}>
               Settings
             </Button>
-          </div>
+          </Stack>
 
-          <div className="divide-y divide-gray-200">
+          <Box>
             {events.map((event) => (
-              <div 
-                key={event.id} 
-                className="p-6 hover:bg-gray-50 cursor-pointer transition-colors"
+              <Box
+                key={event.id}
+                sx={{
+                  p: 3,
+                  borderBottom: "1px solid",
+                  borderColor: "grey.200",
+                  cursor: "pointer",
+                  "&:hover": { bgcolor: "grey.50" },
+                }}
                 onClick={() => setSelectedEvent(event)}
               >
-                <div className="flex items-start gap-4">
-                  <div className="bg-red-100 p-2 rounded-lg">
-                    <AlertCircle className="w-5 h-5 text-red-600" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-start justify-between mb-2">
-                      <div>
-                        <h3 className="font-medium text-gray-900">{event.type}</h3>
-                        <p className="text-sm text-gray-600">{event.description}</p>
-                      </div>
-                      <Badge className={event.statusColor}>{event.status}</Badge>
-                    </div>
-                    <div className="grid grid-cols-4 gap-4 text-sm mt-3">
-                      <div>
-                        <span className="text-gray-600">User</span>
-                        <p className="font-medium text-gray-900">{event.user}</p>
-                      </div>
-                      <div>
-                        <span className="text-gray-600">IP Address</span>
-                        <p className="font-medium text-gray-900">{event.ipAddress}</p>
-                      </div>
-                      <div>
-                        <span className="text-gray-600">Location</span>
-                        <p className="font-medium text-gray-900">{event.location}</p>
-                      </div>
-                      <div>
-                        <span className="text-gray-600">Timestamp</span>
-                        <p className="font-medium text-gray-900">{event.timestamp}</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                <Stack direction="row" spacing={2} alignItems="flex-start">
+                  <Box
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      bgcolor: "error.light",
+                      borderRadius: 2,
+                      display: "grid",
+                      placeItems: "center",
+                    }}
+                  >
+                    <AlertCircle size={18} />
+                  </Box>
+                  <Box sx={{ flex: 1 }}>
+                    <Stack direction="row" justifyContent="space-between" alignItems="center">
+                      <Box>
+                        <Typography fontWeight={600}>{event.type}</Typography>
+                        <Typography variant="body2" color="text.secondary">
+                          {event.description}
+                        </Typography>
+                      </Box>
+                      <Chip label={event.status} size="small" color={event.statusColor as any} />
+                    </Stack>
+                    <Grid container spacing={2} sx={{ mt: 1.5 }}>
+                      {[
+                        { label: "User", value: event.user },
+                        { label: "IP Address", value: event.ipAddress },
+                        { label: "Location", value: event.location },
+                        { label: "Timestamp", value: event.timestamp },
+                      ].map((row) => (
+                        <Grid item xs={12} md={3} key={row.label}>
+                          <Typography variant="caption" color="text.secondary">
+                            {row.label}
+                          </Typography>
+                          <Typography variant="body2" fontWeight={600}>
+                            {row.value}
+                          </Typography>
+                        </Grid>
+                      ))}
+                    </Grid>
+                  </Box>
+                </Stack>
+              </Box>
             ))}
-          </div>
-        </div>
-      </div>
+          </Box>
+        </Paper>
+      </Box>
 
-      {/* Event Details Sheet */}
-      <Sheet open={!!selectedEvent} onOpenChange={() => setSelectedEvent(null)}>
-        <SheetContent className="w-[480px] overflow-y-auto">
-          {selectedEvent && (
-            <>
-              <SheetHeader className="mb-6">
-                <div className="flex items-start gap-3">
-                  <div className="bg-red-100 p-3 rounded-lg">
-                    <AlertCircle className="w-6 h-6 text-red-600" />
-                  </div>
-                  <div>
-                    <SheetTitle className="text-xl">Event Details</SheetTitle>
-                    <p className="text-sm text-gray-600 mt-1">{selectedEvent.type}</p>
-                    <Badge className={`${selectedEvent.statusColor} mt-2`}>{selectedEvent.status}</Badge>
-                  </div>
-                </div>
-              </SheetHeader>
+      <Drawer anchor="right" open={!!selectedEvent} onClose={() => setSelectedEvent(null)}>
+        {selectedEvent && (
+          <Box sx={{ width: 460, p: 3 }}>
+            <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 3 }}>
+              <Box
+                sx={{
+                  width: 48,
+                  height: 48,
+                  bgcolor: "error.light",
+                  borderRadius: 2,
+                  display: "grid",
+                  placeItems: "center",
+                }}
+              >
+                <AlertCircle size={20} />
+              </Box>
+              <Box>
+                <Typography variant="h6" fontWeight={700}>
+                  Event Details
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {selectedEvent.type}
+                </Typography>
+                <Chip label={selectedEvent.status} size="small" color={selectedEvent.statusColor as any} sx={{ mt: 1 }} />
+              </Box>
+            </Stack>
 
-              <div className="space-y-6">
-                {/* User Information */}
-                <div className="bg-gray-50 rounded-lg p-4">
-                  <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                    <User className="w-4 h-4" />
-                    User Information
-                  </h3>
-                  <div className="space-y-2 text-sm">
-                    <div>
-                      <span className="text-gray-600">Email</span>
-                      <p className="font-medium text-gray-900">{selectedEvent.user}</p>
-                    </div>
-                    <div>
-                      <span className="text-gray-600">User ID</span>
-                      <p className="font-medium text-gray-900">{selectedEvent.userId}</p>
-                    </div>
-                    <div>
-                      <span className="text-gray-600">Role</span>
-                      <p className="font-medium text-gray-900">{selectedEvent.role}</p>
-                    </div>
-                  </div>
-                </div>
+            <Stack spacing={2.5}>
+              <Paper variant="outlined" sx={{ p: 2 }}>
+                <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+                  <User size={16} />
+                  <Typography fontWeight={600}>User Information</Typography>
+                </Stack>
+                <Stack spacing={1}>
+                  {[
+                    { label: "Email", value: selectedEvent.user },
+                    { label: "User ID", value: selectedEvent.userId },
+                    { label: "Role", value: selectedEvent.role },
+                  ].map((row) => (
+                    <Stack key={row.label} direction="row" justifyContent="space-between">
+                      <Typography variant="body2" color="text.secondary">
+                        {row.label}
+                      </Typography>
+                      <Typography variant="body2" fontWeight={600}>
+                        {row.value}
+                      </Typography>
+                    </Stack>
+                  ))}
+                </Stack>
+              </Paper>
 
-                {/* Session Details */}
-                <div className="bg-gray-50 rounded-lg p-4">
-                  <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                    <Shield className="w-4 h-4" />
-                    Session Details
-                  </h3>
-                  <div className="space-y-2 text-sm">
-                    <div>
-                      <span className="text-gray-600">IP Address</span>
-                      <p className="font-medium text-gray-900">{selectedEvent.ipAddress}</p>
-                    </div>
-                    <div>
-                      <span className="text-gray-600">Location</span>
-                      <p className="font-medium text-gray-900">{selectedEvent.location}</p>
-                    </div>
-                    <div>
-                      <span className="text-gray-600">User Agent</span>
-                      <p className="font-medium text-gray-900">{selectedEvent.userAgent}</p>
-                    </div>
-                    <div>
-                      <span className="text-gray-600">Device</span>
-                      <p className="font-medium text-gray-900">{selectedEvent.device}</p>
-                    </div>
-                  </div>
-                </div>
+              <Paper variant="outlined" sx={{ p: 2 }}>
+                <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+                  <Shield size={16} />
+                  <Typography fontWeight={600}>Session Details</Typography>
+                </Stack>
+                <Stack spacing={1}>
+                  {[
+                    { label: "IP Address", value: selectedEvent.ipAddress },
+                    { label: "Location", value: selectedEvent.location },
+                    { label: "User Agent", value: selectedEvent.userAgent },
+                    { label: "Device", value: selectedEvent.device },
+                  ].map((row) => (
+                    <Stack key={row.label} direction="row" justifyContent="space-between">
+                      <Typography variant="body2" color="text.secondary">
+                        {row.label}
+                      </Typography>
+                      <Typography variant="body2" fontWeight={600}>
+                        {row.value}
+                      </Typography>
+                    </Stack>
+                  ))}
+                </Stack>
+              </Paper>
 
-                {/* Timestamp */}
-                <div className="bg-gray-50 rounded-lg p-4">
-                  <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                    <Clock className="w-4 h-4" />
-                    Timestamp
-                  </h3>
-                  <div className="space-y-2 text-sm">
-                    <div>
-                      <span className="text-gray-600">Occurred</span>
-                      <p className="font-medium text-gray-900">{selectedEvent.timestampFull}</p>
-                    </div>
-                    <div>
-                      <span className="text-gray-600">Exact Time</span>
-                      <p className="font-medium text-gray-900">{selectedEvent.timestamp}</p>
-                    </div>
-                  </div>
-                </div>
+              <Paper variant="outlined" sx={{ p: 2 }}>
+                <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+                  <Clock size={16} />
+                  <Typography fontWeight={600}>Timestamp</Typography>
+                </Stack>
+                <Stack spacing={1}>
+                  {[
+                    { label: "Occurred", value: selectedEvent.timestampFull },
+                    { label: "Exact Time", value: selectedEvent.timestamp },
+                  ].map((row) => (
+                    <Stack key={row.label} direction="row" justifyContent="space-between">
+                      <Typography variant="body2" color="text.secondary">
+                        {row.label}
+                      </Typography>
+                      <Typography variant="body2" fontWeight={600}>
+                        {row.value}
+                      </Typography>
+                    </Stack>
+                  ))}
+                </Stack>
+              </Paper>
 
-                {/* Failure Reason */}
-                <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-                  <h3 className="font-semibold text-gray-900 mb-2">Failure Reason</h3>
-                  <p className="text-sm text-gray-700">{selectedEvent.failureReason}</p>
-                </div>
+              <Paper variant="outlined" sx={{ p: 2, bgcolor: "error.light" }}>
+                <Typography fontWeight={600} sx={{ mb: 1 }}>
+                  Failure Reason
+                </Typography>
+                <Typography variant="body2">{selectedEvent.failureReason}</Typography>
+              </Paper>
 
-                {/* Actions */}
-                <div className="space-y-2">
-                  <Button className="w-full bg-orange-500 hover:bg-orange-600 text-white">
-                    View User Profile
-                  </Button>
-                  <Button variant="outline" className="w-full">
-                    🚩 Report Issue
-                  </Button>
-                </div>
-              </div>
-            </>
-          )}
-        </SheetContent>
-      </Sheet>
-    </div>
+              <Stack spacing={1.5}>
+                <Button variant="contained" color="warning">
+                  View User Profile
+                </Button>
+                <Button variant="outlined">Report Issue</Button>
+              </Stack>
+            </Stack>
+          </Box>
+        )}
+      </Drawer>
+    </Box>
   );
 }

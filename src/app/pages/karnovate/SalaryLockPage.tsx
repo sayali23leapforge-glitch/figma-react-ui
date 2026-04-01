@@ -1,153 +1,243 @@
-import { Lock, Unlock, Download, Filter } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import { Lock, Unlock, Download, Filter, Calendar, Users } from "lucide-react";
+import {
+  Avatar,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+  Typography,
+} from "@mui/material";
 
 export function SalaryLockPage() {
   const periods = [
-    { period: "December 2024", dateRange: "Dec 1 - Dec 31", lockStatus: "Unlocked", statusBadge: "bg-orange-100 text-orange-700", lockedBy: "-", lockDate: "-", employees: 247 },
-    { period: "November 2024", dateRange: "Nov 1 - Nov 30", lockStatus: "Locked", statusBadge: "bg-green-100 text-green-700", lockedBy: "Michael Chen", lockDate: "Dec 5, 2024 10:30 AM", employees: 245 },
-    { period: "October 2024", dateRange: "Oct 1 - Oct 31", lockStatus: "Locked", statusBadge: "bg-green-100 text-green-700", lockedBy: "Sarah Johnson", lockDate: "Nov 3, 2024 2:15 PM", employees: 243 },
-    { period: "September 2024", dateRange: "Sep 1 - Sep 30", lockStatus: "Locked", statusBadge: "bg-green-100 text-green-700", lockedBy: "Michael Chen", lockDate: "Oct 4, 2024 9:45 AM", employees: 241 },
-    { period: "August 2024", dateRange: "Aug 1 - Aug 31", lockStatus: "Locked", statusBadge: "bg-green-100 text-green-700", lockedBy: "David Martinez", lockDate: "Sep 2, 2024 11:20 AM", employees: 239 },
+    { period: "December 2024", dateRange: "Dec 1 - Dec 31", lockStatus: "Unlocked", statusBg: "#FFEDD5", statusText: "#C2410C", lockedBy: "-", lockDate: "-", employees: 247 },
+    { period: "November 2024", dateRange: "Nov 1 - Nov 30", lockStatus: "Locked", statusBg: "#DCFCE7", statusText: "#166534", lockedBy: "Michael Chen", lockDate: "Dec 5, 2024 10:30 AM", employees: 245 },
+    { period: "October 2024", dateRange: "Oct 1 - Oct 31", lockStatus: "Locked", statusBg: "#DCFCE7", statusText: "#166534", lockedBy: "Sarah Johnson", lockDate: "Nov 3, 2024 2:15 PM", employees: 243 },
+    { period: "September 2024", dateRange: "Sep 1 - Sep 30", lockStatus: "Locked", statusBg: "#DCFCE7", statusText: "#166534", lockedBy: "Michael Chen", lockDate: "Oct 4, 2024 9:45 AM", employees: 241 },
+    { period: "August 2024", dateRange: "Aug 1 - Aug 31", lockStatus: "Locked", statusBg: "#DCFCE7", statusText: "#166534", lockedBy: "David Martinez", lockDate: "Sep 2, 2024 11:20 AM", employees: 239 },
   ];
 
   const authorizedUsers = [
-    { name: "Michael Chen", role: "HR Manager", status: "Admin", statusBadge: "bg-blue-100 text-blue-700", avatar: "https://i.pravatar.cc/150?img=7" },
-    { name: "Sarah Johnson", role: "Finance Lead", status: "Active", statusBadge: "bg-green-100 text-green-700", avatar: "https://i.pravatar.cc/150?img=5" },
-    { name: "David Martinez", role: "Payroll Admin", status: "Active", statusBadge: "bg-green-100 text-green-700", avatar: "https://i.pravatar.cc/150?img=11" },
-    { name: "Emily Wilson", role: "Finance Manager", status: "Active", statusBadge: "bg-green-100 text-green-700", avatar: "https://i.pravatar.cc/150?img=9" },
-    { name: "James Anderson", role: "System Admin", status: "Active", statusBadge: "bg-green-100 text-green-700", avatar: "https://i.pravatar.cc/150?img=12" },
+    { name: "Michael Chen", role: "HR Manager", status: "Admin", statusBg: "#DBEAFE", statusText: "#1D4ED8", avatar: "https://i.pravatar.cc/150?img=7" },
+    { name: "Sarah Johnson", role: "Finance Lead", status: "Active", statusBg: "#DCFCE7", statusText: "#166534", avatar: "https://i.pravatar.cc/150?img=5" },
+    { name: "David Martinez", role: "Payroll Admin", status: "Active", statusBg: "#DCFCE7", statusText: "#166534", avatar: "https://i.pravatar.cc/150?img=11" },
+    { name: "Emily Wilson", role: "Finance Manager", status: "Active", statusBg: "#DCFCE7", statusText: "#166534", avatar: "https://i.pravatar.cc/150?img=9" },
+    { name: "James Anderson", role: "System Admin", status: "Active", statusBg: "#DCFCE7", statusText: "#166534", avatar: "https://i.pravatar.cc/150?img=12" },
   ];
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Salary Lock</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <span className="text-blue-600">Home</span> / <span className="text-blue-600">Payroll</span> / <span className="text-gray-900">Salary Lock</span>
-          </nav>
-        </div>
-        <div className="flex gap-2">
-          <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">🔓 Unlock Period</button>
-          <button className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">🔒 Lock Period</button>
-        </div>
-      </div>
+    <Box sx={{ p: 3, bgcolor: "#F8FAFC", minHeight: "100vh" }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700} color="#111827">
+            Salary Lock
+          </Typography>
+          <Typography variant="body2" color="#6B7280" sx={{ mt: 0.5 }}>
+            Home / Payroll / Salary Lock
+          </Typography>
+        </Box>
+        <Stack direction="row" spacing={2}>
+          <Button variant="contained" startIcon={<Unlock size={16} />} sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }}>
+            Unlock Period
+          </Button>
+          <Button variant="contained" startIcon={<Lock size={16} />} sx={{ bgcolor: "#16A34A", "&:hover": { bgcolor: "#15803D" } }}>
+            Lock Period
+          </Button>
+        </Stack>
+      </Stack>
 
-      <div className="bg-blue-500 rounded-xl p-6 mb-6 text-white">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center"><Lock className="w-6 h-6" /></div>
-          <div>
-            <h2 className="text-xl font-bold">Salary Lock Management</h2>
-            <p className="text-blue-100 text-sm">Secure and control salary data access for payroll processing periods</p>
-          </div>
-        </div>
-      </div>
+      <Card sx={{ borderRadius: 3, bgcolor: "#2563EB", color: "#FFFFFF", mb: 3 }}>
+        <CardContent>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Box sx={{ width: 48, height: 48, bgcolor: "rgba(255,255,255,0.2)", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Lock size={22} />
+            </Box>
+            <Box>
+              <Typography variant="h6" fontWeight={700}>
+                Salary Lock Management
+              </Typography>
+              <Typography variant="body2" color="rgba(255,255,255,0.8)">
+                Secure and control salary data access for payroll processing periods
+              </Typography>
+            </Box>
+          </Stack>
+        </CardContent>
+      </Card>
 
-      <div className="grid grid-cols-4 gap-6 mb-6">
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 text-2xl">🔒</div>
-            <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Active</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900">3</p>
-          <p className="text-sm text-gray-600">Locked Periods</p>
-        </div>
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 text-2xl">🔓</div>
-            <span className="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs">Open</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900">1</p>
-          <p className="text-sm text-gray-600">Unlocked Periods</p>
-        </div>
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-2xl">📅</div>
-            <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">Current</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900">Dec 2024</p>
-          <p className="text-sm text-gray-600">Active Period</p>
-        </div>
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 text-2xl">👥</div>
-            <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">Admin</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900">5</p>
-          <p className="text-sm text-gray-600">Authorized Users</p>
-        </div>
-      </div>
+      <Stack direction={{ xs: "column", lg: "row" }} spacing={3} sx={{ mb: 3 }}>
+        <Card sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <CardContent>
+            <Stack direction="row" justifyContent="space-between" sx={{ mb: 2 }}>
+              <Box sx={{ width: 48, height: 48, bgcolor: "#DCFCE7", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Lock size={20} color="#16A34A" />
+              </Box>
+              <Chip label="Active" size="small" sx={{ bgcolor: "#DCFCE7", color: "#166534", fontWeight: 600 }} />
+            </Stack>
+            <Typography variant="h4" fontWeight={700} color="#111827">
+              3
+            </Typography>
+            <Typography variant="body2" color="#6B7280">
+              Locked Periods
+            </Typography>
+          </CardContent>
+        </Card>
 
-      <div className="grid grid-cols-3 gap-6">
-        <div className="col-span-2 bg-white rounded-xl shadow-sm border">
-          <div className="p-6 border-b flex items-center justify-between">
-            <div>
-              <h3 className="font-bold text-gray-900">Salary Lock Periods</h3>
-              <p className="text-sm text-gray-600">Manage lock status for payroll periods</p>
-            </div>
-            <div className="flex gap-2">
-              <button className="px-3 py-1 border rounded text-sm flex items-center gap-1"><Filter className="w-4 h-4" />Filter</button>
-              <button className="px-3 py-1 border rounded text-sm flex items-center gap-1"><Download className="w-4 h-4" />Export</button>
-            </div>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-gray-50 border-b">
-                <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Period</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Lock Status</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Locked By</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Lock Date</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Employees</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y">
-                {periods.map((period, i) => (
-                  <tr key={i} className="hover:bg-gray-50">
-                    <td className="px-6 py-4"><div><p className="font-medium text-gray-900">{period.period}</p><p className="text-sm text-gray-500">{period.dateRange}</p></div></td>
-                    <td className="px-6 py-4"><span className={`px-3 py-1 rounded text-xs font-medium ${period.statusBadge}`}>{period.lockStatus === "Locked" ? "🔒 " : "🔓 "}{period.lockStatus}</span></td>
-                    <td className="px-6 py-4 text-gray-900">{period.lockedBy}</td>
-                    <td className="px-6 py-4 text-gray-900">{period.lockDate}</td>
-                    <td className="px-6 py-4 text-gray-900">{period.employees}</td>
-                    <td className="px-6 py-4">
-                      <button className="px-3 py-1 bg-blue-500 text-white rounded text-xs hover:bg-blue-600">
-                        {period.lockStatus === "Locked" ? <><Unlock className="w-3 h-3 inline" /> Unlock</> : <><Lock className="w-3 h-3 inline" /> Lock</>}
-                      </button>
-                    </td>
-                  </tr>
+        <Card sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <CardContent>
+            <Stack direction="row" justifyContent="space-between" sx={{ mb: 2 }}>
+              <Box sx={{ width: 48, height: 48, bgcolor: "#FFEDD5", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Unlock size={20} color="#C2410C" />
+              </Box>
+              <Chip label="Open" size="small" sx={{ bgcolor: "#FFEDD5", color: "#C2410C", fontWeight: 600 }} />
+            </Stack>
+            <Typography variant="h4" fontWeight={700} color="#111827">
+              1
+            </Typography>
+            <Typography variant="body2" color="#6B7280">
+              Unlocked Periods
+            </Typography>
+          </CardContent>
+        </Card>
+
+        <Card sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <CardContent>
+            <Stack direction="row" justifyContent="space-between" sx={{ mb: 2 }}>
+              <Box sx={{ width: 48, height: 48, bgcolor: "#DBEAFE", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Calendar size={20} color="#2563EB" />
+              </Box>
+              <Chip label="Current" size="small" sx={{ bgcolor: "#DBEAFE", color: "#1D4ED8", fontWeight: 600 }} />
+            </Stack>
+            <Typography variant="h4" fontWeight={700} color="#111827">
+              Dec 2024
+            </Typography>
+            <Typography variant="body2" color="#6B7280">
+              Active Period
+            </Typography>
+          </CardContent>
+        </Card>
+
+        <Card sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <CardContent>
+            <Stack direction="row" justifyContent="space-between" sx={{ mb: 2 }}>
+              <Box sx={{ width: 48, height: 48, bgcolor: "#EDE9FE", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Users size={20} color="#7C3AED" />
+              </Box>
+              <Chip label="Admin" size="small" sx={{ bgcolor: "#EDE9FE", color: "#6D28D9", fontWeight: 600 }} />
+            </Stack>
+            <Typography variant="h4" fontWeight={700} color="#111827">
+              5
+            </Typography>
+            <Typography variant="body2" color="#6B7280">
+              Authorized Users
+            </Typography>
+          </CardContent>
+        </Card>
+      </Stack>
+
+      <Stack direction={{ xs: "column", lg: "row" }} spacing={3}>
+        <Card sx={{ flex: 2, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <CardContent sx={{ borderBottom: "1px solid #E5E7EB" }}>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+              <Box>
+                <Typography fontWeight={700} color="#111827">
+                  Salary Lock Periods
+                </Typography>
+                <Typography variant="body2" color="#6B7280">
+                  Manage lock status for payroll periods
+                </Typography>
+              </Box>
+              <Stack direction="row" spacing={2}>
+                <Button variant="outlined" startIcon={<Filter size={16} />}>Filter</Button>
+                <Button variant="outlined" startIcon={<Download size={16} />}>Export</Button>
+              </Stack>
+            </Stack>
+          </CardContent>
+          <Table>
+            <TableHead>
+              <TableRow sx={{ bgcolor: "#F9FAFB" }}>
+                {["Period", "Lock Status", "Locked By", "Lock Date", "Employees", "Actions"].map((label) => (
+                  <TableCell key={label} sx={{ fontSize: 12, textTransform: "uppercase", color: "#6B7280", fontWeight: 700 }}>
+                    {label}
+                  </TableCell>
                 ))}
-              </tbody>
-            </table>
-          </div>
-          <div className="p-4 border-t flex justify-between">
-            <span className="text-sm text-gray-600">Showing 1 to 5 of 12 entries</span>
-            <div className="flex gap-2">
-              <button className="px-3 py-1 border rounded text-sm">Previous</button>
-              <button className="px-3 py-1 bg-blue-500 text-white rounded text-sm">1</button>
-              <button className="px-3 py-1 border rounded text-sm">2</button>
-              <button className="px-3 py-1 border rounded text-sm">3</button>
-              <button className="px-3 py-1 border rounded text-sm">Next</button>
-            </div>
-          </div>
-        </div>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {periods.map((period) => (
+                <TableRow key={period.period} hover>
+                  <TableCell>
+                    <Typography fontWeight={600} color="#111827">{period.period}</Typography>
+                    <Typography variant="body2" color="#6B7280">{period.dateRange}</Typography>
+                  </TableCell>
+                  <TableCell>
+                    <Chip
+                      label={period.lockStatus}
+                      size="small"
+                      sx={{ bgcolor: period.statusBg, color: period.statusText, fontWeight: 600 }}
+                    />
+                  </TableCell>
+                  <TableCell>{period.lockedBy}</TableCell>
+                  <TableCell>{period.lockDate}</TableCell>
+                  <TableCell>{period.employees}</TableCell>
+                  <TableCell>
+                    <Button
+                      variant="contained"
+                      size="small"
+                      startIcon={period.lockStatus === "Locked" ? <Unlock size={14} /> : <Lock size={14} />}
+                      sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }}
+                    >
+                      {period.lockStatus === "Locked" ? "Unlock" : "Lock"}
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+          <Box sx={{ px: 3, py: 2, bgcolor: "#F9FAFB", borderTop: "1px solid #E5E7EB" }}>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+              <Typography variant="body2" color="#6B7280">Showing 1 to 5 of 12 entries</Typography>
+              <Stack direction="row" spacing={1}>
+                <Button variant="outlined">Previous</Button>
+                <Button variant="contained" sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }}>1</Button>
+                <Button variant="outlined">2</Button>
+                <Button variant="outlined">3</Button>
+                <Button variant="outlined">Next</Button>
+              </Stack>
+            </Stack>
+          </Box>
+        </Card>
 
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <h3 className="font-bold text-gray-900 mb-4">Authorized Users</h3>
-          <div className="space-y-3">
-            {authorizedUsers.map((user, i) => (
-              <div key={i} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                <Avatar><AvatarImage src={user.avatar} /><AvatarFallback>{user.name[0]}</AvatarFallback></Avatar>
-                <div className="flex-1">
-                  <p className="font-medium text-gray-900 text-sm">{user.name}</p>
-                  <p className="text-xs text-gray-600">{user.role}</p>
-                </div>
-                <span className={`px-2 py-0.5 rounded text-xs font-medium ${user.statusBadge}`}>{user.status}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
+        <Card sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <CardContent>
+            <Typography fontWeight={700} color="#111827" sx={{ mb: 2 }}>
+              Authorized Users
+            </Typography>
+            <Stack spacing={2}>
+              {authorizedUsers.map((user) => (
+                <Stack key={user.name} direction="row" spacing={2} alignItems="center" sx={{ p: 2, bgcolor: "#F9FAFB", borderRadius: 2 }}>
+                  <Avatar src={user.avatar} />
+                  <Box sx={{ flex: 1 }}>
+                    <Typography fontWeight={600} color="#111827" variant="body2">
+                      {user.name}
+                    </Typography>
+                    <Typography variant="caption" color="#6B7280">
+                      {user.role}
+                    </Typography>
+                  </Box>
+                  <Chip label={user.status} size="small" sx={{ bgcolor: user.statusBg, color: user.statusText, fontWeight: 600 }} />
+                </Stack>
+              ))}
+            </Stack>
+          </CardContent>
+        </Card>
+      </Stack>
+    </Box>
   );
 }

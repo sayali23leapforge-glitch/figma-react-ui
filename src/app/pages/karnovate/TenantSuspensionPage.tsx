@@ -1,6 +1,16 @@
 import { useState } from "react";
-import { Link } from "react-router";
-import { AlertTriangle, Users, Activity, Key, FileText, DollarSign } from "lucide-react";
+import { Link as RouterLink } from "react-router";
+import {
+  Box,
+  Stack,
+  Typography,
+  Card,
+  Chip,
+  Button,
+  TextField,
+  Link,
+} from "@mui/material";
+import { AlertTriangle, Users, Activity, Key } from "lucide-react";
 
 export function TenantSuspensionPage() {
   const [confirmText, setConfirmText] = useState("");
@@ -19,186 +29,269 @@ export function TenantSuspensionPage() {
       value: "47",
       subtext: "Last login: 5 minutes ago",
       icon: Users,
-      color: "bg-blue-50 text-blue-600",
+      tone: "primary",
     },
     {
       label: "Active Sessions",
       value: "23",
       subtext: "Across all platforms",
       icon: Activity,
-      color: "bg-green-50 text-green-600",
+      tone: "success",
     },
     {
       label: "API Calls Today",
       value: "156",
       subtext: "Within rate limits",
       icon: Key,
-      color: "bg-purple-50 text-purple-600",
+      tone: "secondary",
     },
   ];
 
   const recentActivity = [
     {
       icon: Users,
-      iconColor: "text-green-600",
       title: "New user registration: sarah.wilson@acme.com",
       time: "2 minutes ago",
+      tone: "success",
     },
     {
       icon: Activity,
-      iconColor: "text-blue-600",
       title: "Bulk user login from 192.188.1.0/24",
       time: "15 minutes ago",
+      tone: "primary",
     },
     {
       icon: Key,
-      iconColor: "text-orange-600",
       title: "Settings updated: MFA enforcement enabled",
       time: "1 hour ago",
+      tone: "warning",
     },
   ];
 
   const isConfirmValid = confirmText === "CONFIRM SUSPENSION";
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold text-gray-900">Tenant Management</h1>
-            <div className="flex items-center gap-2 mt-1 text-sm text-gray-500">
-              <Link to="/karnovate" className="hover:text-blue-600">Home</Link>
-              <span>/</span>
-              <span>IAM</span>
-              <span>/</span>
-              <Link to="/karnovate/tenants-list-view" className="hover:text-blue-600">Tenants</Link>
-              <span>/</span>
-              <span className="text-gray-900">Acme Corporation</span>
-            </div>
-          </div>
-          <button className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
-            <AlertTriangle className="w-4 h-4" />
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f5f7fb" }}>
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "divider" }}>
+        <Stack
+          direction={{ xs: "column", lg: "row" }}
+          spacing={2}
+          alignItems={{ xs: "flex-start", lg: "center" }}
+          justifyContent="space-between"
+          sx={{ px: { xs: 3, md: 8 }, py: 3 }}
+        >
+          <Box>
+            <Typography variant="h5" fontWeight={700} color="text.primary">
+              Tenant Management
+            </Typography>
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1, color: "text.secondary" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Typography variant="body2">/</Typography>
+              <Typography variant="body2">IAM</Typography>
+              <Typography variant="body2">/</Typography>
+              <Link component={RouterLink} to="/karnovate/tenants-list-view" underline="hover" color="inherit">
+                Tenants
+              </Link>
+              <Typography variant="body2">/</Typography>
+              <Typography variant="body2" color="text.primary">
+                Acme Corporation
+              </Typography>
+            </Stack>
+          </Box>
+          <Button variant="contained" color="error" startIcon={<AlertTriangle size={16} />}>
             Suspend Tenant
-          </button>
-        </div>
-      </div>
+          </Button>
+        </Stack>
+      </Box>
 
-      <div className="px-8 py-6">
-        {/* Tenant Header */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center text-white text-2xl font-bold">
+      <Box sx={{ px: { xs: 3, md: 8 }, py: 4 }}>
+        <Card sx={{ p: { xs: 3, md: 4 }, mb: 3 }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems="center">
+            <Box
+              sx={{
+                width: 64,
+                height: 64,
+                borderRadius: 3,
+                bgcolor: "primary.main",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "common.white",
+                fontWeight: 700,
+                fontSize: 20,
+              }}
+            >
               AC
-            </div>
-            <div>
-              <h2 className="text-2xl font-semibold text-gray-900">Acme Corporation</h2>
-              <p className="text-gray-600 mt-1">Tenant ID: TNT-001 • Domain: acme.example.com</p>
-              <div className="flex items-center gap-2 mt-2">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-700">
-                  ⚙️ Enterprise Plan
-                </span>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700">
-                  ● Active
-                </span>
-                <span className="text-sm text-gray-600">47 Users</span>
-              </div>
-            </div>
-          </div>
-        </div>
+            </Box>
+            <Box>
+              <Typography variant="h6" fontWeight={700} color="text.primary">
+                Acme Corporation
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                Tenant ID: TNT-001 | Domain: acme.example.com
+              </Typography>
+              <Stack direction="row" spacing={1} sx={{ mt: 1 }} alignItems="center">
+                <Chip label="Enterprise Plan" size="small" color="secondary" variant="outlined" />
+                <Chip label="Active" size="small" color="success" />
+                <Typography variant="body2" color="text.secondary">
+                  47 Users
+                </Typography>
+              </Stack>
+            </Box>
+          </Stack>
+        </Card>
 
-        {/* Warning Box */}
-        <div className="bg-red-50 border-2 border-red-200 rounded-lg p-6 mb-6">
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
-              <AlertTriangle className="w-6 h-6 text-red-600" />
-            </div>
-            <div className="flex-1">
-              <h3 className="text-lg font-semibold text-red-900 mb-2">Suspend Tenant Access</h3>
-              <p className="text-red-700 mb-4">
-                This action will immediately suspend all access for Acme Corporation and its 47 users. Suspended tenants cannot log in or access any services until reactivated.
-              </p>
-              <div className="bg-white rounded-lg p-4 border border-red-200">
-                <h4 className="font-semibold text-red-900 mb-3">Impact of Suspension:</h4>
-                <ul className="space-y-2">
-                  {impactItems.map((item, index) => (
-                    <li key={index} className="flex items-start gap-2 text-sm text-red-700">
-                      <span className="text-red-600 mt-0.5">•</span>
-                      <span>{item}</span>
-                    </li>
+        <Card sx={{ p: { xs: 3, md: 4 }, mb: 3, bgcolor: "error.light", border: "1px solid", borderColor: "error.main" }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems="flex-start">
+            <Box
+              sx={{
+                width: 48,
+                height: 48,
+                borderRadius: 2,
+                bgcolor: "error.main",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <AlertTriangle size={24} color="white" />
+            </Box>
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="h6" fontWeight={700} color="error.dark">
+                Suspend Tenant Access
+              </Typography>
+              <Typography variant="body2" color="error.dark" sx={{ mt: 1, mb: 2 }}>
+                This action will immediately suspend all access for Acme Corporation and its 47 users. Suspended tenants
+                cannot log in or access any services until reactivated.
+              </Typography>
+              <Card variant="outlined" sx={{ bgcolor: "common.white", borderColor: "error.main", p: 2.5 }}>
+                <Typography variant="subtitle2" fontWeight={700} color="error.dark" sx={{ mb: 1.5 }}>
+                  Impact of Suspension:
+                </Typography>
+                <Stack spacing={1}>
+                  {impactItems.map((item) => (
+                    <Stack key={item} direction="row" spacing={1} alignItems="flex-start">
+                      <Typography variant="body2" color="error.main">
+                        �
+                      </Typography>
+                      <Typography variant="body2" color="error.dark">
+                        {item}
+                      </Typography>
+                    </Stack>
                   ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+                </Stack>
+              </Card>
+            </Box>
+          </Stack>
+        </Card>
 
-        <div className="grid grid-cols-3 gap-6 mb-6">
-          {/* Stats */}
-          {stats.map((stat, index) => (
-            <div key={index} className={`rounded-lg p-6 ${stat.color}`}>
-              <div className="flex items-center justify-between mb-3">
-                <stat.icon className="w-8 h-8" />
-                <span className="text-sm font-medium">{stat.label}</span>
-              </div>
-              <div className="text-3xl font-bold mb-1">{stat.value}</div>
-              <div className="text-sm opacity-80">{stat.subtext}</div>
-            </div>
-          ))}
-        </div>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ mb: 3 }}>
+          {stats.map((stat) => {
+            const Icon = stat.icon;
+            return (
+              <Card key={stat.label} sx={{ p: 3, flex: 1 }}>
+                <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <Box
+                      sx={{
+                        width: 40,
+                        height: 40,
+                        borderRadius: 2,
+                        bgcolor: "grey.100",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <Icon size={20} />
+                    </Box>
+                    <Typography variant="subtitle2" color="text.secondary">
+                      {stat.label}
+                    </Typography>
+                  </Stack>
+                </Stack>
+                <Typography variant="h5" fontWeight={700} color="text.primary">
+                  {stat.value}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {stat.subtext}
+                </Typography>
+              </Card>
+            );
+          })}
+        </Stack>
 
-        {/* Recent Activity */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h3>
-          <div className="space-y-4">
-            {recentActivity.map((activity, index) => (
-              <div key={index} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                <div className={`w-8 h-8 rounded-full bg-white flex items-center justify-center flex-shrink-0`}>
-                  <activity.icon className={`w-4 h-4 ${activity.iconColor}`} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-gray-900">{activity.title}</p>
-                  <p className="text-xs text-gray-600 mt-1">{activity.time}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <Card sx={{ p: { xs: 3, md: 4 }, mb: 3 }}>
+          <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 3 }}>
+            Recent Activity
+          </Typography>
+          <Stack spacing={2}>
+            {recentActivity.map((activity) => {
+              const Icon = activity.icon;
+              return (
+                <Card key={activity.title} variant="outlined" sx={{ p: 2.5, bgcolor: "grey.50" }}>
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <Box
+                      sx={{
+                        width: 36,
+                        height: 36,
+                        borderRadius: "50%",
+                        bgcolor: "common.white",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <Icon size={16} />
+                    </Box>
+                    <Box>
+                      <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                        {activity.title}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {activity.time}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                </Card>
+              );
+            })}
+          </Stack>
+        </Card>
 
-        {/* Confirmation Section */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Confirm Suspension</h3>
-          <p className="text-sm text-gray-600 mb-4">
-            To confirm suspension, please type <span className="font-mono font-semibold text-gray-900">CONFIRM SUSPENSION</span> below:
-          </p>
-          <input
-            type="text"
+        <Card sx={{ p: { xs: 3, md: 4 } }}>
+          <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+            Confirm Suspension
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            To confirm suspension, please type <Box component="span" sx={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700 }}>
+              CONFIRM SUSPENSION
+            </Box> below:
+          </Typography>
+          <TextField
+            fullWidth
             value={confirmText}
             onChange={(e) => setConfirmText(e.target.value)}
             placeholder="Type CONFIRM SUSPENSION"
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 mb-4"
+            sx={{ mb: 2 }}
           />
-          <div className="flex items-center gap-3">
-            <button
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+            <Button
+              variant="contained"
+              color="error"
+              startIcon={<AlertTriangle size={18} />}
               disabled={!isConfirmValid}
-              className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium ${
-                isConfirmValid
-                  ? "bg-red-600 text-white hover:bg-red-700"
-                  : "bg-gray-300 text-gray-500 cursor-not-allowed"
-              }`}
             >
-              <AlertTriangle className="w-5 h-5" />
               Confirm Suspension
-            </button>
-            <Link
-              to="/karnovate/tenants-list-view"
-              className="px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 font-medium"
-            >
+            </Button>
+            <Button component={RouterLink} to="/karnovate/tenants-list-view" variant="outlined">
               Cancel
-            </Link>
-          </div>
-        </div>
-      </div>
-    </div>
+            </Button>
+          </Stack>
+        </Card>
+      </Box>
+    </Box>
   );
 }

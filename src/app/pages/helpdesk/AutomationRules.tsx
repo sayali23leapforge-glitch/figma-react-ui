@@ -1,11 +1,41 @@
-import { Zap, Mail, Clock, AlertTriangle, Tag, Archive, TrendingUp, Plus, Download, FileText } from "lucide-react";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  Grid,
+  MenuItem,
+  Select,
+  Stack,
+  Typography,
+} from "@mui/material";
+import {
+  Zap,
+  Mail,
+  Clock,
+  AlertTriangle,
+  Tag,
+  Archive,
+  TrendingUp,
+  Plus,
+  Download,
+  FileText,
+  CheckCircle,
+  MoreHorizontal,
+  Users,
+  Star,
+  BarChart3,
+} from "lucide-react";
 
 export function AutomationRules() {
   const stats = [
-    { label: "Active Rules", value: "24", icon: "🤖", color: "bg-blue-500" },
-    { label: "Triggered Today", value: "156", icon: "⚡", color: "bg-green-500" },
-    { label: "Time Saved", value: "8.2h", icon: "⏱️", color: "bg-purple-500" },
-    { label: "Success Rate", value: "98%", icon: "📊", color: "bg-orange-500" },
+    { label: "Active Rules", value: "24", icon: Users, color: "#3b82f6" },
+    { label: "Triggered Today", value: "156", icon: Zap, color: "#22c55e" },
+    { label: "Time Saved", value: "8.2h", icon: Clock, color: "#8b5cf6" },
+    { label: "Success Rate", value: "98%", icon: BarChart3, color: "#f97316" },
   ];
 
   const rules = [
@@ -13,8 +43,8 @@ export function AutomationRules() {
       id: 1,
       name: "Auto-assign High Priority Tickets",
       description: 'Automatically assigns tickets marked as "High Priority" to senior agents',
-      icon: "✅",
-      iconColor: "bg-green-100",
+      icon: CheckCircle,
+      iconColor: "#dcfce7",
       triggered: 23,
       lastRun: "5 min ago",
       status: "active",
@@ -23,8 +53,8 @@ export function AutomationRules() {
       id: 2,
       name: "Send Follow-up Emails",
       description: "Sends automated follow-up emails 24 hours after ticket resolution",
-      icon: "📧",
-      iconColor: "bg-blue-100",
+      icon: Mail,
+      iconColor: "#dbeafe",
       triggered: 16,
       lastRun: "12 min ago",
       status: "active",
@@ -33,8 +63,8 @@ export function AutomationRules() {
       id: 3,
       name: "SLA Breach Alert",
       description: "Notifies team leads when tickets are approaching SLA deadlines",
-      icon: "⚠️",
-      iconColor: "bg-yellow-100",
+      icon: AlertTriangle,
+      iconColor: "#fef3c7",
       triggered: 7,
       lastRun: "1 hour ago",
       status: "active",
@@ -43,8 +73,8 @@ export function AutomationRules() {
       id: 4,
       name: "Auto-categorize Tickets",
       description: "Automatically categorizes tickets based on keywords in subject and description",
-      icon: "🏷️",
-      iconColor: "bg-purple-100",
+      icon: Tag,
+      iconColor: "#ede9fe",
       triggered: 42,
       lastRun: "2 min ago",
       status: "active",
@@ -53,8 +83,8 @@ export function AutomationRules() {
       id: 5,
       name: "Archive Old Tickets",
       description: "Archives closed tickets that have been inactive for more than 30 days",
-      icon: "🗄️",
-      iconColor: "bg-gray-100",
+      icon: Archive,
+      iconColor: "#f3f4f6",
       triggered: 3,
       lastRun: "3 hours ago",
       status: "inactive",
@@ -65,26 +95,26 @@ export function AutomationRules() {
     {
       name: "Auto Assignment",
       description: "Automatically assign tickets based on category, priority, or keywords",
-      icon: "👥",
-      color: "bg-blue-50",
+      icon: Users,
+      color: { bg: "#eff6ff", border: "#dbeafe" },
     },
     {
       name: "SLA Management",
       description: "Set up alerts and escalations for SLA compliance",
-      icon: "⭐",
-      color: "bg-green-50",
+      icon: Star,
+      color: { bg: "#ecfdf3", border: "#bbf7d0" },
     },
     {
       name: "Email Automation",
       description: "Send automated responses and follow-ups",
-      icon: "📧",
-      color: "bg-purple-50",
+      icon: Mail,
+      color: { bg: "#f5f3ff", border: "#ddd6fe" },
     },
     {
       name: "Smart Tagging",
       description: "Automatically categorize and tag tickets",
-      icon: "🏷️",
-      color: "bg-orange-50",
+      icon: Tag,
+      color: { bg: "#fff7ed", border: "#fed7aa" },
     },
   ];
 
@@ -94,183 +124,253 @@ export function AutomationRules() {
       text: "Auto-assign rule triggered",
       details: "Ticket #1234 assigned to John Doe",
       time: "3 minutes ago",
-      color: "bg-green-50 text-green-700",
-      icon: "•",
+      color: { bg: "#ecfdf3", text: "#15803d" },
     },
     {
       type: "success",
       text: "Follow-up email sent",
       details: "Ticket #1232 customer feedback",
       time: "15 minutes ago",
-      color: "bg-green-50 text-green-700",
-      icon: "•",
+      color: { bg: "#ecfdf3", text: "#15803d" },
     },
     {
       type: "warning",
       text: "SLA alert triggered",
       details: "Ticket #1225 approaching deadline",
       time: "1 hour ago",
-      color: "bg-yellow-50 text-yellow-700",
-      icon: "•",
+      color: { bg: "#fffbeb", text: "#b45309" },
     },
     {
       type: "success",
       text: "Ticket auto-categorized",
       details: "Ticket #1225 tagged as 'Technical'",
       time: "2 hours ago",
-      color: "bg-green-50 text-green-700",
-      icon: "•",
+      color: { bg: "#ecfdf3", text: "#15803d" },
     },
   ];
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Automation</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-            <span>Home</span>
-            <span>/</span>
-            <span>HelpDesk</span>
-            <span>/</span>
-            <span className="text-gray-900">Automation</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 flex items-center gap-2">
-          <Plus className="w-4 h-4" />
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mb={3}>
+        <Box>
+          <Typography variant="h4" fontWeight={700}>
+            Automation
+          </Typography>
+          <Breadcrumbs sx={{ mt: 1 }}>
+            <Typography variant="body2">Home</Typography>
+            <Typography variant="body2">HelpDesk</Typography>
+            <Typography variant="body2" color="text.primary">
+              Automation
+            </Typography>
+          </Breadcrumbs>
+        </Box>
+        <Button variant="contained" startIcon={<Plus size={16} />}>
           New Rule
-        </button>
-      </div>
+        </Button>
+      </Stack>
 
-      {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        {stats.map((stat) => (
-          <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-3xl">{stat.icon}</span>
-            </div>
-            <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
-            <p className="text-sm text-gray-600 mt-1">{stat.label}</p>
-          </div>
-        ))}
-      </div>
+      <Grid container spacing={3} mb={4}>
+        {stats.map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Grid item xs={12} md={6} lg={3} key={stat.label}>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Box
+                    sx={{
+                      width: 48,
+                      height: 48,
+                      borderRadius: 2,
+                      backgroundColor: stat.color,
+                      color: "#fff",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      mb: 2,
+                    }}
+                  >
+                    <Icon size={22} />
+                  </Box>
+                  <Typography variant="h4" fontWeight={700}>
+                    {stat.value}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {stat.label}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          );
+        })}
+      </Grid>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Automation Rules */}
-        <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-gray-900">Automation Rules</h2>
-            <div className="flex gap-2">
-              <select className="px-3 py-1 border border-gray-300 rounded text-sm">
-                <option>All Rules</option>
-                <option>Active</option>
-                <option>Inactive</option>
-              </select>
-            </div>
-          </div>
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={8}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" p={3}>
+              <Typography variant="h6" fontWeight={700}>
+                Automation Rules
+              </Typography>
+              <Select size="small" defaultValue="All Rules">
+                <MenuItem value="All Rules">All Rules</MenuItem>
+                <MenuItem value="Active">Active</MenuItem>
+                <MenuItem value="Inactive">Inactive</MenuItem>
+              </Select>
+            </Stack>
+            <Divider />
+            <Stack divider={<Divider />}
+            >
+              {rules.map((rule) => {
+                const Icon = rule.icon;
+                return (
+                  <Box key={rule.id} sx={{ p: 3 }}>
+                    <Stack direction="row" spacing={2} alignItems="flex-start">
+                      <Box
+                        sx={{
+                          width: 48,
+                          height: 48,
+                          borderRadius: 2,
+                          backgroundColor: rule.iconColor,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <Icon size={22} />
+                      </Box>
+                      <Box flex={1}>
+                        <Stack direction="row" justifyContent="space-between" alignItems="flex-start" mb={1}>
+                          <Box>
+                            <Typography fontWeight={700}>{rule.name}</Typography>
+                            <Typography variant="body2" color="text.secondary">
+                              {rule.description}
+                            </Typography>
+                          </Box>
+                          <Stack direction="row" spacing={1} alignItems="center">
+                            <Chip
+                              label={rule.status === "active" ? "Active" : "Inactive"}
+                              color={rule.status === "active" ? "success" : "default"}
+                              size="small"
+                            />
+                            <Button size="small" variant="text">
+                              <MoreHorizontal size={16} />
+                            </Button>
+                          </Stack>
+                        </Stack>
+                        <Stack direction={{ xs: "column", md: "row" }} spacing={2} color="text.secondary" mt={2}>
+                          <Stack direction="row" spacing={1} alignItems="center">
+                            <Zap size={14} />
+                            <Typography variant="body2">
+                              Triggered {rule.triggered} times today
+                            </Typography>
+                          </Stack>
+                          <Stack direction="row" spacing={1} alignItems="center">
+                            <Clock size={14} />
+                            <Typography variant="body2">Last run: {rule.lastRun}</Typography>
+                          </Stack>
+                        </Stack>
+                      </Box>
+                    </Stack>
+                  </Box>
+                );
+              })}
+            </Stack>
+          </Card>
+        </Grid>
 
-          <div className="divide-y divide-gray-200">
-            {rules.map((rule) => (
-              <div key={rule.id} className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className={`${rule.iconColor} w-12 h-12 rounded-lg flex items-center justify-center text-2xl flex-shrink-0`}>
-                    {rule.icon}
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-start justify-between mb-2">
-                      <div>
-                        <h3 className="font-bold text-gray-900 mb-1">{rule.name}</h3>
-                        <p className="text-sm text-gray-600">{rule.description}</p>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className={`px-2 py-1 rounded text-xs font-medium ${
-                          rule.status === "active" ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-700"
-                        }`}>
-                          {rule.status === "active" ? "Active" : "Inactive"}
-                        </span>
-                        <button className="p-1 text-gray-400 hover:text-gray-600">
-                          •••
-                        </button>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-4 text-sm text-gray-500 mt-3">
-                      <span className="flex items-center gap-1">
-                        ⚡ Triggered {rule.triggered} times today
-                      </span>
-                      <span className="flex items-center gap-1">
-                        🕐 Last run: {rule.lastRun}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <Grid item xs={12} lg={4}>
+          <Stack spacing={3}>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Typography fontWeight={700} mb={2}>
+                  Quick Actions
+                </Typography>
+                <Stack spacing={1.5}>
+                  <Button variant="outlined" startIcon={<Plus size={16} />}>
+                    Create New Rule
+                  </Button>
+                  <Button variant="outlined" startIcon={<Download size={16} />}>
+                    Import Rules
+                  </Button>
+                  <Button variant="outlined" startIcon={<FileText size={16} />}>
+                    Export Rules
+                  </Button>
+                  <Button variant="outlined" startIcon={<TrendingUp size={16} />}>
+                    View Analytics
+                  </Button>
+                </Stack>
+              </CardContent>
+            </Card>
 
-        {/* Sidebar */}
-        <div className="space-y-6">
-          {/* Quick Actions */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Quick Actions</h3>
-            <div className="space-y-2">
-              <button className="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2 text-sm">
-                <Plus className="w-4 h-4 text-blue-600" />
-                Create New Rule
-              </button>
-              <button className="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2 text-sm">
-                <Download className="w-4 h-4 text-blue-600" />
-                Import Rules
-              </button>
-              <button className="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2 text-sm">
-                <FileText className="w-4 h-4 text-blue-600" />
-                Export Rules
-              </button>
-              <button className="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2 text-sm">
-                <TrendingUp className="w-4 h-4 text-blue-600" />
-                View Analytics
-              </button>
-            </div>
-          </div>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Typography fontWeight={700} mb={2}>
+                  Rule Templates
+                </Typography>
+                <Stack spacing={2}>
+                  {templates.map((template) => {
+                    const Icon = template.icon;
+                    return (
+                      <Box
+                        key={template.name}
+                        sx={{
+                          p: 2,
+                          borderRadius: 2,
+                          border: `1px solid ${template.color.border}`,
+                          backgroundColor: template.color.bg,
+                        }}
+                      >
+                        <Stack direction="row" spacing={2} alignItems="flex-start">
+                          <Icon size={20} />
+                          <Box>
+                            <Typography variant="body2" fontWeight={600}>
+                              {template.name}
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              {template.description}
+                            </Typography>
+                          </Box>
+                        </Stack>
+                      </Box>
+                    );
+                  })}
+                </Stack>
+              </CardContent>
+            </Card>
 
-          {/* Rule Templates */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Rule Templates</h3>
-            <div className="space-y-3">
-              {templates.map((template) => (
-                <div key={template.name} className={`${template.color} border border-gray-200 p-4 rounded-lg`}>
-                  <div className="flex items-start gap-3">
-                    <span className="text-2xl">{template.icon}</span>
-                    <div className="flex-1">
-                      <p className="font-medium text-gray-900 text-sm mb-1">{template.name}</p>
-                      <p className="text-xs text-gray-600">{template.description}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Recent Activity */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Recent Activity</h3>
-            <div className="space-y-3">
-              {recentActivity.map((activity, i) => (
-                <div key={i} className={`${activity.color} p-3 rounded-lg`}>
-                  <div className="flex items-start gap-2">
-                    <span className="text-xl font-bold">{activity.icon}</span>
-                    <div className="flex-1">
-                      <p className="text-sm font-medium">{activity.text}</p>
-                      <p className="text-xs">{activity.details}</p>
-                      <p className="text-xs mt-1 opacity-75">{activity.time}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Typography fontWeight={700} mb={2}>
+                  Recent Activity
+                </Typography>
+                <Stack spacing={2}>
+                  {recentActivity.map((activity, i) => (
+                    <Box
+                      key={`${activity.text}-${i}`}
+                      sx={{
+                        p: 2,
+                        borderRadius: 2,
+                        backgroundColor: activity.color.bg,
+                        color: activity.color.text,
+                      }}
+                    >
+                      <Typography variant="body2" fontWeight={600}>
+                        {activity.text}
+                      </Typography>
+                      <Typography variant="caption" display="block">
+                        {activity.details}
+                      </Typography>
+                      <Typography variant="caption" display="block" mt={1}>
+                        {activity.time}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Stack>
+              </CardContent>
+            </Card>
+          </Stack>
+        </Grid>
+      </Grid>
+    </Box>
   );
 }

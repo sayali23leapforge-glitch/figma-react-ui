@@ -1,6 +1,16 @@
 import { useState } from "react";
-import { Link } from "react-router";
 import { Menu, Plus, ChevronDown, RotateCw } from "lucide-react";
+import {
+  AppBar,
+  Box,
+  Button,
+  IconButton,
+  Stack,
+  Switch,
+  Tab,
+  Tabs,
+  Typography,
+} from "@mui/material";
 
 interface PermissionGroup {
   id: string;
@@ -39,109 +49,104 @@ export function PermissionsMobileView() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      {/* Header */}
-      <div className="bg-white border-b">
-        <div className="px-4 py-3 flex items-center justify-between">
-          <button className="p-2 hover:bg-gray-100 rounded-lg">
-            <Menu className="w-6 h-6 text-gray-700" />
-          </button>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F9FAFB", display: "flex", flexDirection: "column" }}>
+      <AppBar position="static" color="inherit" elevation={0} sx={{ borderBottom: "1px solid #E5E7EB" }}>
+        <Box sx={{ px: 2, py: 1.5, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <IconButton>
+            <Menu size={24} />
+          </IconButton>
+          <Typography variant="subtitle1" fontWeight={600} color="#111827">
+            Roles & Permissions
+          </Typography>
+          <IconButton sx={{ color: "#F97316" }}>
+            <Plus size={24} />
+          </IconButton>
+        </Box>
+        <Tabs
+          value={activeTab}
+          onChange={(_, value) => setActiveTab(value)}
+          variant="fullWidth"
+          textColor="primary"
+          indicatorColor="primary"
+        >
+          <Tab label="Roles" value="Roles" />
+          <Tab label="Permissions" value="Permissions" />
+        </Tabs>
+      </AppBar>
 
-          <h1 className="text-lg font-semibold text-gray-900">Roles & Permissions</h1>
+      <Box sx={{ flex: 1, p: 2 }}>
+        <Box sx={{ bgcolor: "#FFFFFF", borderRadius: 2, p: 2, mb: 2, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <Box>
+            <Typography fontWeight={600} color="#111827">
+              Permission
+            </Typography>
+            <Typography variant="body2" color="#6B7280">
+              Configure for <Box component="span" sx={{ color: "#2563EB" }}>Super Admin</Box>
+            </Typography>
+          </Box>
+          <IconButton>
+            <RotateCw size={18} />
+          </IconButton>
+        </Box>
 
-          <button className="p-2 hover:bg-gray-100 rounded-lg text-orange-500">
-            <Plus className="w-6 h-6" />
-          </button>
-        </div>
-
-        {/* Tabs */}
-        <div className="flex border-b">
-          <button
-            onClick={() => setActiveTab("Roles")}
-            className={`flex-1 px-4 py-3 text-sm font-medium border-b-2 ${
-              activeTab === "Roles"
-                ? "border-blue-600 text-blue-600"
-                : "border-transparent text-gray-600"
-            }`}
-          >
-            Roles
-          </button>
-          <button
-            onClick={() => setActiveTab("Permissions")}
-            className={`flex-1 px-4 py-3 text-sm font-medium border-b-2 ${
-              activeTab === "Permissions"
-                ? "border-blue-600 text-blue-600"
-                : "border-transparent text-gray-600"
-            }`}
-          >
-            Permissions
-          </button>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="flex-1 p-4">
-        {/* Permission Header */}
-        <div className="bg-white rounded-lg p-4 mb-4 flex items-center justify-between">
-          <div>
-            <h2 className="font-semibold text-gray-900">Permission</h2>
-            <p className="text-sm text-gray-500 mt-0.5">
-              Configure for <span className="text-blue-600">Super Admin</span>
-            </p>
-          </div>
-          <button className="p-2 hover:bg-gray-100 rounded-lg">
-            <RotateCw className="w-5 h-5 text-gray-600" />
-          </button>
-        </div>
-
-        {/* Permission Groups */}
-        <div className="space-y-3">
+        <Stack spacing={2}>
           {permissionGroups.map((group) => (
-            <div key={group.id} className="bg-white rounded-lg border border-gray-200 overflow-hidden">
-              <button
+            <Box key={group.id} sx={{ bgcolor: "#FFFFFF", borderRadius: 2, border: "1px solid #E5E7EB", overflow: "hidden" }}>
+              <Box
+                component="button"
                 onClick={() => toggleGroup(group.id)}
-                className="w-full px-4 py-4 flex items-center justify-between hover:bg-gray-50"
+                sx={{
+                  width: "100%",
+                  px: 2,
+                  py: 2,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  border: "none",
+                  background: "transparent",
+                  cursor: "pointer",
+                }}
               >
-                <div className="text-left">
-                  <h3 className="font-semibold text-gray-900">{group.name}</h3>
-                  <p className="text-sm text-gray-500 mt-0.5">{group.featureCount} feature</p>
-                </div>
-                <ChevronDown
-                  className={`w-5 h-5 text-gray-400 transition-transform ${
-                    expandedGroup === group.id ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
+                <Box sx={{ textAlign: "left" }}>
+                  <Typography fontWeight={600} color="#111827">
+                    {group.name}
+                  </Typography>
+                  <Typography variant="body2" color="#6B7280">
+                    {group.featureCount} feature
+                  </Typography>
+                </Box>
+                <Box sx={{ transform: expandedGroup === group.id ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }}>
+                  <ChevronDown size={18} color="#9CA3AF" />
+                </Box>
+              </Box>
 
               {expandedGroup === group.id && (
-                <div className="px-4 pb-4 border-t border-gray-100">
-                  <div className="space-y-3 mt-3">
-                    {group.features.map((feature, index) => (
-                      <div key={index} className="flex items-center justify-between">
-                        <span className="text-sm text-gray-700">{feature}</span>
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input type="checkbox" className="sr-only peer" defaultChecked />
-                          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                        </label>
-                      </div>
+                <Box sx={{ px: 2, pb: 2, borderTop: "1px solid #F3F4F6" }}>
+                  <Stack spacing={1.5} sx={{ mt: 2 }}>
+                    {group.features.map((feature) => (
+                      <Stack key={feature} direction="row" alignItems="center" justifyContent="space-between">
+                        <Typography variant="body2" color="#374151">
+                          {feature}
+                        </Typography>
+                        <Switch defaultChecked />
+                      </Stack>
                     ))}
-                  </div>
-                </div>
+                  </Stack>
+                </Box>
               )}
-            </div>
+            </Box>
           ))}
-        </div>
-      </div>
+        </Stack>
+      </Box>
 
-      {/* Bottom Actions */}
-      <div className="bg-white border-t p-4 space-y-3">
-        <button className="w-full px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium">
-          Save Changes
-        </button>
-        <button className="w-full px-4 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium">
-          Reset
-        </button>
-      </div>
-    </div>
+      <Box sx={{ bgcolor: "#FFFFFF", borderTop: "1px solid #E5E7EB", p: 2 }}>
+        <Stack spacing={1.5}>
+          <Button variant="contained" sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }}>
+            Save Changes
+          </Button>
+          <Button variant="outlined">Reset</Button>
+        </Stack>
+      </Box>
+    </Box>
   );
 }

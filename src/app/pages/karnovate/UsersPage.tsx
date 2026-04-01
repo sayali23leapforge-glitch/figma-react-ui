@@ -1,5 +1,22 @@
-import { Link } from "react-router";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import { Link as RouterLink } from "react-router";
+import {
+  Box,
+  Stack,
+  Typography,
+  Card,
+  Button,
+  TextField,
+  MenuItem,
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
+  Avatar,
+  Chip,
+  Link,
+} from "@mui/material";
+import { Search, Users, CheckCircle, PauseCircle, TrendingUp } from "lucide-react";
 
 export function UsersPage() {
   const users = [
@@ -10,112 +27,147 @@ export function UsersPage() {
   ];
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">User Management</h1>
-          <p className="text-gray-600">Manage users and their access permissions</p>
-        </div>
-        <Link
-          to="/karnovate/create-new-user-basic-info"
-          className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 flex items-center gap-2"
-        >
-          + New User
-        </Link>
-      </div>
+    <Box sx={{ p: { xs: 3, md: 6 }, bgcolor: "#f5f7fb", minHeight: "100vh" }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" sx={{ mb: 4 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700} color="text.primary">
+            User Management
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            Manage users and their access permissions
+          </Typography>
+        </Box>
+        <Button component={RouterLink} to="/karnovate/create-new-user-basic-info" variant="contained" color="warning">
+          New User
+        </Button>
+      </Stack>
 
-      {/* Stats */}
-      <div className="grid grid-cols-4 gap-6 mb-6">
+      <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ mb: 3 }}>
         {[
-          { label: "Total Users", value: "247", icon: "👥", color: "bg-blue-100" },
-          { label: "Active Users", value: "234", icon: "✅", color: "bg-green-100" },
-          { label: "Inactive Users", value: "13", icon: "⏸️", color: "bg-gray-100" },
-          { label: "New This Month", value: "18", icon: "📈", color: "bg-purple-100" },
-        ].map((stat, i) => (
-          <div key={i} className="bg-white rounded-xl shadow-sm border p-6">
-            <div className={`w-12 h-12 ${stat.color} rounded-lg flex items-center justify-center text-2xl mb-2`}>
-              {stat.icon}
-            </div>
-            <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
-            <p className="text-sm text-gray-600">{stat.label}</p>
-          </div>
-        ))}
-      </div>
+          { label: "Total Users", value: "247", icon: Users, color: "primary.main" },
+          { label: "Active Users", value: "234", icon: CheckCircle, color: "success.main" },
+          { label: "Inactive Users", value: "13", icon: PauseCircle, color: "grey.600" },
+          { label: "New This Month", value: "18", icon: TrendingUp, color: "secondary.main" },
+        ].map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Card key={stat.label} sx={{ p: 3, flex: 1 }}>
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Box
+                  sx={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: 2,
+                    bgcolor: "grey.100",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: stat.color,
+                  }}
+                >
+                  <Icon size={20} />
+                </Box>
+                <Box>
+                  <Typography variant="h5" fontWeight={700} color="text.primary">
+                    {stat.value}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    {stat.label}
+                  </Typography>
+                </Box>
+              </Stack>
+            </Card>
+          );
+        })}
+      </Stack>
 
-      {/* Users List */}
-      <div className="bg-white rounded-xl shadow-sm border">
-        <div className="p-6 border-b flex items-center justify-between">
-          <div>
-            <h2 className="font-bold text-gray-900">Users</h2>
-            <p className="text-sm text-gray-600">Manage user accounts and permissions</p>
-          </div>
-          <div className="flex gap-2">
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Search users..."
-                className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg"
-              />
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
-            </div>
-            <select className="px-4 py-2 border border-gray-300 rounded-lg">
-              <option>All Roles</option>
-              <option>Admin</option>
-              <option>Manager</option>
-              <option>User</option>
-            </select>
-          </div>
-        </div>
+      <Card>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "stretch", md: "center" }} justifyContent="space-between" sx={{ px: 3, py: 2.5, borderBottom: "1px solid", borderColor: "divider" }}>
+          <Box>
+            <Typography variant="h6" fontWeight={700} color="text.primary">
+              Users
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              Manage user accounts and permissions
+            </Typography>
+          </Box>
+          <Stack direction="row" spacing={2}>
+            <TextField
+              placeholder="Search users..."
+              size="small"
+              InputProps={{
+                startAdornment: (
+                  <Box sx={{ mr: 1.5, display: "flex", alignItems: "center" }}>
+                    <Search size={16} />
+                  </Box>
+                ),
+              }}
+            />
+            <TextField select size="small" defaultValue="all-roles">
+              <MenuItem value="all-roles">All Roles</MenuItem>
+              <MenuItem value="admin">Admin</MenuItem>
+              <MenuItem value="manager">Manager</MenuItem>
+              <MenuItem value="user">User</MenuItem>
+            </TextField>
+          </Stack>
+        </Stack>
 
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead className="bg-gray-50 border-b">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">User</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Department</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Role</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Last Login</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {users.map((user, i) => (
-                <tr key={i} className="hover:bg-gray-50">
-                  <td className="px-6 py-4">
-                    <div className="flex items-center gap-3">
-                      <Avatar>
-                        <AvatarImage src={user.avatar} />
-                        <AvatarFallback>{user.name[0]}</AvatarFallback>
-                      </Avatar>
-                      <div>
-                        <p className="font-medium text-gray-900">{user.name}</p>
-                        <p className="text-sm text-gray-500">{user.email}</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4 text-gray-900">{user.dept}</td>
-                  <td className="px-6 py-4">
-                    <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded text-sm font-medium">
-                      {user.role}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 text-gray-900">{user.lastLogin}</td>
-                  <td className="px-6 py-4">
-                    <span className={`px-3 py-1 rounded text-sm font-medium ${user.status === "Active" ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-700"}`}>
-                      {user.status === "Active" ? "● Active" : "⏸ Inactive"}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4">
-                    <button className="text-blue-600 hover:underline text-sm mr-3">Edit</button>
-                    <button className="text-gray-600 hover:underline text-sm">View</button>
-                  </td>
-                </tr>
+        <Box sx={{ overflowX: "auto" }}>
+          <Table>
+            <TableHead sx={{ bgcolor: "grey.50" }}>
+              <TableRow>
+                <TableCell>User</TableCell>
+                <TableCell>Department</TableCell>
+                <TableCell>Role</TableCell>
+                <TableCell>Last Login</TableCell>
+                <TableCell>Status</TableCell>
+                <TableCell>Actions</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {users.map((user) => (
+                <TableRow key={user.email} hover>
+                  <TableCell>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Avatar src={user.avatar} />
+                      <Box>
+                        <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                          {user.name}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {user.email}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  </TableCell>
+                  <TableCell>
+                    <Typography variant="body2" color="text.primary">
+                      {user.dept}
+                    </Typography>
+                  </TableCell>
+                  <TableCell>
+                    <Chip label={user.role} size="small" color="primary" variant="outlined" />
+                  </TableCell>
+                  <TableCell>
+                    <Typography variant="body2" color="text.primary">
+                      {user.lastLogin}
+                    </Typography>
+                  </TableCell>
+                  <TableCell>
+                    <Chip label={user.status} size="small" color={user.status === "Active" ? "success" : "default"} />
+                  </TableCell>
+                  <TableCell>
+                    <Stack direction="row" spacing={2}>
+                      <Button variant="text" size="small">Edit</Button>
+                      <Button variant="text" size="small">View</Button>
+                    </Stack>
+                  </TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
+            </TableBody>
+          </Table>
+        </Box>
+      </Card>
+    </Box>
   );
 }

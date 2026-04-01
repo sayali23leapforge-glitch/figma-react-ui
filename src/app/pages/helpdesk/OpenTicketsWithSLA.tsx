@@ -1,238 +1,254 @@
-import { Filter, Download, X } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  Grid,
+  MenuItem,
+  Select,
+  Stack,
+  TextField,
+  Typography,
+  Avatar,
+} from "@mui/material";
+import { Filter, Download, X, AlertTriangle, Search, List, Grid as GridIcon, Clock, MessageSquare } from "lucide-react";
 
 export function OpenTicketsWithSLA() {
   const slaAlerts = [
-    { zone: "Critical Breach", count: 3, desc: "Less than 5 minutes remaining", color: "bg-white/20", icon: "⚠️" },
-    { zone: "Warning Zone", count: 7, desc: "Less than 15min remaining", color: "bg-white/20", icon: "⚠️" },
-    { zone: "At Risk", count: 12, desc: "Less than 1 hour remaining", color: "bg-white/20", icon: "⚠️" },
+    { zone: "Critical Breach", count: 3, desc: "Less than 5 minutes remaining" },
+    { zone: "Warning Zone", count: 7, desc: "Less than 15min remaining" },
+    { zone: "At Risk", count: 12, desc: "Less than 1 hour remaining" },
   ];
 
   const criticalTickets = [
-    { id: "#TKT-1243", title: "App Crashes on Startup", customer: "Lisa Chen", priority: "Critical Priority", status: "BREACHED", statusBadge: "bg-red-600 text-white", timeLeft: "-45 minutes", progress: 100 },
-    { id: "#TKT-1245", title: "Login Issues", customer: "Sarah Williams", priority: "High Priority", status: "WARNING", statusBadge: "bg-orange-500 text-white", timeLeft: "35 minutes", progress: 85 },
-    { id: "#TKT-1244", title: "Payment Failed", customer: "Mike Johnson", priority: "Medium Priority", status: "AT RISK", statusBadge: "bg-yellow-500 text-white", timeLeft: "1h 35m left", progress: 45 },
+    { id: "#TKT-1243", title: "App Crashes on Startup", customer: "Lisa Chen", priority: "Critical Priority", status: "BREACHED", timeLeft: "-45 minutes", progress: 100, color: "#ef4444" },
+    { id: "#TKT-1245", title: "Login Issues", customer: "Sarah Williams", priority: "High Priority", status: "WARNING", timeLeft: "35 minutes", progress: 85, color: "#f97316" },
+    { id: "#TKT-1244", title: "Payment Failed", customer: "Mike Johnson", priority: "Medium Priority", status: "AT RISK", timeLeft: "1h 35m left", progress: 45, color: "#f59e0b" },
   ];
 
   const tickets = [
-    { id: "#TKT-1245", customer: "Sarah Williams", customerAvatar: "https://i.pravatar.cc/150?img=5", subject: "Login Issues", desc: "Unable to login to account after password reset. Getting error message 'Invalid credentials'.", time: "5 minutes ago", replies: 3, priority: "High", priorityBadge: "bg-red-100 text-red-700", status: "Open", statusBadge: "bg-yellow-100 text-yellow-700" },
-    { id: "#TKT-1244", customer: "Mike Johnson", customerAvatar: "https://i.pravatar.cc/150?img=7", subject: "Payment Failed", desc: "Credit card payment declined multiple times. Tried different cards but same issue.", time: "12 minutes ago", replies: 1, priority: "Medium", priorityBadge: "bg-orange-100 text-orange-700", status: "In Progress", statusBadge: "bg-blue-100 text-blue-700" },
-    { id: "#TKT-1243", customer: "Lisa Chen", customerAvatar: "https://i.pravatar.cc/150?img=9", subject: "App Crashes on Startup", desc: "Mobile app crashes immediately after opening. Tried reinstalling but problem persists.", time: "1 hour ago", replies: 7, priority: "Critical", priorityBadge: "bg-red-600 text-white", status: "Open", statusBadge: "bg-yellow-100 text-yellow-700" },
-    { id: "#TKT-1242", customer: "David Martinez", customerAvatar: "https://i.pravatar.cc/150?img=11", subject: "Feature Request: Dark Mode", desc: "Would love to see a dark mode option for the dashboard. Current bright theme strains eyes.", time: "2 hours ago", replies: 0, priority: "Low", priorityBadge: "bg-blue-100 text-blue-700", status: "Open", statusBadge: "bg-yellow-100 text-yellow-700" },
+    { id: "#TKT-1245", customer: "Sarah Williams", customerAvatar: "https://i.pravatar.cc/150?img=5", subject: "Login Issues", desc: "Unable to login to account after password reset. Getting error message 'Invalid credentials'.", time: "5 minutes ago", replies: 3, priority: "High", status: "Open" },
+    { id: "#TKT-1244", customer: "Mike Johnson", customerAvatar: "https://i.pravatar.cc/150?img=7", subject: "Payment Failed", desc: "Credit card payment declined multiple times. Tried different cards but same issue.", time: "12 minutes ago", replies: 1, priority: "Medium", status: "In Progress" },
+    { id: "#TKT-1243", customer: "Lisa Chen", customerAvatar: "https://i.pravatar.cc/150?img=9", subject: "App Crashes on Startup", desc: "Mobile app crashes immediately after opening. Tried reinstalling but problem persists.", time: "1 hour ago", replies: 7, priority: "Critical", status: "Open" },
+    { id: "#TKT-1242", customer: "David Martinez", customerAvatar: "https://i.pravatar.cc/150?img=11", subject: "Feature Request: Dark Mode", desc: "Would love to see a dark mode option for the dashboard. Current bright theme strains eyes.", time: "2 hours ago", replies: 0, priority: "Low", status: "Open" },
   ];
 
   const stats = [
-    { icon: "📋", label: "Total Open", count: 45, color: "bg-yellow-50", iconColor: "text-yellow-600" },
-    { icon: "🔺", label: "High Priority", count: 12, color: "bg-red-50", iconColor: "text-red-600" },
-    { icon: "👤", label: "Assigned to Me", count: 8, color: "bg-blue-50", iconColor: "text-blue-600" },
-    { icon: "⏰", label: "Overdue", count: 18, color: "bg-orange-50", iconColor: "text-orange-600" },
+    { label: "Total Open", count: 45, color: "#fef3c7" },
+    { label: "High Priority", count: 12, color: "#fee2e2" },
+    { label: "Assigned to Me", count: 8, color: "#dbeafe" },
+    { label: "Overdue", count: 18, color: "#ffedd5" },
   ];
 
+  const priorityChip = (priority: string) => {
+    if (priority === "Critical") return { label: priority, color: "error" as const };
+    if (priority === "High") return { label: priority, color: "warning" as const };
+    if (priority === "Medium") return { label: priority, color: "info" as const };
+    return { label: priority, color: "default" as const };
+  };
+
+  const statusChip = (status: string) => {
+    if (status === "Open") return { label: status, color: "warning" as const };
+    if (status === "In Progress") return { label: status, color: "info" as const };
+    return { label: status, color: "default" as const };
+  };
+
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Open Tickets</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <span className="text-blue-600">Home</span>
-            <span>/</span>
-            <span className="text-blue-600">Helpdesk</span>
-            <span>/</span>
-            <span className="text-gray-900">Open Tickets</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">+ New Ticket</button>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mb={3}>
+        <Box>
+          <Typography variant="h5" fontWeight={700}>Open Tickets</Typography>
+          <Stack direction="row" spacing={1} mt={1}>
+            <Typography variant="body2" color="primary">Home</Typography>
+            <Typography variant="body2" color="text.secondary">/</Typography>
+            <Typography variant="body2" color="primary">Helpdesk</Typography>
+            <Typography variant="body2" color="text.secondary">/</Typography>
+            <Typography variant="body2" color="text.primary">Open Tickets</Typography>
+          </Stack>
+        </Box>
+        <Button variant="contained" color="warning">New Ticket</Button>
+      </Stack>
 
-      {/* SLA Alerts Banner */}
-      <div className="bg-red-500 rounded-xl p-6 mb-6 text-white relative">
-        <button className="absolute top-4 right-4 text-white hover:bg-white/20 rounded p-1">
-          <X className="w-5 h-5" />
-        </button>
+      <Box sx={{ backgroundColor: "#ef4444", color: "#fff", borderRadius: 3, p: 3, mb: 3, position: "relative" }}>
+        <Button variant="text" sx={{ position: "absolute", top: 12, right: 12, color: "#fff" }}>
+          <X size={18} />
+        </Button>
+        <Stack direction="row" spacing={2} alignItems="center" mb={2}>
+          <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "rgba(255,255,255,0.2)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <AlertTriangle size={22} />
+          </Box>
+          <Box>
+            <Stack direction="row" spacing={1} alignItems="center">
+              <Typography variant="h6" fontWeight={700}>SLA Alerts</Typography>
+              <Chip label="CRITICAL" size="small" sx={{ backgroundColor: "rgba(255,255,255,0.3)", color: "#fff" }} />
+            </Stack>
+            <Typography variant="body2" color="#fee2e2">Critical tickets requiring immediate attention</Typography>
+          </Box>
+        </Stack>
 
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center text-2xl">⚠️</div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-xl font-bold">SLA Alerts</h2>
-              <span className="px-2 py-0.5 bg-white/30 rounded text-xs font-medium">CRITICAL</span>
-            </div>
-            <p className="text-red-100">Critical tickets requiring immediate attention</p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-3 gap-4 mb-6">
-          {slaAlerts.map((alert, i) => (
-            <div key={i} className={`${alert.color} rounded-lg p-4`}>
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium">{alert.zone}</span>
-                <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
-                  <span className="text-red-600 font-bold text-sm">{alert.count}</span>
-                </div>
-              </div>
-              <p className="text-3xl font-bold mb-1">{alert.count} Tickets</p>
-              <p className="text-red-100 text-sm">{alert.desc}</p>
-            </div>
+        <Grid container spacing={2} mb={3}>
+          {slaAlerts.map((alert) => (
+            <Grid item xs={12} md={4} key={alert.zone}>
+              <Box sx={{ backgroundColor: "rgba(255,255,255,0.2)", borderRadius: 2, p: 2 }}>
+                <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
+                  <Typography variant="body2" fontWeight={600}>{alert.zone}</Typography>
+                  <Box sx={{ width: 32, height: 32, borderRadius: "50%", backgroundColor: "#fff", color: "#ef4444", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700 }}>
+                    {alert.count}
+                  </Box>
+                </Stack>
+                <Typography variant="h5" fontWeight={700}>{alert.count} Tickets</Typography>
+                <Typography variant="body2" color="#fee2e2">{alert.desc}</Typography>
+              </Box>
+            </Grid>
           ))}
-        </div>
+        </Grid>
 
-        <div className="space-y-2">
-          {criticalTickets.map((ticket, i) => (
-            <div key={i} className="bg-white rounded-lg p-4">
-              <div className="flex items-center justify-between mb-2">
-                <div className="flex items-center gap-3">
-                  <span className="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-red-600 font-bold">
-                    {i === 0 ? "⚠️" : i === 1 ? "⚠️" : "⚠️"}
-                  </span>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold text-gray-900">{ticket.id}</span>
-                      <span className="text-gray-600">-</span>
-                      <span className="text-gray-900">{ticket.title}</span>
-                    </div>
-                    <p className="text-sm text-gray-600">{ticket.customer} • {ticket.priority}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="text-right">
-                    <span className={`px-3 py-1 ${ticket.statusBadge} rounded font-bold text-sm`}>
-                      {ticket.status}
-                    </span>
-                    <p className="text-sm text-gray-600 mt-1">{ticket.timeLeft}</p>
-                  </div>
-                </div>
-              </div>
-              <div className="w-full bg-gray-200 rounded-full h-2">
-                <div
-                  className={`h-2 rounded-full ${i === 0 ? "bg-red-500" : i === 1 ? "bg-orange-500" : "bg-yellow-500"}`}
-                  style={{ width: `${ticket.progress}%` }}
-                ></div>
-              </div>
-            </div>
+        <Stack spacing={2}>
+          {criticalTickets.map((ticket) => (
+            <Box key={ticket.id} sx={{ backgroundColor: "#fff", borderRadius: 2, p: 2, color: "#111827" }}>
+              <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <Box sx={{ width: 32, height: 32, borderRadius: "50%", backgroundColor: "#fee2e2", color: "#ef4444", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700 }}>
+                    !
+                  </Box>
+                  <Box>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Typography fontWeight={700}>{ticket.id}</Typography>
+                      <Typography color="text.secondary">-</Typography>
+                      <Typography>{ticket.title}</Typography>
+                    </Stack>
+                    <Typography variant="body2" color="text.secondary">{ticket.customer} � {ticket.priority}</Typography>
+                  </Box>
+                </Stack>
+                <Box textAlign="right">
+                  <Chip label={ticket.status} size="small" sx={{ backgroundColor: ticket.color, color: "#fff" }} />
+                  <Typography variant="body2" color="text.secondary" mt={0.5}>{ticket.timeLeft}</Typography>
+                </Box>
+              </Stack>
+              <Box sx={{ width: "100%", height: 8, backgroundColor: "#e5e7eb", borderRadius: 999 }}>
+                <Box sx={{ width: `${ticket.progress}%`, height: "100%", backgroundColor: ticket.color, borderRadius: 999 }} />
+              </Box>
+            </Box>
           ))}
-        </div>
+        </Stack>
 
-        <div className="flex gap-3 mt-4">
-          <button className="px-6 py-2 bg-white text-red-600 rounded-lg hover:bg-red-50 font-medium">
+        <Stack direction="row" spacing={2} mt={3}>
+          <Button variant="contained" sx={{ backgroundColor: "#fff", color: "#ef4444" }}>
             View All Alerts
-          </button>
-          <button className="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium">
+          </Button>
+          <Button variant="contained" sx={{ backgroundColor: "#dc2626" }}>
             Configure SLA
-          </button>
-        </div>
-      </div>
+          </Button>
+        </Stack>
+      </Box>
 
-      {/* Stats */}
-      <div className="grid grid-cols-4 gap-6 mb-6">
-        {stats.map((stat, i) => (
-          <div key={i} className={`${stat.color} rounded-xl p-6 border border-gray-200`}>
-            <div className="flex items-center justify-between mb-3">
-              <span className={`text-3xl ${stat.iconColor}`}>{stat.icon}</span>
-              {i === 0 && <span className="px-2 py-1 bg-yellow-200 text-yellow-800 rounded text-xs font-medium">45</span>}
-              {i === 1 && <span className="px-2 py-1 bg-red-200 text-red-800 rounded text-xs font-medium">12</span>}
-              {i === 2 && <span className="px-2 py-1 bg-blue-200 text-blue-800 rounded text-xs font-medium">8</span>}
-              {i === 3 && <span className="px-2 py-1 bg-orange-200 text-orange-800 rounded text-xs font-medium">18</span>}
-            </div>
-            <p className="text-3xl font-bold text-gray-900 mb-1">{stat.count}</p>
-            <p className="text-sm text-gray-600">{stat.label}</p>
-          </div>
+      <Grid container spacing={3} mb={3}>
+        {stats.map((stat) => (
+          <Grid item xs={12} md={6} lg={3} key={stat.label}>
+            <Card variant="outlined" sx={{ borderRadius: 2, backgroundColor: stat.color }}>
+              <CardContent>
+                <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
+                  <Typography variant="body2" fontWeight={600}>{stat.label}</Typography>
+                  <Chip label={stat.count} size="small" />
+                </Stack>
+                <Typography variant="h4" fontWeight={700}>{stat.count}</Typography>
+              </CardContent>
+            </Card>
+          </Grid>
         ))}
-      </div>
+      </Grid>
 
-      {/* Filters */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6 flex items-center gap-4">
-        <div className="relative flex-1">
-          <input
-            type="text"
-            placeholder="Search tickets..."
-            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg"
-          />
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
-        </div>
-        <select className="px-4 py-2 border border-gray-300 rounded-lg">
-          <option>All Priorities</option>
-          <option>Critical</option>
-          <option>High</option>
-          <option>Medium</option>
-          <option>Low</option>
-        </select>
-        <select className="px-4 py-2 border border-gray-300 rounded-lg">
-          <option>All Status</option>
-          <option>Open</option>
-          <option>In Progress</option>
-          <option>Resolved</option>
-        </select>
-        <button className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 flex items-center gap-2">
-          <Filter className="w-4 h-4" />
-          Filter
-        </button>
-        <button className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 flex items-center gap-2">
-          <Download className="w-4 h-4" />
-          Export
-        </button>
-      </div>
+      <Card variant="outlined" sx={{ borderRadius: 2, p: 2, mb: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }}>
+          <Box sx={{ position: "relative", flex: 1 }}>
+            <TextField fullWidth size="small" placeholder="Search tickets..." />
+            <Search size={16} style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: "#9ca3af" }} />
+          </Box>
+          <Select size="small" defaultValue="All Priorities">
+            <MenuItem value="All Priorities">All Priorities</MenuItem>
+            <MenuItem value="Critical">Critical</MenuItem>
+            <MenuItem value="High">High</MenuItem>
+            <MenuItem value="Medium">Medium</MenuItem>
+            <MenuItem value="Low">Low</MenuItem>
+          </Select>
+          <Select size="small" defaultValue="All Status">
+            <MenuItem value="All Status">All Status</MenuItem>
+            <MenuItem value="Open">Open</MenuItem>
+            <MenuItem value="In Progress">In Progress</MenuItem>
+            <MenuItem value="Resolved">Resolved</MenuItem>
+          </Select>
+          <Button variant="outlined" startIcon={<Filter size={14} />}>
+            Filter
+          </Button>
+          <Button variant="outlined" startIcon={<Download size={14} />}>
+            Export
+          </Button>
+        </Stack>
+      </Card>
 
-      {/* Open Tickets List */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-        <div className="p-6 border-b border-gray-200 flex items-center justify-between">
-          <div>
-            <h2 className="text-lg font-bold text-gray-900">Open Tickets (45)</h2>
-            <p className="text-sm text-gray-600">Showing 4 of 45 tickets</p>
-          </div>
-          <div className="flex gap-2">
-            <button className="p-2 border border-gray-300 rounded hover:bg-gray-50">☰</button>
-            <button className="p-2 border border-blue-500 bg-blue-50 rounded">⊞</button>
-          </div>
-        </div>
+      <Card variant="outlined" sx={{ borderRadius: 2 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" p={3} borderBottom="1px solid" borderColor="divider">
+          <Box>
+            <Typography variant="h6" fontWeight={700}>Open Tickets (45)</Typography>
+            <Typography variant="body2" color="text.secondary">Showing 4 of 45 tickets</Typography>
+          </Box>
+          <Stack direction="row" spacing={1}>
+            <Button variant="outlined" size="small"><List size={14} /></Button>
+            <Button variant="outlined" size="small"><GridIcon size={14} /></Button>
+          </Stack>
+        </Stack>
 
-        <div className="divide-y divide-gray-200">
-          {tickets.map((ticket, i) => (
-            <div key={i} className="p-6 hover:bg-gray-50">
-              <div className="flex items-start gap-4">
-                <Avatar className="w-12 h-12">
-                  <AvatarImage src={ticket.customerAvatar} />
-                  <AvatarFallback>{ticket.customer[0]}</AvatarFallback>
-                </Avatar>
+        <Stack divider={<Divider />}>
+          {tickets.map((ticket) => {
+            const priority = priorityChip(ticket.priority);
+            const status = statusChip(ticket.status);
+            return (
+              <Box key={ticket.id} sx={{ p: 3 }}>
+                <Stack direction="row" spacing={2} alignItems="flex-start">
+                  <Avatar src={ticket.customerAvatar} sx={{ width: 48, height: 48 }} />
+                  <Box flex={1}>
+                    <Stack direction="row" justifyContent="space-between" alignItems="flex-start" mb={1}>
+                      <Box>
+                        <Stack direction="row" spacing={1} alignItems="center" mb={0.5}>
+                          <Typography fontWeight={700}>{ticket.subject}</Typography>
+                          <Chip label={priority.label} color={priority.color} size="small" />
+                        </Stack>
+                        <Typography variant="body2" color="text.secondary">{ticket.customer} � {ticket.id}</Typography>
+                      </Box>
+                      <Chip label={status.label} color={status.color} size="small" />
+                    </Stack>
+                    <Typography variant="body2" color="text.secondary" mb={2}>{ticket.desc}</Typography>
+                    <Stack direction="row" spacing={2} alignItems="center" color="text.secondary">
+                      <Stack direction="row" spacing={0.5} alignItems="center">
+                        <Clock size={14} />
+                        <Typography variant="body2">{ticket.time}</Typography>
+                      </Stack>
+                      <Stack direction="row" spacing={0.5} alignItems="center">
+                        <MessageSquare size={14} />
+                        <Typography variant="body2">{ticket.replies} replies</Typography>
+                      </Stack>
+                    </Stack>
+                  </Box>
+                </Stack>
+              </Box>
+            );
+          })}
+        </Stack>
 
-                <div className="flex-1">
-                  <div className="flex items-start justify-between mb-2">
-                    <div>
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="font-bold text-gray-900">{ticket.subject}</span>
-                        <span className={`px-2 py-0.5 rounded text-xs font-medium ${ticket.priorityBadge}`}>
-                          {ticket.priority}
-                        </span>
-                      </div>
-                      <p className="text-sm text-gray-600">{ticket.customer} • {ticket.id}</p>
-                    </div>
-                    <span className={`px-3 py-1 rounded text-xs font-medium ${ticket.statusBadge}`}>
-                      {ticket.status}
-                    </span>
-                  </div>
-
-                  <p className="text-gray-700 mb-3">{ticket.desc}</p>
-
-                  <div className="flex items-center gap-4 text-sm text-gray-600">
-                    <span>🕐 {ticket.time}</span>
-                    <span>💬 {ticket.replies} replies</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="p-4 border-t border-gray-200 flex items-center justify-between">
-          <span className="text-sm text-gray-600">Showing 1 to 4 of 45 tickets</span>
-          <div className="flex gap-2">
-            <button className="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">Previous</button>
-            <button className="px-3 py-1 bg-blue-500 text-white rounded text-sm">1</button>
-            <button className="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">2</button>
-            <button className="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">3</button>
-            <button className="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">Next</button>
-          </div>
-        </div>
-      </div>
-    </div>
+        <Divider />
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" p={2}>
+          <Typography variant="body2" color="text.secondary">Showing 1 to 4 of 45 tickets</Typography>
+          <Stack direction="row" spacing={1}>
+            <Button size="small" variant="outlined">Previous</Button>
+            <Button size="small" variant="contained">1</Button>
+            <Button size="small" variant="outlined">2</Button>
+            <Button size="small" variant="outlined">3</Button>
+            <Button size="small" variant="outlined">Next</Button>
+          </Stack>
+        </Stack>
+      </Card>
+    </Box>
   );
 }

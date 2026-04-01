@@ -1,8 +1,25 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Box,
+  Button,
+  Checkbox,
+  Chip,
+  FormControlLabel,
+  Grid,
+  Paper,
+  Stack,
+  Switch,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { Check, ChevronDown, Eye, Search, Settings, Users } from "lucide-react";
 
 export function CreateNewRole() {
-  const [selectedPermissions, setSelectedPermissions] = useState({
+  const [selectedPermissions] = useState({
     createUsers: true,
     editUsers: true,
     viewAnalytics: true,
@@ -10,269 +27,306 @@ export function CreateNewRole() {
     manageContent: true,
   });
 
+  const categories = [
+    { icon: "👥", name: "User Management", count: 8, expanded: true },
+    { icon: "📊", name: "Analytics & Reports", count: 6, expanded: false },
+    { icon: "⚙️", name: "System Settings", count: 10, expanded: false },
+    { icon: "🔒", name: "Security & Access", count: 10, expanded: false },
+  ];
+
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Create New Role</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <Link to="/karnovate" className="text-blue-600 hover:underline">Home</Link>
-            <span>/</span>
-            <Link to="/karnovate/roles" className="text-blue-600 hover:underline">Roles</Link>
-            <span>/</span>
-            <span className="text-gray-900">Create</span>
-          </nav>
-        </div>
-        <div className="flex gap-2">
-          <Link to="/karnovate/roles" className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+    <Box sx={{ p: 4 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700}>
+            Create New Role
+          </Typography>
+          <Stack direction="row" spacing={1} sx={{ mt: 0.5 }} alignItems="center">
+            <Typography component={Link} to="/karnovate" style={{ textDecoration: "none", color: "#1976d2" }}>
+              Home
+            </Typography>
+            <Typography color="text.secondary">/</Typography>
+            <Typography component={Link} to="/karnovate/roles" style={{ textDecoration: "none", color: "#1976d2" }}>
+              Roles
+            </Typography>
+            <Typography color="text.secondary">/</Typography>
+            <Typography color="text.primary">Create</Typography>
+          </Stack>
+        </Box>
+        <Stack direction="row" spacing={1.5}>
+          <Button component={Link} to="/karnovate/roles" variant="outlined">
             Cancel
-          </Link>
-          <button className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+          </Button>
+          <Button variant="contained" color="warning">
             Create Role
-          </button>
-        </div>
-      </div>
+          </Button>
+        </Stack>
+      </Stack>
 
-      <div className="grid grid-cols-3 gap-6">
-        {/* Main Form */}
-        <div className="col-span-2 space-y-6">
-          {/* Basic Information */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">
-                1
-              </div>
-              <div>
-                <h3 className="font-bold text-gray-900">Basic Information</h3>
-                <p className="text-sm text-gray-600">Define the role name and description</p>
-              </div>
-            </div>
+      <Grid container spacing={3}>
+        <Grid item xs={12} md={8}>
+          <Stack spacing={3}>
+            <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+              <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+                <Box sx={{ width: 40, height: 40, bgcolor: "primary.light", borderRadius: "50%", display: "grid", placeItems: "center", fontWeight: 700 }}>
+                  1
+                </Box>
+                <Box>
+                  <Typography fontWeight={700}>Basic Information</Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    Define the role name and description
+                  </Typography>
+                </Box>
+              </Stack>
 
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Role Name <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g., Content Manager"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-                <p className="text-xs text-gray-500 mt-1">Choose a clear, descriptive name for this role</p>
-              </div>
+              <Stack spacing={2}>
+                <Box>
+                  <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                    Role Name <Typography component="span" color="error.main">*</Typography>
+                  </Typography>
+                  <TextField fullWidth placeholder="e.g., Content Manager" />
+                  <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, display: "block" }}>
+                    Choose a clear, descriptive name for this role
+                  </Typography>
+                </Box>
+                <Box>
+                  <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                    Description
+                  </Typography>
+                  <TextField fullWidth multiline rows={3} placeholder="Describe the purpose and responsibilities of this role..." />
+                </Box>
+                <Grid container spacing={2}>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                      Role Type <Typography component="span" color="error.main">*</Typography>
+                    </Typography>
+                    <TextField select fullWidth defaultValue="Select type">
+                      <option value="Select type">Select type</option>
+                      <option value="System Role">System Role</option>
+                      <option value="Custom Role">Custom Role</option>
+                    </TextField>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                      Icon
+                    </Typography>
+                    <Stack direction="row" spacing={1}>
+                      <TextField fullWidth placeholder="fa-user-shield" />
+                      <Button variant="outlined" startIcon={<Search size={16} />}>
+                        Browse
+                      </Button>
+                    </Stack>
+                  </Grid>
+                </Grid>
+                <Box>
+                  <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                    Tenant Assignment
+                  </Typography>
+                  <TextField select fullWidth defaultValue="Global (All Tenants)">
+                    <option value="Global (All Tenants)">Global (All Tenants)</option>
+                    <option value="Specific Tenants">Specific Tenants</option>
+                  </TextField>
+                </Box>
+              </Stack>
+            </Paper>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Description</label>
-                <textarea
-                  rows={3}
-                  placeholder="Describe the purpose and responsibilities of this role..."
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
+            <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+              <Stack direction="row" justifyContent="space-between" sx={{ mb: 2 }}>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <Box sx={{ width: 40, height: 40, bgcolor: "secondary.light", borderRadius: "50%", display: "grid", placeItems: "center", fontWeight: 700 }}>
+                    2
+                  </Box>
+                  <Box>
+                    <Typography fontWeight={700}>Permissions</Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      Select permissions for this role
+                    </Typography>
+                  </Box>
+                </Stack>
+                <Stack direction="row" spacing={1.5} alignItems="center">
+                  <Typography variant="body2" color="text.secondary">
+                    24 selected
+                  </Typography>
+                  <Button size="small">Clear All</Button>
+                </Stack>
+              </Stack>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Role Type <span className="text-red-500">*</span>
-                  </label>
-                  <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-                    <option>Select type</option>
-                    <option>System Role</option>
-                    <option>Custom Role</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Icon</label>
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="text"
-                      placeholder="fa-user-shield"
-                      className="flex-1 px-4 py-2 border border-gray-300 rounded-lg"
-                    />
-                    <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-                      🔍
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Tenant Assignment</label>
-                <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-                  <option>Global (All Tenants)</option>
-                  <option>Specific Tenants</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          {/* Permissions */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold">
-                  2
-                </div>
-                <div>
-                  <h3 className="font-bold text-gray-900">Permissions</h3>
-                  <p className="text-sm text-gray-600">Select permissions for this role</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-gray-600">24 selected</span>
-                <button className="text-blue-600 hover:underline text-sm">Clear All</button>
-              </div>
-            </div>
-
-            <div className="relative mb-4">
-              <input
-                type="text"
+              <TextField
+                fullWidth
                 placeholder="Search permissions..."
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg"
+                InputProps={{
+                  startAdornment: (
+                    <Box sx={{ mr: 1 }}>
+                      <Search size={16} />
+                    </Box>
+                  ),
+                }}
+                sx={{ mb: 2 }}
               />
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
-            </div>
 
-            {/* Permission Categories */}
-            <div className="space-y-3">
-              {[
-                { icon: "👥", name: "User Management", count: 8, expanded: true },
-                { icon: "📊", name: "Analytics & Reports", count: 6, expanded: false },
-                { icon: "⚙️", name: "System Settings", count: 10, expanded: false },
-                { icon: "🔒", name: "Security & Access", count: 10, expanded: false },
-              ].map((category, i) => (
-                <div key={i} className="border border-gray-200 rounded-lg">
-                  <button className="w-full p-4 flex items-center justify-between hover:bg-gray-50">
-                    <div className="flex items-center gap-3">
-                      <input type="checkbox" defaultChecked className="w-5 h-5 text-blue-600 rounded" />
-                      <span className="text-2xl">{category.icon}</span>
-                      <div className="text-left">
-                        <p className="font-medium text-gray-900">{category.name}</p>
-                        <p className="text-sm text-gray-600">{category.count} permissions</p>
-                      </div>
-                    </div>
-                    <span className="text-gray-400">{category.expanded ? "▼" : "▶"}</span>
-                  </button>
-                  {category.expanded && (
-                    <div className="p-4 pt-0 border-t border-gray-200 space-y-2">
-                      {["View Users", "Create Users", "Edit Users", "Delete Users"].map((perm, j) => (
-                        <label key={j} className="flex items-center gap-2">
-                          <input type="checkbox" defaultChecked={j < 2} className="w-4 h-4 text-blue-600 rounded" />
-                          <span className="text-sm text-gray-700">{perm}</span>
-                          <span className="text-xs text-gray-500">Can view user list and details</span>
-                        </label>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg flex items-center gap-2">
-              <span className="text-blue-600">💡</span>
-              <p className="text-sm text-blue-900">
-                Use templates to quickly assign common permission sets
-                <button className="ml-2 text-blue-600 hover:underline font-medium">Browse Templates</button>
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Preview Sidebar */}
-        <div className="space-y-6">
-          {/* Preview */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold">
-                👁️
-              </div>
-              <div>
-                <h3 className="font-bold text-gray-900">Preview</h3>
-                <p className="text-sm text-gray-600">How the role will appear</p>
-              </div>
-            </div>
-
-            <div className="p-4 bg-blue-50 rounded-lg mb-4">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center text-white text-2xl">
-                  👤
-                </div>
-                <div>
-                  <h4 className="font-bold text-gray-900">Content Manager</h4>
-                  <p className="text-sm text-gray-600">Custom Role</p>
-                </div>
-              </div>
-              <p className="text-sm text-gray-700">
-                Manages content creation, editing, and publishing across the platform.
-              </p>
-            </div>
-
-            <div>
-              <h4 className="font-bold text-gray-900 mb-3">Selected Permissions</h4>
-              <div className="space-y-2">
-                {["✓ Create Users", "✓ Edit Users", "✓ View Analytics", "✓ Export Reports", "✓ Manage Content"].map((perm, i) => (
-                  <div key={i} className="flex items-center gap-2 text-sm text-gray-700">
-                    <span className="text-green-600">{perm.split(" ")[0]}</span>
-                    <span>{perm.substring(2)}</span>
-                  </div>
+              <Stack spacing={1.5}>
+                {categories.map((category) => (
+                  <Accordion key={category.name} defaultExpanded={category.expanded}>
+                    <AccordionSummary expandIcon={<ChevronDown size={16} />}>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Checkbox defaultChecked />
+                        <Typography>{category.icon}</Typography>
+                        <Box>
+                          <Typography fontWeight={600}>{category.name}</Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            {category.count} permissions
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    </AccordionSummary>
+                    <AccordionDetails>
+                      <Stack spacing={1}>
+                        {["View Users", "Create Users", "Edit Users", "Delete Users"].map((perm, index) => (
+                          <Stack key={perm} direction="row" spacing={1.5} alignItems="center">
+                            <Checkbox defaultChecked={index < 2} />
+                            <Typography variant="body2">{perm}</Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              Can view user list and details
+                            </Typography>
+                          </Stack>
+                        ))}
+                      </Stack>
+                    </AccordionDetails>
+                  </Accordion>
                 ))}
-              </div>
-            </div>
-          </div>
+              </Stack>
 
-          {/* Quick Stats */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Quick Stats</h3>
+              <Paper variant="outlined" sx={{ mt: 2, p: 2, borderRadius: 2, bgcolor: "info.light" }}>
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <Typography color="info.main">💡</Typography>
+                  <Typography variant="body2">
+                    Use templates to quickly assign common permission sets
+                    <Button size="small" sx={{ ml: 1 }}>
+                      Browse Templates
+                    </Button>
+                  </Typography>
+                </Stack>
+              </Paper>
+            </Paper>
+          </Stack>
+        </Grid>
 
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">24</span>
-                <span className="font-bold text-blue-600 text-2xl">Permissions</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">5</span>
-                <span className="font-bold text-purple-600 text-2xl">Categories</span>
-              </div>
-            </div>
-          </div>
+        <Grid item xs={12} md={4}>
+          <Stack spacing={3}>
+            <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+              <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+                <Box sx={{ width: 40, height: 40, bgcolor: "success.light", borderRadius: "50%", display: "grid", placeItems: "center" }}>
+                  <Eye size={18} />
+                </Box>
+                <Box>
+                  <Typography fontWeight={700}>Preview</Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    How the role will appear
+                  </Typography>
+                </Box>
+              </Stack>
 
-          {/* Advanced Settings */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="text-xl">⚙️</span>
-              <h3 className="font-bold text-gray-900">Advanced Settings</h3>
-            </div>
-            <p className="text-sm text-gray-600 mb-4">Configure role behavior</p>
+              <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "primary.light", mb: 2 }}>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <Box sx={{ width: 48, height: 48, bgcolor: "primary.main", color: "common.white", borderRadius: 2, display: "grid", placeItems: "center" }}>
+                    <Users size={20} />
+                  </Box>
+                  <Box>
+                    <Typography fontWeight={700}>Content Manager</Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      Custom Role
+                    </Typography>
+                  </Box>
+                </Stack>
+                <Typography variant="body2" sx={{ mt: 1 }}>
+                  Manages content creation, editing, and publishing across the platform.
+                </Typography>
+              </Paper>
 
-            <div className="space-y-4">
-              <label className="flex items-center justify-between">
-                <div>
-                  <p className="font-medium text-gray-900">Active Role</p>
-                  <p className="text-sm text-gray-600">Enable this role immediately</p>
-                </div>
-                <input type="checkbox" defaultChecked className="w-12 h-6 rounded-full" />
-              </label>
+              <Typography fontWeight={700} sx={{ mb: 1 }}>
+                Selected Permissions
+              </Typography>
+              <Stack spacing={1}>
+                {["Create Users", "Edit Users", "View Analytics", "Export Reports", "Manage Content"].map((perm) => (
+                  <Stack key={perm} direction="row" spacing={1} alignItems="center">
+                    <Check size={14} color="#16a34a" />
+                    <Typography variant="body2">{perm}</Typography>
+                  </Stack>
+                ))}
+              </Stack>
+            </Paper>
 
-              <label className="flex items-center justify-between">
-                <div>
-                  <p className="font-medium text-gray-900">Assignable</p>
-                  <p className="text-sm text-gray-600">Allow assigning to users</p>
-                </div>
-                <input type="checkbox" defaultChecked className="w-12 h-6 rounded-full" />
-              </label>
+            <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+              <Typography fontWeight={700} sx={{ mb: 2 }}>
+                Quick Stats
+              </Typography>
+              <Stack spacing={1.5}>
+                <Stack direction="row" justifyContent="space-between">
+                  <Typography variant="body2" color="text.secondary">
+                    24
+                  </Typography>
+                  <Typography fontWeight={700} color="primary.main">
+                    Permissions
+                  </Typography>
+                </Stack>
+                <Stack direction="row" justifyContent="space-between">
+                  <Typography variant="body2" color="text.secondary">
+                    5
+                  </Typography>
+                  <Typography fontWeight={700} color="secondary.main">
+                    Categories
+                  </Typography>
+                </Stack>
+              </Stack>
+            </Paper>
 
-              <label className="flex items-center justify-between">
-                <div>
-                  <p className="font-medium text-gray-900">Protected</p>
-                  <p className="text-sm text-gray-600">Prevent accidental deletion</p>
-                </div>
-                <input type="checkbox" className="w-12 h-6 rounded-full" />
-              </label>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+              <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+                <Settings size={16} />
+                <Typography fontWeight={700}>Advanced Settings</Typography>
+              </Stack>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                Configure role behavior
+              </Typography>
+              <Stack spacing={2}>
+                <FormControlLabel
+                  control={<Switch defaultChecked />}
+                  label={
+                    <Box>
+                      <Typography fontWeight={600}>Active Role</Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        Enable this role immediately
+                      </Typography>
+                    </Box>
+                  }
+                />
+                <FormControlLabel
+                  control={<Switch defaultChecked />}
+                  label={
+                    <Box>
+                      <Typography fontWeight={600}>Assignable</Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        Allow assigning to users
+                      </Typography>
+                    </Box>
+                  }
+                />
+                <FormControlLabel
+                  control={<Switch />}
+                  label={
+                    <Box>
+                      <Typography fontWeight={600}>Protected</Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        Prevent accidental deletion
+                      </Typography>
+                    </Box>
+                  }
+                />
+              </Stack>
+            </Paper>
+          </Stack>
+        </Grid>
+      </Grid>
+    </Box>
   );
 }

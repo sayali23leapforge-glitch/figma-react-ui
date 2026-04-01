@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { Clock, LogOut, RefreshCw } from "lucide-react";
+import { Clock, LogOut, RefreshCw, Info } from "lucide-react";
+import { Box, Button, Card, CardContent, Stack, Typography } from "@mui/material";
 
 export function SessionTimeoutWarning() {
   const [seconds, setSeconds] = useState(59);
@@ -15,82 +16,66 @@ export function SessionTimeoutWarning() {
   const percentage = (seconds / 60) * 100;
 
   return (
-    <div className="min-h-screen bg-slate-600 flex items-center justify-center p-4">
-      <div className="bg-gradient-to-b from-yellow-100 to-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
-        {/* Timer Circle */}
-        <div className="flex justify-center mb-6">
-          <div className="relative w-32 h-32">
-            {/* Background Circle */}
-            <svg className="w-full h-full transform -rotate-90">
-              <circle
-                cx="64"
-                cy="64"
-                r="56"
-                stroke="#FDE68A"
-                strokeWidth="8"
-                fill="none"
-              />
-              <circle
-                cx="64"
-                cy="64"
-                r="56"
-                stroke="#F59E0B"
-                strokeWidth="8"
-                fill="none"
-                strokeDasharray={`${2 * Math.PI * 56}`}
-                strokeDashoffset={`${2 * Math.PI * 56 * (1 - percentage / 100)}`}
-                strokeLinecap="round"
-                className="transition-all duration-1000"
-              />
-            </svg>
-            {/* Center Icon and Number */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <div className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center mb-1">
-                <Clock className="w-6 h-6 text-white" />
-              </div>
-            </div>
-          </div>
-        </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#475569", display: "flex", alignItems: "center", justifyContent: "center", p: 2 }}>
+      <Card sx={{ width: "100%", maxWidth: 460, borderRadius: 4, boxShadow: 10, bgcolor: "#FFFFFF" }}>
+        <CardContent sx={{ p: 4 }}>
+          <Box sx={{ display: "flex", justifyContent: "center", mb: 3 }}>
+            <Box sx={{ position: "relative", width: 140, height: 140 }}>
+              <svg width="140" height="140" style={{ transform: "rotate(-90deg)" }}>
+                <circle cx="70" cy="70" r="56" stroke="#FDE68A" strokeWidth="8" fill="none" />
+                <circle
+                  cx="70"
+                  cy="70"
+                  r="56"
+                  stroke="#F59E0B"
+                  strokeWidth="8"
+                  fill="none"
+                  strokeDasharray={2 * Math.PI * 56}
+                  strokeDashoffset={2 * Math.PI * 56 * (1 - percentage / 100)}
+                  strokeLinecap="round"
+                />
+              </svg>
+              <Box sx={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Box sx={{ width: 48, height: 48, bgcolor: "#F97316", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Clock size={22} color="#FFFFFF" />
+                </Box>
+              </Box>
+            </Box>
+          </Box>
 
-        {/* Timer Display */}
-        <div className="text-center mb-6">
-          <div className="text-6xl font-bold text-orange-900 mb-2">{seconds}</div>
-          <div className="text-sm text-orange-700 uppercase tracking-wider font-semibold">Seconds Remaining</div>
-        </div>
+          <Box sx={{ textAlign: "center", mb: 3 }}>
+            <Typography variant="h3" fontWeight={800} color="#9A3412">{seconds}</Typography>
+            <Typography variant="caption" color="#C2410C" fontWeight={700} sx={{ textTransform: "uppercase", letterSpacing: 1 }}>
+              Seconds Remaining
+            </Typography>
+          </Box>
 
-        {/* Divider */}
-        <div className="w-full h-1 bg-gradient-to-r from-transparent via-orange-400 to-transparent mb-6"></div>
+          <Box sx={{ height: 4, background: "linear-gradient(90deg, transparent, #FB923C, transparent)", mb: 3 }} />
 
-        {/* Warning Title */}
-        <h2 className="text-xl font-bold text-gray-900 text-center mb-2">Session Timeout Warning</h2>
-        <p className="text-sm text-gray-600 text-center mb-6">
-          Your session is about to expire due to inactivity
-        </p>
+          <Typography variant="h6" fontWeight={700} color="#111827" align="center" sx={{ mb: 1 }}>Session Timeout Warning</Typography>
+          <Typography variant="body2" color="#6B7280" align="center" sx={{ mb: 3 }}>
+            Your session is about to expire due to inactivity
+          </Typography>
 
-        {/* Info Box */}
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6">
-          <div className="flex items-start gap-2">
-            <svg className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-            </svg>
-            <p className="text-xs text-blue-900">
-              For security, you will be automatically logged out when the timer reaches zero
-            </p>
-          </div>
-        </div>
+          <Card sx={{ bgcolor: "#EFF6FF", border: "1px solid #BFDBFE", borderRadius: 2, mb: 3 }}>
+            <CardContent sx={{ display: "flex", gap: 1.5, alignItems: "flex-start" }}>
+              <Info size={18} color="#2563EB" />
+              <Typography variant="caption" color="#1E3A8A">
+                For security, you will be automatically logged out when the timer reaches zero
+              </Typography>
+            </CardContent>
+          </Card>
 
-        {/* Action Buttons */}
-        <div className="flex items-center gap-3">
-          <button className="flex-1 flex items-center justify-center gap-2 px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition-colors font-medium">
-            <LogOut className="w-5 h-5" />
-            <span>Logout</span>
-          </button>
-          <button className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-orange-500 text-white rounded-xl hover:bg-orange-600 transition-colors font-medium shadow-lg">
-            <RefreshCw className="w-5 h-5" />
-            <span>Extend Session</span>
-          </button>
-        </div>
-      </div>
-    </div>
+          <Stack direction="row" spacing={2}>
+            <Button variant="outlined" fullWidth startIcon={<LogOut size={16} />}>
+              Logout
+            </Button>
+            <Button variant="contained" fullWidth startIcon={<RefreshCw size={16} />} sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
+              Extend Session
+            </Button>
+          </Stack>
+        </CardContent>
+      </Card>
+    </Box>
   );
 }

@@ -1,4 +1,38 @@
-import { Check, FileText, Bell, Zap, MessageCircle } from "lucide-react";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  FormControl,
+  FormControlLabel,
+  FormLabel,
+  Grid,
+  MenuItem,
+  Radio,
+  RadioGroup,
+  Select,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
+import {
+  Check,
+  FileText,
+  Bell,
+  Zap,
+  MessageCircle,
+  Mail,
+  MessageSquare,
+  Share2,
+  ArrowRight,
+  X,
+  Save,
+  Lightbulb,
+  AlertTriangle,
+} from "lucide-react";
 
 export function AutomationBuilderCreate() {
   const quickTemplates = [
@@ -6,354 +40,499 @@ export function AutomationBuilderCreate() {
       name: "Auto-Assign High Priority",
       description: "Automatically assign high priority tickets to senior agents",
       category: "Popular",
-      categoryColor: "bg-blue-100 text-blue-700",
-      icon: "⚡",
+      categoryColor: "info" as const,
+      icon: Zap,
     },
     {
       name: "SLA Reminder",
       description: "Send notifications before SLA deadlines",
       category: "Recommended",
-      categoryColor: "bg-green-100 text-green-700",
-      icon: "🔔",
+      categoryColor: "success" as const,
+      icon: Bell,
     },
     {
       name: "VIP Customer Priority",
       description: "Prioritize and fast track requests from VIP customers",
-      category: "New",
-      categoryColor: "bg-orange-100 text-orange-700",
-      icon: "⭐",
+      category: "warning" as const,
+      icon: Check,
     },
   ];
 
   return (
-    <div className="p-6">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Automation Builder</h1>
-        <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-          <span className="text-blue-600">Home</span>
-          <span>/</span>
-          <span className="text-blue-600">Automation</span>
-          <span>/</span>
-          <span className="text-gray-900">Builder</span>
-        </nav>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Box mb={3}>
+        <Typography variant="h4" fontWeight={700} color="text.primary">
+          Automation Builder
+        </Typography>
+        <Breadcrumbs sx={{ mt: 1, color: "text.secondary" }}>
+          <Typography variant="body2" color="primary">Home</Typography>
+          <Typography variant="body2" color="primary">Automation</Typography>
+          <Typography variant="body2" color="text.primary">Builder</Typography>
+        </Breadcrumbs>
+      </Box>
 
-      {/* Progress Steps */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
-        <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-medium">
-                1
-              </div>
-              <span className="font-medium text-blue-600">Create Rule</span>
-            </div>
-            <div className="w-16 h-px bg-gray-300"></div>
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 font-medium">
-                2
-              </div>
-              <span className="text-gray-500">Select Trigger</span>
-            </div>
-            <div className="w-16 h-px bg-gray-300"></div>
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 font-medium">
-                3
-              </div>
-              <span className="text-gray-500">Add Conditions</span>
-            </div>
-            <div className="w-16 h-px bg-gray-300"></div>
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 font-medium">
-                4
-              </div>
-              <span className="text-gray-500">Define Actions</span>
-            </div>
-            <div className="w-16 h-px bg-gray-300"></div>
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 font-medium">
-                5
-              </div>
-              <span className="text-gray-500">Preview Execute</span>
-            </div>
-          </div>
-          <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">Save Rule</button>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-3 gap-6">
-        {/* Main Content */}
-        <div className="col-span-2 space-y-6">
-          {/* Omnichannel Flow */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                <MessageCircle className="w-6 h-6 text-purple-600" />
-              </div>
-              <div>
-                <h2 className="font-bold text-gray-900">Omnichannel Flow</h2>
-                <p className="text-sm text-gray-600">Unified inbox routing for email, chat, and social messages</p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4 mb-6">
-              <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center text-white">
-                    📥
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-bold text-gray-900">Unified Inbox</h3>
-                    <p className="text-sm text-gray-600">Central hub for all incoming messages</p>
-                  </div>
-                </div>
-                <div className="text-center text-2xl mb-2">→</div>
-              </div>
-
-              <div className="space-y-3">
-                <div className="bg-green-50 border border-green-200 rounded-lg p-3">
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center text-white">
-                      ✉️
-                    </div>
-                    <div>
-                      <p className="font-medium text-gray-900 text-sm">Receive Email</p>
-                      <p className="text-xs text-gray-600">via SMTP</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white">
-                      💬
-                    </div>
-                    <div>
-                      <p className="font-medium text-gray-900 text-sm">Chat Message</p>
-                      <p className="text-xs text-gray-600">Instagram, Whatsapp, Facebook</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center text-white">
-                      📱
-                    </div>
-                    <div>
-                      <p className="font-medium text-gray-900 text-sm">Social Message</p>
-                      <p className="text-xs text-gray-600">Instagram, Twitter, Facebook</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-              <h4 className="font-bold text-gray-900 mb-3 flex items-center gap-2">
-                <Zap className="w-5 h-5 text-yellow-600" />
-                Smart Routing Features
-              </h4>
-              <ul className="space-y-2 text-sm text-gray-700">
-                <li className="flex items-start gap-2">
-                  <span className="text-green-600 mt-0.5">✓</span>
-                  Auto-detect message source and priority
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-green-600 mt-0.5">✓</span>
-                  Route based on customer tier and history
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-green-600 mt-0.5">✓</span>
-                  Maintain conversation context across channels
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-green-600 mt-0.5">✓</span>
-                  Unified response templates for all platforms
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Create New Automation Rule */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                +
-              </div>
-              <h2 className="font-bold text-gray-900">Create New Automation Rule</h2>
-            </div>
-            <p className="text-sm text-gray-600 mb-6">Set up basic information for your automation rule</p>
-
-            <div className="space-y-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Rule Name <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  placeholder="Enter a descriptive name for your rule"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
-                <p className="text-xs text-gray-500 mt-1">Choose a clear name that describes what this rule does</p>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Description</label>
-                <textarea
-                  placeholder="Describe what this automation rule will do and when it should trigger"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  rows={3}
-                />
-                <p className="text-xs text-gray-500 mt-1">Optional: Provide additional details about the rule's purpose</p>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-3">
-                  Rule Type <span className="text-red-500">*</span>
-                </label>
-                <div className="grid grid-cols-2 gap-4">
-                  <label className="flex items-start gap-3 p-4 border-2 border-blue-500 bg-blue-50 rounded-lg cursor-pointer">
-                    <input type="radio" name="ruleType" className="mt-1" defaultChecked />
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <FileText className="w-5 h-5 text-blue-600" />
-                        <span className="font-medium text-gray-900">Ticket Automation</span>
-                      </div>
-                      <p className="text-sm text-gray-600">Automate ticket assignment, priority changes, and status updates</p>
-                    </div>
-                  </label>
-
-                  <label className="flex items-start gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-gray-300">
-                    <input type="radio" name="ruleType" className="mt-1" />
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <Bell className="w-5 h-5 text-purple-600" />
-                        <span className="font-medium text-gray-900">Notification Automation</span>
-                      </div>
-                      <p className="text-sm text-gray-600">Send automated alerts, SMS, or in-app notifications</p>
-                    </div>
-                  </label>
-
-                  <label className="flex items-start gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-gray-300">
-                    <input type="radio" name="ruleType" className="mt-1" />
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-lg">⚠️</span>
-                        <span className="font-medium text-gray-900">Escalation Automation</span>
-                      </div>
-                      <p className="text-sm text-gray-600">Automatically escalate tickets based on time or conditions</p>
-                    </div>
-                  </label>
-
-                  <label className="flex items-start gap-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-gray-300">
-                    <input type="radio" name="ruleType" className="mt-1" />
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <Check className="w-5 h-5 text-green-600" />
-                        <span className="font-medium text-gray-900">Workflow Automation</span>
-                      </div>
-                      <p className="text-sm text-gray-600">Create complex multi-step workflows and processes</p>
-                    </div>
-                  </label>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Priority Level <span className="text-red-500">*</span>
-                </label>
-                <select className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                  <option>Select priority level</option>
-                  <option>High - Execute first when multiple rules are triggered</option>
-                  <option>Medium - Standard priority</option>
-                  <option>Low - Execute last</option>
-                </select>
-                <p className="text-xs text-gray-500 mt-1">Higher priority rules execute first when multiple rules are triggered</p>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-3">Initial Status</label>
-                <div className="flex gap-4">
-                  <label className="flex items-center gap-2">
-                    <input type="radio" name="status" className="text-blue-600" />
-                    <span className="text-sm text-gray-700">📝 Draft</span>
-                  </label>
-                  <label className="flex items-center gap-2">
-                    <input type="radio" name="status" defaultChecked className="text-blue-600" />
-                    <span className="text-sm text-gray-700">✅ Active</span>
-                  </label>
-                </div>
-                <p className="text-xs text-gray-500 mt-1">You can activate the rule later after configuring all settings</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Sidebar */}
-        <div className="space-y-6">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Quick Start Templates</h3>
-            <p className="text-sm text-gray-600 mb-4">Choose from pre-built templates to get started faster</p>
-
-            <div className="space-y-3">
-              {quickTemplates.map((template, i) => (
-                <button
-                  key={i}
-                  className="w-full text-left p-4 bg-gray-50 border border-gray-200 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors"
+      <Card variant="outlined" sx={{ borderRadius: 2, p: 3, mb: 4 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems="center" justifyContent="space-between">
+          <Stack direction="row" spacing={2} alignItems="center" flexWrap="wrap">
+            {[
+              { step: 1, label: "Create Rule", active: true },
+              { step: 2, label: "Select Trigger" },
+              { step: 3, label: "Add Conditions" },
+              { step: 4, label: "Define Actions" },
+              { step: 5, label: "Preview Execute" },
+            ].map((item, index) => (
+              <Stack direction="row" spacing={1} alignItems="center" key={item.step}>
+                <Box
+                  sx={{
+                    width: 32,
+                    height: 32,
+                    borderRadius: "50%",
+                    backgroundColor: item.active ? "#3b82f6" : "#e5e7eb",
+                    color: item.active ? "#fff" : "#6b7280",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontWeight: 600,
+                  }}
                 >
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-xl flex-shrink-0">
-                      {template.icon}
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="font-medium text-gray-900 text-sm">{template.name}</span>
-                        <span className={`px-2 py-0.5 rounded text-xs font-medium ${template.categoryColor}`}>
-                          {template.category}
-                        </span>
-                      </div>
-                      <p className="text-xs text-gray-600">{template.description}</p>
-                    </div>
-                  </div>
-                  <button className="w-full mt-3 px-3 py-1 bg-blue-500 text-white rounded text-xs hover:bg-blue-600">
-                    Use Template
-                  </button>
-                </button>
-              ))}
-            </div>
+                  {item.step}
+                </Box>
+                <Typography variant="body2" color={item.active ? "primary" : "text.secondary"} fontWeight={500}>
+                  {item.label}
+                </Typography>
+                {index < 4 && <Box sx={{ width: 48, height: 1, backgroundColor: "#d1d5db" }} />}
+              </Stack>
+            ))}
+          </Stack>
+          <Button variant="contained">Save Rule</Button>
+        </Stack>
+      </Card>
 
-            <button className="w-full mt-4 px-4 py-2 border border-blue-500 text-blue-600 rounded-lg hover:bg-blue-50 text-sm font-medium">
-              View All Templates
-            </button>
-          </div>
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={8}>
+          <Stack spacing={3}>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Stack direction="row" spacing={2} alignItems="center" mb={3}>
+                  <Box
+                    sx={{
+                      width: 48,
+                      height: 48,
+                      borderRadius: 2,
+                      backgroundColor: "#ede9fe",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: "#7c3aed",
+                    }}
+                  >
+                    <MessageCircle size={24} />
+                  </Box>
+                  <Box>
+                    <Typography variant="h6" fontWeight={700}>
+                      Omnichannel Flow
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      Unified inbox routing for email, chat, and social messages
+                    </Typography>
+                  </Box>
+                </Stack>
 
-          <div className="bg-blue-50 border border-blue-200 rounded-xl p-6">
-            <h3 className="font-bold text-gray-900 mb-3">💡 Pro Tip</h3>
-            <p className="text-sm text-gray-700 mb-3">
-              Start with a template and customize it to your needs. This is faster than building from scratch.
-            </p>
-            <p className="text-sm text-gray-700">
-              Test your automation with draft mode before activating to ensure it works as expected.
-            </p>
-          </div>
-        </div>
-      </div>
+                <Grid container spacing={2} mb={3}>
+                  <Grid item xs={12} md={6}>
+                    <Box sx={{ p: 2, borderRadius: 2, border: "1px solid #bfdbfe", backgroundColor: "#eff6ff" }}>
+                      <Stack direction="row" spacing={2} alignItems="center" mb={2}>
+                        <Box
+                          sx={{
+                            width: 40,
+                            height: 40,
+                            borderRadius: 2,
+                            backgroundColor: "#3b82f6",
+                            color: "#fff",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          }}
+                        >
+                          <Mail size={20} />
+                        </Box>
+                        <Box>
+                          <Typography fontWeight={700}>Unified Inbox</Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            Central hub for all incoming messages
+                          </Typography>
+                        </Box>
+                      </Stack>
+                      <Stack alignItems="center">
+                        <ArrowRight size={20} color="#94a3b8" />
+                      </Stack>
+                    </Box>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <Stack spacing={2}>
+                      <Box sx={{ p: 2, borderRadius: 2, border: "1px solid #bbf7d0", backgroundColor: "#ecfdf3" }}>
+                        <Stack direction="row" spacing={2} alignItems="center">
+                          <Box
+                            sx={{
+                              width: 32,
+                              height: 32,
+                              borderRadius: 2,
+                              backgroundColor: "#22c55e",
+                              color: "#fff",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                            }}
+                          >
+                            <Mail size={16} />
+                          </Box>
+                          <Box>
+                            <Typography fontWeight={600} fontSize={14}>
+                              Receive Email
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              via SMTP
+                            </Typography>
+                          </Box>
+                        </Stack>
+                      </Box>
 
-      {/* Bottom Actions */}
-      <div className="flex items-center justify-between mt-6 pt-6 border-t border-gray-200">
-        <button className="px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg flex items-center gap-2">
-          ✕ Cancel
-        </button>
-        <div className="flex gap-3">
-          <button className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
-            💾 Save Draft
-          </button>
-          <button className="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 flex items-center gap-2">
-            Continue to Triggers →
-          </button>
-        </div>
-      </div>
-    </div>
+                      <Box sx={{ p: 2, borderRadius: 2, border: "1px solid #bfdbfe", backgroundColor: "#eff6ff" }}>
+                        <Stack direction="row" spacing={2} alignItems="center">
+                          <Box
+                            sx={{
+                              width: 32,
+                              height: 32,
+                              borderRadius: 2,
+                              backgroundColor: "#3b82f6",
+                              color: "#fff",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                            }}
+                          >
+                            <MessageSquare size={16} />
+                          </Box>
+                          <Box>
+                            <Typography fontWeight={600} fontSize={14}>
+                              Chat Message
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              Instagram, Whatsapp, Facebook
+                            </Typography>
+                          </Box>
+                        </Stack>
+                      </Box>
+
+                      <Box sx={{ p: 2, borderRadius: 2, border: "1px solid #e9d5ff", backgroundColor: "#f5f3ff" }}>
+                        <Stack direction="row" spacing={2} alignItems="center">
+                          <Box
+                            sx={{
+                              width: 32,
+                              height: 32,
+                              borderRadius: 2,
+                              backgroundColor: "#8b5cf6",
+                              color: "#fff",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                            }}
+                          >
+                            <Share2 size={16} />
+                          </Box>
+                          <Box>
+                            <Typography fontWeight={600} fontSize={14}>
+                              Social Message
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              Instagram, Twitter, Facebook
+                            </Typography>
+                          </Box>
+                        </Stack>
+                      </Box>
+                    </Stack>
+                  </Grid>
+                </Grid>
+
+                <Box sx={{ backgroundColor: "#fffbeb", border: "1px solid #fde68a", borderRadius: 2, p: 2 }}>
+                  <Stack direction="row" spacing={1} alignItems="center" mb={1}>
+                    <Zap size={18} color="#d97706" />
+                    <Typography fontWeight={700}>Smart Routing Features</Typography>
+                  </Stack>
+                  <Stack spacing={1}>
+                    {[
+                      "Auto-detect message source and priority",
+                      "Route based on customer tier and history",
+                      "Maintain conversation context across channels",
+                      "Unified response templates for all platforms",
+                    ].map((item) => (
+                      <Stack key={item} direction="row" spacing={1} alignItems="flex-start">
+                        <Check size={14} color="#16a34a" />
+                        <Typography variant="body2" color="text.secondary">
+                          {item}
+                        </Typography>
+                      </Stack>
+                    ))}
+                  </Stack>
+                </Box>
+              </CardContent>
+            </Card>
+
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Stack direction="row" spacing={2} alignItems="center" mb={2}>
+                  <Box
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: 2,
+                      backgroundColor: "#dbeafe",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: "#2563eb",
+                      fontWeight: 700,
+                    }}
+                  >
+                    +
+                  </Box>
+                  <Typography variant="h6" fontWeight={700}>
+                    Create New Automation Rule
+                  </Typography>
+                </Stack>
+                <Typography variant="body2" color="text.secondary" mb={3}>
+                  Set up basic information for your automation rule
+                </Typography>
+
+                <Stack spacing={3}>
+                  <Box>
+                    <FormLabel sx={{ fontWeight: 600, mb: 1, display: "block" }}>Rule Name *</FormLabel>
+                    <TextField
+                      fullWidth
+                      placeholder="Enter a descriptive name for your rule"
+                    />
+                    <Typography variant="caption" color="text.secondary" mt={0.5} display="block">
+                      Choose a clear name that describes what this rule does
+                    </Typography>
+                  </Box>
+
+                  <Box>
+                    <FormLabel sx={{ fontWeight: 600, mb: 1, display: "block" }}>Description</FormLabel>
+                    <TextField
+                      fullWidth
+                      placeholder="Describe what this automation rule will do and when it should trigger"
+                      multiline
+                      rows={3}
+                    />
+                    <Typography variant="caption" color="text.secondary" mt={0.5} display="block">
+                      Optional: Provide additional details about the rule's purpose
+                    </Typography>
+                  </Box>
+
+                  <Box>
+                    <FormLabel sx={{ fontWeight: 600, mb: 1, display: "block" }}>Rule Type *</FormLabel>
+                    <Grid container spacing={2}>
+                      {[
+                        {
+                          label: "Ticket Automation",
+                          description: "Automate ticket assignment, priority changes, and status updates",
+                          icon: FileText,
+                          color: "#2563eb",
+                          selected: true,
+                        },
+                        {
+                          label: "Notification Automation",
+                          description: "Send automated alerts, SMS, or in-app notifications",
+                          icon: Bell,
+                          color: "#7c3aed",
+                        },
+                        {
+                          label: "Escalation Automation",
+                          description: "Automatically escalate tickets based on time or conditions",
+                          icon: AlertTriangle,
+                          color: "#d97706",
+                        },
+                        {
+                          label: "Workflow Automation",
+                          description: "Create complex multi-step workflows and processes",
+                          icon: Check,
+                          color: "#16a34a",
+                        },
+                      ].map((item) => {
+                        const Icon = item.icon;
+                        return (
+                          <Grid item xs={12} md={6} key={item.label}>
+                            <Box
+                              sx={{
+                                p: 2,
+                                borderRadius: 2,
+                                border: `2px solid ${item.selected ? "#3b82f6" : "#e5e7eb"}`,
+                                backgroundColor: item.selected ? "#eff6ff" : "transparent",
+                              }}
+                            >
+                              <FormControlLabel
+                                control={<Radio defaultChecked={item.selected} />}
+                                label={
+                                  <Box>
+                                    <Stack direction="row" spacing={1} alignItems="center" mb={0.5}>
+                                      <Icon size={18} color={item.color} />
+                                      <Typography fontWeight={600}>{item.label}</Typography>
+                                    </Stack>
+                                    <Typography variant="body2" color="text.secondary">
+                                      {item.description}
+                                    </Typography>
+                                  </Box>
+                                }
+                              />
+                            </Box>
+                          </Grid>
+                        );
+                      })}
+                    </Grid>
+                  </Box>
+
+                  <Box>
+                    <FormLabel sx={{ fontWeight: 600, mb: 1, display: "block" }}>Priority Level *</FormLabel>
+                    <Select fullWidth defaultValue="Select priority level">
+                      <MenuItem value="Select priority level">Select priority level</MenuItem>
+                      <MenuItem value="High">High - Execute first when multiple rules are triggered</MenuItem>
+                      <MenuItem value="Medium">Medium - Standard priority</MenuItem>
+                      <MenuItem value="Low">Low - Execute last</MenuItem>
+                    </Select>
+                    <Typography variant="caption" color="text.secondary" mt={0.5} display="block">
+                      Higher priority rules execute first when multiple rules are triggered
+                    </Typography>
+                  </Box>
+
+                  <Box>
+                    <FormLabel sx={{ fontWeight: 600, mb: 1, display: "block" }}>Initial Status</FormLabel>
+                    <RadioGroup row defaultValue="active">
+                      <FormControlLabel
+                        value="draft"
+                        control={<Radio />}
+                        label={
+                          <Stack direction="row" spacing={1} alignItems="center">
+                            <FileText size={16} />
+                            <Typography variant="body2">Draft</Typography>
+                          </Stack>
+                        }
+                      />
+                      <FormControlLabel
+                        value="active"
+                        control={<Radio />}
+                        label={
+                          <Stack direction="row" spacing={1} alignItems="center">
+                            <Check size={16} />
+                            <Typography variant="body2">Active</Typography>
+                          </Stack>
+                        }
+                      />
+                    </RadioGroup>
+                    <Typography variant="caption" color="text.secondary" mt={0.5} display="block">
+                      You can activate the rule later after configuring all settings
+                    </Typography>
+                  </Box>
+                </Stack>
+              </CardContent>
+            </Card>
+          </Stack>
+        </Grid>
+
+        <Grid item xs={12} lg={4}>
+          <Stack spacing={3}>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={700} mb={1}>
+                  Quick Start Templates
+                </Typography>
+                <Typography variant="body2" color="text.secondary" mb={2}>
+                  Choose from pre-built templates to get started faster
+                </Typography>
+
+                <Stack spacing={2}>
+                  {quickTemplates.map((template) => {
+                    const Icon = template.icon;
+                    return (
+                      <Box
+                        key={template.name}
+                        sx={{
+                          p: 2,
+                          borderRadius: 2,
+                          border: "1px solid #e5e7eb",
+                          backgroundColor: "#f8fafc",
+                        }}
+                      >
+                        <Stack direction="row" spacing={2} alignItems="flex-start">
+                          <Box
+                            sx={{
+                              width: 40,
+                              height: 40,
+                              borderRadius: 2,
+                              backgroundColor: "#fff",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                            }}
+                          >
+                            <Icon size={20} />
+                          </Box>
+                          <Box flex={1}>
+                            <Stack direction="row" spacing={1} alignItems="center" mb={0.5}>
+                              <Typography fontWeight={600} fontSize={14}>
+                                {template.name}
+                              </Typography>
+                              <Chip label={template.category} color={template.categoryColor} size="small" />
+                            </Stack>
+                            <Typography variant="caption" color="text.secondary">
+                              {template.description}
+                            </Typography>
+                          </Box>
+                        </Stack>
+                        <Button variant="contained" fullWidth size="small" sx={{ mt: 2 }}>
+                          Use Template
+                        </Button>
+                      </Box>
+                    );
+                  })}
+                </Stack>
+
+                <Button variant="outlined" fullWidth sx={{ mt: 2 }}>
+                  View All Templates
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Box sx={{ p: 3, borderRadius: 2, border: "1px solid #bfdbfe", backgroundColor: "#eff6ff" }}>
+              <Stack direction="row" spacing={1} alignItems="center" mb={1}>
+                <Lightbulb size={18} color="#2563eb" />
+                <Typography fontWeight={700}>Pro Tip</Typography>
+              </Stack>
+              <Typography variant="body2" color="text.secondary" mb={1}>
+                Start with a template and customize it to your needs. This is faster than building from scratch.
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Test your automation with draft mode before activating to ensure it works as expected.
+              </Typography>
+            </Box>
+          </Stack>
+        </Grid>
+      </Grid>
+
+      <Divider sx={{ my: 3 }} />
+
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between">
+        <Button variant="text" startIcon={<X size={16} />}>
+          Cancel
+        </Button>
+        <Stack direction="row" spacing={2}>
+          <Button variant="outlined" startIcon={<Save size={16} />}>
+            Save Draft
+          </Button>
+          <Button variant="contained" endIcon={<ArrowRight size={16} />}>
+            Continue to Triggers
+          </Button>
+        </Stack>
+      </Stack>
+    </Box>
   );
 }

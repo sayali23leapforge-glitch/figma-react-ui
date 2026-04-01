@@ -1,9 +1,24 @@
-import { Crown, Users, Shield, FileText, Download, Copy, Trash2, UserPlus, AlertCircle } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Progress } from "../../components/ui/progress";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Link } from "react-router";
+import { Crown, Users, Shield, FileText, Download, Copy, Trash2, UserPlus, AlertCircle, Bell, ArrowLeft } from "lucide-react";
+import { Link as RouterLink } from "react-router";
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  IconButton,
+  LinearProgress,
+  Link,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+  Typography,
+} from "@mui/material";
 
 export function SuperAdminRoleDetails() {
   const roleInfo = {
@@ -21,54 +36,34 @@ export function SuperAdminRoleDetails() {
     {
       category: "User Management",
       icon: Users,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "#DBEAFE",
+      iconColor: "#2563EB",
       count: "8 permissions",
-      items: [
-        { name: "Create Users", enabled: true },
-        { name: "Delete Users", enabled: true },
-        { name: "Edit Users", enabled: true },
-        { name: "View Users", enabled: true },
-      ],
+      items: ["Create Users", "Delete Users", "Edit Users", "View Users"],
     },
     {
       category: "Role Management",
       icon: Shield,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      iconBg: "#EDE9FE",
+      iconColor: "#7C3AED",
       count: "6 permissions",
-      items: [
-        { name: "Create Roles", enabled: true },
-        { name: "Delete Roles", enabled: true },
-        { name: "Edit Roles", enabled: true },
-        { name: "Assign Roles", enabled: true },
-      ],
+      items: ["Create Roles", "Delete Roles", "Edit Roles", "Assign Roles"],
     },
     {
       category: "Tenant Management",
       icon: FileText,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "#DCFCE7",
+      iconColor: "#16A34A",
       count: "5 permissions",
-      items: [
-        { name: "Create Tenants", enabled: true },
-        { name: "Delete Tenants", enabled: true },
-        { name: "Edit Tenants", enabled: true },
-        { name: "View Tenants", enabled: true },
-      ],
+      items: ["Create Tenants", "Delete Tenants", "Edit Tenants", "View Tenants"],
     },
     {
       category: "Security & Audit",
       icon: Shield,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      iconBg: "#FEE2E2",
+      iconColor: "#DC2626",
       count: "4 permissions",
-      items: [
-        { name: "View Audit Logs", enabled: true },
-        { name: "Security Settings", enabled: true },
-        { name: "Manage Policies", enabled: true },
-        { name: "System Config", enabled: true },
-      ],
+      items: ["View Audit Logs", "Security Settings", "Manage Policies", "System Config"],
     },
   ];
 
@@ -78,7 +73,8 @@ export function SuperAdminRoleDetails() {
       email: "michael.chen@company.com",
       tenant: "Global Admin",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#DCFCE7",
+      statusText: "#166534",
       avatar: "https://i.pravatar.cc/150?img=1",
     },
     {
@@ -86,7 +82,8 @@ export function SuperAdminRoleDetails() {
       email: "sarah@company.com",
       tenant: "Acme Corp",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#DCFCE7",
+      statusText: "#166534",
       avatar: "https://i.pravatar.cc/150?img=2",
     },
     {
@@ -94,276 +91,199 @@ export function SuperAdminRoleDetails() {
       email: "d.martinez@company.com",
       tenant: "TechStart Inc",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#DCFCE7",
+      statusText: "#166534",
       avatar: "https://i.pravatar.cc/150?img=3",
     },
   ];
 
   const recentActivity = [
-    {
-      icon: UserPlus,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
-      action: "User assigned",
-      description: "Sarah Johnson added",
-      time: "2 hours ago",
-    },
-    {
-      icon: Shield,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
-      action: "Permission updated",
-      description: "Security settings modified",
-      time: "5 hours ago",
-    },
-    {
-      icon: FileText,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
-      action: "Role modified",
-      description: "Description updated",
-      time: "1 day ago",
-    },
-    {
-      icon: AlertCircle,
-      iconBg: "bg-orange-100",
-      iconColor: "text-orange-600",
-      action: "Security audit",
-      description: "Permission reviewed",
-      time: "3 days ago",
-    },
+    { icon: UserPlus, iconBg: "#DBEAFE", iconColor: "#2563EB", action: "User assigned", description: "Sarah Johnson added", time: "2 hours ago" },
+    { icon: Shield, iconBg: "#DCFCE7", iconColor: "#16A34A", action: "Permission updated", description: "Security settings modified", time: "5 hours ago" },
+    { icon: FileText, iconBg: "#EDE9FE", iconColor: "#7C3AED", action: "Role modified", description: "Description updated", time: "1 day ago" },
+    { icon: AlertCircle, iconBg: "#FFEDD5", iconColor: "#EA580C", action: "Security audit", description: "Permission reviewed", time: "3 days ago" },
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between mb-4">
-          <Link to="/karnovate/roles" className="text-gray-600 hover:text-gray-900">
-            ← Back
-          </Link>
-          <div className="flex items-center gap-2">
-            <div className="relative">
-              <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
-                <span className="text-white text-xs font-semibold">3</span>
-              </div>
-              <Button variant="outline" size="icon" className="w-10 h-10">
-                <span className="text-xl">🔔</span>
-              </Button>
-            </div>
-            <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-              + Edit Role
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F8FAFC" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 2 }}>
+          <Button component={RouterLink} to="/karnovate/roles" startIcon={<ArrowLeft size={16} />}>
+            Back
+          </Button>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Box sx={{ position: "relative" }}>
+              <Box sx={{ position: "absolute", top: -4, right: -4, bgcolor: "#EF4444", color: "#FFFFFF", width: 20, height: 20, borderRadius: "50%", fontSize: 12, display: "flex", alignItems: "center", justifyContent: "center" }}>3</Box>
+              <IconButton sx={{ bgcolor: "#F3F4F6" }}>
+                <Bell size={18} color="#475569" />
+              </IconButton>
+            </Box>
+            <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
+              Edit Role
             </Button>
-          </div>
-        </div>
+          </Stack>
+        </Stack>
 
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Role Details</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-            <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-            <span>/</span>
-            <Link to="/karnovate/roles" className="hover:text-gray-700">Roles</Link>
-            <span>/</span>
-            <span className="text-gray-900">Super Admin</span>
-          </nav>
-        </div>
-      </div>
+        <Box>
+          <Typography variant="h4" fontWeight={800} color="#111827">Role Details</Typography>
+          <Breadcrumbs sx={{ color: "#6B7280", mt: 1 }}>
+            <Link component={RouterLink} to="/karnovate" underline="hover" color="#2563EB">Home</Link>
+            <Link component={RouterLink} to="/karnovate/roles" underline="hover" color="#2563EB">Roles</Link>
+            <Typography color="#111827">Super Admin</Typography>
+          </Breadcrumbs>
+        </Box>
+      </Box>
 
-      <div className="p-8">
-        <div className="grid grid-cols-3 gap-6">
-          {/* Main Content */}
-          <div className="col-span-2 space-y-6">
-            {/* Role Overview */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <div className="flex items-start justify-between mb-6">
-                <div className="flex items-center gap-4">
-                  <div className="bg-purple-600 p-4 rounded-xl">
-                    <Crown className="w-10 h-10 text-white" />
-                  </div>
-                  <div>
-                    <h2 className="text-3xl font-bold text-gray-900">{roleInfo.name}</h2>
-                    <p className="text-gray-600 mt-1">{roleInfo.description}</p>
-                    <div className="flex items-center gap-2 mt-3">
-                      <Badge className="bg-green-100 text-green-700">{roleInfo.status}</Badge>
-                      <Badge className="bg-blue-100 text-blue-700">{roleInfo.type}</Badge>
-                    </div>
-                  </div>
-                </div>
-              </div>
+      <Box sx={{ maxWidth: 1200, mx: "auto", p: 4 }}>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3}>
+          <Stack spacing={3} sx={{ flex: 2 }}>
+            <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+              <CardContent>
+                <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems={{ md: "center" }}>
+                  <Box sx={{ width: 72, height: 72, bgcolor: "#7C3AED", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Crown size={32} color="#FFFFFF" />
+                  </Box>
+                  <Box sx={{ flex: 1 }}>
+                    <Typography variant="h5" fontWeight={800} color="#111827">{roleInfo.name}</Typography>
+                    <Typography variant="body2" color="#6B7280" sx={{ mt: 0.5 }}>{roleInfo.description}</Typography>
+                    <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
+                      <Chip label={roleInfo.status} size="small" sx={{ bgcolor: "#DCFCE7", color: "#166534", fontWeight: 600 }} />
+                      <Chip label={roleInfo.type} size="small" sx={{ bgcolor: "#DBEAFE", color: "#1D4ED8", fontWeight: 600 }} />
+                    </Stack>
+                  </Box>
+                </Stack>
+                <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ mt: 3 }}>
+                  <Card variant="outlined" sx={{ flex: 1, textAlign: "center" }}><CardContent><Typography variant="h4" fontWeight={700}>{roleInfo.usersAssigned}</Typography><Typography variant="body2" color="#6B7280">Users Assigned</Typography></CardContent></Card>
+                  <Card variant="outlined" sx={{ flex: 1, textAlign: "center" }}><CardContent><Typography variant="h4" fontWeight={700}>{roleInfo.permissions}</Typography><Typography variant="body2" color="#6B7280">Permissions</Typography></CardContent></Card>
+                  <Card variant="outlined" sx={{ flex: 1, textAlign: "center" }}><CardContent><Typography fontWeight={600}>{roleInfo.created}</Typography><Typography variant="body2" color="#6B7280">Created</Typography></CardContent></Card>
+                  <Card variant="outlined" sx={{ flex: 1, textAlign: "center" }}><CardContent><Typography fontWeight={600}>{roleInfo.lastModified}</Typography><Typography variant="body2" color="#6B7280">Last Modified</Typography></CardContent></Card>
+                </Stack>
+              </CardContent>
+            </Card>
 
-              <div className="grid grid-cols-4 gap-6">
-                <div className="text-center">
-                  <p className="text-3xl font-bold text-gray-900">{roleInfo.usersAssigned}</p>
-                  <p className="text-sm text-gray-600 mt-1">Users Assigned</p>
-                </div>
-                <div className="text-center">
-                  <p className="text-3xl font-bold text-gray-900">{roleInfo.permissions}</p>
-                  <p className="text-sm text-gray-600 mt-1">Permissions</p>
-                </div>
-                <div className="text-center">
-                  <p className="text-sm font-medium text-gray-900">{roleInfo.created}</p>
-                  <p className="text-sm text-gray-600 mt-1">Created</p>
-                </div>
-                <div className="text-center">
-                  <p className="text-sm font-medium text-gray-900">{roleInfo.lastModified}</p>
-                  <p className="text-sm text-gray-600 mt-1">Last Modified</p>
-                </div>
-              </div>
-            </div>
+            <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+              <CardContent>
+                <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
+                  <Typography variant="h6" fontWeight={700} color="#111827">Permissions</Typography>
+                  <Button variant="text">Add Permission</Button>
+                </Stack>
+                <Stack direction={{ xs: "column", md: "row" }} spacing={2} flexWrap="wrap">
+                  {permissions.map((permission) => {
+                    const Icon = permission.icon;
+                    return (
+                      <Card key={permission.category} variant="outlined" sx={{ flex: "1 1 260px", borderRadius: 2 }}>
+                        <CardContent>
+                          <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+                            <Box sx={{ width: 36, height: 36, bgcolor: permission.iconBg, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                              <Icon size={18} color={permission.iconColor} />
+                            </Box>
+                            <Box>
+                              <Typography fontWeight={700} color="#111827">{permission.category}</Typography>
+                              <Typography variant="caption" color="#6B7280">{permission.count}</Typography>
+                            </Box>
+                          </Stack>
+                          <Stack spacing={1}>
+                            {permission.items.map((item) => (
+                              <Stack key={item} direction="row" justifyContent="space-between">
+                                <Typography variant="body2" color="#374151">{item}</Typography>
+                                <Box sx={{ width: 8, height: 8, bgcolor: "#2563EB", borderRadius: "50%" }} />
+                              </Stack>
+                            ))}
+                          </Stack>
+                        </CardContent>
+                      </Card>
+                    );
+                  })}
+                </Stack>
+              </CardContent>
+            </Card>
 
-            {/* Permissions */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-semibold text-gray-900">Permissions</h3>
-                <Button variant="link" className="text-blue-600">
-                  + Add Permission
-                </Button>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                {permissions.map((permission, index) => {
-                  const Icon = permission.icon;
-                  return (
-                    <div key={index} className="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className={`${permission.iconBg} p-2 rounded-lg`}>
-                          <Icon className={`w-5 h-5 ${permission.iconColor}`} />
-                        </div>
-                        <div className="flex-1">
-                          <h4 className="font-medium text-gray-900">{permission.category}</h4>
-                          <p className="text-xs text-gray-600">{permission.count}</p>
-                        </div>
-                      </div>
-                      <div className="space-y-2">
-                        {permission.items.map((item, idx) => (
-                          <div key={idx} className="flex items-center justify-between text-sm">
-                            <span className="text-gray-700">{item.name}</span>
-                            <div className="w-2 h-2 bg-blue-600 rounded-full" />
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Assigned Users */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Assigned Users ({assignedUsers.length})</h3>
-
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead className="bg-gray-50 border-b border-gray-200">
-                    <tr>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">User</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tenant</th>
-                      <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="bg-white divide-y divide-gray-200">
-                    {assignedUsers.map((user, index) => (
-                      <tr key={index} className="hover:bg-gray-50">
-                        <td className="px-4 py-4">
-                          <div className="flex items-center gap-3">
-                            <Avatar className="w-10 h-10">
-                              <AvatarImage src={user.avatar} />
-                              <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-                            </Avatar>
-                            <span className="font-medium text-gray-900">{user.name}</span>
-                          </div>
-                        </td>
-                        <td className="px-4 py-4 text-sm text-gray-600">{user.email}</td>
-                        <td className="px-4 py-4 text-sm text-gray-900">{user.tenant}</td>
-                        <td className="px-4 py-4">
-                          <Badge className={user.statusColor}>{user.status}</Badge>
-                        </td>
-                      </tr>
+            <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={700} color="#111827" sx={{ mb: 2 }}>Assigned Users ({assignedUsers.length})</Typography>
+                <Table>
+                  <TableHead>
+                    <TableRow sx={{ bgcolor: "#F9FAFB" }}>
+                      {['User','Email','Tenant','Status'].map((label) => (
+                        <TableCell key={label} sx={{ fontSize: 12, textTransform: "uppercase", color: "#6B7280", fontWeight: 700 }}>{label}</TableCell>
+                      ))}
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {assignedUsers.map((user) => (
+                      <TableRow key={user.email} hover>
+                        <TableCell>
+                          <Stack direction="row" spacing={2} alignItems="center">
+                            <Avatar src={user.avatar} />
+                            <Typography fontWeight={600} color="#111827">{user.name}</Typography>
+                          </Stack>
+                        </TableCell>
+                        <TableCell>{user.email}</TableCell>
+                        <TableCell>{user.tenant}</TableCell>
+                        <TableCell><Chip label={user.status} size="small" sx={{ bgcolor: user.statusColor, color: user.statusText, fontWeight: 600 }} /></TableCell>
+                      </TableRow>
                     ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+                  </TableBody>
+                </Table>
+              </CardContent>
+            </Card>
+          </Stack>
 
-          {/* Sidebar */}
-          <div className="space-y-6">
-            {/* Quick Actions */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="font-semibold text-gray-900 mb-4">Quick Actions</h3>
-              <div className="space-y-2">
-                <Button variant="outline" className="w-full justify-start">
-                  <UserPlus className="w-4 h-4 mr-2" />
-                  Assign Users
-                </Button>
-                <Button variant="outline" className="w-full justify-start">
-                  <Copy className="w-4 h-4 mr-2" />
-                  Duplicate Role
-                </Button>
-                <Button variant="outline" className="w-full justify-start">
-                  <Download className="w-4 h-4 mr-2" />
-                  Export Details
-                </Button>
-                <Button variant="outline" className="w-full justify-start text-red-600 hover:text-red-700">
-                  <Trash2 className="w-4 h-4 mr-2" />
-                  Delete Role
-                </Button>
-              </div>
-            </div>
+          <Stack spacing={3} sx={{ flex: 1 }}>
+            <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+              <CardContent>
+                <Typography fontWeight={700} color="#111827" sx={{ mb: 2 }}>Quick Actions</Typography>
+                <Stack spacing={1}>
+                  <Button variant="outlined" startIcon={<UserPlus size={16} />}>Assign Users</Button>
+                  <Button variant="outlined" startIcon={<Copy size={16} />}>Duplicate Role</Button>
+                  <Button variant="outlined" startIcon={<Download size={16} />}>Export Details</Button>
+                  <Button variant="outlined" color="error" startIcon={<Trash2 size={16} />}>Delete Role</Button>
+                </Stack>
+              </CardContent>
+            </Card>
 
-            {/* Recent Activity */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="font-semibold text-gray-900 mb-4">Recent Activity</h3>
-              <div className="space-y-3">
-                {recentActivity.map((activity, index) => {
-                  const Icon = activity.icon;
-                  return (
-                    <div key={index} className="flex items-start gap-3">
-                      <div className={`${activity.iconBg} p-2 rounded-lg flex-shrink-0`}>
-                        <Icon className={`w-4 h-4 ${activity.iconColor}`} />
-                      </div>
-                      <div className="flex-1">
-                        <p className="text-sm font-medium text-gray-900">{activity.action}</p>
-                        <p className="text-xs text-gray-600">{activity.description}</p>
-                        <p className="text-xs text-gray-500 mt-1">{activity.time}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+              <CardContent>
+                <Typography fontWeight={700} color="#111827" sx={{ mb: 2 }}>Recent Activity</Typography>
+                <Stack spacing={2}>
+                  {recentActivity.map((activity) => {
+                    const Icon = activity.icon;
+                    return (
+                      <Stack key={activity.action} direction="row" spacing={2} alignItems="flex-start">
+                        <Box sx={{ width: 32, height: 32, bgcolor: activity.iconBg, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <Icon size={16} color={activity.iconColor} />
+                        </Box>
+                        <Box>
+                          <Typography fontWeight={600} color="#111827" variant="body2">{activity.action}</Typography>
+                          <Typography variant="caption" color="#6B7280">{activity.description}</Typography>
+                          <Typography variant="caption" color="#9CA3AF" sx={{ display: "block" }}>{activity.time}</Typography>
+                        </Box>
+                      </Stack>
+                    );
+                  })}
+                </Stack>
+              </CardContent>
+            </Card>
 
-            {/* Usage Statistics */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="font-semibold text-gray-900 mb-4">Usage Statistics</h3>
-              <div className="space-y-4">
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm text-gray-600">Permission Coverage</span>
-                    <span className="text-sm font-semibold text-gray-900">100%</span>
-                  </div>
-                  <Progress value={100} className="h-2" />
-                </div>
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm text-gray-600">User Capacity</span>
-                    <span className="text-sm font-semibold text-gray-900">48%</span>
-                  </div>
-                  <Progress value={48} className="h-2" />
-                </div>
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm text-gray-600">Active Sessions</span>
-                    <span className="text-sm font-semibold text-gray-900">75%</span>
-                  </div>
-                  <Progress value={75} className="h-2" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+              <CardContent>
+                <Typography fontWeight={700} color="#111827" sx={{ mb: 2 }}>Usage Statistics</Typography>
+                <Stack spacing={2}>
+                  {[{ label: "Permission Coverage", value: 100 }, { label: "User Capacity", value: 48 }, { label: "Active Sessions", value: 75 }].map((stat) => (
+                    <Box key={stat.label}>
+                      <Stack direction="row" justifyContent="space-between" sx={{ mb: 1 }}>
+                        <Typography variant="body2" color="#6B7280">{stat.label}</Typography>
+                        <Typography variant="body2" fontWeight={700} color="#111827">{stat.value}%</Typography>
+                      </Stack>
+                      <LinearProgress variant="determinate" value={stat.value} sx={{ height: 6, borderRadius: 999, bgcolor: "#E5E7EB", "& .MuiLinearProgress-bar": { bgcolor: "#2563EB" } }} />
+                    </Box>
+                  ))}
+                </Stack>
+              </CardContent>
+            </Card>
+          </Stack>
+        </Stack>
+      </Box>
+    </Box>
   );
 }

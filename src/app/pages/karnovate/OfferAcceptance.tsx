@@ -1,12 +1,22 @@
 import { CheckCircle, Clock, TrendingUp, Download, Eye, Mail } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import {
+  Avatar,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Grid,
+  LinearProgress,
+  Stack,
+  Typography,
+} from "@mui/material";
 
 export function OfferAcceptance() {
   const stats = [
-    { label: "Accepted", value: "6", sublabel: "This month", icon: CheckCircle, color: "bg-green-500" },
-    { label: "Onboarding", value: "8", sublabel: "In progress", icon: Clock, color: "bg-blue-500" },
-    { label: "Started", value: "3", sublabel: "First week", icon: TrendingUp, color: "bg-purple-500" },
-    { label: "Acceptance Rate", value: "85%", sublabel: "This quarter", icon: TrendingUp, color: "bg-orange-500" },
+    { label: "Accepted", value: "6", sublabel: "This month", icon: CheckCircle, color: "success.main" },
+    { label: "Onboarding", value: "8", sublabel: "In progress", icon: Clock, color: "info.main" },
+    { label: "Started", value: "3", sublabel: "First week", icon: TrendingUp, color: "secondary.main" },
+    { label: "Acceptance Rate", value: "85%", sublabel: "This quarter", icon: TrendingUp, color: "warning.main" },
   ];
 
   const acceptedOffers = [
@@ -51,165 +61,149 @@ export function OfferAcceptance() {
   ];
 
   return (
-    <div className="p-6">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Offer Acceptance</h1>
-        <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-          <span>Home</span>
-          <span>/</span>
-          <span>Recruitment</span>
-          <span>/</span>
-          <span className="text-gray-900">Acceptance</span>
-        </nav>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Box sx={{ mb: 3 }}>
+        <Typography variant="h4" fontWeight={700}>
+          Offer Acceptance
+        </Typography>
+        <Stack direction="row" spacing={1} color="text.secondary" sx={{ mt: 1 }}>
+          <Typography variant="body2">Home</Typography>
+          <Typography variant="body2">/</Typography>
+          <Typography variant="body2">Recruitment</Typography>
+          <Typography variant="body2">/</Typography>
+          <Typography variant="body2" color="text.primary">
+            Acceptance
+          </Typography>
+        </Stack>
+      </Box>
 
-      {/* Overview Stats */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-bold text-gray-900">Acceptance Overview</h2>
-          <div className="flex gap-2">
-            <button className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4" />
-              Track Acceptance
-            </button>
-            <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2">
-              <Download className="w-4 h-4" />
-              Export Report
-            </button>
-          </div>
-        </div>
+      <Card variant="outlined" sx={{ borderRadius: 3, mb: 3 }}>
+        <CardContent>
+          <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 3 }}>
+            <Typography variant="h6" fontWeight={700}>
+              Acceptance Overview
+            </Typography>
+            <Stack direction="row" spacing={1}>
+              <Button variant="contained" color="success" startIcon={<TrendingUp size={16} />}>
+                Track Acceptance
+              </Button>
+              <Button variant="outlined" startIcon={<Download size={16} />}>
+                Export Report
+              </Button>
+            </Stack>
+          </Stack>
+          <Grid container spacing={2}>
+            {stats.map((stat) => (
+              <Grid item xs={12} md={6} lg={3} key={stat.label}>
+                <Card variant="outlined" sx={{ borderRadius: 3 }}>
+                  <CardContent>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Box
+                        sx={{
+                          width: 48,
+                          height: 48,
+                          borderRadius: 2,
+                          bgcolor: stat.color,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <stat.icon size={22} color="#fff" />
+                      </Box>
+                      <Box>
+                        <Typography variant="h5" fontWeight={700}>
+                          {stat.value}
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary">
+                          {stat.label}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {stat.sublabel}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  </CardContent>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </CardContent>
+      </Card>
 
-        <div className="grid grid-cols-4 gap-6">
-          {stats.map((stat) => (
-            <div key={stat.label} className="text-center">
-              <div className={`${stat.color} w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3`}>
-                <stat.icon className="w-6 h-6 text-white" />
-              </div>
-              <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
-              <p className="text-sm font-medium text-gray-700 mt-1">{stat.label}</p>
-              <p className="text-xs text-gray-500">{stat.sublabel}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Filters */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6 flex items-center gap-4">
-        <select className="px-4 py-2 border border-gray-300 rounded-lg">
-          <option>All Positions</option>
-          <option>Engineering</option>
-          <option>Design</option>
-        </select>
-        <select className="px-4 py-2 border border-gray-300 rounded-lg">
-          <option>All Status</option>
-          <option>Onboarding</option>
-          <option>Started</option>
-        </select>
-      </div>
-
-      {/* Accepted Offers */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 mb-6">
-        <div className="p-6 border-b border-gray-200">
-          <h2 className="text-lg font-bold text-gray-900">Accepted Offers</h2>
-        </div>
-        <div className="divide-y divide-gray-200">
-          {acceptedOffers.map((offer) => (
-            <div key={offer.name} className="p-6 hover:bg-gray-50">
-              <div className="flex items-start justify-between mb-4">
-                <div className="flex items-center gap-4">
-                  <Avatar className="w-12 h-12">
-                    <AvatarImage src={offer.avatar} />
-                    <AvatarFallback>{offer.name[0]}</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <h3 className="font-bold text-gray-900">{offer.name}</h3>
-                    <p className="text-sm text-blue-600">{offer.role}</p>
-                    <p className="text-sm text-gray-500">{offer.department}</p>
-                  </div>
-                </div>
-                
-                <div className="text-right">
-                  <p className="text-lg font-bold text-gray-900">{offer.salary}</p>
-                  <p className="text-sm text-gray-500">Base Salary</p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 gap-4 mb-4">
-                <div>
-                  <p className="text-sm text-gray-600">Start Date</p>
-                  <p className="font-medium text-gray-900">{offer.startDate}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-gray-600">Offer Date</p>
-                  <p className="font-medium text-gray-900">{offer.offerDate}</p>
-                </div>
-                <div>
-                  <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                    offer.status === "started" ? "bg-green-100 text-green-700" :
-                    "bg-blue-100 text-blue-700"
-                  }`}>
-                    {offer.status === "started" ? "Started" : "Onboarding"}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 flex items-center gap-2">
-                  <Eye className="w-4 h-4" />
-                  View Profile
-                </button>
-                <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2">
-                  <Mail className="w-4 h-4" />
-                  Send Message
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Onboarding Progress */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-        <div className="p-6 border-b border-gray-200">
-          <h2 className="text-lg font-bold text-gray-900">Onboarding Progress</h2>
-        </div>
-        <div className="divide-y divide-gray-200">
-          {onboardingProgress.map((item) => (
-            <div key={item.name} className="p-6">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-3">
-                  <Avatar>
-                    <AvatarImage src={item.avatar} />
-                    <AvatarFallback>{item.name[0]}</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="font-medium text-gray-900">{item.name}</p>
-                    <p className="text-sm text-gray-600">{item.step}</p>
-                  </div>
-                </div>
-                <span className="text-sm font-medium text-gray-900">{item.progress}% Complete</span>
-              </div>
-              <div className="w-full bg-gray-200 rounded-full h-2">
-                <div 
-                  className="bg-green-500 h-2 rounded-full transition-all"
-                  style={{ width: `${item.progress}%` }}
-                />
-              </div>
-              
-              <div className="flex gap-2 mt-4">
-                {["Documents Submitted", "IT Setup Complete", "Security Training"].map((step, i) => (
-                  <div key={step} className={`flex items-center gap-2 text-sm ${
-                    i < (item.progress / 33) ? "text-green-600" : "text-gray-400"
-                  }`}>
-                    <CheckCircle className="w-4 h-4" />
-                    <span>{step}</span>
-                  </div>
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={8}>
+          <Card variant="outlined" sx={{ borderRadius: 3 }}>
+            <CardContent>
+              <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+                Accepted Offers
+              </Typography>
+              <Stack spacing={2}>
+                {acceptedOffers.map((offer) => (
+                  <Card key={offer.name} variant="outlined" sx={{ borderRadius: 3 }}>
+                    <CardContent>
+                      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems="center">
+                        <Avatar src={offer.avatar} sx={{ width: 56, height: 56 }} />
+                        <Box sx={{ flex: 1 }}>
+                          <Typography fontWeight={700}>{offer.name}</Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            {offer.role} · {offer.department}
+                          </Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            Salary: {offer.salary}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            Offer Date: {offer.offerDate} · Start Date: {offer.startDate}
+                          </Typography>
+                          <Box sx={{ mt: 1 }}>
+                            <LinearProgress variant="determinate" value={offer.progress} />
+                          </Box>
+                        </Box>
+                        <Stack direction="row" spacing={1}>
+                          <Button variant="outlined" startIcon={<Eye size={16} />}>
+                            View
+                          </Button>
+                          <Button variant="outlined" startIcon={<Mail size={16} />}>
+                            Message
+                          </Button>
+                        </Stack>
+                      </Stack>
+                    </CardContent>
+                  </Card>
                 ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+              </Stack>
+            </CardContent>
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} lg={4}>
+          <Card variant="outlined" sx={{ borderRadius: 3 }}>
+            <CardContent>
+              <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+                Onboarding Progress
+              </Typography>
+              <Stack spacing={2}>
+                {onboardingProgress.map((item) => (
+                  <Card key={item.name} variant="outlined" sx={{ borderRadius: 3 }}>
+                    <CardContent>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Avatar src={item.avatar} />
+                        <Box sx={{ flex: 1 }}>
+                          <Typography fontWeight={600}>{item.name}</Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            {item.step}
+                          </Typography>
+                          <LinearProgress variant="determinate" value={item.progress} sx={{ mt: 1 }} />
+                        </Box>
+                      </Stack>
+                    </CardContent>
+                  </Card>
+                ))}
+              </Stack>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
+    </Box>
   );
 }

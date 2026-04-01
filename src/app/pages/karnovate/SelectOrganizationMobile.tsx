@@ -1,5 +1,15 @@
 import { useState } from "react";
-import { Shield, LogOut, Star } from "lucide-react";
+import { Shield, LogOut, CheckCircle, ArrowRight } from "lucide-react";
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  Stack,
+  Typography,
+} from "@mui/material";
 
 interface Organization {
   id: string;
@@ -18,12 +28,12 @@ export function SelectOrganizationMobile() {
   const organizations: Organization[] = [
     {
       id: "acme",
-      name: "Acme Corporatio",
+      name: "Acme Corporation",
       domain: "acme-corp.karnovate.com",
       role: "Admin",
       lastAccessed: "2 hours ago",
       avatar: "AC",
-      color: "bg-blue-500",
+      color: "#2563EB",
       isLastUsed: true,
     },
     {
@@ -33,141 +43,106 @@ export function SelectOrganizationMobile() {
       role: "Manager",
       lastAccessed: "2 days ago",
       avatar: "TI",
-      color: "bg-purple-500",
+      color: "#7C3AED",
     },
     {
       id: "global",
-      name: "Global Innovations Lt",
+      name: "Global Innovations Ltd",
       domain: "global-innovations.karnovate.com",
       role: "Viewer",
       lastAccessed: "7 days ago",
       avatar: "GI",
-      color: "bg-green-500",
+      color: "#16A34A",
     },
     {
       id: "enterprise",
-      name: "Enterprise Solutions In",
+      name: "Enterprise Solutions Inc",
       domain: "enterprise-solutions.karnovate.com",
       role: "Admin",
       lastAccessed: "12 days ago",
       avatar: "ES",
-      color: "bg-orange-500",
+      color: "#EA580C",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      {/* Header */}
-      <div className="bg-slate-800 text-white px-4 py-4">
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="text-lg font-semibold">Select Organization</h2>
-          <button className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg text-sm">
-            <LogOut className="w-4 h-4" />
-            <span>Logout</span>
-          </button>
-        </div>
-        <p className="text-sm text-gray-300">Choose an organization to continu</p>
-      </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F8FAFC", display: "flex", flexDirection: "column" }}>
+      <Box sx={{ bgcolor: "#0F172A", color: "#FFFFFF", px: 2, py: 2 }}>
+        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
+          <Typography fontWeight={700}>Select Organization</Typography>
+          <Button variant="contained" startIcon={<LogOut size={14} />} sx={{ bgcolor: "#1E293B", "&:hover": { bgcolor: "#334155" }, fontSize: 12 }}>
+            Logout
+          </Button>
+        </Stack>
+        <Typography variant="body2" color="rgba(255,255,255,0.7)">Choose an organization to continue</Typography>
+      </Box>
 
-      {/* Logo */}
-      <div className="bg-white py-6 text-center border-b">
-        <div className="w-16 h-16 bg-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-3">
-          <Shield className="w-10 h-10 text-orange-500" />
-        </div>
-        <h1 className="text-xl font-bold text-gray-900">Karnovate</h1>
-        <p className="text-sm text-gray-500">Enterprise Suite</p>
-      </div>
+      <Box sx={{ bgcolor: "#FFFFFF", py: 3, textAlign: "center", borderBottom: "1px solid #E5E7EB" }}>
+        <Box sx={{ width: 64, height: 64, bgcolor: "#0F172A", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center", mx: "auto", mb: 2 }}>
+          <Shield size={32} color="#F97316" />
+        </Box>
+        <Typography variant="h6" fontWeight={800} color="#111827">Karnovate</Typography>
+        <Typography variant="body2" color="#6B7280">Enterprise Suite</Typography>
+      </Box>
 
-      {/* Organizations List */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-3">
-        {organizations.map((org) => (
-          <button
-            key={org.id}
-            onClick={() => setSelectedOrg(org.id)}
-            className={`w-full flex items-center gap-3 p-4 rounded-xl border-2 transition-all ${
-              selectedOrg === org.id
-                ? "border-orange-500 bg-orange-50"
-                : "border-gray-200 bg-white"
-            }`}
+      <Box sx={{ flex: 1, p: 2 }}>
+        <Stack spacing={2}>
+          {organizations.map((org) => (
+            <Card
+              key={org.id}
+              onClick={() => setSelectedOrg(org.id)}
+              sx={{
+                borderRadius: 3,
+                border: selectedOrg === org.id ? "2px solid #F97316" : "1px solid #E5E7EB",
+                bgcolor: selectedOrg === org.id ? "#FFF7ED" : "#FFFFFF",
+                cursor: "pointer",
+              }}
+            >
+              <CardContent>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <Box sx={{ width: 48, height: 48, bgcolor: org.color, borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Typography fontWeight={800} color="#FFFFFF">{org.avatar}</Typography>
+                  </Box>
+                  <Box sx={{ flex: 1, minWidth: 0 }}>
+                    <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
+                      <Typography fontWeight={700} color="#111827" noWrap>{org.name}</Typography>
+                      {org.isLastUsed && <Chip label="LAST USED" size="small" sx={{ bgcolor: "#FFEDD5", color: "#C2410C", fontWeight: 700 }} />}
+                    </Stack>
+                    <Typography variant="caption" color="#6B7280" noWrap>{org.domain}</Typography>
+                    <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1 }}>
+                      <Chip label={org.role} size="small" sx={{ bgcolor: org.role === "Admin" ? "#FEE2E2" : org.role === "Manager" ? "#DBEAFE" : "#F3F4F6", color: org.role === "Admin" ? "#B91C1C" : org.role === "Manager" ? "#1D4ED8" : "#374151", fontWeight: 600 }} />
+                      <Typography variant="caption" color="#6B7280">{org.lastAccessed}</Typography>
+                    </Stack>
+                  </Box>
+                  {selectedOrg === org.id ? <CheckCircle size={18} color="#F97316" /> : <ArrowRight size={18} color="#9CA3AF" />}
+                </Stack>
+              </CardContent>
+            </Card>
+          ))}
+        </Stack>
+      </Box>
+
+      <Box sx={{ bgcolor: "#FFFFFF", borderTop: "1px solid #E5E7EB", p: 2 }}>
+        <Stack spacing={1.5}>
+          <Stack direction="row" spacing={1} alignItems="center">
+            <Shield size={16} color="#F97316" />
+            <Typography variant="body2" color="#6B7280">Select an organization to continue</Typography>
+          </Stack>
+          <Button
+            variant="contained"
+            disabled={!selectedOrg}
+            endIcon={<ArrowRight size={16} />}
+            sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}
           >
-            <div className={`w-12 h-12 ${org.color} rounded-xl flex items-center justify-center flex-shrink-0`}>
-              <span className="text-lg font-bold text-white">{org.avatar}</span>
-            </div>
-
-            <div className="flex-1 text-left min-w-0">
-              <div className="flex items-center gap-2 mb-1">
-                <h3 className="font-semibold text-gray-900 truncate">{org.name}</h3>
-                {org.isLastUsed && (
-                  <span className="px-2 py-0.5 bg-orange-100 text-orange-700 text-xs font-semibold rounded flex-shrink-0">
-                    LAST USED
-                  </span>
-                )}
-              </div>
-              <p className="text-xs text-gray-600 mb-2 truncate">{org.domain}</p>
-              <div className="flex items-center gap-2">
-                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs ${
-                  org.role === "Admin"
-                    ? "bg-red-100 text-red-700"
-                    : org.role === "Manager"
-                    ? "bg-blue-100 text-blue-700"
-                    : "bg-gray-100 text-gray-700"
-                }`}>
-                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
-                  </svg>
-                  {org.role}
-                </span>
-                <span className="flex items-center gap-1 text-xs text-gray-500">
-                  <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
-                  </svg>
-                  {org.lastAccessed}
-                </span>
-              </div>
-            </div>
-
-            {selectedOrg === org.id ? (
-              <svg className="w-5 h-5 text-orange-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-            ) : (
-              <svg className="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            )}
-          </button>
-        ))}
-      </div>
-
-      {/* Footer */}
-      <div className="bg-white border-t p-4 space-y-3">
-        <div className="flex items-center gap-2 text-sm text-gray-600">
-          <svg className="w-4 h-4 text-orange-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-            <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-          </svg>
-          <span>Select an organization to continu</span>
-        </div>
-
-        <button
-          disabled={!selectedOrg}
-          className={`w-full py-3 rounded-lg font-medium flex items-center justify-center gap-2 transition-colors ${
-            selectedOrg
-              ? "bg-orange-500 text-white hover:bg-orange-600"
-              : "bg-gray-200 text-gray-400 cursor-not-allowed"
-          }`}
-        >
-          <span>Continue</span>
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-
-        <div className="flex items-center justify-center gap-2 text-xs text-gray-500">
-          <Shield className="w-4 h-4 text-green-600" />
-          <span>Protected by enterprise IAM</span>
-        </div>
-        <p className="text-center text-xs text-gray-400">© 2024 Karnovate. All rights reserved</p>
-      </div>
-    </div>
+            Continue
+          </Button>
+          <Divider />
+          <Stack direction="row" spacing={1} alignItems="center" justifyContent="center">
+            <Shield size={14} color="#16A34A" />
+            <Typography variant="caption" color="#6B7280">Protected by enterprise IAM</Typography>
+          </Stack>
+        </Stack>
+      </Box>
+    </Box>
   );
 }

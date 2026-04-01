@@ -1,4 +1,20 @@
-import { TrendingUp, TrendingDown, Users, Clock, CheckCircle, AlertTriangle } from "lucide-react";
+import {
+  Box,
+  Card,
+  CardContent,
+  Chip,
+  Grid,
+  Stack,
+  Typography,
+} from "@mui/material";
+import {
+  TrendingUp,
+  TrendingDown,
+  Users,
+  Clock,
+  CheckCircle,
+  AlertTriangle,
+} from "lucide-react";
 
 export function HelpDeskDashboard() {
   const stats = [
@@ -8,8 +24,8 @@ export function HelpDeskDashboard() {
       change: "+12%",
       trend: "up",
       icon: AlertTriangle,
-      color: "text-orange-500",
-      bgColor: "bg-orange-50",
+      color: "#f97316",
+      bgColor: "#fff7ed",
     },
     {
       label: "Resolved Today",
@@ -17,8 +33,8 @@ export function HelpDeskDashboard() {
       change: "+8%",
       trend: "up",
       icon: CheckCircle,
-      color: "text-green-500",
-      bgColor: "bg-green-50",
+      color: "#22c55e",
+      bgColor: "#ecfdf3",
     },
     {
       label: "Avg Response Time",
@@ -26,8 +42,8 @@ export function HelpDeskDashboard() {
       change: "-15%",
       trend: "down",
       icon: Clock,
-      color: "text-blue-500",
-      bgColor: "bg-blue-50",
+      color: "#3b82f6",
+      bgColor: "#eff6ff",
     },
     {
       label: "Active Agents",
@@ -35,8 +51,8 @@ export function HelpDeskDashboard() {
       change: "0%",
       trend: "neutral",
       icon: Users,
-      color: "text-purple-500",
-      bgColor: "bg-purple-50",
+      color: "#8b5cf6",
+      bgColor: "#f5f3ff",
     },
   ];
 
@@ -68,109 +84,141 @@ export function HelpDeskDashboard() {
   ];
 
   const channels = [
-    { name: "Email", count: 145, percentage: 45, color: "bg-blue-500" },
-    { name: "Chat", count: 98, percentage: 30, color: "bg-green-500" },
-    { name: "Phone", count: 52, percentage: 16, color: "bg-purple-500" },
-    { name: "Social", count: 29, percentage: 9, color: "bg-orange-500" },
+    { name: "Email", count: 145, percentage: 45, color: "#3b82f6" },
+    { name: "Chat", count: 98, percentage: 30, color: "#22c55e" },
+    { name: "Phone", count: 52, percentage: 16, color: "#8b5cf6" },
+    { name: "Social", count: 29, percentage: 9, color: "#f97316" },
   ];
 
+  const priorityChip = (priority: string) => {
+    if (priority === "high") return { label: priority, color: "error" as const };
+    if (priority === "medium") return { label: priority, color: "warning" as const };
+    return { label: priority, color: "default" as const };
+  };
+
+  const statusChip = (status: string) => {
+    if (status === "open") return { label: status, color: "info" as const };
+    if (status === "in-progress") return { label: status, color: "secondary" as const };
+    return { label: status, color: "default" as const };
+  };
+
   return (
-    <div className="p-6">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-gray-500">Welcome back, Alex! Here's your support overview.</p>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Box mb={3}>
+        <Typography variant="h4" fontWeight={700}>
+          Dashboard
+        </Typography>
+        <Typography color="text.secondary">
+          Welcome back, Alex! Here's your support overview.
+        </Typography>
+      </Box>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        {stats.map((stat) => (
-          <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-start justify-between mb-4">
-              <div className={`${stat.bgColor} ${stat.color} w-12 h-12 rounded-lg flex items-center justify-center`}>
-                <stat.icon className="w-6 h-6" />
-              </div>
-              <div className={`flex items-center gap-1 text-sm ${
-                stat.trend === "up" ? "text-green-600" : 
-                stat.trend === "down" ? "text-red-600" : 
-                "text-gray-600"
-              }`}>
-                {stat.trend === "up" && <TrendingUp className="w-4 h-4" />}
-                {stat.trend === "down" && <TrendingDown className="w-4 h-4" />}
-                <span>{stat.change}</span>
-              </div>
-            </div>
-            <div>
-              <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
-              <p className="text-sm text-gray-500 mt-1">{stat.label}</p>
-            </div>
-          </div>
-        ))}
-      </div>
+      <Grid container spacing={3} mb={4}>
+        {stats.map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Grid item xs={12} md={6} lg={3} key={stat.label}>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Stack direction="row" justifyContent="space-between" alignItems="flex-start" mb={2}>
+                    <Box
+                      sx={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: 2,
+                        backgroundColor: stat.bgColor,
+                        color: stat.color,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <Icon size={22} />
+                    </Box>
+                    <Stack direction="row" spacing={0.5} alignItems="center" color={stat.trend === "up" ? "#16a34a" : stat.trend === "down" ? "#dc2626" : "#6b7280"}>
+                      {stat.trend === "up" && <TrendingUp size={16} />}
+                      {stat.trend === "down" && <TrendingDown size={16} />}
+                      <Typography variant="body2" fontWeight={600}>{stat.change}</Typography>
+                    </Stack>
+                  </Stack>
+                  <Typography variant="h4" fontWeight={700}>{stat.value}</Typography>
+                  <Typography variant="body2" color="text.secondary">{stat.label}</Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          );
+        })}
+      </Grid>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Recent Tickets */}
-        <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200">
-            <h2 className="text-lg font-bold text-gray-900">Recent Tickets</h2>
-          </div>
-          <div className="divide-y divide-gray-200">
-            {recentTickets.map((ticket) => (
-              <div key={ticket.id} className="p-6 hover:bg-gray-50 transition-colors">
-                <div className="flex items-start justify-between mb-2">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-sm font-mono text-gray-500">{ticket.id}</span>
-                      <span className={`px-2 py-0.5 rounded text-xs font-medium ${
-                        ticket.priority === "high" ? "bg-red-100 text-red-700" :
-                        ticket.priority === "medium" ? "bg-yellow-100 text-yellow-700" :
-                        "bg-gray-100 text-gray-700"
-                      }`}>
-                        {ticket.priority}
-                      </span>
-                    </div>
-                    <h3 className="font-medium text-gray-900 mb-1">{ticket.title}</h3>
-                    <p className="text-sm text-gray-500">
-                      {ticket.customer} â€¢ {ticket.time}
-                    </p>
-                  </div>
-                  <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                    ticket.status === "open" ? "bg-blue-100 text-blue-700" :
-                    ticket.status === "in-progress" ? "bg-purple-100 text-purple-700" :
-                    "bg-gray-100 text-gray-700"
-                  }`}>
-                    {ticket.status}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={8}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <Box p={3} borderBottom="1px solid" borderColor="divider">
+              <Typography variant="h6" fontWeight={700}>
+                Recent Tickets
+              </Typography>
+            </Box>
+            <Stack divider={<Box sx={{ borderBottom: "1px solid", borderColor: "divider" }} />}
+            >
+              {recentTickets.map((ticket) => {
+                const priority = priorityChip(ticket.priority);
+                const status = statusChip(ticket.status);
+                return (
+                  <Box key={ticket.id} sx={{ p: 3 }}>
+                    <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }}>
+                      <Box>
+                        <Stack direction="row" spacing={1} alignItems="center" mb={0.5}>
+                          <Typography variant="body2" fontFamily="monospace" color="text.secondary">
+                            {ticket.id}
+                          </Typography>
+                          <Chip label={priority.label} color={priority.color} size="small" />
+                        </Stack>
+                        <Typography fontWeight={600} mb={0.5}>{ticket.title}</Typography>
+                        <Typography variant="body2" color="text.secondary">
+                          {ticket.customer} • {ticket.time}
+                        </Typography>
+                      </Box>
+                      <Chip label={status.label} color={status.color} size="small" />
+                    </Stack>
+                  </Box>
+                );
+              })}
+            </Stack>
+          </Card>
+        </Grid>
 
-        {/* Channels Breakdown */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200">
-            <h2 className="text-lg font-bold text-gray-900">Channels</h2>
-          </div>
-          <div className="p-6">
-            <div className="space-y-4">
-              {channels.map((channel) => (
-                <div key={channel.name}>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-medium text-gray-700">{channel.name}</span>
-                    <span className="text-sm font-bold text-gray-900">{channel.count}</span>
-                  </div>
-                  <div className="w-full bg-gray-100 rounded-full h-2">
-                    <div 
-                      className={`${channel.color} h-2 rounded-full transition-all`}
-                      style={{ width: `${channel.percentage}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+        <Grid item xs={12} lg={4}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <Box p={3} borderBottom="1px solid" borderColor="divider">
+              <Typography variant="h6" fontWeight={700}>
+                Channels
+              </Typography>
+            </Box>
+            <CardContent>
+              <Stack spacing={2}>
+                {channels.map((channel) => (
+                  <Box key={channel.name}>
+                    <Stack direction="row" justifyContent="space-between" mb={1}>
+                      <Typography variant="body2" fontWeight={600}>{channel.name}</Typography>
+                      <Typography variant="body2" fontWeight={700}>{channel.count}</Typography>
+                    </Stack>
+                    <Box sx={{ width: "100%", height: 8, backgroundColor: "#f1f5f9", borderRadius: 999 }}>
+                      <Box
+                        sx={{
+                          width: `${channel.percentage}%`,
+                          height: "100%",
+                          borderRadius: 999,
+                          backgroundColor: channel.color,
+                        }}
+                      />
+                    </Box>
+                  </Box>
+                ))}
+              </Stack>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
+    </Box>
   );
 }

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
-import { Headset, Building2, Shield, Activity } from "lucide-react";
+import { Building2, Headset } from "lucide-react";
+import { Box, Card, CardContent, Container, Grid, Stack, Typography } from "@mui/material";
 
 export function Home() {
   const applications = [
@@ -8,52 +9,82 @@ export function Home() {
       description: "Support Center - Manage tickets, channels, and automation",
       icon: Headset,
       path: "/helpdesk",
-      color: "bg-blue-500",
+      color: "#3b82f6",
     },
     {
       name: "Karnovate",
       description: "Enterprise Suite - IAM, HRM, Employee Management",
       icon: Building2,
       path: "/karnovate",
-      color: "bg-orange-500",
+      color: "#f97316",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="text-center mb-16">
-          <h1 className="text-5xl font-bold text-gray-900 mb-4">
+    <Box sx={{ minHeight: "100vh", background: "linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)", py: 10 }}>
+      <Container maxWidth="lg">
+        <Box textAlign="center" mb={8}>
+          <Typography variant="h3" fontWeight={800} color="#0f172a" mb={1.5}>
             Enterprise Admin Platform
-          </h1>
-          <p className="text-xl text-gray-600">
+          </Typography>
+          <Typography variant="h6" color="text.secondary">
             Select an application to get started
-          </p>
-        </div>
+          </Typography>
+        </Box>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {applications.map((app) => (
-            <Link
-              key={app.name}
-              to={app.path}
-              className="group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden"
-            >
-              <div className="p-8">
-                <div className={`${app.color} w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
-                  <app.icon className="w-8 h-8 text-white" />
-                </div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-3">
-                  {app.name}
-                </h2>
-                <p className="text-gray-600">
-                  {app.description}
-                </p>
-              </div>
-              <div className="h-1 bg-gradient-to-r from-transparent via-gray-200 to-transparent group-hover:via-gray-300 transition-all" />
-            </Link>
-          ))}
-        </div>
-      </div>
-    </div>
+        <Grid container spacing={4} justifyContent="center">
+          {applications.map((app) => {
+            const Icon = app.icon;
+            return (
+              <Grid item xs={12} md={6} key={app.name}>
+                <Card
+                  component={Link}
+                  to={app.path}
+                  variant="outlined"
+                  sx={{
+                    borderRadius: 3,
+                    textDecoration: "none",
+                    color: "inherit",
+                    boxShadow: "0 12px 32px rgba(15, 23, 42, 0.08)",
+                    transition: "transform 0.2s ease, box-shadow 0.2s ease",
+                    "&:hover": {
+                      transform: "translateY(-4px)",
+                      boxShadow: "0 18px 40px rgba(15, 23, 42, 0.12)",
+                    },
+                  }}
+                >
+                  <CardContent sx={{ p: 4 }}>
+                    <Stack spacing={2}>
+                      <Box
+                        sx={{
+                          width: 64,
+                          height: 64,
+                          borderRadius: 2,
+                          backgroundColor: app.color,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <Icon size={28} color="#fff" />
+                      </Box>
+                      <Box>
+                        <Typography variant="h5" fontWeight={700} mb={1}>
+                          {app.name}
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary">
+                          {app.description}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  </CardContent>
+                  <Box sx={{ height: 4, background: "linear-gradient(90deg, transparent, #e2e8f0, transparent)" }} />
+                </Card>
+              </Grid>
+            );
+          })}
+        </Grid>
+      </Container>
+    </Box>
   );
 }

@@ -1,5 +1,22 @@
 import { useState } from "react";
+import {
+  Box,
+  Stack,
+  Typography,
+  Tabs,
+  Tab,
+  Card,
+  TextField,
+  MenuItem,
+  Button,
+} from "@mui/material";
 import { Menu, Settings, Mail, Webhook, RotateCw } from "lucide-react";
+
+const tabItems = [
+  { value: "general", label: "General", icon: Settings },
+  { value: "email", label: "Email", icon: Mail },
+  { value: "webhooks", label: "Webhooks", icon: Webhook },
+];
 
 export function SystemSettingsMobile() {
   const [activeTab, setActiveTab] = useState("general");
@@ -10,159 +27,166 @@ export function SystemSettingsMobile() {
   const [sessionTimeout, setSessionTimeout] = useState("30");
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      {/* Header */}
-      <div className="bg-slate-800 text-white">
-        <div className="px-4 py-3 flex items-center justify-between">
-          <button className="p-2 hover:bg-slate-700 rounded-lg">
-            <Menu className="w-6 h-6" />
-          </button>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f5f7fb", display: "flex", flexDirection: "column" }}>
+      <Box sx={{ bgcolor: "#1f2937", color: "common.white" }}>
+        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ px: 2, py: 1.5 }}>
+          <Button variant="text" sx={{ color: "common.white", minWidth: 0, p: 1 }}>
+            <Menu size={22} />
+          </Button>
+          <Stack direction="row" alignItems="center" spacing={1}>
+            <Box
+              sx={{
+                width: 32,
+                height: 32,
+                bgcolor: "#f97316",
+                borderRadius: 2,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontWeight: 700,
+                fontSize: 12,
+              }}
+            >
+              MC
+            </Box>
+          </Stack>
+          <Typography variant="subtitle1" fontWeight={600}>
+            System Settings
+          </Typography>
+        </Stack>
+      </Box>
 
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center">
-              <span className="text-sm font-semibold">MC</span>
-            </div>
-          </div>
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "divider", px: 2, py: 1 }}>
+        <Stack direction="row" spacing={1} alignItems="center" sx={{ color: "text.secondary" }}>
+          <Typography variant="caption">Home</Typography>
+          <Typography variant="caption">/</Typography>
+          <Typography variant="caption">IAM</Typography>
+          <Typography variant="caption">/</Typography>
+          <Typography variant="caption" color="text.primary">
+            System Settings
+          </Typography>
+        </Stack>
+      </Box>
 
-          <h1 className="text-lg font-semibold">System Settings</h1>
-        </div>
-      </div>
+      <Tabs
+        value={activeTab}
+        onChange={(_, value) => setActiveTab(value)}
+        variant="scrollable"
+        scrollButtons={false}
+        sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "divider" }}
+      >
+        {tabItems.map((tab) => {
+          const Icon = tab.icon;
+          return (
+            <Tab
+              key={tab.value}
+              value={tab.value}
+              label={tab.label}
+              icon={<Icon size={16} />}
+              iconPosition="start"
+              sx={{ textTransform: "none", fontWeight: 600 }}
+            />
+          );
+        })}
+      </Tabs>
 
-      {/* Breadcrumb */}
-      <div className="bg-white border-b px-4 py-2">
-        <div className="flex items-center gap-2 text-sm text-gray-500">
-          <span className="hover:text-gray-700">Home</span>
-          <span>&gt;</span>
-          <span className="hover:text-gray-700">IAM</span>
-          <span>&gt;</span>
-          <span className="text-gray-900">System Settings</span>
-        </div>
-      </div>
-
-      {/* Tabs */}
-      <div className="bg-white border-b flex overflow-x-auto">
-        <button
-          onClick={() => setActiveTab("general")}
-          className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 whitespace-nowrap ${
-            activeTab === "general"
-              ? "border-blue-600 text-blue-600"
-              : "border-transparent text-gray-600"
-          }`}
-        >
-          <Settings className="w-4 h-4" />
-          <span>General</span>
-        </button>
-        <button
-          onClick={() => setActiveTab("email")}
-          className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 whitespace-nowrap ${
-            activeTab === "email"
-              ? "border-blue-600 text-blue-600"
-              : "border-transparent text-gray-600"
-          }`}
-        >
-          <Mail className="w-4 h-4" />
-          <span>Email</span>
-        </button>
-        <button
-          onClick={() => setActiveTab("webhooks")}
-          className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 whitespace-nowrap ${
-            activeTab === "webhooks"
-              ? "border-blue-600 text-blue-600"
-              : "border-transparent text-gray-600"
-          }`}
-        >
-          <Webhook className="w-4 h-4" />
-          <span>Webhooks</span>
-        </button>
-      </div>
-
-      {/* Content */}
       {activeTab === "general" && (
-        <div className="flex-1 overflow-y-auto">
-          <div className="p-4">
-            <div className="bg-white rounded-lg border border-gray-200 p-4 mb-4">
-              <h2 className="font-semibold text-gray-900 mb-1">General System Settings</h2>
-              <p className="text-sm text-gray-500 mb-1">Configure basic system parameters and behaviors</p>
-              <p className="text-xs text-gray-500">Last updated: Dec 28, 2024 at 3:42 PM</p>
-            </div>
+        <Box sx={{ flex: 1, overflowY: "auto" }}>
+          <Box sx={{ p: 2 }}>
+            <Card sx={{ p: 2.5, mb: 2 }}>
+              <Typography variant="subtitle1" fontWeight={700} color="text.primary">
+                General System Settings
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                Configure basic system parameters and behaviors
+              </Typography>
+              <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, display: "block" }}>
+                Last updated: Dec 28, 2024 at 3:42 PM
+              </Typography>
+            </Card>
 
-            <div className="space-y-4">
-              <div className="bg-white rounded-lg border border-gray-200 p-4">
-                <label className="block text-sm font-medium text-gray-700 mb-2">System Name</label>
-                <input
-                  type="text"
+            <Stack spacing={2}>
+              <Card sx={{ p: 2.5 }}>
+                <TextField
+                  label="System Name"
                   value={systemName}
                   onChange={(e) => setSystemName(e.target.value)}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  fullWidth
                 />
-              </div>
+              </Card>
 
-              <div className="bg-white rounded-lg border border-gray-200 p-4">
-                <label className="block text-sm font-medium text-gray-700 mb-2">System URL</label>
-                <input
-                  type="text"
+              <Card sx={{ p: 2.5 }}>
+                <TextField
+                  label="System URL"
                   value={systemUrl}
                   onChange={(e) => setSystemUrl(e.target.value)}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  fullWidth
                 />
-              </div>
+              </Card>
 
-              <div className="bg-white rounded-lg border border-gray-200 p-4">
-                <label className="block text-sm font-medium text-gray-700 mb-2">Default Timezon</label>
-                <select
+              <Card sx={{ p: 2.5 }}>
+                <TextField
+                  label="Default Timezone"
+                  select
                   value={timezone}
                   onChange={(e) => setTimezone(e.target.value)}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  fullWidth
                 >
-                  <option>UTC (Coordinated Universal Time)</option>
-                  <option>EST (Eastern Standard Time)</option>
-                  <option>PST (Pacific Standard Time)</option>
-                  <option>GMT (Greenwich Mean Time)</option>
-                </select>
-              </div>
+                  {[
+                    "UTC (Coordinated Universal Time)",
+                    "EST (Eastern Standard Time)",
+                    "PST (Pacific Standard Time)",
+                    "GMT (Greenwich Mean Time)",
+                  ].map((option) => (
+                    <MenuItem key={option} value={option}>
+                      {option}
+                    </MenuItem>
+                  ))}
+                </TextField>
+              </Card>
 
-              <div className="bg-white rounded-lg border border-gray-200 p-4">
-                <label className="block text-sm font-medium text-gray-700 mb-2">Date Format</label>
-                <select
+              <Card sx={{ p: 2.5 }}>
+                <TextField
+                  label="Date Format"
+                  select
                   value={dateFormat}
                   onChange={(e) => setDateFormat(e.target.value)}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  fullWidth
                 >
-                  <option>MM/DD/YYYY</option>
-                  <option>DD/MM/YYYY</option>
-                  <option>YYYY-MM-DD</option>
-                </select>
-              </div>
+                  {["MM/DD/YYYY", "DD/MM/YYYY", "YYYY-MM-DD"].map((option) => (
+                    <MenuItem key={option} value={option}>
+                      {option}
+                    </MenuItem>
+                  ))}
+                </TextField>
+              </Card>
 
-              <div className="bg-white rounded-lg border border-gray-200 p-4">
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Session Timeout (minutes
-                </label>
-                <input
-                  type="text"
+              <Card sx={{ p: 2.5 }}>
+                <TextField
+                  label="Session Timeout (minutes)"
                   value={sessionTimeout}
                   onChange={(e) => setSessionTimeout(e.target.value)}
-                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  fullWidth
                 />
-                <p className="text-xs text-gray-500 mt-2">
-                  Idle sessions will automatically logout after this duratio
-                </p>
-              </div>
-            </div>
-          </div>
+                <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, display: "block" }}>
+                  Idle sessions will automatically logout after this duration
+                </Typography>
+              </Card>
+            </Stack>
+          </Box>
 
-          {/* Bottom Actions */}
-          <div className="sticky bottom-0 bg-white border-t p-4 space-y-2">
-            <button className="w-full px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium flex items-center justify-center gap-2">
-              <span>Save All Changes</span>
-            </button>
-            <button className="w-full px-4 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium flex items-center justify-center gap-2">
-              <RotateCw className="w-4 h-4" />
-              <span>Change History</span>
-            </button>
-          </div>
-        </div>
+          <Box sx={{ position: "sticky", bottom: 0, bgcolor: "common.white", borderTop: "1px solid", borderColor: "divider", p: 2 }}>
+            <Stack spacing={1.5}>
+              <Button variant="contained" fullWidth>
+                Save All Changes
+              </Button>
+              <Button variant="outlined" fullWidth startIcon={<RotateCw size={16} />}>
+                Change History
+              </Button>
+            </Stack>
+          </Box>
+        </Box>
       )}
-    </div>
+    </Box>
   );
 }

@@ -1,9 +1,25 @@
-import { CheckCircle, Circle, Clock, AlertCircle, Calendar, User, FileText, Shield, Laptop } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Progress } from "../../components/ui/progress";
-import { Link } from "react-router";
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Chip,
+  Divider,
+  LinearProgress,
+  Link as MuiLink,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import CircleOutlinedIcon from "@mui/icons-material/CircleOutlined";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+import PersonIcon from "@mui/icons-material/Person";
+import DescriptionIcon from "@mui/icons-material/Description";
+import SecurityIcon from "@mui/icons-material/Security";
+import LaptopMacIcon from "@mui/icons-material/LaptopMac";
 
 export function OnboardingChecklistDetail() {
   const employee = {
@@ -21,7 +37,7 @@ export function OnboardingChecklistDetail() {
       status: "completed",
       tasks: [
         {
-          icon: FileText,
+          icon: <DescriptionIcon />,
           title: "Send welcome email",
           description: "Welcome email sent with company information",
           status: "completed",
@@ -29,7 +45,7 @@ export function OnboardingChecklistDetail() {
           dueDate: "Mar 16, 2026",
         },
         {
-          icon: FileText,
+          icon: <DescriptionIcon />,
           title: "Complete employment documents",
           description: "All contracts and legal documents signed",
           status: "completed",
@@ -37,7 +53,7 @@ export function OnboardingChecklistDetail() {
           dueDate: "Mar 18, 2026",
         },
         {
-          icon: Laptop,
+          icon: <LaptopMacIcon />,
           title: "Order equipment",
           description: "MacBook Pro, monitor, keyboard ordered",
           status: "completed",
@@ -51,7 +67,7 @@ export function OnboardingChecklistDetail() {
       status: "in-progress",
       tasks: [
         {
-          icon: User,
+          icon: <PersonIcon />,
           title: "Office tour and introductions",
           description: "Meet the team and explore the office",
           status: "completed",
@@ -59,7 +75,7 @@ export function OnboardingChecklistDetail() {
           dueDate: "Mar 23, 2026",
         },
         {
-          icon: Shield,
+          icon: <SecurityIcon />,
           title: "Setup access credentials",
           description: "Email, Slack, GitHub, and system access",
           status: "in-progress",
@@ -67,7 +83,7 @@ export function OnboardingChecklistDetail() {
           dueDate: "Mar 23, 2026",
         },
         {
-          icon: FileText,
+          icon: <DescriptionIcon />,
           title: "Review employee handbook",
           description: "Company policies and procedures overview",
           status: "pending",
@@ -81,7 +97,7 @@ export function OnboardingChecklistDetail() {
       status: "pending",
       tasks: [
         {
-          icon: Calendar,
+          icon: <CalendarMonthIcon />,
           title: "Schedule 1:1 with manager",
           description: "Weekly check-in meeting setup",
           status: "pending",
@@ -89,7 +105,7 @@ export function OnboardingChecklistDetail() {
           dueDate: "Mar 25, 2026",
         },
         {
-          icon: User,
+          icon: <PersonIcon />,
           title: "Meet team members",
           description: "Individual meetings with team",
           status: "pending",
@@ -97,7 +113,7 @@ export function OnboardingChecklistDetail() {
           dueDate: "Mar 27, 2026",
         },
         {
-          icon: FileText,
+          icon: <DescriptionIcon />,
           title: "Complete training modules",
           description: "Security and compliance training",
           status: "pending",
@@ -111,7 +127,7 @@ export function OnboardingChecklistDetail() {
       status: "pending",
       tasks: [
         {
-          icon: FileText,
+          icon: <DescriptionIcon />,
           title: "Complete onboarding survey",
           description: "Feedback on onboarding experience",
           status: "pending",
@@ -119,7 +135,7 @@ export function OnboardingChecklistDetail() {
           dueDate: "Apr 23, 2026",
         },
         {
-          icon: User,
+          icon: <PersonIcon />,
           title: "30-day check-in",
           description: "Review progress and set goals",
           status: "pending",
@@ -133,151 +149,163 @@ export function OnboardingChecklistDetail() {
   const getStatusIcon = (status: string) => {
     switch (status) {
       case "completed":
-        return <CheckCircle className="w-5 h-5 text-green-600" />;
+        return <CheckCircleIcon sx={{ color: "#16a34a" }} />;
       case "in-progress":
-        return <Clock className="w-5 h-5 text-blue-600" />;
+        return <AccessTimeIcon sx={{ color: "#2563eb" }} />;
       default:
-        return <Circle className="w-5 h-5 text-gray-400" />;
+        return <CircleOutlinedIcon sx={{ color: "#94a3b8" }} />;
     }
   };
 
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "completed":
-        return <Badge className="bg-green-100 text-green-700">Completed</Badge>;
+        return <Chip label="Completed" sx={{ bgcolor: "#dcfce7", color: "#15803d" }} />;
       case "in-progress":
-        return <Badge className="bg-blue-100 text-blue-700">In Progress</Badge>;
+        return <Chip label="In Progress" sx={{ bgcolor: "#e3f2fd", color: "#1d4ed8" }} />;
       default:
-        return <Badge className="bg-gray-100 text-gray-700">Pending</Badge>;
+        return <Chip label="Pending" sx={{ bgcolor: "#f1f5f9", color: "#475569" }} />;
     }
   };
 
   const getSectionStatusBadge = (status: string) => {
     switch (status) {
       case "completed":
-        return <Badge className="bg-green-100 text-green-700">All Completed</Badge>;
+        return <Chip label="All Completed" sx={{ bgcolor: "#dcfce7", color: "#15803d" }} />;
       case "in-progress":
-        return <Badge className="bg-blue-100 text-blue-700">In Progress</Badge>;
+        return <Chip label="In Progress" sx={{ bgcolor: "#e3f2fd", color: "#1d4ed8" }} />;
       default:
-        return <Badge className="bg-gray-100 text-gray-700">Not Started</Badge>;
+        return <Chip label="Not Started" sx={{ bgcolor: "#f1f5f9", color: "#475569" }} />;
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Onboarding Checklist</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-            <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-            <span>/</span>
-            <Link to="/karnovate/hrm/onboarding" className="hover:text-gray-700">Onboarding</Link>
-            <span>/</span>
-            <span className="text-gray-900">Checklist</span>
-          </nav>
-        </div>
-      </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f8fafc" }}>
+      <Box sx={{ bgcolor: "#fff", borderBottom: "1px solid", borderColor: "divider", px: 4, py: 3 }}>
+        <Typography variant="h4" fontWeight={700} color="text.primary">
+          Onboarding Checklist
+        </Typography>
+        <Breadcrumbs sx={{ mt: 1 }}>
+          <MuiLink component={RouterLink} to="/karnovate" underline="hover" color="text.secondary">
+            Home
+          </MuiLink>
+          <MuiLink component={RouterLink} to="/karnovate/hrm/onboarding" underline="hover" color="text.secondary">
+            Onboarding
+          </MuiLink>
+          <Typography color="text.primary">Checklist</Typography>
+        </Breadcrumbs>
+      </Box>
 
-      <div className="max-w-7xl mx-auto p-8">
-        {/* Employee Info Card */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-          <div className="flex items-start justify-between mb-6">
-            <div className="flex items-center gap-4">
-              <Avatar className="w-16 h-16">
-                <AvatarImage src={employee.avatar} />
-                <AvatarFallback>{employee.name.charAt(0)}</AvatarFallback>
-              </Avatar>
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900">{employee.name}</h2>
-                <p className="text-gray-600">{employee.position} â€¢ {employee.department}</p>
-                <p className="text-sm text-gray-500 mt-1">Start Date: {employee.startDate}</p>
-              </div>
-            </div>
-            <Badge className="bg-blue-100 text-blue-700">Onboarding</Badge>
-          </div>
+      <Box sx={{ maxWidth: 1200, mx: "auto", p: 4 }}>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, mb: 3 }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 2 }}>
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Avatar src={employee.avatar} sx={{ width: 64, height: 64 }} />
+              <Box>
+                <Typography variant="h6" fontWeight={700} color="text.primary">
+                  {employee.name}
+                </Typography>
+                <Typography color="text.secondary">
+                  {employee.position} • {employee.department}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  Start Date: {employee.startDate}
+                </Typography>
+              </Box>
+            </Stack>
+            <Chip label="Onboarding" sx={{ bgcolor: "#e3f2fd", color: "#1d4ed8" }} />
+          </Stack>
 
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-gray-600">Overall Progress</span>
-              <span className="font-semibold text-gray-900">{employee.progress}%</span>
-            </div>
-            <Progress value={employee.progress} className="h-2" />
-          </div>
-        </div>
+          <Stack spacing={1}>
+            <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
+              <Typography variant="body2" color="text.secondary">
+                Overall Progress
+              </Typography>
+              <Typography variant="body2" fontWeight={700} color="text.primary">
+                {employee.progress}%
+              </Typography>
+            </Stack>
+            <LinearProgress variant="determinate" value={employee.progress} sx={{ height: 8, borderRadius: 4 }} />
+          </Stack>
+        </Paper>
 
-        {/* Checklist Sections */}
-        <div className="space-y-6">
-          {checklistSections.map((section, sectionIndex) => (
-            <div key={sectionIndex} className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-              <div className="bg-gray-50 border-b border-gray-200 px-6 py-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-semibold text-gray-900">{section.title}</h3>
-                  {getSectionStatusBadge(section.status)}
-                </div>
-              </div>
+        <Stack spacing={3}>
+          {checklistSections.map((section) => (
+            <Paper key={section.title} variant="outlined" sx={{ borderRadius: 3, overflow: "hidden" }}>
+              <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ px: 3, py: 2, bgcolor: "#f8fafc", borderBottom: "1px solid", borderColor: "divider" }}>
+                <Typography variant="h6" fontWeight={700} color="text.primary">
+                  {section.title}
+                </Typography>
+                {getSectionStatusBadge(section.status)}
+              </Stack>
 
-              <div className="divide-y divide-gray-200">
-                {section.tasks.map((task, taskIndex) => {
-                  const Icon = task.icon;
-                  return (
-                    <div key={taskIndex} className="p-6 hover:bg-gray-50 transition-colors">
-                      <div className="flex items-start gap-4">
-                        <div className="flex-shrink-0 mt-1">
-                          {getStatusIcon(task.status)}
-                        </div>
-                        <div className="flex-1">
-                          <div className="flex items-start justify-between mb-2">
-                            <div className="flex items-center gap-2">
-                              <Icon className="w-5 h-5 text-gray-400" />
-                              <h4 className="font-medium text-gray-900">{task.title}</h4>
-                            </div>
-                            {getStatusBadge(task.status)}
-                          </div>
-                          <p className="text-sm text-gray-600 mb-3">{task.description}</p>
-                          <div className="flex items-center gap-6 text-sm text-gray-500">
-                            <div className="flex items-center gap-2">
-                              <User className="w-4 h-4" />
-                              <span>{task.assignee}</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <Calendar className="w-4 h-4" />
-                              <span>Due: {task.dueDate}</span>
-                            </div>
-                          </div>
-                        </div>
+              <Stack divider={<Divider />}> 
+                {section.tasks.map((task) => (
+                  <Box key={task.title} sx={{ p: 3 }}>
+                    <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }}>
+                      <Box sx={{ display: "flex", alignItems: "center", gap: 2, flex: 1 }}>
+                        {getStatusIcon(task.status)}
+                        <Box>
+                          <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
+                            <Box sx={{ color: "#94a3b8" }}>{task.icon}</Box>
+                            <Typography fontWeight={600} color="text.primary">
+                              {task.title}
+                            </Typography>
+                          </Stack>
+                          <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                            {task.description}
+                          </Typography>
+                          <Stack direction="row" spacing={2} alignItems="center">
+                            <Stack direction="row" spacing={1} alignItems="center">
+                              <PersonIcon fontSize="small" />
+                              <Typography variant="caption" color="text.secondary">
+                                {task.assignee}
+                              </Typography>
+                            </Stack>
+                            <Stack direction="row" spacing={1} alignItems="center">
+                              <CalendarMonthIcon fontSize="small" />
+                              <Typography variant="caption" color="text.secondary">
+                                Due: {task.dueDate}
+                              </Typography>
+                            </Stack>
+                          </Stack>
+                        </Box>
+                      </Box>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        {getStatusBadge(task.status)}
                         {task.status === "pending" && (
-                          <Button size="sm" variant="outline">
+                          <Button variant="outlined" size="small">
                             Mark Complete
                           </Button>
                         )}
                         {task.status === "in-progress" && (
-                          <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white">
+                          <Button variant="contained" size="small">
                             Complete
                           </Button>
                         )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+                      </Stack>
+                    </Stack>
+                  </Box>
+                ))}
+              </Stack>
+            </Paper>
           ))}
-        </div>
+        </Stack>
 
-        {/* Action Buttons */}
-        <div className="flex items-center justify-between mt-8">
-          <Link to="/karnovate/hrm/onboarding">
-            <Button variant="outline">Back to Onboarding</Button>
-          </Link>
-          <div className="flex gap-3">
-            <Button variant="outline">Export Checklist</Button>
-            <Button className="bg-orange-500 hover:bg-orange-600 text-white">
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mt: 4 }}>
+          <Button component={RouterLink} to="/karnovate/hrm/onboarding" variant="outlined" color="inherit">
+            Back to Onboarding
+          </Button>
+          <Stack direction="row" spacing={2}>
+            <Button variant="outlined" color="inherit">
+              Export Checklist
+            </Button>
+            <Button variant="contained" color="warning">
               Send Reminder
             </Button>
-          </div>
-        </div>
-      </div>
-    </div>
+          </Stack>
+        </Stack>
+      </Box>
+    </Box>
   );
 }

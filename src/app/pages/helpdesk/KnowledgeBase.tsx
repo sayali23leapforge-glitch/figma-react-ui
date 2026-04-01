@@ -1,35 +1,64 @@
-import { FileText, Eye, Users, Star, Search, MessageCircle } from "lucide-react";
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  Grid,
+  Stack,
+  TextField,
+  Typography,
+  Avatar,
+} from "@mui/material";
+import {
+  FileText,
+  Eye,
+  Users,
+  Star,
+  Search,
+  MessageCircle,
+  Rocket,
+  Wrench,
+  Settings,
+  CreditCard,
+  KeyRound,
+  Lock,
+  ScrollText,
+  AlertTriangle,
+  ArrowUp,
+} from "lucide-react";
 
 export function KnowledgeBase() {
   const categories = [
     {
       name: "Getting Started",
-      icon: "🚀",
-      color: "bg-blue-100 text-blue-700",
+      icon: Rocket,
+      color: "info" as const,
       articleCount: 42,
       description: "Guides and onboarding tutorials",
       topics: ["First Steps", "Account Setup"],
     },
     {
       name: "Troubleshooting",
-      icon: "🔧",
-      color: "bg-green-100 text-green-700",
+      icon: Wrench,
+      color: "success" as const,
       articleCount: 56,
       description: "Common issues and solutions",
       topics: ["Most Popular", "Login Problems"],
     },
     {
       name: "Account Settings",
-      icon: "⚙️",
-      color: "bg-purple-100 text-purple-700",
+      icon: Settings,
+      color: "secondary" as const,
       articleCount: 38,
       description: "Profile and preference management",
       topics: ["Most Popular", "Password Reset"],
     },
     {
       name: "Billing & Payments",
-      icon: "💳",
-      color: "bg-orange-100 text-orange-700",
+      icon: CreditCard,
+      color: "warning" as const,
       articleCount: 24,
       description: "Subscription and payment help",
       topics: ["Most Popular", "Update Payment Method"],
@@ -44,8 +73,8 @@ export function KnowledgeBase() {
       views: "2.5K",
       likes: 453,
       readTime: "3 min",
-      icon: "🔑",
-      color: "bg-blue-500",
+      icon: KeyRound,
+      color: "#3b82f6",
     },
     {
       id: 2,
@@ -54,8 +83,8 @@ export function KnowledgeBase() {
       views: "1.8K",
       likes: 389,
       readTime: "5 min",
-      icon: "🔒",
-      color: "bg-green-500",
+      icon: Lock,
+      color: "#22c55e",
     },
     {
       id: 3,
@@ -64,8 +93,8 @@ export function KnowledgeBase() {
       views: "1.2K",
       likes: 267,
       readTime: "4 min",
-      icon: "📅",
-      color: "bg-purple-500",
+      icon: ScrollText,
+      color: "#8b5cf6",
     },
     {
       id: 4,
@@ -74,8 +103,8 @@ export function KnowledgeBase() {
       views: "3.1K",
       likes: 512,
       readTime: "6 min",
-      icon: "🚨",
-      color: "bg-orange-500",
+      icon: AlertTriangle,
+      color: "#f97316",
     },
     {
       id: 5,
@@ -84,8 +113,8 @@ export function KnowledgeBase() {
       views: "982",
       likes: 178,
       readTime: "4 min",
-      icon: "⬆️",
-      color: "bg-red-500",
+      icon: ArrowUp,
+      color: "#ef4444",
     },
   ];
 
@@ -94,7 +123,7 @@ export function KnowledgeBase() {
       title: "Complete onboarding guide for new users",
       description: "Everything you need to know to get started with our platform",
       category: "Getting Started",
-      categoryColor: "bg-blue-100 text-blue-700",
+      categoryColor: "info" as const,
       author: "Sarah Chen",
       avatar: "https://i.pravatar.cc/150?img=5",
       views: 234,
@@ -105,7 +134,7 @@ export function KnowledgeBase() {
       title: "Resolving common API connection errors",
       description: "Step-by-step solutions for API integration issues",
       category: "Troubleshooting",
-      categoryColor: "bg-green-100 text-green-700",
+      categoryColor: "success" as const,
       author: "Marcus Rodriguez",
       avatar: "https://i.pravatar.cc/150?img=7",
       views: 167,
@@ -116,7 +145,7 @@ export function KnowledgeBase() {
       title: "Managing notification preferences",
       description: "Customize how and when you receive updates",
       category: "Account Settings",
-      categoryColor: "bg-purple-100 text-purple-700",
+      categoryColor: "secondary" as const,
       author: "Emily Wilson",
       avatar: "https://i.pravatar.cc/150?img=9",
       views: 145,
@@ -126,242 +155,238 @@ export function KnowledgeBase() {
   ];
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Knowledge Base</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-            <span>Home</span>
-            <span>/</span>
-            <span>Support Tools</span>
-            <span>/</span>
-            <span className="text-gray-900">Knowledge Base</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
-          + New Article
-        </button>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mb={3}>
+        <Box>
+          <Typography variant="h4" fontWeight={700}>
+            Knowledge Base
+          </Typography>
+          <Stack direction="row" spacing={1} mt={1}>
+            <Typography variant="body2" color="text.secondary">Home</Typography>
+            <Typography variant="body2" color="text.secondary">/</Typography>
+            <Typography variant="body2" color="text.secondary">Support Tools</Typography>
+            <Typography variant="body2" color="text.secondary">/</Typography>
+            <Typography variant="body2" color="text.primary">Knowledge Base</Typography>
+          </Stack>
+        </Box>
+        <Button variant="contained">New Article</Button>
+      </Stack>
 
-      {/* Search Hero Section */}
-      <div className="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl p-12 mb-8 text-white">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-4">Search Knowledge Base</h2>
-          <p className="mb-6 text-blue-100">
+      <Box sx={{ background: "linear-gradient(90deg, #3b82f6, #7c3aed)", borderRadius: 3, p: { xs: 4, md: 6 }, mb: 4, color: "#fff" }}>
+        <Box sx={{ maxWidth: 600, mx: "auto", textAlign: "center" }}>
+          <Typography variant="h4" fontWeight={700} mb={2}>
+            Search Knowledge Base
+          </Typography>
+          <Typography color="#dbeafe" mb={3}>
             Find answers to common questions and troubleshooting guides
-          </p>
-          
-          <div className="relative">
-            <input
-              type="text"
+          </Typography>
+          <Box sx={{ position: "relative" }}>
+            <TextField
+              fullWidth
               placeholder="Search articles, guides, FAQs..."
-              className="w-full px-6 py-4 rounded-xl text-gray-900 pr-12 focus:outline-none focus:ring-2 focus:ring-white"
+              sx={{
+                "& .MuiInputBase-root": { backgroundColor: "#fff", borderRadius: 2 },
+              }}
             />
-            <button className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center hover:bg-blue-600">
-              <Search className="w-5 h-5 text-white" />
-            </button>
-          </div>
-
-          <div className="flex items-center justify-center gap-3 mt-6 flex-wrap">
-            <button className="px-4 py-2 bg-white/20 rounded-lg hover:bg-white/30 text-sm backdrop-blur-sm">
-              Getting Started
-            </button>
-            <button className="px-4 py-2 bg-white/20 rounded-lg hover:bg-white/30 text-sm backdrop-blur-sm">
-              Account Setup
-            </button>
-            <button className="px-4 py-2 bg-white/20 rounded-lg hover:bg-white/30 text-sm backdrop-blur-sm">
-              Troubleshooting
-            </button>
-            <button className="px-4 py-2 bg-white/20 rounded-lg hover:bg-white/30 text-sm backdrop-blur-sm">
-              Billing
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Stats Cards */}
-      <div className="grid grid-cols-4 gap-6 mb-8">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-              <FileText className="w-6 h-6 text-blue-600" />
-            </div>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">247</p>
-          <p className="text-sm text-gray-600">Total Articles</p>
-          <p className="text-xs text-gray-500 mt-1">Published content</p>
-        </div>
-
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-              <Eye className="w-6 h-6 text-green-600" />
-            </div>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">12.4K</p>
-          <p className="text-sm text-gray-600">Views This Month</p>
-          <p className="text-xs text-gray-500 mt-1">Active engagement</p>
-        </div>
-
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-              <Star className="w-6 h-6 text-purple-600" />
-            </div>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">94%</p>
-          <p className="text-sm text-gray-600">Helpful Rating</p>
-          <p className="text-xs text-gray-500 mt-1">User satisfaction</p>
-        </div>
-
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
-              <Users className="w-6 h-6 text-orange-600" />
-            </div>
-          </div>
-          <p className="text-3xl font-bold text-gray-900 mb-1">8</p>
-          <p className="text-sm text-gray-600">Pending Review</p>
-          <p className="text-xs text-gray-500 mt-1">Awaiting approval</p>
-        </div>
-      </div>
-
-      {/* Article Categories and Popular Articles */}
-      <div className="grid grid-cols-2 gap-6 mb-8">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-bold text-gray-900">Article Categories</h2>
-            <button className="text-blue-600 text-sm font-medium hover:underline">View All</button>
-          </div>
-          <p className="text-sm text-gray-600 mb-6">Browse by topic</p>
-
-          <div className="space-y-4">
-            {categories.map((category) => (
-              <button
-                key={category.name}
-                className="w-full flex items-center gap-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
-              >
-                <div className={`w-12 h-12 ${category.color} rounded-lg flex items-center justify-center text-2xl`}>
-                  {category.icon}
-                </div>
-                <div className="flex-1 text-left">
-                  <div className="flex items-center justify-between mb-1">
-                    <h3 className="font-bold text-gray-900">{category.name}</h3>
-                    <span className="text-sm text-gray-600">{category.articleCount}</span>
-                  </div>
-                  <p className="text-sm text-gray-600">{category.description}</p>
-                  <div className="flex items-center gap-2 mt-2">
-                    {category.topics.map((topic) => (
-                      <span key={topic} className="text-xs text-blue-600">{topic}</span>
-                    ))}
-                  </div>
-                </div>
-              </button>
+            <Button
+              variant="contained"
+              sx={{ position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", minWidth: 40 }}
+            >
+              <Search size={16} />
+            </Button>
+          </Box>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={1} justifyContent="center" mt={3} flexWrap="wrap">
+            {["Getting Started", "Account Setup", "Troubleshooting", "Billing"].map((tag) => (
+              <Button key={tag} variant="outlined" sx={{ borderColor: "#fff", color: "#fff" }}>
+                {tag}
+              </Button>
             ))}
-          </div>
-        </div>
+          </Stack>
+        </Box>
+      </Box>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-bold text-gray-900">Popular Articles</h2>
-            <span className="text-sm text-gray-600">Most viewed this week</span>
-          </div>
+      <Grid container spacing={3} mb={4}>
+        {[
+          { label: "Total Articles", value: "247", icon: FileText, color: "#3b82f6" },
+          { label: "Views This Month", value: "12.4K", icon: Eye, color: "#22c55e" },
+          { label: "Helpful Rating", value: "94%", icon: Star, color: "#8b5cf6" },
+          { label: "Pending Review", value: "8", icon: Users, color: "#f97316" },
+        ].map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Grid item xs={12} md={6} lg={3} key={stat.label}>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Box
+                    sx={{
+                      width: 48,
+                      height: 48,
+                      borderRadius: 2,
+                      backgroundColor: "#f8fafc",
+                      color: stat.color,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      mb: 2,
+                    }}
+                  >
+                    <Icon size={22} />
+                  </Box>
+                  <Typography variant="h4" fontWeight={700}>{stat.value}</Typography>
+                  <Typography variant="body2" color="text.secondary">{stat.label}</Typography>
+                  <Typography variant="caption" color="text.secondary" display="block" mt={0.5}>
+                    {stat.label === "Pending Review" ? "Awaiting approval" : stat.label === "Views This Month" ? "Active engagement" : stat.label === "Helpful Rating" ? "User satisfaction" : "Published content"}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          );
+        })}
+      </Grid>
 
-          <div className="space-y-3">
-            {popularArticles.map((article) => (
-              <button
-                key={article.id}
-                className="w-full flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
-              >
-                <div className={`w-10 h-10 ${article.color} rounded-lg flex items-center justify-center text-xl`}>
-                  {article.icon}
-                </div>
-                <div className="flex-1 text-left">
-                  <h3 className="font-medium text-gray-900 text-sm mb-1">{article.title}</h3>
-                  <p className="text-xs text-gray-600 mb-2">{article.description}</p>
-                  <div className="flex items-center gap-3 text-xs text-gray-500">
-                    <span className="flex items-center gap-1">
-                      <Eye className="w-3 h-3" />
-                      {article.views} views
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                      {article.likes}
-                    </span>
-                    <span>{article.readTime} read</span>
-                  </div>
-                </div>
-              </button>
+      <Grid container spacing={3} mb={4}>
+        <Grid item xs={12} md={6}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <CardContent>
+              <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
+                <Typography variant="h6" fontWeight={700}>Article Categories</Typography>
+                <Button variant="text" size="small">View All</Button>
+              </Stack>
+              <Typography variant="body2" color="text.secondary" mb={2}>Browse by topic</Typography>
+              <Stack spacing={2}>
+                {categories.map((category) => {
+                  const Icon = category.icon;
+                  return (
+                    <Box key={category.name} sx={{ p: 2, borderRadius: 2, backgroundColor: "#f8fafc" }}>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <Icon size={22} />
+                        </Box>
+                        <Box flex={1}>
+                          <Stack direction="row" justifyContent="space-between" alignItems="center" mb={0.5}>
+                            <Typography fontWeight={700}>{category.name}</Typography>
+                            <Typography variant="body2" color="text.secondary">{category.articleCount}</Typography>
+                          </Stack>
+                          <Typography variant="body2" color="text.secondary">{category.description}</Typography>
+                          <Stack direction="row" spacing={2} mt={1}>
+                            {category.topics.map((topic) => (
+                              <Typography key={topic} variant="caption" color="primary">
+                                {topic}
+                              </Typography>
+                            ))}
+                          </Stack>
+                        </Box>
+                      </Stack>
+                    </Box>
+                  );
+                })}
+              </Stack>
+            </CardContent>
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} md={6}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <CardContent>
+              <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
+                <Typography variant="h6" fontWeight={700}>Popular Articles</Typography>
+                <Typography variant="body2" color="text.secondary">Most viewed this week</Typography>
+              </Stack>
+              <Stack spacing={2}>
+                {popularArticles.map((article) => {
+                  const Icon = article.icon;
+                  return (
+                    <Box key={article.id} sx={{ p: 2, borderRadius: 2, backgroundColor: "#f8fafc" }}>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Box sx={{ width: 40, height: 40, borderRadius: 2, backgroundColor: article.color, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <Icon size={18} />
+                        </Box>
+                        <Box flex={1}>
+                          <Typography fontWeight={600} fontSize={14}>{article.title}</Typography>
+                          <Typography variant="caption" color="text.secondary" display="block" mb={1}>
+                            {article.description}
+                          </Typography>
+                          <Stack direction="row" spacing={2} alignItems="center" color="text.secondary">
+                            <Stack direction="row" spacing={0.5} alignItems="center">
+                              <Eye size={12} />
+                              <Typography variant="caption">{article.views} views</Typography>
+                            </Stack>
+                            <Stack direction="row" spacing={0.5} alignItems="center">
+                              <Star size={12} color="#facc15" />
+                              <Typography variant="caption">{article.likes}</Typography>
+                            </Stack>
+                            <Typography variant="caption">{article.readTime} read</Typography>
+                          </Stack>
+                        </Box>
+                      </Stack>
+                    </Box>
+                  );
+                })}
+              </Stack>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
+
+      <Card variant="outlined" sx={{ borderRadius: 2, mb: 4 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" p={3} borderBottom="1px solid" borderColor="divider">
+          <Typography variant="h6" fontWeight={700}>Recent Articles</Typography>
+          <Stack direction="row" spacing={1}>
+            <Button variant="outlined" size="small">All Categories</Button>
+            <Button variant="text" size="small">Filter</Button>
+          </Stack>
+        </Stack>
+        <CardContent>
+          <Stack spacing={2}>
+            {recentArticles.map((article) => (
+              <Box key={article.title} sx={{ p: 2, borderRadius: 2, backgroundColor: "#f8fafc" }}>
+                <Stack direction="row" spacing={2} alignItems="flex-start">
+                  <Avatar src={article.avatar} />
+                  <Box flex={1}>
+                    <Typography fontWeight={700}>{article.title}</Typography>
+                    <Typography variant="body2" color="text.secondary" mb={1}>
+                      {article.description}
+                    </Typography>
+                    <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }}>
+                      <Chip label={article.category} color={article.categoryColor} size="small" />
+                      <Typography variant="caption" color="text.secondary">By {article.author}</Typography>
+                      <Stack direction="row" spacing={0.5} alignItems="center">
+                        <Eye size={14} />
+                        <Typography variant="caption">{article.views} views</Typography>
+                      </Stack>
+                      <Stack direction="row" spacing={0.5} alignItems="center">
+                        <Star size={14} color="#facc15" />
+                        <Typography variant="caption">{article.likes}</Typography>
+                      </Stack>
+                      <Typography variant="caption" color="text.secondary">{article.publishedDate}</Typography>
+                    </Stack>
+                  </Box>
+                </Stack>
+              </Box>
             ))}
-          </div>
-        </div>
-      </div>
+          </Stack>
+        </CardContent>
+      </Card>
 
-      {/* Recent Articles */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-        <div className="p-6 border-b border-gray-200 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-gray-900">Recent Articles</h2>
-          <div className="flex items-center gap-2">
-            <button className="px-3 py-1 border border-gray-300 rounded text-sm">All Categories</button>
-            <button className="px-3 py-1 text-blue-600 text-sm font-medium hover:underline">Filter</button>
-          </div>
-        </div>
-
-        <div className="p-6">
-          <div className="space-y-4">
-            {recentArticles.map((article, i) => (
-              <div key={i} className="flex items-start gap-4 p-4 bg-gray-50 rounded-lg">
-                <img
-                  src={article.avatar}
-                  alt={article.author}
-                  className="w-10 h-10 rounded-full"
-                />
-                <div className="flex-1">
-                  <div className="flex items-start justify-between mb-2">
-                    <div>
-                      <h3 className="font-bold text-gray-900 mb-1">{article.title}</h3>
-                      <p className="text-sm text-gray-600 mb-2">{article.description}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-4 text-sm">
-                    <span className={`px-2 py-1 rounded text-xs font-medium ${article.categoryColor}`}>
-                      {article.category}
-                    </span>
-                    <span className="text-gray-600">By {article.author}</span>
-                    <span className="flex items-center gap-1 text-gray-500">
-                      <Eye className="w-4 h-4" />
-                      {article.views} views
-                    </span>
-                    <span className="flex items-center gap-1 text-gray-500">
-                      <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                      {article.likes}
-                    </span>
-                    <span className="text-gray-500">{article.publishedDate}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Help CTA */}
-      <div className="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl p-12 mt-8 text-white text-center">
-        <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-          <MessageCircle className="w-8 h-8" />
-        </div>
-        <h2 className="text-2xl font-bold mb-2">Can't find what you're looking for?</h2>
-        <p className="text-blue-100 mb-6">Our support team is here to help you 24/7</p>
-        <div className="flex items-center justify-center gap-4">
-          <button className="px-6 py-3 bg-white text-blue-600 rounded-lg font-medium hover:bg-blue-50 flex items-center gap-2">
-            <MessageCircle className="w-5 h-5" />
+      <Box sx={{ background: "linear-gradient(90deg, #3b82f6, #7c3aed)", borderRadius: 3, p: { xs: 4, md: 6 }, textAlign: "center", color: "#fff" }}>
+        <Box sx={{ width: 64, height: 64, borderRadius: "50%", backgroundColor: "rgba(255,255,255,0.2)", display: "flex", alignItems: "center", justifyContent: "center", mx: "auto", mb: 2 }}>
+          <MessageCircle size={28} />
+        </Box>
+        <Typography variant="h5" fontWeight={700} mb={1}>
+          Can't find what you're looking for?
+        </Typography>
+        <Typography color="#dbeafe" mb={3}>
+          Our support team is here to help you 24/7
+        </Typography>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="center">
+          <Button variant="contained" sx={{ backgroundColor: "#fff", color: "#2563eb" }} startIcon={<MessageCircle size={16} />}>
             Contact Support
-          </button>
-          <button className="px-6 py-3 bg-white/20 backdrop-blur-sm text-white rounded-lg font-medium hover:bg-white/30 flex items-center gap-2">
-            💬 Live Chat
-          </button>
-        </div>
-      </div>
-    </div>
+          </Button>
+          <Button variant="outlined" sx={{ borderColor: "rgba(255,255,255,0.4)", color: "#fff" }}>
+            Live Chat
+          </Button>
+        </Stack>
+      </Box>
+    </Box>
   );
 }

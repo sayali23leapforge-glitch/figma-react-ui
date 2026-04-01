@@ -1,242 +1,337 @@
-import { MessageSquare, Phone, Mail, Book } from "lucide-react";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  Grid,
+  MenuItem,
+  Select,
+  Stack,
+  Typography,
+  Avatar,
+} from "@mui/material";
+import {
+  MessageSquare,
+  Phone,
+  Mail,
+  Book,
+  Bell,
+  Ticket,
+  Zap,
+  CheckCircle,
+  Star,
+  ArrowRight,
+  Calendar,
+  Tag,
+  AlertTriangle,
+  User,
+  Sparkles,
+  Wrench,
+  Smartphone,
+} from "lucide-react";
 
 export function CustomerPortal() {
   const myTickets = [
-    { id: "#TK-2024-146", title: "Unable to access dashboard features", created: "Jan 15, 2024", category: "Technical Support", priority: "High Priority", status: "In Progress", statusBadge: "bg-yellow-100 text-yellow-700", assignedTo: "Alex Morgan" },
-    { id: "#TK-2024-142", title: "Billing inquiry for last month", created: "Jan 12, 2024", category: "Billing", priority: "Medium Priority", status: "Open", statusBadge: "bg-blue-100 text-blue-700", assignedTo: "Sarah Williams" },
-    { id: "#TK-2024-138", title: "Feature request: Export functionality", created: "Jan 08, 2024", category: "Feature Request", priority: "Low Priority", status: "Resolved", statusBadge: "bg-green-100 text-green-700", assignedTo: "Mike Johnson" },
-    { id: "#TK-2024-129", title: "Login issues on mobile app", created: "Jan 05, 2024", category: "Technical Support", priority: "Critical", status: "Closed", statusBadge: "bg-gray-100 text-gray-700", assignedTo: "Alex Morgan" },
+    { id: "#TK-2024-146", title: "Unable to access dashboard features", created: "Jan 15, 2024", category: "Technical Support", priority: "High Priority", status: "In Progress", assignedTo: "Alex Morgan" },
+    { id: "#TK-2024-142", title: "Billing inquiry for last month", created: "Jan 12, 2024", category: "Billing", priority: "Medium Priority", status: "Open", assignedTo: "Sarah Williams" },
+    { id: "#TK-2024-138", title: "Feature request: Export functionality", created: "Jan 08, 2024", category: "Feature Request", priority: "Low Priority", status: "Resolved", assignedTo: "Mike Johnson" },
+    { id: "#TK-2024-129", title: "Login issues on mobile app", created: "Jan 05, 2024", category: "Technical Support", priority: "Critical", status: "Closed", assignedTo: "Alex Morgan" },
   ];
 
   const recentUpdates = [
-    { icon: "✨", title: "New feature: Export reports", desc: "You can now export your data in multiple formats", time: "2 hours ago" },
-    { icon: "🛠️", title: "System maintenance completed", desc: "All systems are running smoothly", time: "Yesterday" },
-    { icon: "📱", title: "Mobile app update available", desc: "Update to version 2.1.0 for new features", time: "3 days ago" },
+    { icon: Sparkles, title: "New feature: Export reports", desc: "You can now export your data in multiple formats", time: "2 hours ago" },
+    { icon: Wrench, title: "System maintenance completed", desc: "All systems are running smoothly", time: "Yesterday" },
+    { icon: Smartphone, title: "Mobile app update available", desc: "Update to version 2.1.0 for new features", time: "3 days ago" },
   ];
 
+  const statusChip = (status: string) => {
+    if (status === "Resolved") return { label: status, color: "success" as const };
+    if (status === "In Progress") return { label: status, color: "warning" as const };
+    if (status === "Open") return { label: status, color: "info" as const };
+    return { label: status, color: "default" as const };
+  };
+
+  const priorityChip = (priority: string) => {
+    if (priority === "Critical") return { label: priority, color: "error" as const };
+    if (priority === "High Priority") return { label: priority, color: "warning" as const };
+    if (priority === "Medium Priority") return { label: priority, color: "info" as const };
+    return { label: priority, color: "default" as const };
+  };
+
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center text-white text-xl">🎫</div>
-            <div>
-              <h1 className="text-xl font-bold text-gray-900">HelpDesk Pro</h1>
-              <p className="text-sm text-gray-600">Customer Support Portal</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="relative">
-              <button className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
-                <span className="text-lg">🔔</span>
-                <span className="absolute top-0 right-0 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">1</span>
-              </button>
-            </div>
-            <div className="flex items-center gap-2">
-              <img src="https://i.pravatar.cc/150?img=7" alt="John Smith" className="w-10 h-10 rounded-full" />
-              <div>
-                <p className="font-medium text-gray-900 text-sm">John Smith</p>
-                <p className="text-xs text-gray-600">Premium Customer</p>
-              </div>
-            </div>
-          </div>
-        </div>
+    <Box sx={{ minHeight: "100vh", backgroundColor: "#f8fafc", p: 3 }}>
+      <Box sx={{ maxWidth: 1200, mx: "auto" }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" mb={4}>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Box
+              sx={{
+                width: 48,
+                height: 48,
+                borderRadius: 2,
+                backgroundColor: "#3b82f6",
+                color: "#fff",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Ticket size={24} />
+            </Box>
+            <Box>
+              <Typography variant="h6" fontWeight={700}>
+                HelpDesk Pro
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Customer Support Portal
+              </Typography>
+            </Box>
+          </Stack>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Box sx={{ position: "relative" }}>
+              <Button variant="outlined" sx={{ minWidth: 44, width: 44, height: 44, borderRadius: "50%" }}>
+                <Bell size={18} />
+              </Button>
+              <Box
+                sx={{
+                  position: "absolute",
+                  top: -4,
+                  right: -4,
+                  width: 20,
+                  height: 20,
+                  borderRadius: "50%",
+                  backgroundColor: "#ef4444",
+                  color: "#fff",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: 12,
+                }}
+              >
+                1
+              </Box>
+            </Box>
+            <Stack direction="row" spacing={1.5} alignItems="center">
+              <Avatar src="https://i.pravatar.cc/150?img=7" sx={{ width: 40, height: 40 }} />
+              <Box>
+                <Typography variant="body2" fontWeight={600}>
+                  John Smith
+                </Typography>
+                <Typography variant="caption" color="text.secondary">
+                  Premium Customer
+                </Typography>
+              </Box>
+            </Stack>
+          </Stack>
+        </Stack>
 
-        {/* Welcome Section */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-6">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Welcome back, John!</h2>
-          <p className="text-gray-600 mb-8">Manage your support tickets and get help from our team.</p>
+        <Card variant="outlined" sx={{ borderRadius: 2, p: 3, mb: 3 }}>
+          <Typography variant="h4" fontWeight={700} mb={1}>
+            Welcome back, John!
+          </Typography>
+          <Typography color="text.secondary" mb={3}>
+            Manage your support tickets and get help from our team.
+          </Typography>
 
-          <div className="grid grid-cols-4 gap-6 mb-8">
-            <div className="bg-blue-50 rounded-lg p-4 text-center">
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <span className="text-2xl">📋</span>
-                <span className="text-sm text-gray-600">Total</span>
-              </div>
-              <p className="text-3xl font-bold text-gray-900">28</p>
-              <p className="text-sm text-gray-600">Total Tickets</p>
-            </div>
+          <Grid container spacing={2} mb={3}>
+            {[
+              { label: "Total Tickets", value: "28", icon: Ticket, color: "#dbeafe" },
+              { label: "Open Tickets", value: "5", icon: AlertTriangle, color: "#fef3c7" },
+              { label: "Resolved", value: "21", icon: CheckCircle, color: "#dcfce7" },
+              { label: "Satisfaction Score", value: "4.8", icon: Star, color: "#ede9fe" },
+            ].map((stat) => {
+              const Icon = stat.icon;
+              return (
+                <Grid item xs={12} md={3} key={stat.label}>
+                  <Box sx={{ backgroundColor: stat.color, borderRadius: 2, p: 2, textAlign: "center" }}>
+                    <Stack direction="row" spacing={1} justifyContent="center" alignItems="center" mb={1}>
+                      <Icon size={18} />
+                      <Typography variant="body2" color="text.secondary">
+                        {stat.label}
+                      </Typography>
+                    </Stack>
+                    <Typography variant="h4" fontWeight={700}>{stat.value}</Typography>
+                    <Typography variant="body2" color="text.secondary">{stat.label}</Typography>
+                  </Box>
+                </Grid>
+              );
+            })}
+          </Grid>
 
-            <div className="bg-yellow-50 rounded-lg p-4 text-center">
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <span className="text-2xl">💡</span>
-                <span className="text-sm text-gray-600">Active</span>
-              </div>
-              <p className="text-3xl font-bold text-gray-900">5</p>
-              <p className="text-sm text-gray-600">Open Tickets</p>
-            </div>
-
-            <div className="bg-green-50 rounded-lg p-4 text-center">
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <span className="text-2xl">✅</span>
-                <span className="text-sm text-gray-600">Done</span>
-              </div>
-              <p className="text-3xl font-bold text-gray-900">21</p>
-              <p className="text-sm text-gray-600">Resolved</p>
-            </div>
-
-            <div className="bg-purple-50 rounded-lg p-4 text-center">
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <span className="text-2xl">⭐</span>
-                <span className="text-sm text-gray-600">Rating</span>
-              </div>
-              <p className="text-3xl font-bold text-gray-900">4.8</p>
-              <p className="text-sm text-gray-600">Satisfaction Score</p>
-            </div>
-          </div>
-
-          <div className="bg-blue-500 rounded-xl p-6 text-white">
-            <h3 className="font-bold text-lg mb-2">Need Help?</h3>
-            <p className="text-blue-100 mb-4">Create a new ticket or browse our knowledge base</p>
-            <div className="flex gap-3">
-              <button className="px-6 py-3 bg-white text-blue-600 rounded-lg hover:bg-blue-50 font-medium flex items-center gap-2">
-                <MessageSquare className="w-4 h-4" />
+          <Box sx={{ backgroundColor: "#3b82f6", borderRadius: 2, p: 3, color: "#fff" }}>
+            <Typography variant="h6" fontWeight={700} mb={1}>
+              Need Help?
+            </Typography>
+            <Typography color="#dbeafe" mb={2}>
+              Create a new ticket or browse our knowledge base
+            </Typography>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
+              <Button variant="contained" sx={{ backgroundColor: "#fff", color: "#2563eb" }} startIcon={<MessageSquare size={16} />}>
                 Create New Ticket
-              </button>
-              <button className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium flex items-center gap-2">
-                <Book className="w-4 h-4" />
+              </Button>
+              <Button variant="contained" sx={{ backgroundColor: "#2563eb" }} startIcon={<Book size={16} />}>
                 Knowledge Base
-              </button>
-            </div>
-          </div>
-        </div>
+              </Button>
+            </Stack>
+          </Box>
+        </Card>
 
-        <div className="grid grid-cols-3 gap-6">
-          {/* My Tickets */}
-          <div className="col-span-2">
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-              <div className="p-6 border-b border-gray-200 flex items-center justify-between">
-                <h3 className="font-bold text-gray-900">My Tickets</h3>
-                <select className="px-3 py-1 border border-gray-300 rounded text-sm">
-                  <option>All Status</option>
-                  <option>Open</option>
-                  <option>In Progress</option>
-                  <option>Resolved</option>
-                </select>
-              </div>
+        <Grid container spacing={3}>
+          <Grid item xs={12} lg={8}>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" p={3}>
+                <Typography variant="h6" fontWeight={700}>
+                  My Tickets
+                </Typography>
+                <Select size="small" defaultValue="All Status">
+                  <MenuItem value="All Status">All Status</MenuItem>
+                  <MenuItem value="Open">Open</MenuItem>
+                  <MenuItem value="In Progress">In Progress</MenuItem>
+                  <MenuItem value="Resolved">Resolved</MenuItem>
+                </Select>
+              </Stack>
+              <Divider />
+              <Stack divider={<Divider />}>
+                {myTickets.map((ticket) => {
+                  const status = statusChip(ticket.status);
+                  const priority = priorityChip(ticket.priority);
+                  return (
+                    <Box key={ticket.id} sx={{ p: 3 }}>
+                      <Stack direction="row" justifyContent="space-between" alignItems="flex-start" mb={1}>
+                        <Box>
+                          <Stack direction="row" spacing={1} alignItems="center" mb={0.5}>
+                            <Typography fontWeight={600}>{ticket.title}</Typography>
+                            <Chip label={status.label} color={status.color} size="small" />
+                          </Stack>
+                          <Typography variant="body2" color="text.secondary">
+                            Ticket {ticket.id}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                      <Stack direction={{ xs: "column", md: "row" }} spacing={2} color="text.secondary" mt={2}>
+                        <Stack direction="row" spacing={1} alignItems="center">
+                          <Calendar size={14} />
+                          <Typography variant="body2">Created: {ticket.created}</Typography>
+                        </Stack>
+                        <Stack direction="row" spacing={1} alignItems="center">
+                          <Tag size={14} />
+                          <Typography variant="body2">{ticket.category}</Typography>
+                        </Stack>
+                        <Chip label={priority.label} color={priority.color} size="small" />
+                      </Stack>
+                      <Stack direction="row" spacing={1} alignItems="center" mt={1} color="text.secondary">
+                        <User size={14} />
+                        <Typography variant="body2">Assigned to {ticket.assignedTo}</Typography>
+                      </Stack>
+                    </Box>
+                  );
+                })}
+              </Stack>
+              <Box sx={{ p: 2, textAlign: "center" }}>
+                <Button variant="text" endIcon={<ArrowRight size={16} />}>
+                  View All Tickets
+                </Button>
+              </Box>
+            </Card>
+          </Grid>
 
-              <div className="divide-y divide-gray-200">
-                {myTickets.map((ticket, i) => (
-                  <div key={i} className="p-6 hover:bg-gray-50">
-                    <div className="flex items-start justify-between mb-3">
-                      <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="font-medium text-gray-900">{ticket.title}</span>
-                          <span className={`px-2 py-0.5 rounded text-xs font-medium ${ticket.statusBadge}`}>{ticket.status}</span>
-                        </div>
-                        <p className="text-sm text-gray-600">Ticket {ticket.id}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-4 text-sm text-gray-600">
-                      <span>📅 Created: {ticket.created}</span>
-                      <span>🏷️ {ticket.category}</span>
-                      <span>🔴 {ticket.priority}</span>
-                    </div>
-                    <div className="flex items-center gap-2 mt-2 text-sm text-gray-600">
-                      <span>👤 Assigned to {ticket.assignedTo}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
+          <Grid item xs={12} lg={4}>
+            <Stack spacing={3}>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Typography fontWeight={700} mb={2}>
+                    Support Hours
+                  </Typography>
+                  <Stack spacing={1}>
+                    {[
+                      { label: "Monday - Friday", value: "9:00 AM - 6:00 PM" },
+                      { label: "Saturday", value: "10:00 AM - 4:00 PM" },
+                      { label: "Sunday", value: "Closed" },
+                    ].map((item) => (
+                      <Stack direction="row" justifyContent="space-between" key={item.label}>
+                        <Typography variant="body2" color="text.secondary">{item.label}</Typography>
+                        <Typography variant="body2" fontWeight={600}>{item.value}</Typography>
+                      </Stack>
+                    ))}
+                  </Stack>
+                  <Divider sx={{ my: 2 }} />
+                  <Stack direction="row" spacing={1} alignItems="center" color="#16a34a">
+                    <Box sx={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "#16a34a" }} />
+                    <Typography variant="body2" fontWeight={600}>Currently Online</Typography>
+                  </Stack>
+                </CardContent>
+              </Card>
 
-              <div className="p-4 border-t border-gray-200 text-center">
-                <button className="text-blue-600 hover:underline text-sm font-medium">View All Tickets →</button>
-              </div>
-            </div>
-          </div>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Typography fontWeight={700} mb={2}>
+                    Contact Options
+                  </Typography>
+                  <Stack spacing={2}>
+                    {[
+                      { icon: MessageSquare, title: "Live Chat", detail: "Average wait: 2 min", color: "#dbeafe", text: "#2563eb" },
+                      { icon: Phone, title: "Phone Support", detail: "+1 (555) 123-4567", color: "#dcfce7", text: "#16a34a" },
+                      { icon: Mail, title: "Email Support", detail: "support@helpdesk.com", color: "#ede9fe", text: "#7c3aed" },
+                    ].map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <Box key={item.title} sx={{ p: 2, borderRadius: 2, backgroundColor: item.color, display: "flex", alignItems: "center", gap: 2 }}>
+                          <Icon size={18} color={item.text} />
+                          <Box flex={1}>
+                            <Typography variant="body2" fontWeight={600}>{item.title}</Typography>
+                            <Typography variant="caption" color="text.secondary">{item.detail}</Typography>
+                          </Box>
+                          <ArrowRight size={16} color={item.text} />
+                        </Box>
+                      );
+                    })}
+                  </Stack>
+                </CardContent>
+              </Card>
 
-          {/* Sidebar */}
-          <div className="space-y-6">
-            {/* Support Hours */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="font-bold text-gray-900 mb-4">Support Hours</h3>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Monday - Friday</span>
-                  <span className="font-medium text-gray-900">9:00 AM - 6:00 PM</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Saturday</span>
-                  <span className="font-medium text-gray-900">10:00 AM - 4:00 PM</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Sunday</span>
-                  <span className="font-medium text-gray-900">Closed</span>
-                </div>
-              </div>
-              <div className="mt-4 pt-4 border-t border-gray-200">
-                <div className="flex items-center gap-2 text-green-600 text-sm font-medium">
-                  <span className="w-2 h-2 bg-green-600 rounded-full"></span>
-                  Currently Online
-                </div>
-              </div>
-            </div>
+              <Box sx={{ backgroundColor: "#7c3aed", borderRadius: 2, p: 3, color: "#fff" }}>
+                <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#6d28d9", display: "flex", alignItems: "center", justifyContent: "center", mb: 2 }}>
+                  <Book size={22} />
+                </Box>
+                <Typography variant="h6" fontWeight={700} mb={1}>
+                  Knowledge Base
+                </Typography>
+                <Typography variant="body2" color="#e9d5ff" mb={2}>
+                  Find answers to common questions and helpful guides
+                </Typography>
+                <Button variant="contained" sx={{ backgroundColor: "#fff", color: "#7c3aed" }} fullWidth>
+                  Browse Articles
+                </Button>
+              </Box>
 
-            {/* Contact Options */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="font-bold text-gray-900 mb-4">Contact Options</h3>
-              <div className="space-y-3">
-                <button className="w-full flex items-center gap-3 p-3 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100">
-                  <MessageSquare className="w-5 h-5 text-blue-600" />
-                  <div className="text-left flex-1">
-                    <p className="font-medium text-gray-900 text-sm">Live Chat</p>
-                    <p className="text-xs text-gray-600">Average wait: 2 min</p>
-                  </div>
-                  <span className="text-blue-600">→</span>
-                </button>
-
-                <button className="w-full flex items-center gap-3 p-3 bg-green-50 border border-green-200 rounded-lg hover:bg-green-100">
-                  <Phone className="w-5 h-5 text-green-600" />
-                  <div className="text-left flex-1">
-                    <p className="font-medium text-gray-900 text-sm">Phone Support</p>
-                    <p className="text-xs text-gray-600">+1 (555) 123-4567</p>
-                  </div>
-                  <span className="text-green-600">→</span>
-                </button>
-
-                <button className="w-full flex items-center gap-3 p-3 bg-purple-50 border border-purple-200 rounded-lg hover:bg-purple-100">
-                  <Mail className="w-5 h-5 text-purple-600" />
-                  <div className="text-left flex-1">
-                    <p className="font-medium text-gray-900 text-sm">Email Support</p>
-                    <p className="text-xs text-gray-600">support@helpdesk.com</p>
-                  </div>
-                  <span className="text-purple-600">→</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Knowledge Base */}
-            <div className="bg-purple-500 rounded-xl p-6 text-white">
-              <div className="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center mb-4">
-                <Book className="w-6 h-6" />
-              </div>
-              <h3 className="font-bold text-lg mb-2">Knowledge Base</h3>
-              <p className="text-purple-100 text-sm mb-4">Find answers to common questions and helpful guides</p>
-              <button className="w-full px-4 py-2 bg-white text-purple-600 rounded-lg hover:bg-purple-50 font-medium">Browse Articles</button>
-            </div>
-
-            {/* Recent Updates */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="font-bold text-gray-900 mb-4">Recent Updates</h3>
-              <div className="space-y-4">
-                {recentUpdates.map((update, i) => (
-                  <div key={i}>
-                    <div className="flex items-start gap-2">
-                      <span className="text-lg">{update.icon}</span>
-                      <div>
-                        <p className="font-medium text-gray-900 text-sm">{update.title}</p>
-                        <p className="text-xs text-gray-600">{update.desc}</p>
-                        <p className="text-xs text-gray-500 mt-1">{update.time}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Typography fontWeight={700} mb={2}>
+                    Recent Updates
+                  </Typography>
+                  <Stack spacing={2}>
+                    {recentUpdates.map((update) => {
+                      const Icon = update.icon;
+                      return (
+                        <Stack key={update.title} direction="row" spacing={2} alignItems="flex-start">
+                          <Icon size={18} />
+                          <Box>
+                            <Typography variant="body2" fontWeight={600}>{update.title}</Typography>
+                            <Typography variant="caption" color="text.secondary">{update.desc}</Typography>
+                            <Typography variant="caption" color="text.secondary" display="block" mt={0.5}>{update.time}</Typography>
+                          </Box>
+                        </Stack>
+                      );
+                    })}
+                  </Stack>
+                </CardContent>
+              </Card>
+            </Stack>
+          </Grid>
+        </Grid>
+      </Box>
+    </Box>
   );
 }

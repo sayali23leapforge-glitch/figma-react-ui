@@ -1,8 +1,24 @@
-import { Shield, Users, Monitor, CheckCircle, PlayCircle, RotateCcw, Eye } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Link } from "react-router";
+import { Link as RouterLink } from "react-router";
+import {
+  Box,
+  Stack,
+  Typography,
+  Card,
+  Chip,
+  Button,
+  Divider,
+  Link,
+} from "@mui/material";
+import {
+  Shield,
+  Users,
+  CheckCircle,
+  PlayCircle,
+  RotateCcw,
+  Eye,
+  AlertTriangle,
+  Key,
+} from "lucide-react";
 
 export function TenantSuspendedSuccess() {
   const tenantData = {
@@ -34,293 +50,289 @@ export function TenantSuspendedSuccess() {
     {
       title: "Tenant suspended by Michael Chen",
       time: "2 minutes ago",
-      icon: "⏸️",
-      bgColor: "bg-red-50",
+      icon: AlertTriangle,
+      tone: "error",
     },
     {
       title: "All active sessions terminated (23 sessions)",
       time: "2 minutes ago",
-      icon: "🔌",
-      bgColor: "bg-orange-50",
+      icon: RotateCcw,
+      tone: "warning",
     },
     {
       title: "API tokens revoked for security",
       time: "2 minutes ago",
-      icon: "🔑",
-      bgColor: "bg-gray-50",
+      icon: Key,
+      tone: "default",
     },
   ];
 
   return (
-    <div className="flex h-screen bg-gray-50">
-      {/* Sidebar */}
-      <div className="w-64 bg-slate-900 text-white flex flex-col">
-        <div className="p-4 border-b border-slate-800">
-          <div className="flex items-center gap-3">
-            <div className="bg-orange-500 p-2 rounded-lg">
-              <Shield className="w-5 h-5" />
-            </div>
-            <div>
-              <h1 className="font-bold">Karnovate</h1>
-              <p className="text-xs text-slate-400">Enterprise Suite</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 mt-3">
-            <div className="w-2 h-2 bg-green-500 rounded-full" />
-            <span className="text-xs text-green-400">Production</span>
-          </div>
-        </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f5f7fb" }}>
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "divider" }}>
+        <Stack
+          direction={{ xs: "column", lg: "row" }}
+          spacing={2}
+          alignItems={{ xs: "flex-start", lg: "center" }}
+          justifyContent="space-between"
+          sx={{ px: { xs: 3, md: 8 }, py: 3 }}
+        >
+          <Box>
+            <Typography variant="h5" fontWeight={700} color="text.primary">
+              Tenant Management
+            </Typography>
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1, color: "text.secondary" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Typography variant="body2">/</Typography>
+              <Link component={RouterLink} to="/karnovate/iam" underline="hover" color="inherit">
+                IAM
+              </Link>
+              <Typography variant="body2">/</Typography>
+              <Link component={RouterLink} to="/karnovate/tenants" underline="hover" color="inherit">
+                Tenants
+              </Link>
+              <Typography variant="body2">/</Typography>
+              <Typography variant="body2" color="text.primary">
+                Acme Corporation
+              </Typography>
+            </Stack>
+          </Box>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Button variant="outlined" startIcon={<Eye size={16} />}>
+              Notifications
+            </Button>
+            <Button variant="contained" color="success" startIcon={<PlayCircle size={16} />}>
+              Reactivate Tenant
+            </Button>
+          </Stack>
+        </Stack>
+      </Box>
 
-        <div className="p-4 border-b border-slate-800">
-          <div className="flex items-center gap-2">
-            <div className="bg-blue-600 p-2 rounded-full">
-              <Users className="w-4 h-4" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold">IAM Admin</p>
-              <p className="text-xs text-slate-400">Identity & Access</p>
-            </div>
-          </div>
-        </div>
-
-        <nav className="flex-1 p-4 space-y-1">
-          <Link
-            to="/karnovate"
-            className="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"
-          >
-            <Monitor className="w-4 h-4" />
-            <span className="text-sm">Dashboard</span>
-            <Badge className="ml-auto bg-orange-500 text-white">12</Badge>
-          </Link>
-
-          <div className="pt-4">
-            <p className="text-xs text-slate-500 uppercase px-3 mb-2">Core Management</p>
-            <Link
-              to="/karnovate/tenants"
-              className="flex items-center gap-3 px-3 py-2 rounded-lg bg-orange-500 text-white"
+      <Box sx={{ px: { xs: 3, md: 8 }, py: 4 }}>
+        <Card sx={{ p: { xs: 3, md: 4 }, mb: 3, bgcolor: "success.light" }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems="flex-start">
+            <Box
+              sx={{
+                width: 48,
+                height: 48,
+                borderRadius: "50%",
+                bgcolor: "success.main",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
             >
-              <Shield className="w-4 h-4" />
-              <span className="text-sm">Tenants</span>
-              <Badge className="ml-auto bg-orange-600 text-white">1</Badge>
-            </Link>
-            <Link
-              to="/karnovate/users"
-              className="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"
+              <CheckCircle size={24} color="white" />
+            </Box>
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="h6" fontWeight={700} color="success.dark">
+                Tenant Successfully Suspended
+              </Typography>
+              <Typography variant="body2" color="success.dark" sx={{ mt: 1, mb: 2 }}>
+                {tenantData.name} has been suspended at {tenantData.suspendedAt}. All user access has been revoked.
+              </Typography>
+              <Card variant="outlined" sx={{ bgcolor: "success.light", p: 2.5, borderColor: "success.main" }}>
+                <Typography variant="subtitle2" fontWeight={700} color="success.dark" sx={{ mb: 1.5 }}>
+                  Actions Completed:
+                </Typography>
+                <Stack spacing={1}>
+                  {completedActions.map((action) => (
+                    <Stack key={action} direction="row" spacing={1} alignItems="flex-start">
+                      <CheckCircle size={16} />
+                      <Typography variant="body2" color="success.dark">
+                        {action}
+                      </Typography>
+                    </Stack>
+                  ))}
+                </Stack>
+              </Card>
+            </Box>
+          </Stack>
+        </Card>
+
+        <Card sx={{ p: { xs: 3, md: 4 }, mb: 3 }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems="center">
+            <Box
+              sx={{
+                width: 64,
+                height: 64,
+                borderRadius: 3,
+                bgcolor: "grey.400",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "common.white",
+                fontWeight: 700,
+                fontSize: 20,
+              }}
             >
-              <Users className="w-4 h-4" />
-              <span className="text-sm">Users</span>
-              <Badge className="ml-auto bg-slate-700 text-white">247</Badge>
-            </Link>
-          </div>
-        </nav>
+              {tenantData.initials}
+            </Box>
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="h6" fontWeight={700} color="text.primary">
+                {tenantData.name}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Tenant ID: {tenantData.id} | Domain: {tenantData.domain}
+              </Typography>
+              <Stack direction="row" spacing={1} sx={{ mt: 1 }} alignItems="center">
+                <Chip label={tenantData.plan} size="small" color="secondary" variant="outlined" />
+                <Chip label="Suspended" size="small" color="error" />
+                <Typography variant="body2" color="text.secondary">
+                  {tenantData.users} Users (Inactive)
+                </Typography>
+              </Stack>
+            </Box>
+          </Stack>
+        </Card>
 
-        <div className="p-4 border-t border-slate-800">
-          <div className="flex items-center gap-3">
-            <Avatar className="w-10 h-10">
-              <AvatarImage src="https://i.pravatar.cc/150?img=33" />
-              <AvatarFallback>MC</AvatarFallback>
-            </Avatar>
-            <div>
-              <p className="text-sm font-semibold">Michael Chen</p>
-              <p className="text-xs text-slate-400">Super Admin</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Header */}
-        <div className="bg-white border-b border-gray-200 px-8 py-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">Tenant Management</h1>
-              <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-                <Link to="/karnovate" className="text-blue-600 hover:text-blue-700">Home</Link>
-                <span>/</span>
-                <Link to="/karnovate/iam" className="text-blue-600 hover:text-blue-700">IAM</Link>
-                <span>/</span>
-                <Link to="/karnovate/tenants" className="text-blue-600 hover:text-blue-700">Tenants</Link>
-                <span>/</span>
-                <span className="text-gray-900">Acme Corporation</span>
-              </nav>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="relative">
-                <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
-                  <span className="text-white text-xs font-semibold">3</span>
-                </div>
-                <Button variant="outline" size="icon" className="w-10 h-10">
-                  <span className="text-xl">🔔</span>
+        <Card sx={{ p: { xs: 3, md: 4 }, mb: 3, bgcolor: "warning.light" }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems="flex-start">
+            <Box
+              sx={{
+                width: 48,
+                height: 48,
+                borderRadius: "50%",
+                bgcolor: "warning.main",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <AlertTriangle size={24} color="white" />
+            </Box>
+            <Box sx={{ flex: 1 }}>
+              <Typography variant="h6" fontWeight={700} color="warning.dark">
+                Tenant Currently Suspended
+              </Typography>
+              <Typography variant="body2" color="warning.dark" sx={{ mt: 1, mb: 2 }}>
+                This tenant is currently suspended and all users are unable to access the system. Data remains intact and secure.
+              </Typography>
+              <Card variant="outlined" sx={{ bgcolor: "warning.light", borderColor: "warning.main", p: 2.5 }}>
+                <Typography variant="subtitle2" fontWeight={700} color="warning.dark" sx={{ mb: 1.5 }}>
+                  Current Status:
+                </Typography>
+                <Stack spacing={1}>
+                  {currentStatus.map((status) => (
+                    <Stack key={status} direction="row" spacing={1} alignItems="flex-start">
+                      <Typography variant="body2" color="warning.main">
+                        �
+                      </Typography>
+                      <Typography variant="body2" color="warning.dark">
+                        {status}
+                      </Typography>
+                    </Stack>
+                  ))}
+                </Stack>
+              </Card>
+              <Stack direction="row" spacing={2} sx={{ mt: 2 }}>
+                <Button variant="contained" color="success" startIcon={<PlayCircle size={16} />}>
+                  Reactivate Tenant
                 </Button>
-              </div>
-              <Button className="bg-green-600 hover:bg-green-700 text-white">
-                <PlayCircle className="w-4 h-4 mr-2" />
-                Reactivate Tenant
-              </Button>
-            </div>
-          </div>
-        </div>
+                <Button variant="outlined" startIcon={<Eye size={16} />}>
+                  View Audit Log
+                </Button>
+              </Stack>
+            </Box>
+          </Stack>
+        </Card>
 
-        <div className="flex-1 overflow-auto p-8">
-          {/* Success Banner */}
-          <div className="bg-green-50 border border-green-200 rounded-xl p-6 mb-6">
-            <div className="flex items-start gap-4">
-              <div className="bg-green-600 p-3 rounded-full flex-shrink-0">
-                <CheckCircle className="w-6 h-6 text-white" />
-              </div>
-              <div className="flex-1">
-                <h3 className="text-lg font-bold text-green-900 mb-2">Tenant Successfully Suspended</h3>
-                <p className="text-green-800 mb-4">
-                  {tenantData.name} has been suspended at {tenantData.suspendedAt}. All user access has been revoked.
-                </p>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ mb: 3 }}>
+          {[
+            { label: "Suspended Users", value: "47", caption: "Access blocked since suspension", icon: Users },
+            { label: "Active Sessions", value: "0", caption: "All sessions terminated", icon: RotateCcw },
+            { label: "API Calls Today", value: "0", caption: "Access revoked", icon: Shield },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <Card key={item.label} sx={{ p: 3, flex: 1 }}>
+                <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
+                  <Stack direction="row" spacing={1.5} alignItems="center">
+                    <Box
+                      sx={{
+                        width: 36,
+                        height: 36,
+                        bgcolor: "grey.100",
+                        borderRadius: 2,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <Icon size={18} color="#9ca3af" />
+                    </Box>
+                    <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                      {item.label}
+                    </Typography>
+                  </Stack>
+                  <Box
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: "50%",
+                      bgcolor: "grey.100",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontWeight: 700,
+                      color: "text.primary",
+                    }}
+                  >
+                    {item.value}
+                  </Box>
+                </Stack>
+                <Typography variant="body2" color="text.secondary">
+                  {item.caption}
+                </Typography>
+              </Card>
+            );
+          })}
+        </Stack>
 
-                <div className="bg-green-100 rounded-lg p-4">
-                  <p className="font-semibold text-green-900 mb-3">Actions Completed:</p>
-                  <ul className="space-y-2">
-                    {completedActions.map((action, index) => (
-                      <li key={index} className="flex items-start gap-2 text-sm text-green-800">
-                        <CheckCircle className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                        <span>{action}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Tenant Header */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-4">
-                <div className="bg-gray-400 w-16 h-16 rounded-xl flex items-center justify-center">
-                  <span className="text-white text-2xl font-bold">{tenantData.initials}</span>
-                </div>
-                <div>
-                  <h2 className="text-xl font-bold text-gray-900">{tenantData.name}</h2>
-                  <p className="text-gray-600">
-                    Tenant ID: {tenantData.id} • Domain: {tenantData.domain}
-                  </p>
-                  <div className="flex items-center gap-3 mt-2">
-                    <Badge className="bg-purple-100 text-purple-700">{tenantData.plan}</Badge>
-                    <Badge className="bg-red-100 text-red-700">
-                      <span className="mr-1">⏸️</span>
-                      Suspended
-                    </Badge>
-                    <span className="text-sm text-gray-600">{tenantData.users} Users (Inactive)</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Current Status Warning */}
-          <div className="bg-orange-50 border border-orange-200 rounded-xl p-6 mb-6">
-            <div className="flex items-start gap-4">
-              <div className="bg-orange-600 p-3 rounded-full flex-shrink-0">
-                <span className="text-white text-xl">⏸️</span>
-              </div>
-              <div className="flex-1">
-                <h3 className="text-lg font-bold text-orange-900 mb-2">Tenant Currently Suspended</h3>
-                <p className="text-orange-800 mb-4">
-                  This tenant is currently suspended and all users are unable to access the system. Data remains intact and secure.
-                </p>
-
-                <div className="bg-orange-100 rounded-lg p-4 mb-4">
-                  <p className="font-semibold text-orange-900 mb-3">Current Status:</p>
-                  <ul className="space-y-2">
-                    {currentStatus.map((status, index) => (
-                      <li key={index} className="flex items-start gap-2 text-sm text-orange-800">
-                        <span className="text-orange-600 mt-0.5">•</span>
-                        <span>{status}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <Button className="bg-green-600 hover:bg-green-700 text-white">
-                    <PlayCircle className="w-4 h-4 mr-2" />
-                    Reactivate Tenant
-                  </Button>
-                  <Button variant="outline">
-                    <Eye className="w-4 h-4 mr-2" />
-                    View Audit Log
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-3 gap-6">
-            {/* Suspended Users */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <div className="bg-gray-100 p-2 rounded-lg">
-                    <Users className="w-5 h-5 text-gray-400" />
-                  </div>
-                  <h3 className="font-semibold text-gray-900">Suspended Users</h3>
-                </div>
-                <div className="bg-gray-100 w-10 h-10 rounded-full flex items-center justify-center">
-                  <span className="text-gray-700 font-bold">47</span>
-                </div>
-              </div>
-              <p className="text-sm text-gray-600">Access blocked since suspension</p>
-            </div>
-
-            {/* Active Sessions */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <div className="bg-gray-100 p-2 rounded-lg">
-                    <RotateCcw className="w-5 h-5 text-gray-400" />
-                  </div>
-                  <h3 className="font-semibold text-gray-900">Active Sessions</h3>
-                </div>
-                <div className="bg-gray-100 w-10 h-10 rounded-full flex items-center justify-center">
-                  <span className="text-gray-700 font-bold">0</span>
-                </div>
-              </div>
-              <p className="text-sm text-gray-600">All sessions terminated</p>
-            </div>
-
-            {/* API Calls Today */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <div className="bg-gray-100 p-2 rounded-lg">
-                    <Shield className="w-5 h-5 text-gray-400" />
-                  </div>
-                  <h3 className="font-semibold text-gray-900">API Calls Today</h3>
-                </div>
-                <div className="bg-gray-100 w-10 h-10 rounded-full flex items-center justify-center">
-                  <span className="text-gray-700 font-bold">0</span>
-                </div>
-              </div>
-              <p className="text-sm text-gray-600">Access revoked</p>
-            </div>
-          </div>
-
-          {/* Recent Activity */}
-          <div className="mt-6 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="text-lg font-bold text-gray-900 mb-4">Recent Activity</h3>
-
-            <div className="space-y-4">
-              {recentActivity.map((activity, index) => (
-                <div key={index} className={`flex items-start gap-3 p-4 ${activity.bgColor} rounded-lg`}>
-                  <div className="text-2xl">{activity.icon}</div>
-                  <div className="flex-1">
-                    <p className="font-medium text-gray-900">{activity.title}</p>
-                    <p className="text-sm text-gray-600 mt-1">{activity.time}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+        <Card sx={{ p: { xs: 3, md: 4 } }}>
+          <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 3 }}>
+            Recent Activity
+          </Typography>
+          <Stack spacing={2}>
+            {recentActivity.map((activity) => {
+              const Icon = activity.icon;
+              return (
+                <Card
+                  key={activity.title}
+                  variant="outlined"
+                  sx={{ p: 2.5, bgcolor: "grey.50" }}
+                >
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <Box
+                      sx={{
+                        width: 40,
+                        height: 40,
+                        borderRadius: "50%",
+                        bgcolor: "grey.200",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <Icon size={18} />
+                    </Box>
+                    <Box sx={{ flex: 1 }}>
+                      <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                        {activity.title}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {activity.time}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                </Card>
+              );
+            })}
+          </Stack>
+        </Card>
+      </Box>
+    </Box>
   );
 }

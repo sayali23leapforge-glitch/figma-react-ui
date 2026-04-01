@@ -1,9 +1,19 @@
-import { BarChart3, Brain, Users, Shield, Smartphone, Check, AlertTriangle } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Switch } from "../../components/ui/switch";
-import { Link } from "react-router";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
+import { BarChart3, Sparkles, Users, Shield, Smartphone, Check, AlertTriangle } from "lucide-react";
+import {
+  Avatar,
+  Badge,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Link,
+  Stack,
+  Switch,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
 
 export function ProductEnablementToggle() {
   const tenant = {
@@ -19,8 +29,8 @@ export function ProductEnablementToggle() {
     {
       id: "analytics",
       icon: BarChart3,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "#DBEAFE",
+      iconColor: "#2563EB",
       name: "Analytics Suite",
       description: "Advanced data analytics and reporting",
       features: [
@@ -32,16 +42,17 @@ export function ProductEnablementToggle() {
       currentStatus: {
         badge: "Active: 23 users actively using analytics features",
         usage: "Usage: 156 reports generated this month",
-        badgeColor: "bg-green-100 text-green-700 border-green-200",
+        badgeColor: "#DCFCE7",
+        textColor: "#166534",
       },
       lastAccessed: "2 hours ago",
       enabled: true,
     },
     {
       id: "ai-assistant",
-      icon: Brain,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      icon: Sparkles,
+      iconBg: "#EDE9FE",
+      iconColor: "#7C3AED",
       name: "AI Assistant",
       description: "Intelligent automation and insights",
       features: [
@@ -53,7 +64,8 @@ export function ProductEnablementToggle() {
       currentStatus: {
         badge: "Active: 31 users leveraging AI features",
         usage: "Usage: 89 AI queries processed today",
-        badgeColor: "bg-green-100 text-green-700 border-green-200",
+        badgeColor: "#DCFCE7",
+        textColor: "#166534",
       },
       lastAccessed: "15 minutes ago",
       enabled: true,
@@ -61,8 +73,8 @@ export function ProductEnablementToggle() {
     {
       id: "collaboration",
       icon: Users,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "#DCFCE7",
+      iconColor: "#16A34A",
       name: "Collaboration Hub",
       description: "Team communication and project management",
       features: [
@@ -74,7 +86,8 @@ export function ProductEnablementToggle() {
       currentStatus: {
         impact: "Impact Warning",
         warning: "Enabling this will affect all users. Consider notifying your team before activation.",
-        warningColor: "bg-red-100 text-red-700 border-red-200",
+        warningColor: "#FEE2E2",
+        warningText: "#B91C1C",
       },
       status: "Not Activated",
       enabled: false,
@@ -82,8 +95,8 @@ export function ProductEnablementToggle() {
     {
       id: "security",
       icon: Shield,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      iconBg: "#FEE2E2",
+      iconColor: "#DC2626",
       name: "Advanced Security",
       description: "Enhanced security monitoring and controls",
       features: [
@@ -95,7 +108,8 @@ export function ProductEnablementToggle() {
       currentStatus: {
         impact: "Critical Warning",
         warning: "High Impact: Disabling will remove MFA requirements and security monitoring for all 47 users.",
-        warningColor: "bg-orange-100 text-orange-700 border-orange-200",
+        warningColor: "#FED7AA",
+        warningText: "#9A3412",
       },
       lastAccessed: "1 hour ago",
       enabled: true,
@@ -103,8 +117,8 @@ export function ProductEnablementToggle() {
     {
       id: "mobile",
       icon: Smartphone,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "#DBEAFE",
+      iconColor: "#2563EB",
       name: "Mobile Access",
       description: "Native mobile applications",
       features: [
@@ -115,152 +129,169 @@ export function ProductEnablementToggle() {
       ],
       currentStatus: {
         badge: "Status: Not Activated",
-        badgeColor: "bg-gray-100 text-gray-700 border-gray-200",
+        badgeColor: "#F3F4F6",
+        textColor: "#374151",
       },
       enabled: true,
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Product Enablement</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/iam" className="hover:text-gray-700">IAM</Link>
-              <span>/</span>
-              <Link to="/karnovate/tenants" className="hover:text-gray-700">Tenants</Link>
-              <span>/</span>
-              <span className="text-gray-900">Product Enablement</span>
-            </nav>
-          </div>
-          <Button className="bg-orange-500 hover:bg-orange-600 text-white">
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F9FAFB" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h4" fontWeight={700} color="#111827">
+              Product Enablement
+            </Typography>
+            <Breadcrumbs sx={{ mt: 1, color: "#6B7280" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Link component={RouterLink} to="/karnovate/iam" underline="hover" color="inherit">
+                IAM
+              </Link>
+              <Link component={RouterLink} to="/karnovate/tenants" underline="hover" color="inherit">
+                Tenants
+              </Link>
+              <Typography color="#111827">Product Enablement</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
             Save Changes
           </Button>
-        </div>
-      </div>
+        </Stack>
+      </Box>
 
-      <div className="max-w-7xl mx-auto p-8">
-        {/* Tenant Info */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-          <div className="flex items-center gap-4">
-            <Avatar className="w-16 h-16 bg-blue-600 text-white text-2xl font-bold">
-              <AvatarFallback className="bg-blue-600 text-white">AC</AvatarFallback>
-            </Avatar>
-            <div className="flex-1">
-              <h2 className="text-2xl font-bold text-gray-900">{tenant.name}</h2>
-              <div className="flex items-center gap-3 mt-2 text-sm text-gray-600">
-                <span>Tenant ID: {tenant.id}</span>
-                <span>â€¢</span>
-                <span>Domain: {tenant.domain}</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <Badge className="bg-purple-100 text-purple-700">{tenant.plan}</Badge>
-              <Badge className="bg-green-100 text-green-700">{tenant.status}</Badge>
-              <div className="text-right">
-                <p className="text-2xl font-bold text-gray-900">{tenant.users}</p>
-                <p className="text-sm text-gray-600">Users</p>
-              </div>
-            </div>
-          </div>
-        </div>
+      <Box sx={{ maxWidth: 1200, mx: "auto", px: 4, py: 4 }}>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems={{ md: "center" }}>
+              <Avatar sx={{ width: 64, height: 64, bgcolor: "#2563EB", fontWeight: 700 }}>AC</Avatar>
+              <Box sx={{ flex: 1 }}>
+                <Typography variant="h5" fontWeight={700} color="#111827">
+                  {tenant.name}
+                </Typography>
+                <Typography variant="body2" color="#6B7280">
+                  Tenant ID: {tenant.id} • Domain: {tenant.domain}
+                </Typography>
+              </Box>
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Chip label={tenant.plan} size="small" sx={{ bgcolor: "#EDE9FE", color: "#6D28D9", fontWeight: 600 }} />
+                <Chip label={tenant.status} size="small" sx={{ bgcolor: "#DCFCE7", color: "#166534", fontWeight: 600 }} />
+                <Box sx={{ textAlign: "right" }}>
+                  <Typography variant="h5" fontWeight={700} color="#111827">
+                    {tenant.users}
+                  </Typography>
+                  <Typography variant="body2" color="#6B7280">
+                    Users
+                  </Typography>
+                </Box>
+              </Stack>
+            </Stack>
+          </CardContent>
+        </Card>
 
-        {/* Important Notice */}
-        <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-6">
-          <div className="flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
-            <div>
-              <h3 className="font-semibold text-gray-900 mb-1">Important Notice</h3>
-              <p className="text-sm text-gray-700">
-                Disabling products will immediately revoke access for all tenant users. This action cannot be undone and may affect ongoing operations.
-              </p>
-            </div>
-          </div>
-        </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #FDE68A", bgcolor: "#FFFBEB", mb: 3 }}>
+          <CardContent>
+            <Stack direction="row" spacing={2} alignItems="flex-start">
+              <AlertTriangle size={20} color="#D97706" />
+              <Box>
+                <Typography fontWeight={700} color="#92400E">
+                  Important Notice
+                </Typography>
+                <Typography variant="body2" color="#374151">
+                  Disabling products will immediately revoke access for all tenant users. This action cannot be undone and may affect ongoing operations.
+                </Typography>
+              </Box>
+            </Stack>
+          </CardContent>
+        </Card>
 
-        {/* Products */}
-        <div className="grid grid-cols-2 gap-6">
+        <Stack direction={{ xs: "column", md: "row" }} spacing={3} flexWrap="wrap">
           {products.map((product) => {
             const Icon = product.icon;
             return (
-              <div key={product.id} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center gap-3">
-                    <div className={`${product.iconBg} p-3 rounded-lg`}>
-                      <Icon className={`w-6 h-6 ${product.iconColor}`} />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-gray-900">{product.name}</h3>
-                      <p className="text-sm text-gray-600">{product.description}</p>
-                    </div>
-                  </div>
-                  <Switch checked={product.enabled} className="data-[state=checked]:bg-blue-600" />
-                </div>
+              <Card key={product.id} sx={{ flex: "1 1 calc(50% - 12px)", borderRadius: 3, border: "1px solid #E5E7EB" }}>
+                <CardContent>
+                  <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={{ mb: 2 }}>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Box sx={{ bgcolor: product.iconBg, p: 1.5, borderRadius: 2 }}>
+                        <Icon size={24} color={product.iconColor} />
+                      </Box>
+                      <Box>
+                        <Typography fontWeight={700} color="#111827">
+                          {product.name}
+                        </Typography>
+                        <Typography variant="body2" color="#6B7280">
+                          {product.description}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                    <Switch checked={product.enabled} />
+                  </Stack>
 
-                {/* Features */}
-                <div className="space-y-2 mb-4">
-                  {product.features.map((feature, index) => (
-                    <div key={index} className="flex items-start gap-2 text-sm text-gray-700">
-                      <Check className="w-4 h-4 text-green-600 flex-shrink-0 mt-0.5" />
-                      <span>{feature}</span>
-                    </div>
-                  ))}
-                </div>
+                  <Stack spacing={1} sx={{ mb: 2 }}>
+                    {product.features.map((feature) => (
+                      <Stack key={feature} direction="row" spacing={1} alignItems="flex-start">
+                        <Check size={14} color="#16A34A" />
+                        <Typography variant="body2" color="#374151">
+                          {feature}
+                        </Typography>
+                      </Stack>
+                    ))}
+                  </Stack>
 
-                {/* Current Status */}
-                {product.currentStatus.badge && (
-                  <div className={`${product.currentStatus.badgeColor} rounded-lg p-4 border mb-3`}>
-                    <div className="flex items-start gap-2">
-                      {product.enabled ? (
-                        <Check className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                      ) : (
-                        <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                  {product.currentStatus.badge && (
+                    <Box sx={{ bgcolor: product.currentStatus.badgeColor, borderRadius: 2, p: 2, border: "1px solid #E5E7EB", mb: 2 }}>
+                      <Typography variant="body2" fontWeight={600} sx={{ color: product.currentStatus.textColor }}>
+                        {product.currentStatus.badge}
+                      </Typography>
+                      {product.currentStatus.usage && (
+                        <Typography variant="body2" color="#374151">
+                          {product.currentStatus.usage}
+                        </Typography>
                       )}
-                      <div>
-                        <p className="text-sm font-medium">{product.currentStatus.badge}</p>
-                        {product.currentStatus.usage && (
-                          <p className="text-sm mt-1">{product.currentStatus.usage}</p>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                )}
+                    </Box>
+                  )}
 
-                {product.currentStatus.impact && (
-                  <div className={`${product.currentStatus.warningColor} rounded-lg p-4 border mb-3`}>
-                    <div className="flex items-start gap-2">
-                      <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                      <div>
-                        <p className="text-sm font-medium">{product.currentStatus.impact}</p>
-                        <p className="text-sm mt-1">{product.currentStatus.warning}</p>
-                      </div>
-                    </div>
-                  </div>
-                )}
+                  {product.currentStatus.impact && (
+                    <Box sx={{ bgcolor: product.currentStatus.warningColor, borderRadius: 2, p: 2, border: "1px solid #E5E7EB", mb: 2 }}>
+                      <Typography variant="body2" fontWeight={600} sx={{ color: product.currentStatus.warningText }}>
+                        {product.currentStatus.impact}
+                      </Typography>
+                      <Typography variant="body2" color="#374151">
+                        {product.currentStatus.warning}
+                      </Typography>
+                    </Box>
+                  )}
 
-                {/* Last Accessed */}
-                {product.lastAccessed && (
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-gray-600">Last accessed:</span>
-                    <span className="font-medium text-gray-900">{product.lastAccessed}</span>
-                  </div>
-                )}
-                {product.status && (
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-gray-600">Status:</span>
-                    <span className="font-medium text-gray-900">{product.status}</span>
-                  </div>
-                )}
-              </div>
+                  {product.lastAccessed && (
+                    <Stack direction="row" justifyContent="space-between">
+                      <Typography variant="body2" color="#6B7280">
+                        Last accessed:
+                      </Typography>
+                      <Typography variant="body2" fontWeight={600} color="#111827">
+                        {product.lastAccessed}
+                      </Typography>
+                    </Stack>
+                  )}
+                  {product.status && (
+                    <Stack direction="row" justifyContent="space-between">
+                      <Typography variant="body2" color="#6B7280">
+                        Status:
+                      </Typography>
+                      <Typography variant="body2" fontWeight={600} color="#111827">
+                        {product.status}
+                      </Typography>
+                    </Stack>
+                  )}
+                </CardContent>
+              </Card>
             );
           })}
-        </div>
-      </div>
-    </div>
+        </Stack>
+      </Box>
+    </Box>
   );
 }

@@ -1,8 +1,30 @@
-import { Link } from "react-router";
+import { Link as RouterLink } from "react-router";
 import {
-  Menu, Bell, User, Plus, Users, Activity, Shield, AlertTriangle,
-  CheckCircle, TrendingUp, TrendingDown, ChevronRight, Home
-} from "lucide-react";
+  Avatar,
+  BottomNavigation,
+  BottomNavigationAction,
+  Box,
+  Button,
+  Fab,
+  Grid,
+  IconButton,
+  Link as MuiLink,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu";
+import NotificationsIcon from "@mui/icons-material/Notifications";
+import AddIcon from "@mui/icons-material/Add";
+import PeopleIcon from "@mui/icons-material/People";
+import TimelineIcon from "@mui/icons-material/Timeline";
+import SecurityIcon from "@mui/icons-material/Security";
+import WarningAmberIcon from "@mui/icons-material/WarningAmber";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import TrendingUpIcon from "@mui/icons-material/TrendingUp";
+import TrendingDownIcon from "@mui/icons-material/TrendingDown";
+import HomeIcon from "@mui/icons-material/Home";
+import SettingsIcon from "@mui/icons-material/Settings";
 
 export function IAMDashboardMobile() {
   const metrics = [
@@ -13,8 +35,9 @@ export function IAMDashboardMobile() {
       change: "+5.3%",
       trend: "up",
       period: "vs last month",
-      icon: Users,
-      color: "blue",
+      icon: <PeopleIcon />,
+      bg: "#e3f2fd",
+      color: "#1d4ed8",
     },
     {
       id: "sessions",
@@ -23,8 +46,9 @@ export function IAMDashboardMobile() {
       change: "+0.8%",
       trend: "up",
       period: "from yesterday",
-      icon: Activity,
-      color: "green",
+      icon: <TimelineIcon />,
+      bg: "#dcfce7",
+      color: "#15803d",
     },
     {
       id: "adoption",
@@ -33,8 +57,9 @@ export function IAMDashboardMobile() {
       change: "+2.1%",
       trend: "up",
       period: "vs last quarter",
-      icon: TrendingUp,
-      color: "purple",
+      icon: <TrendingUpIcon />,
+      bg: "#f3e8ff",
+      color: "#6b21a8",
     },
     {
       id: "failed-logins",
@@ -43,43 +68,9 @@ export function IAMDashboardMobile() {
       change: "-4.2%",
       trend: "down",
       period: "from yesterday",
-      icon: AlertTriangle,
-      color: "red",
-    },
-  ];
-
-  const securityMetrics = [
-    {
-      id: "access-requests",
-      label: "Access Requests",
-      value: "8",
-      status: "Requires Action",
-      statusColor: "orange",
-      icon: Shield,
-    },
-    {
-      id: "password-resets",
-      label: "Password Resets Today",
-      value: "1,893",
-      change: "+5.3%",
-      period: "from last week",
-      icon: Shield,
-    },
-    {
-      id: "security-alerts",
-      label: "Security Alerts",
-      value: "12",
-      status: "Critical",
-      statusColor: "red",
-      icon: AlertTriangle,
-    },
-    {
-      id: "all-systems",
-      label: "IAM Health",
-      value: "99.8%",
-      status: "All Systems Operational",
-      statusColor: "green",
-      icon: CheckCircle,
+      icon: <WarningAmberIcon />,
+      bg: "#fee2e2",
+      color: "#b91c1c",
     },
   ];
 
@@ -119,29 +110,33 @@ export function IAMDashboardMobile() {
       id: "audit-logs",
       title: "View Audit Logs",
       description: "Review system activity and access logs",
-      icon: Shield,
-      color: "blue",
+      icon: <SecurityIcon />,
+      bg: "#e3f2fd",
+      color: "#1d4ed8",
     },
     {
       id: "manage-policies",
       title: "Manage Policies",
       description: "Configure security and access policies",
-      icon: Shield,
-      color: "purple",
+      icon: <SecurityIcon />,
+      bg: "#f3e8ff",
+      color: "#6b21a8",
     },
     {
       id: "user-management",
       title: "User Management",
       description: "Add, edit, or remove user accounts",
-      icon: Users,
-      color: "green",
+      icon: <PeopleIcon />,
+      bg: "#dcfce7",
+      color: "#15803d",
     },
     {
       id: "generate-reports",
       title: "Generate Reports",
       description: "Create usage reports and analytics",
-      icon: Activity,
-      color: "orange",
+      icon: <TimelineIcon />,
+      bg: "#ffedd5",
+      color: "#c2410c",
     },
   ];
 
@@ -150,7 +145,6 @@ export function IAMDashboardMobile() {
       id: "1",
       action: "New user registered",
       user: "sarah.j@acmecorp.com",
-      tenant: "Acme Corp",
       time: "2 minutes ago",
     },
     {
@@ -173,234 +167,223 @@ export function IAMDashboardMobile() {
     },
   ];
 
-  const getAlertColor = (type: string) => {
+  const getAlertColors = (type: string) => {
     switch (type) {
       case "critical":
-        return "bg-red-50 border-red-200";
+        return { bg: "#fef2f2", border: "#fecaca", iconBg: "#fee2e2", iconColor: "#dc2626" };
       case "warning":
-        return "bg-yellow-50 border-yellow-200";
+        return { bg: "#fefce8", border: "#fde68a", iconBg: "#fef3c7", iconColor: "#ca8a04" };
       case "info":
-        return "bg-blue-50 border-blue-200";
+        return { bg: "#eff6ff", border: "#bfdbfe", iconBg: "#dbeafe", iconColor: "#2563eb" };
       default:
-        return "bg-gray-50 border-gray-200";
-    }
-  };
-
-  const getAlertIcon = (type: string) => {
-    switch (type) {
-      case "critical":
-        return "bg-red-100 text-red-600";
-      case "warning":
-        return "bg-yellow-100 text-yellow-600";
-      case "info":
-        return "bg-blue-100 text-blue-600";
-      default:
-        return "bg-gray-100 text-gray-600";
+        return { bg: "#f8fafc", border: "#e2e8f0", iconBg: "#e2e8f0", iconColor: "#64748b" };
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      {/* Header */}
-      <div className="bg-slate-800 text-white">
-        <div className="px-4 py-3 flex items-center justify-between">
-          <button className="p-2 hover:bg-slate-700 rounded-lg">
-            <Menu className="w-6 h-6" />
-          </button>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f8fafc", display: "flex", flexDirection: "column" }}>
+      <Box sx={{ bgcolor: "#1e293b", color: "#fff" }}>
+        <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ px: 2, py: 2 }}>
+          <IconButton sx={{ color: "#fff" }}>
+            <MenuIcon />
+          </IconButton>
+          <Stack direction="row" spacing={1.5} alignItems="center">
+            <Box sx={{ width: 32, height: 32, bgcolor: "#f97316", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Typography fontWeight={700}>K</Typography>
+            </Box>
+            <Typography fontWeight={600}>IAM Dashboard</Typography>
+          </Stack>
+          <Stack direction="row" spacing={1} alignItems="center">
+            <IconButton sx={{ color: "#fff" }}>
+              <NotificationsIcon />
+            </IconButton>
+            <IconButton sx={{ color: "#fff" }}>
+              <Avatar src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" sx={{ width: 24, height: 24 }} />
+            </IconButton>
+          </Stack>
+        </Stack>
 
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center">
-              <span className="font-semibold">K</span>
-            </div>
-            <div>
-              <div className="text-sm font-semibold">IAM Dashboard</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button className="p-2 hover:bg-slate-700 rounded-lg relative">
-              <Bell className="w-5 h-5" />
-              <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-            </button>
-            <button className="p-2 hover:bg-slate-700 rounded-lg">
-              <img
-                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop"
-                alt="User"
-                className="w-6 h-6 rounded-full"
-              />
-            </button>
-          </div>
-        </div>
-
-        {/* Status Banner */}
-        <div className="bg-red-600 px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3 flex-1 min-w-0">
-            <AlertTriangle className="w-5 h-5 flex-shrink-0" />
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold truncate">Critical Security Alert</p>
-              <p className="text-xs opacity-90 truncate">Multiple failed login attempts detected from unusual locations. Immediate review recommended.</p>
-            </div>
-          </div>
-          <button className="ml-3 px-3 py-1.5 bg-white text-red-600 text-sm rounded hover:bg-red-50 flex-shrink-0">
+        <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ px: 2, py: 2, bgcolor: "#dc2626" }}>
+          <Stack direction="row" spacing={2} alignItems="center" sx={{ flex: 1, minWidth: 0 }}>
+            <WarningAmberIcon />
+            <Box sx={{ minWidth: 0 }}>
+              <Typography variant="body2" fontWeight={700} noWrap>
+                Critical Security Alert
+              </Typography>
+              <Typography variant="caption" sx={{ opacity: 0.9 }} noWrap>
+                Multiple failed login attempts detected from unusual locations. Immediate review recommended.
+              </Typography>
+            </Box>
+          </Stack>
+          <Button variant="contained" color="inherit" sx={{ bgcolor: "#fff", color: "#dc2626" }}>
             View Details
-          </button>
-        </div>
-      </div>
+          </Button>
+        </Stack>
+      </Box>
 
-      {/* Main Content */}
-      <div className="flex-1 overflow-y-auto">
-        {/* Overview Section */}
-        <div className="p-4">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-gray-900">Overview</h2>
-            <button className="text-sm text-blue-600 hover:text-blue-700">View All</button>
-          </div>
+      <Box sx={{ flex: 1, overflowY: "auto" }}>
+        <Box sx={{ p: 2 }}>
+          <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
+            <Typography fontWeight={700} color="text.primary">
+              Overview
+            </Typography>
+            <Button size="small">View All</Button>
+          </Stack>
 
-          <div className="grid grid-cols-2 gap-3">
-            {metrics.map((metric) => {
-              const IconComponent = metric.icon;
-              return (
-                <div key={metric.id} className="bg-white border border-gray-200 rounded-lg p-4">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className={`w-10 h-10 bg-${metric.color}-100 rounded-lg flex items-center justify-center`}>
-                      <IconComponent className={`w-5 h-5 text-${metric.color}-600`} />
-                    </div>
+          <Grid container spacing={2}>
+            {metrics.map((metric) => (
+              <Grid item xs={6} key={metric.id}>
+                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
+                  <Stack direction="row" spacing={1.5} alignItems="center" justifyContent="space-between" sx={{ mb: 1.5 }}>
+                    <Box sx={{ width: 40, height: 40, bgcolor: metric.bg, color: metric.color, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      {metric.icon}
+                    </Box>
                     {metric.trend === "up" ? (
-                      <TrendingUp className="w-4 h-4 text-green-600" />
+                      <TrendingUpIcon sx={{ color: "#16a34a" }} fontSize="small" />
                     ) : (
-                      <TrendingDown className="w-4 h-4 text-red-600" />
+                      <TrendingDownIcon sx={{ color: "#dc2626" }} fontSize="small" />
                     )}
-                  </div>
-                  <div className="text-2xl font-semibold text-gray-900 mb-1">{metric.value}</div>
-                  <div className="text-xs text-gray-500 mb-2">{metric.label}</div>
-                  <div className={`text-xs ${metric.trend === 'up' ? 'text-green-600' : 'text-red-600'}`}>
-                    {metric.change} <span className="text-gray-500">{metric.period}</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+                  </Stack>
+                  <Typography variant="h6" fontWeight={700} color="text.primary">
+                    {metric.value}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    {metric.label}
+                  </Typography>
+                  <Typography variant="caption" sx={{ display: "block", color: metric.trend === "up" ? "#16a34a" : "#dc2626" }}>
+                    {metric.change} <span style={{ color: "#64748b" }}>{metric.period}</span>
+                  </Typography>
+                </Paper>
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
 
-        {/* Authentication Trend Chart Placeholder */}
-        <div className="px-4 pb-4">
-          <div className="bg-white border border-gray-200 rounded-lg p-4">
-            <h3 className="font-semibold text-gray-900 mb-3">Authentication Trend</h3>
-            <p className="text-xs text-gray-500 mb-4">Login activity over the last 30 days</p>
-            <div className="h-32 bg-gradient-to-t from-blue-50 to-transparent rounded flex items-end justify-around p-2">
-              <div className="w-1 h-16 bg-blue-600 rounded-t"></div>
-              <div className="w-1 h-20 bg-blue-600 rounded-t"></div>
-              <div className="w-1 h-12 bg-blue-600 rounded-t"></div>
-              <div className="w-1 h-24 bg-blue-600 rounded-t"></div>
-              <div className="w-1 h-18 bg-blue-600 rounded-t"></div>
-              <div className="w-1 h-28 bg-blue-600 rounded-t"></div>
-              <div className="w-1 h-22 bg-blue-600 rounded-t"></div>
-            </div>
-          </div>
-        </div>
+        <Box sx={{ px: 2, pb: 2 }}>
+          <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
+            <Typography fontWeight={700} color="text.primary" sx={{ mb: 1 }}>
+              Authentication Trend
+            </Typography>
+            <Typography variant="caption" color="text.secondary" sx={{ mb: 2, display: "block" }}>
+              Login activity over the last 30 days
+            </Typography>
+            <Box sx={{ height: 120, bgcolor: "#eff6ff", borderRadius: 2, display: "flex", alignItems: "flex-end", justifyContent: "space-between", p: 1 }}>
+              {[16, 20, 12, 24, 18, 28, 22].map((h, i) => (
+                <Box key={i} sx={{ width: 6, height: h * 4, bgcolor: "#2563eb", borderRadius: 1 }} />
+              ))}
+            </Box>
+          </Paper>
+        </Box>
 
-        {/* Security Alerts */}
-        <div className="px-4 pb-4">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-gray-900">Security Alert</h2>
-            <Link to="/karnovate/alerts" className="text-sm text-blue-600 hover:text-blue-700">
+        <Box sx={{ px: 2, pb: 2 }}>
+          <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
+            <Typography fontWeight={700} color="text.primary">
+              Security Alert
+            </Typography>
+            <MuiLink component={RouterLink} to="/karnovate/alerts" underline="hover" color="primary" sx={{ fontSize: 12 }}>
               View All Alerts
-            </Link>
-          </div>
-
-          <div className="space-y-3">
-            {alerts.slice(0, 3).map((alert) => (
-              <div key={alert.id} className={`border rounded-lg p-4 ${getAlertColor(alert.type)}`}>
-                <div className="flex items-start gap-3">
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${getAlertIcon(alert.type)}`}>
-                    <AlertTriangle className="w-4 h-4" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-semibold text-gray-900 text-sm mb-1">{alert.title}</h4>
-                    <p className="text-xs text-gray-600 mb-2">{alert.description}</p>
-                    <p className="text-xs text-gray-500">{alert.time}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Quick Actions */}
-        <div className="px-4 pb-4">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Quick Action</h2>
-          <div className="grid grid-cols-2 gap-3">
-            {quickActions.map((action) => {
-              const IconComponent = action.icon;
+            </MuiLink>
+          </Stack>
+          <Stack spacing={2}>
+            {alerts.slice(0, 3).map((alert) => {
+              const colors = getAlertColors(alert.type);
               return (
-                <Link
-                  key={action.id}
-                  to={`/karnovate/${action.id}`}
-                  className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
-                >
-                  <div className={`w-10 h-10 bg-${action.color}-100 rounded-lg flex items-center justify-center mb-3`}>
-                    <IconComponent className={`w-5 h-5 text-${action.color}-600`} />
-                  </div>
-                  <h4 className="font-semibold text-gray-900 text-sm mb-1">{action.title}</h4>
-                  <p className="text-xs text-gray-500">{action.description}</p>
-                </Link>
+                <Paper key={alert.id} variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: colors.bg, borderColor: colors.border }}>
+                  <Stack direction="row" spacing={2} alignItems="flex-start">
+                    <Box sx={{ width: 32, height: 32, bgcolor: colors.iconBg, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <WarningAmberIcon sx={{ color: colors.iconColor, fontSize: 18 }} />
+                    </Box>
+                    <Box sx={{ flex: 1 }}>
+                      <Typography fontWeight={700} color="text.primary" sx={{ fontSize: 14 }}>
+                        {alert.title}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                        {alert.description}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {alert.time}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                </Paper>
               );
             })}
-          </div>
-        </div>
+          </Stack>
+        </Box>
 
-        {/* Recent Activity */}
-        <div className="px-4 pb-6">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-gray-900">Recent Activity</h2>
-            <Link to="/karnovate/activity" className="text-sm text-blue-600 hover:text-blue-700">
-              View All
-            </Link>
-          </div>
-
-          <div className="bg-white border border-gray-200 rounded-lg divide-y divide-gray-100">
-            {recentActivity.map((activity) => (
-              <div key={activity.id} className="p-4 hover:bg-gray-50">
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                    <CheckCircle className="w-4 h-4 text-green-600" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-semibold text-gray-900 text-sm mb-0.5">{activity.action}</h4>
-                    <p className="text-xs text-gray-600 mb-1">{activity.user}</p>
-                    <p className="text-xs text-gray-500">{activity.time}</p>
-                  </div>
-                </div>
-              </div>
+        <Box sx={{ px: 2, pb: 2 }}>
+          <Typography fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+            Quick Action
+          </Typography>
+          <Grid container spacing={2}>
+            {quickActions.map((action) => (
+              <Grid item xs={6} key={action.id}>
+                <Button component={RouterLink} to={`/karnovate/${action.id}`} variant="outlined" sx={{ p: 2, alignItems: "flex-start", textAlign: "left" }}>
+                  <Stack spacing={1} alignItems="flex-start">
+                    <Box sx={{ width: 40, height: 40, bgcolor: action.bg, color: action.color, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      {action.icon}
+                    </Box>
+                    <Typography fontWeight={700} color="text.primary" sx={{ fontSize: 13 }}>
+                      {action.title}
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      {action.description}
+                    </Typography>
+                  </Stack>
+                </Button>
+              </Grid>
             ))}
-          </div>
-        </div>
-      </div>
+          </Grid>
+        </Box>
 
-      {/* Floating Action Button */}
-      <button className="fixed bottom-6 right-6 w-14 h-14 bg-orange-500 rounded-full shadow-lg flex items-center justify-center hover:bg-orange-600 transition-colors">
-        <Plus className="w-6 h-6 text-white" />
-      </button>
+        <Box sx={{ px: 2, pb: 8 }}>
+          <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
+            <Typography fontWeight={700} color="text.primary">
+              Recent Activity
+            </Typography>
+            <MuiLink component={RouterLink} to="/karnovate/activity" underline="hover" color="primary" sx={{ fontSize: 12 }}>
+              View All
+            </MuiLink>
+          </Stack>
+          <Paper variant="outlined" sx={{ borderRadius: 2 }}>
+            <Stack divider={<Box sx={{ height: 1, bgcolor: "divider" }} />}>
+              {recentActivity.map((activity) => (
+                <Box key={activity.id} sx={{ p: 2 }}>
+                  <Stack direction="row" spacing={2} alignItems="flex-start">
+                    <Box sx={{ width: 32, height: 32, bgcolor: "#dcfce7", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <CheckCircleIcon sx={{ color: "#15803d", fontSize: 18 }} />
+                    </Box>
+                    <Box>
+                      <Typography fontWeight={700} color="text.primary" sx={{ fontSize: 13 }}>
+                        {activity.action}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                        {activity.user}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {activity.time}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                </Box>
+              ))}
+            </Stack>
+          </Paper>
+        </Box>
+      </Box>
 
-      {/* Bottom Navigation */}
-      <div className="bg-white border-t border-gray-200 px-4 py-2 flex items-center justify-around">
-        <Link to="/karnovate" className="flex flex-col items-center gap-1 py-2 px-4">
-          <Home className="w-5 h-5 text-blue-600" />
-          <span className="text-xs text-blue-600 font-medium">Dashboard</span>
-        </Link>
-        <Link to="/karnovate/users" className="flex flex-col items-center gap-1 py-2 px-4">
-          <Users className="w-5 h-5 text-gray-400" />
-          <span className="text-xs text-gray-500">Users</span>
-        </Link>
-        <Link to="/karnovate/reports" className="flex flex-col items-center gap-1 py-2 px-4">
-          <Activity className="w-5 h-5 text-gray-400" />
-          <span className="text-xs text-gray-500">Reports</span>
-        </Link>
-        <Link to="/karnovate/settings" className="flex flex-col items-center gap-1 py-2 px-4">
-          <User className="w-5 h-5 text-gray-400" />
-          <span className="text-xs text-gray-500">Settings</span>
-        </Link>
-      </div>
-    </div>
+      <Fab color="warning" sx={{ position: "fixed", bottom: 80, right: 24 }}>
+        <AddIcon />
+      </Fab>
+
+      <Paper sx={{ position: "fixed", bottom: 0, left: 0, right: 0 }} elevation={3}>
+        <BottomNavigation showLabels value={0}>
+          <BottomNavigationAction label="Dashboard" icon={<HomeIcon />} component={RouterLink} to="/karnovate" />
+          <BottomNavigationAction label="Users" icon={<PeopleIcon />} component={RouterLink} to="/karnovate/users" />
+          <BottomNavigationAction label="Reports" icon={<TimelineIcon />} component={RouterLink} to="/karnovate/reports" />
+          <BottomNavigationAction label="Settings" icon={<SettingsIcon />} component={RouterLink} to="/karnovate/settings" />
+        </BottomNavigation>
+      </Paper>
+    </Box>
   );
 }

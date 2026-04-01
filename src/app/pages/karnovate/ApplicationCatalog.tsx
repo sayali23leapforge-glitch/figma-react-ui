@@ -1,281 +1,331 @@
-import { Shield, Users, BarChart3, DollarSign, Calendar, MessageSquare, Briefcase, Database, Search, Star, Download } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
+import {
+  Box,
+  Button,
+  Chip,
+  Grid,
+  IconButton,
+  Paper,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
 import { Link } from "react-router";
+import {
+  Shield,
+  Users,
+  BarChart3,
+  DollarSign,
+  Calendar,
+  MessageSquare,
+  Briefcase,
+  Database,
+  Search,
+  Star,
+  Download,
+} from "lucide-react";
+
+const categories = [
+  { id: "all", label: "All Apps", count: 12 },
+  { id: "installed", label: "Installed", count: 8 },
+  { id: "security", label: "Security", count: 3 },
+  { id: "hr", label: "HR & Workforce", count: 4 },
+  { id: "finance", label: "Finance", count: 2 },
+  { id: "analytics", label: "Analytics", count: 3 },
+];
+
+const applications = [
+  {
+    id: "iam",
+    name: "IAM Security Suite",
+    description: "Complete identity and access management platform with SSO, MFA, and RBAC",
+    icon: Shield,
+    category: "Security",
+    rating: 4.9,
+    reviews: 247,
+    installed: true,
+    version: "2.1.0",
+    price: "Enterprise",
+  },
+  {
+    id: "hrm",
+    name: "Human Resource Management",
+    description: "End-to-end HR solution covering recruitment, onboarding, performance, and payroll",
+    icon: Users,
+    category: "HR & Workforce",
+    rating: 4.8,
+    reviews: 312,
+    installed: true,
+    version: "2.4.1",
+    price: "Premium",
+  },
+  {
+    id: "analytics",
+    name: "Analytics & BI Suite",
+    description: "Advanced business intelligence with real-time dashboards and predictive analytics",
+    icon: BarChart3,
+    category: "Analytics",
+    rating: 4.7,
+    reviews: 189,
+    installed: true,
+    version: "3.0.2",
+    price: "Enterprise",
+  },
+  {
+    id: "payroll",
+    name: "Payroll Management Pro",
+    description: "Automated payroll processing with compliance tracking and multi-currency support",
+    icon: DollarSign,
+    category: "Finance",
+    rating: 4.6,
+    reviews: 156,
+    installed: true,
+    version: "1.8.5",
+    price: "Standard",
+  },
+  {
+    id: "scheduling",
+    name: "Workforce Scheduling",
+    description: "Smart employee scheduling with shift management and availability tracking",
+    icon: Calendar,
+    category: "HR & Workforce",
+    rating: 4.5,
+    reviews: 134,
+    installed: false,
+    version: "2.2.0",
+    price: "Standard",
+  },
+  {
+    id: "helpdesk",
+    name: "HelpDesk Pro",
+    description: "Omnichannel support platform with AI-powered ticketing and automation",
+    icon: MessageSquare,
+    category: "Support",
+    rating: 4.8,
+    reviews: 298,
+    installed: true,
+    version: "4.1.2",
+    price: "Premium",
+  },
+  {
+    id: "crm",
+    name: "Customer Relationship Manager",
+    description: "Sales pipeline management with customer insights and forecasting tools",
+    icon: Briefcase,
+    category: "Sales",
+    rating: 4.4,
+    reviews: 201,
+    installed: false,
+    version: "3.1.0",
+    price: "Premium",
+  },
+  {
+    id: "data-warehouse",
+    name: "Enterprise Data Warehouse",
+    description: "Centralized data storage with ETL pipelines and data governance",
+    icon: Database,
+    category: "Analytics",
+    rating: 4.9,
+    reviews: 87,
+    installed: false,
+    version: "1.0.5",
+    price: "Enterprise",
+  },
+];
 
 export function ApplicationCatalog() {
-  const categories = [
-    { id: "all", label: "All Apps", count: 12 },
-    { id: "installed", label: "Installed", count: 8 },
-    { id: "security", label: "Security", count: 3 },
-    { id: "hr", label: "HR & Workforce", count: 4 },
-    { id: "finance", label: "Finance", count: 2 },
-    { id: "analytics", label: "Analytics", count: 3 },
-  ];
-
-  const applications = [
-    {
-      id: "iam",
-      name: "IAM Security Suite",
-      description: "Complete identity and access management platform with SSO, MFA, and RBAC",
-      icon: Shield,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
-      category: "Security",
-      rating: 4.9,
-      reviews: 247,
-      installed: true,
-      version: "2.1.0",
-      price: "Enterprise",
-    },
-    {
-      id: "hrm",
-      name: "Human Resource Management",
-      description: "End-to-end HR solution covering recruitment, onboarding, performance, and payroll",
-      icon: Users,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
-      category: "HR & Workforce",
-      rating: 4.8,
-      reviews: 312,
-      installed: true,
-      version: "2.4.1",
-      price: "Premium",
-    },
-    {
-      id: "analytics",
-      name: "Analytics & BI Suite",
-      description: "Advanced business intelligence with real-time dashboards and predictive analytics",
-      icon: BarChart3,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
-      category: "Analytics",
-      rating: 4.7,
-      reviews: 189,
-      installed: true,
-      version: "3.0.2",
-      price: "Enterprise",
-    },
-    {
-      id: "payroll",
-      name: "Payroll Management Pro",
-      description: "Automated payroll processing with compliance tracking and multi-currency support",
-      icon: DollarSign,
-      iconBg: "bg-yellow-100",
-      iconColor: "text-yellow-600",
-      category: "Finance",
-      rating: 4.6,
-      reviews: 156,
-      installed: true,
-      version: "1.8.5",
-      price: "Standard",
-    },
-    {
-      id: "scheduling",
-      name: "Workforce Scheduling",
-      description: "Smart employee scheduling with shift management and availability tracking",
-      icon: Calendar,
-      iconBg: "bg-orange-100",
-      iconColor: "text-orange-600",
-      category: "HR & Workforce",
-      rating: 4.5,
-      reviews: 134,
-      installed: false,
-      version: "2.2.0",
-      price: "Standard",
-    },
-    {
-      id: "helpdesk",
-      name: "HelpDesk Pro",
-      description: "Omnichannel support platform with AI-powered ticketing and automation",
-      icon: MessageSquare,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
-      category: "Support",
-      rating: 4.8,
-      reviews: 298,
-      installed: true,
-      version: "4.1.2",
-      price: "Premium",
-    },
-    {
-      id: "crm",
-      name: "Customer Relationship Manager",
-      description: "Sales pipeline management with customer insights and forecasting tools",
-      icon: Briefcase,
-      iconBg: "bg-teal-100",
-      iconColor: "text-teal-600",
-      category: "Sales",
-      rating: 4.4,
-      reviews: 201,
-      installed: false,
-      version: "3.1.0",
-      price: "Premium",
-    },
-    {
-      id: "data-warehouse",
-      name: "Enterprise Data Warehouse",
-      description: "Centralized data storage with ETL pipelines and data governance",
-      icon: Database,
-      iconBg: "bg-indigo-100",
-      iconColor: "text-indigo-600",
-      category: "Analytics",
-      rating: 4.9,
-      reviews: 87,
-      installed: false,
-      version: "1.0.5",
-      price: "Enterprise",
-    },
-  ];
-
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Application Catalog</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/products" className="hover:text-gray-700">Products & Apps</Link>
-              <span>/</span>
-              <span className="text-gray-900">Catalog</span>
-            </nav>
-          </div>
-          <Button className="bg-blue-600 hover:bg-blue-700 text-white">
-            Request New App
-          </Button>
-        </div>
-      </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "grey.50" }}>
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "grey.200", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ md: "center" }}>
+          <Box>
+            <Typography variant="h4" fontWeight={700}>
+              Application Catalog
+            </Typography>
+            <Stack direction="row" spacing={1} sx={{ mt: 1 }} alignItems="center">
+              <Typography component={Link} to="/karnovate" style={{ textDecoration: "none", color: "#64748b" }}>
+                Home
+              </Typography>
+              <Typography color="text.secondary">/</Typography>
+              <Typography component={Link} to="/karnovate/products" style={{ textDecoration: "none", color: "#64748b" }}>
+                Products & Apps
+              </Typography>
+              <Typography color="text.secondary">/</Typography>
+              <Typography color="text.primary">Catalog</Typography>
+            </Stack>
+          </Box>
+          <Button variant="contained">Request New App</Button>
+        </Stack>
+      </Box>
 
-      <div className="p-8">
-        {/* Search Bar */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
-          <div className="relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-            <input
-              type="text"
-              placeholder="Search applications..."
-              className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg text-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            />
-          </div>
-        </div>
+      <Box sx={{ p: 4 }}>
+        <Paper variant="outlined" sx={{ p: 2, borderRadius: 3, mb: 3 }}>
+          <TextField
+            fullWidth
+            placeholder="Search applications..."
+            InputProps={{
+              startAdornment: (
+                <IconButton size="small" sx={{ mr: 1 }}>
+                  <Search size={18} />
+                </IconButton>
+              ),
+            }}
+          />
+        </Paper>
 
-        <div className="grid grid-cols-4 gap-6">
-          {/* Sidebar - Categories */}
-          <div className="space-y-6">
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="font-semibold text-gray-900 mb-4">Categories</h3>
-              <div className="space-y-2">
-                {categories.map((category) => (
-                  <button
-                    key={category.id}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg transition-colors ${
-                      category.id === "all"
-                        ? "bg-blue-50 text-blue-700"
-                        : "hover:bg-gray-50 text-gray-700"
-                    }`}
-                  >
-                    <span className="text-sm font-medium">{category.label}</span>
-                    <Badge className="bg-gray-100 text-gray-700">{category.count}</Badge>
-                  </button>
-                ))}
-              </div>
-            </div>
+        <Grid container spacing={3}>
+          <Grid item xs={12} md={3}>
+            <Stack spacing={3}>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} sx={{ mb: 2 }}>
+                  Categories
+                </Typography>
+                <Stack spacing={1}>
+                  {categories.map((category) => (
+                    <Button
+                      key={category.id}
+                      color="inherit"
+                      sx={{
+                        justifyContent: "space-between",
+                        px: 2,
+                        py: 1,
+                        bgcolor: category.id === "all" ? "primary.light" : "transparent",
+                        color: category.id === "all" ? "primary.dark" : "text.primary",
+                        "&:hover": { bgcolor: "grey.100" },
+                      }}
+                    >
+                      <Typography variant="body2" fontWeight={600}>
+                        {category.label}
+                      </Typography>
+                      <Chip label={category.count} size="small" />
+                    </Button>
+                  ))}
+                </Stack>
+              </Paper>
 
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="font-semibold text-gray-900 mb-4">Quick Stats</h3>
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Installed Apps</span>
-                  <span className="text-lg font-bold text-gray-900">8</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Available Apps</span>
-                  <span className="text-lg font-bold text-gray-900">12</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Total Users</span>
-                  <span className="text-lg font-bold text-gray-900">1,247</span>
-                </div>
-              </div>
-            </div>
-          </div>
+              <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                <Typography fontWeight={700} sx={{ mb: 2 }}>
+                  Quick Stats
+                </Typography>
+                <Stack spacing={1.5}>
+                  {[
+                    { label: "Installed Apps", value: "8" },
+                    { label: "Available Apps", value: "12" },
+                    { label: "Total Users", value: "1,247" },
+                  ].map((item) => (
+                    <Stack key={item.label} direction="row" justifyContent="space-between">
+                      <Typography variant="body2" color="text.secondary">
+                        {item.label}
+                      </Typography>
+                      <Typography variant="subtitle1" fontWeight={700}>
+                        {item.value}
+                      </Typography>
+                    </Stack>
+                  ))}
+                </Stack>
+              </Paper>
+            </Stack>
+          </Grid>
 
-          {/* Main Content - App Grid */}
-          <div className="col-span-3">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-semibold text-gray-900">All Applications</h2>
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-gray-600">Sort by:</span>
-                <Button variant="outline" size="sm">Popular</Button>
-                <Button variant="outline" size="sm">Name</Button>
-                <Button variant="outline" size="sm">Rating</Button>
-              </div>
-            </div>
+          <Grid item xs={12} md={9}>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" sx={{ mb: 3 }}>
+              <Typography variant="h6" fontWeight={700}>
+                All Applications
+              </Typography>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Typography variant="body2" color="text.secondary">
+                  Sort by:
+                </Typography>
+                <Button variant="outlined" size="small">
+                  Popular
+                </Button>
+                <Button variant="outlined" size="small">
+                  Name
+                </Button>
+                <Button variant="outlined" size="small">
+                  Rating
+                </Button>
+              </Stack>
+            </Stack>
 
-            <div className="grid grid-cols-2 gap-6">
+            <Grid container spacing={3}>
               {applications.map((app) => {
                 const Icon = app.icon;
                 return (
-                  <div key={app.id} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md hover:border-blue-300 transition-all">
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="flex items-center gap-3">
-                        <div className={`${app.iconBg} p-3 rounded-xl`}>
-                          <Icon className={`w-6 h-6 ${app.iconColor}`} />
-                        </div>
-                        <div>
-                          <h3 className="font-semibold text-gray-900">{app.name}</h3>
-                          <p className="text-xs text-gray-600">{app.category}</p>
-                        </div>
-                      </div>
-                      {app.installed && (
-                        <Badge className="bg-green-100 text-green-700">Installed</Badge>
-                      )}
-                    </div>
+                  <Grid item xs={12} md={6} key={app.id}>
+                    <Paper variant="outlined" sx={{ p: 3, borderRadius: 3 }}>
+                      <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
+                        <Stack direction="row" spacing={2} alignItems="center">
+                          <Box
+                            sx={{
+                              bgcolor: "primary.light",
+                              width: 48,
+                              height: 48,
+                              borderRadius: 2,
+                              display: "grid",
+                              placeItems: "center",
+                            }}
+                          >
+                            <Icon size={22} color="#1e3a8a" />
+                          </Box>
+                          <Box>
+                            <Typography fontWeight={700}>{app.name}</Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              {app.category}
+                            </Typography>
+                          </Box>
+                        </Stack>
+                        {app.installed && <Chip label="Installed" size="small" color="success" />}
+                      </Stack>
 
-                    <p className="text-sm text-gray-600 mb-4 line-clamp-2">{app.description}</p>
+                      <Typography variant="body2" color="text.secondary" sx={{ mt: 2, minHeight: 44 }}>
+                        {app.description}
+                      </Typography>
 
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className="flex items-center gap-1">
-                        <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                        <span className="text-sm font-medium text-gray-900">{app.rating}</span>
-                        <span className="text-xs text-gray-600">({app.reviews})</span>
-                      </div>
-                      <div className="text-xs text-gray-600">v{app.version}</div>
-                      <Badge className="bg-blue-100 text-blue-700 text-xs">{app.price}</Badge>
-                    </div>
+                      <Stack direction="row" spacing={2} alignItems="center" sx={{ mt: 2 }}>
+                        <Stack direction="row" spacing={0.5} alignItems="center">
+                          <Star size={16} color="#f59e0b" />
+                          <Typography variant="body2" fontWeight={600}>
+                            {app.rating}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            ({app.reviews})
+                          </Typography>
+                        </Stack>
+                        <Typography variant="caption" color="text.secondary">
+                          v{app.version}
+                        </Typography>
+                        <Chip label={app.price} size="small" color="info" />
+                      </Stack>
 
-                    <div className="flex gap-2">
-                      {app.installed ? (
-                        <>
-                          <Button variant="outline" className="flex-1" size="sm">
-                            Manage
-                          </Button>
-                          <Button variant="outline" className="flex-1" size="sm">
-                            Configure
-                          </Button>
-                        </>
-                      ) : (
-                        <>
-                          <Button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white" size="sm">
-                            <Download className="w-4 h-4 mr-2" />
-                            Install
-                          </Button>
-                          <Button variant="outline" className="flex-1" size="sm">
-                            Details
-                          </Button>
-                        </>
-                      )}
-                    </div>
-                  </div>
+                      <Stack direction="row" spacing={1.5} sx={{ mt: 2 }}>
+                        {app.installed ? (
+                          <>
+                            <Button variant="outlined" fullWidth size="small">
+                              Manage
+                            </Button>
+                            <Button variant="outlined" fullWidth size="small">
+                              Configure
+                            </Button>
+                          </>
+                        ) : (
+                          <>
+                            <Button variant="contained" fullWidth size="small" startIcon={<Download size={16} />}>
+                              Install
+                            </Button>
+                            <Button variant="outlined" fullWidth size="small">
+                              Details
+                            </Button>
+                          </>
+                        )}
+                      </Stack>
+                    </Paper>
+                  </Grid>
                 );
               })}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            </Grid>
+          </Grid>
+        </Grid>
+      </Box>
+    </Box>
   );
 }

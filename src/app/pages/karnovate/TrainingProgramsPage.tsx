@@ -1,17 +1,38 @@
-import { BookOpen, Clock, Users, Award, TrendingUp, Calendar, Play, CheckCircle, Star } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Progress } from "../../components/ui/progress";
-import { Link } from "react-router";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../components/ui/tabs";
+import { useState } from "react";
+import { Link as RouterLink } from "react-router";
+import {
+  Box,
+  Stack,
+  Typography,
+  Card,
+  Button,
+  Chip,
+  Avatar,
+  LinearProgress,
+  Tabs,
+  Tab,
+  Link,
+} from "@mui/material";
+import {
+  BookOpen,
+  Clock,
+  Users,
+  Award,
+  TrendingUp,
+  Calendar,
+  Play,
+  CheckCircle,
+  Star,
+} from "lucide-react";
 
 export function TrainingProgramsPage() {
+  const [activeTab, setActiveTab] = useState(0);
+
   const stats = [
-    { label: "Active Programs", value: "24", icon: BookOpen, color: "text-blue-600", bg: "bg-blue-50", iconBg: "bg-blue-100" },
-    { label: "Total Enrollments", value: "387", icon: Users, color: "text-green-600", bg: "bg-green-50", iconBg: "bg-green-100" },
-    { label: "Completion Rate", value: "87%", icon: TrendingUp, color: "text-purple-600", bg: "bg-purple-50", iconBg: "bg-purple-100" },
-    { label: "Certifications", value: "142", icon: Award, color: "text-orange-600", bg: "bg-orange-50", iconBg: "bg-orange-100" },
+    { label: "Active Programs", value: "24", icon: BookOpen, color: "primary.main" },
+    { label: "Total Enrollments", value: "387", icon: Users, color: "success.main" },
+    { label: "Completion Rate", value: "87%", icon: TrendingUp, color: "secondary.main" },
+    { label: "Certifications", value: "142", icon: Award, color: "warning.main" },
   ];
 
   const featuredPrograms = [
@@ -30,7 +51,6 @@ export function TrainingProgramsPage() {
       rating: 4.8,
       reviews: 28,
       startDate: "April 1, 2026",
-      status: "enrolling",
       thumbnail: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400",
     },
     {
@@ -48,7 +68,6 @@ export function TrainingProgramsPage() {
       rating: 4.9,
       reviews: 35,
       startDate: "April 8, 2026",
-      status: "enrolling",
       thumbnail: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400",
     },
     {
@@ -66,7 +85,6 @@ export function TrainingProgramsPage() {
       rating: 4.7,
       reviews: 22,
       startDate: "April 15, 2026",
-      status: "enrolling",
       thumbnail: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400",
     },
   ];
@@ -96,10 +114,10 @@ export function TrainingProgramsPage() {
   ];
 
   const categories = [
-    { name: "Technical Skills", count: 12, color: "bg-blue-500" },
-    { name: "Leadership", count: 6, color: "bg-purple-500" },
-    { name: "Soft Skills", count: 4, color: "bg-green-500" },
-    { name: "Compliance", count: 2, color: "bg-red-500" },
+    { name: "Technical Skills", count: 12, color: "primary.main" },
+    { name: "Leadership", count: 6, color: "secondary.main" },
+    { name: "Soft Skills", count: 4, color: "success.main" },
+    { name: "Compliance", count: 2, color: "error.main" },
   ];
 
   const upcomingCourses = [
@@ -148,236 +166,295 @@ export function TrainingProgramsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Training & Development</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <span className="hover:text-gray-700">HRM</span>
-              <span>/</span>
-              <span className="text-gray-900">Training Programs</span>
-            </nav>
-          </div>
-          <Link to="/karnovate/hrm/training/create">
-            <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-              <BookOpen className="w-4 h-4 mr-2" />
-              Create Program
-            </Button>
-          </Link>
-        </div>
-      </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f5f7fb" }}>
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "divider" }}>
+        <Stack
+          direction={{ xs: "column", md: "row" }}
+          spacing={2}
+          alignItems={{ xs: "flex-start", md: "center" }}
+          justifyContent="space-between"
+          sx={{ px: { xs: 3, md: 8 }, py: 3 }}
+        >
+          <Box>
+            <Typography variant="h4" fontWeight={800} color="text.primary">
+              Training & Development
+            </Typography>
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1, color: "text.secondary" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Typography variant="body2">/</Typography>
+              <Typography variant="body2">HRM</Typography>
+              <Typography variant="body2">/</Typography>
+              <Typography variant="body2" color="text.primary">
+                Training Programs
+              </Typography>
+            </Stack>
+          </Box>
+          <Button variant="contained" color="warning" startIcon={<BookOpen size={16} />}>
+            Create Program
+          </Button>
+        </Stack>
+      </Box>
 
-      <div className="p-8">
-        {/* Stats Cards */}
-        <div className="grid grid-cols-4 gap-6 mb-6">
-          {stats.map((stat, index) => {
+      <Box sx={{ p: { xs: 3, md: 6 } }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ mb: 4 }}>
+          {stats.map((stat) => {
             const Icon = stat.icon;
             return (
-              <div key={index} className={`${stat.bg} rounded-xl shadow-sm border border-gray-200 p-6`}>
-                <div className="flex items-start justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600 mb-1">{stat.label}</p>
-                    <h3 className="text-3xl font-bold text-gray-900">{stat.value}</h3>
-                  </div>
-                  <div className={`${stat.iconBg} p-3 rounded-lg`}>
-                    <Icon className={`w-6 h-6 ${stat.color}`} />
-                  </div>
-                </div>
-              </div>
+              <Card key={stat.label} sx={{ p: 3, flex: 1 }}>
+                <Stack direction="row" alignItems="center" justifyContent="space-between">
+                  <Box>
+                    <Typography variant="body2" color="text.secondary">
+                      {stat.label}
+                    </Typography>
+                    <Typography variant="h4" fontWeight={700} color="text.primary">
+                      {stat.value}
+                    </Typography>
+                  </Box>
+                  <Box
+                    sx={{
+                      width: 48,
+                      height: 48,
+                      borderRadius: 2,
+                      bgcolor: "grey.100",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: stat.color,
+                    }}
+                  >
+                    <Icon size={22} />
+                  </Box>
+                </Stack>
+              </Card>
             );
           })}
-        </div>
+        </Stack>
 
-        <Tabs defaultValue="featured" className="space-y-6">
-          <TabsList>
-            <TabsTrigger value="featured">Featured Programs</TabsTrigger>
-            <TabsTrigger value="ongoing">Ongoing</TabsTrigger>
-            <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
-            <TabsTrigger value="completions">Recent Completions</TabsTrigger>
-          </TabsList>
-
-          {/* Featured Programs */}
-          <TabsContent value="featured" className="space-y-6">
-            <div className="grid grid-cols-3 gap-6">
-              {featuredPrograms.map((program) => (
-                <div key={program.id} className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
-                  <div className="h-40 bg-gradient-to-br from-orange-400 to-orange-600 relative">
-                    <div className="absolute top-4 right-4">
-                      <Badge className="bg-white text-gray-900">{program.level}</Badge>
-                    </div>
-                    <div className="absolute bottom-4 left-4 right-4">
-                      <h3 className="text-xl font-bold text-white mb-1">{program.title}</h3>
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <Badge className="bg-blue-100 text-blue-700 mb-3">{program.category}</Badge>
-                    <p className="text-sm text-gray-600 mb-4">{program.description}</p>
-                    
-                    <div className="flex items-center gap-3 mb-4">
-                      <Avatar className="w-8 h-8">
-                        <AvatarImage src={program.instructorAvatar} />
-                        <AvatarFallback>{program.instructor.charAt(0)}</AvatarFallback>
-                      </Avatar>
-                      <div>
-                        <p className="text-sm font-medium text-gray-900">{program.instructor}</p>
-                        <p className="text-xs text-gray-500">Instructor</p>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3 mb-4 text-sm">
-                      <div className="flex items-center gap-2 text-gray-600">
-                        <Clock className="w-4 h-4" />
-                        <span>{program.duration}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-gray-600">
-                        <Users className="w-4 h-4" />
-                        <span>{program.enrolled}/{program.capacity}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-gray-600">
-                        <Calendar className="w-4 h-4" />
-                        <span>{program.startDate}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-gray-600">
-                        <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                        <span>{program.rating} ({program.reviews})</span>
-                      </div>
-                    </div>
-
-                    <div className="mb-4">
-                      <div className="flex items-center justify-between text-sm mb-1">
-                        <span className="text-gray-600">Enrollment</span>
-                        <span className="font-medium text-gray-900">{program.progress}%</span>
-                      </div>
-                      <Progress value={program.progress} className="h-2" />
-                    </div>
-
-                    <Button className="w-full bg-orange-500 hover:bg-orange-600 text-white">
-                      <Play className="w-4 h-4 mr-2" />
-                      Enroll Now
-                    </Button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </TabsContent>
-
-          {/* Ongoing Programs */}
-          <TabsContent value="ongoing">
-            <div className="grid grid-cols-2 gap-6">
-              <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-                <h2 className="text-lg font-semibold text-gray-900 mb-4">Active Training Sessions</h2>
-                <div className="space-y-4">
-                  {ongoingPrograms.map((program, index) => (
-                    <div key={index} className="border border-gray-200 rounded-lg p-4">
-                      <div className="flex items-start justify-between mb-3">
-                        <div>
-                          <h3 className="font-medium text-gray-900">{program.title}</h3>
-                          <p className="text-sm text-gray-600">Instructor: {program.instructor}</p>
-                        </div>
-                        <Badge className="bg-blue-100 text-blue-700">Active</Badge>
-                      </div>
-                      <div className="flex items-center gap-4 text-sm text-gray-600 mb-3">
-                        <div className="flex items-center gap-1">
-                          <Users className="w-4 h-4" />
-                          <span>{program.participants} enrolled</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Calendar className="w-4 h-4" />
-                          <span>Next: {program.nextSession}</span>
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-between text-sm mb-1">
-                        <span className="text-gray-600">Progress</span>
-                        <span className="font-medium text-gray-900">{program.completion}%</span>
-                      </div>
-                      <Progress value={program.completion} className="h-2" />
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-                <h2 className="text-lg font-semibold text-gray-900 mb-4">Categories</h2>
-                <div className="space-y-3">
-                  {categories.map((category, index) => (
-                    <div key={index} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
-                      <div className="flex items-center gap-3">
-                        <div className={`w-3 h-3 rounded-full ${category.color}`} />
-                        <span className="font-medium text-gray-900">{category.name}</span>
-                      </div>
-                      <Badge className="bg-gray-100 text-gray-700">{category.count} programs</Badge>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </TabsContent>
-
-          {/* Upcoming Programs */}
-          <TabsContent value="upcoming">
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">Upcoming Courses</h2>
-              <div className="space-y-3">
-                {upcomingCourses.map((course, index) => (
-                  <div key={index} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-                    <div>
-                      <h3 className="font-medium text-gray-900 mb-1">{course.title}</h3>
-                      <div className="flex items-center gap-4 text-sm text-gray-600">
-                        <div className="flex items-center gap-1">
-                          <Calendar className="w-4 h-4" />
-                          <span>Starts {course.startDate}</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Clock className="w-4 h-4" />
-                          <span>{course.duration}</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Users className="w-4 h-4" />
-                          <span>{course.seats} seats</span>
-                        </div>
-                      </div>
-                    </div>
-                    <Button variant="outline">Notify Me</Button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </TabsContent>
-
-          {/* Recent Completions */}
-          <TabsContent value="completions">
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">Recent Completions</h2>
-              <div className="space-y-3">
-                {recentCompletions.map((completion, index) => (
-                  <div key={index} className="flex items-center gap-4 p-4 border border-gray-200 rounded-lg">
-                    <Avatar className="w-12 h-12">
-                      <AvatarImage src={completion.avatar} />
-                      <AvatarFallback>{completion.name.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <div className="flex-1">
-                      <h3 className="font-medium text-gray-900">{completion.name}</h3>
-                      <p className="text-sm text-gray-600">{completion.course}</p>
-                      <p className="text-xs text-gray-500 mt-1">Completed on {completion.completedDate}</p>
-                    </div>
-                    <div className="text-right">
-                      <div className="flex items-center gap-2 mb-1">
-                        <CheckCircle className="w-5 h-5 text-green-600" />
-                        <span className="font-semibold text-gray-900">{completion.score}%</span>
-                      </div>
-                      <Badge className="bg-green-100 text-green-700">Certified</Badge>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </TabsContent>
+        <Tabs value={activeTab} onChange={(_, value) => setActiveTab(value)} sx={{ mb: 3 }}>
+          {[
+            "Featured Programs",
+            "Ongoing",
+            "Upcoming",
+            "Recent Completions",
+          ].map((label) => (
+            <Tab key={label} label={label} sx={{ textTransform: "none", fontWeight: 600 }} />
+          ))}
         </Tabs>
-      </div>
-    </div>
+
+        {activeTab === 0 && (
+          <Stack direction={{ xs: "column", lg: "row" }} spacing={3} flexWrap="wrap">
+            {featuredPrograms.map((program) => (
+              <Card key={program.id} sx={{ width: { xs: "100%", lg: "32%" }, overflow: "hidden" }}>
+                <Box
+                  sx={{
+                    height: 160,
+                    bgcolor: "warning.main",
+                    display: "flex",
+                    alignItems: "flex-end",
+                    p: 2,
+                    color: "common.white",
+                  }}
+                >
+                  <Box>
+                    <Chip label={program.level} size="small" sx={{ mb: 1, bgcolor: "common.white" }} />
+                    <Typography variant="h6" fontWeight={700}>
+                      {program.title}
+                    </Typography>
+                  </Box>
+                </Box>
+                <Box sx={{ p: 3 }}>
+                  <Chip label={program.category} size="small" color="primary" variant="outlined" sx={{ mb: 2 }} />
+                  <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                    {program.description}
+                  </Typography>
+
+                  <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+                    <Avatar src={program.instructorAvatar} />
+                    <Box>
+                      <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                        {program.instructor}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        Instructor
+                      </Typography>
+                    </Box>
+                  </Stack>
+
+                  <Stack spacing={1} sx={{ mb: 2 }}>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Clock size={16} />
+                      <Typography variant="body2" color="text.secondary">
+                        {program.duration}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Users size={16} />
+                      <Typography variant="body2" color="text.secondary">
+                        {program.enrolled}/{program.capacity}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Calendar size={16} />
+                      <Typography variant="body2" color="text.secondary">
+                        {program.startDate}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Star size={16} />
+                      <Typography variant="body2" color="text.secondary">
+                        {program.rating} ({program.reviews})
+                      </Typography>
+                    </Stack>
+                  </Stack>
+
+                  <Box sx={{ mb: 2 }}>
+                    <Stack direction="row" justifyContent="space-between" sx={{ mb: 1 }}>
+                      <Typography variant="body2" color="text.secondary">
+                        Enrollment
+                      </Typography>
+                      <Typography variant="body2" fontWeight={600}>
+                        {program.progress}%
+                      </Typography>
+                    </Stack>
+                    <LinearProgress variant="determinate" value={program.progress} />
+                  </Box>
+
+                  <Button variant="contained" color="warning" fullWidth startIcon={<Play size={16} />}>
+                    Enroll Now
+                  </Button>
+                </Box>
+              </Card>
+            ))}
+          </Stack>
+        )}
+
+        {activeTab === 1 && (
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
+            <Card sx={{ p: 3, flex: 1 }}>
+              <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                Active Training Sessions
+              </Typography>
+              <Stack spacing={2}>
+                {ongoingPrograms.map((program) => (
+                  <Card key={program.title} variant="outlined" sx={{ p: 2 }}>
+                    <Stack direction="row" justifyContent="space-between" sx={{ mb: 1 }}>
+                      <Box>
+                        <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                          {program.title}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          Instructor: {program.instructor}
+                        </Typography>
+                      </Box>
+                      <Chip label="Active" size="small" color="primary" variant="outlined" />
+                    </Stack>
+                    <Stack direction="row" spacing={2} sx={{ mb: 1 }}>
+                      <Typography variant="caption" color="text.secondary">
+                        {program.participants} enrolled
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        Next: {program.nextSession}
+                      </Typography>
+                    </Stack>
+                    <LinearProgress variant="determinate" value={program.completion} />
+                  </Card>
+                ))}
+              </Stack>
+            </Card>
+
+            <Card sx={{ p: 3, flex: 1 }}>
+              <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                Categories
+              </Typography>
+              <Stack spacing={2}>
+                {categories.map((category) => (
+                  <Card key={category.name} variant="outlined" sx={{ p: 2 }}>
+                    <Stack direction="row" justifyContent="space-between" alignItems="center">
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Box sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: category.color }} />
+                        <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                          {category.name}
+                        </Typography>
+                      </Stack>
+                      <Chip label={`${category.count} programs`} size="small" />
+                    </Stack>
+                  </Card>
+                ))}
+              </Stack>
+            </Card>
+          </Stack>
+        )}
+
+        {activeTab === 2 && (
+          <Card sx={{ p: 3 }}>
+            <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+              Upcoming Courses
+            </Typography>
+            <Stack spacing={2}>
+              {upcomingCourses.map((course) => (
+                <Card key={course.title} variant="outlined" sx={{ p: 2 }}>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between">
+                    <Box>
+                      <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                        {course.title}
+                      </Typography>
+                      <Stack direction="row" spacing={2} sx={{ mt: 1 }}>
+                        <Typography variant="caption" color="text.secondary">
+                          Starts {course.startDate}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {course.duration}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {course.seats} seats
+                        </Typography>
+                      </Stack>
+                    </Box>
+                    <Button variant="outlined">Notify Me</Button>
+                  </Stack>
+                </Card>
+              ))}
+            </Stack>
+          </Card>
+        )}
+
+        {activeTab === 3 && (
+          <Card sx={{ p: 3 }}>
+            <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+              Recent Completions
+            </Typography>
+            <Stack spacing={2}>
+              {recentCompletions.map((completion) => (
+                <Card key={completion.name} variant="outlined" sx={{ p: 2 }}>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }}>
+                    <Avatar src={completion.avatar} sx={{ width: 48, height: 48 }} />
+                    <Box sx={{ flex: 1 }}>
+                      <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                        {completion.name}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {completion.course}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        Completed on {completion.completedDate}
+                      </Typography>
+                    </Box>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <CheckCircle size={18} color="#16a34a" />
+                      <Typography variant="subtitle2" fontWeight={700} color="text.primary">
+                        {completion.score}%
+                      </Typography>
+                      <Chip label="Certified" size="small" color="success" variant="outlined" />
+                    </Stack>
+                  </Stack>
+                </Card>
+              ))}
+            </Stack>
+          </Card>
+        )}
+      </Box>
+    </Box>
   );
 }

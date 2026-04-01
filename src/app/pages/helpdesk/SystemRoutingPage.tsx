@@ -1,244 +1,250 @@
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  Grid,
+  MenuItem,
+  Select,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { AlertTriangle, CreditCard, Star, Lock, Ticket, Search, Bot, User, ArrowRight, BarChart3, History, Download, Settings, CheckCircle, Users, Plus, Pause } from "lucide-react";
+
 export function SystemRoutingPage() {
   const routingRules = [
-    { icon: "🔺", title: "High Priority Technical Issues", desc: "Route urgent technical tickets to senior agents", conditions: "Priority: High • Category: Technical", routeTo: "Senior Tech Team", successRate: "96%", status: "Active", statusBadge: "bg-green-100 text-green-700" },
-    { icon: "💳", title: "Billing Inquiries", desc: "Direct billing questions to finance team", conditions: "Category: Billing", routeTo: "Finance Team", successRate: "98%", status: "Active", statusBadge: "bg-green-100 text-green-700" },
-    { icon: "⭐", title: "Premium Customer Support", desc: "Priority routing for premium customers", conditions: "Customer Tier: Premium", routeTo: "Premium Support", successRate: "92%", status: "Testing", statusBadge: "bg-yellow-100 text-yellow-700" },
-    { icon: "🔒", title: "Account Security Issues", desc: "Security-related tickets to security team", conditions: "Keywords: Security, Account", routeTo: "Security Team", successRate: "89%", status: "Inactive", statusBadge: "bg-gray-100 text-gray-700" },
+    { icon: AlertTriangle, title: "High Priority Technical Issues", desc: "Route urgent technical tickets to senior agents", conditions: "Priority: High � Category: Technical", routeTo: "Senior Tech Team", successRate: "96%", status: "Active" },
+    { icon: CreditCard, title: "Billing Inquiries", desc: "Direct billing questions to finance team", conditions: "Category: Billing", routeTo: "Finance Team", successRate: "98%", status: "Active" },
+    { icon: Star, title: "Premium Customer Support", desc: "Priority routing for premium customers", conditions: "Customer Tier: Premium", routeTo: "Premium Support", successRate: "92%", status: "Testing" },
+    { icon: Lock, title: "Account Security Issues", desc: "Security-related tickets to security team", conditions: "Keywords: Security, Account", routeTo: "Security Team", successRate: "89%", status: "Inactive" },
   ];
 
   const flowSteps = [
-    { icon: "🎫", title: "Ticket Created", desc: "New ticket enters the system", color: "bg-blue-500" },
-    { icon: "🔍", title: "Rule Evaluation", desc: "System checks against routing rules", color: "bg-purple-500" },
-    { icon: "🤖", title: "Auto Assignment", desc: "Ticket routed to appropriate agent/team", color: "bg-orange-500" },
-    { icon: "👤", title: "Agent Notification", desc: "Assigned agent receives notification", color: "bg-green-500" },
+    { icon: Ticket, title: "Ticket Created", desc: "New ticket enters the system", color: "#3b82f6" },
+    { icon: Search, title: "Rule Evaluation", desc: "System checks against routing rules", color: "#8b5cf6" },
+    { icon: Bot, title: "Auto Assignment", desc: "Ticket routed to appropriate agent/team", color: "#f97316" },
+    { icon: User, title: "Agent Notification", desc: "Assigned agent receives notification", color: "#22c55e" },
   ];
 
   const teamDist = [
-    { team: "Technical Support", percentage: 42, color: "bg-blue-500" },
-    { team: "General Support", percentage: 28, color: "bg-green-500" },
-    { team: "Billing Team", percentage: 18, color: "bg-purple-500" },
-    { team: "Premium Support", percentage: 12, color: "bg-orange-500" },
+    { team: "Technical Support", percentage: 42, color: "#3b82f6" },
+    { team: "General Support", percentage: 28, color: "#22c55e" },
+    { team: "Billing Team", percentage: 18, color: "#8b5cf6" },
+    { team: "Premium Support", percentage: 12, color: "#f97316" },
   ];
 
   const recentActivity = [
-    { icon: "✅", label: "Rule activated", time: "2 minutes ago" },
-    { icon: "➕", label: "New rule created", time: "14 minutes ago" },
-    { icon: "🔄", label: "Rule modified", time: "1 hour ago" },
-    { icon: "⏸️", label: "Rule deactivated", time: "3 hours ago" },
+    { icon: CheckCircle, label: "Rule activated", time: "2 minutes ago" },
+    { icon: Plus, label: "New rule created", time: "14 minutes ago" },
+    { icon: History, label: "Rule modified", time: "1 hour ago" },
+    { icon: Pause, label: "Rule deactivated", time: "3 hours ago" },
   ];
 
+  const statusChip = (status: string) => {
+    if (status === "Active") return { label: status, color: "success" as const };
+    if (status === "Testing") return { label: status, color: "warning" as const };
+    return { label: status, color: "default" as const };
+  };
+
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">System Routing</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <span className="text-blue-600">Home</span> / <span className="text-blue-600">Support Tools</span> / <span className="text-gray-900">System Routing</span>
-          </nav>
-        </div>
-        <div className="flex gap-2">
-          <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">📤 Export Rules</button>
-          <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">+ Add Rule</button>
-        </div>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mb={3}>
+        <Box>
+          <Typography variant="h5" fontWeight={700}>System Routing</Typography>
+          <Stack direction="row" spacing={1} mt={1}>
+            <Typography variant="body2" color="primary">Home</Typography>
+            <Typography variant="body2" color="text.secondary">/</Typography>
+            <Typography variant="body2" color="primary">Support Tools</Typography>
+            <Typography variant="body2" color="text.secondary">/</Typography>
+            <Typography variant="body2" color="text.primary">System Routing</Typography>
+          </Stack>
+        </Box>
+        <Stack direction="row" spacing={2}>
+          <Button variant="outlined" startIcon={<Download size={16} />}>Export Rules</Button>
+          <Button variant="contained">Add Rule</Button>
+        </Stack>
+      </Stack>
 
-      {/* Stats */}
-      <div className="grid grid-cols-4 gap-6 mb-6">
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-2xl">⚙️</div>
-            <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">+12%</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900">47</p>
-          <p className="text-sm text-gray-600">Active Rules</p>
-        </div>
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 text-2xl">✅</div>
-            <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">+8%</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900">94%</p>
-          <p className="text-sm text-gray-600">Success Rate</p>
-        </div>
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 text-2xl">⚡</div>
-            <span className="px-2 py-1 bg-red-100 text-red-700 rounded text-xs font-medium">-3%</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900">2.3s</p>
-          <p className="text-sm text-gray-600">Avg Response</p>
-        </div>
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 text-2xl">👥</div>
-            <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">+15%</span>
-          </div>
-          <p className="text-3xl font-bold text-gray-900">1,247</p>
-          <p className="text-sm text-gray-600">Routed Today</p>
-        </div>
-      </div>
+      <Grid container spacing={3} mb={3}>
+        {[
+          { label: "Active Rules", value: "47", icon: Settings, change: "+12%", color: "#3b82f6" },
+          { label: "Success Rate", value: "94%", icon: CheckCircle, change: "+8%", color: "#22c55e" },
+          { label: "Avg Response", value: "2.3s", icon: BarChart3, change: "-3%", color: "#f97316" },
+          { label: "Routed Today", value: "1,247", icon: Users, change: "+15%", color: "#8b5cf6" },
+        ].map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Grid item xs={12} md={6} lg={3} key={stat.label}>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
+                    <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#f8fafc", display: "flex", alignItems: "center", justifyContent: "center", color: stat.color }}>
+                      <Icon size={22} />
+                    </Box>
+                    <Chip label={stat.change} size="small" color={stat.change.startsWith("-") ? "error" : "success"} />
+                  </Stack>
+                  <Typography variant="h4" fontWeight={700}>{stat.value}</Typography>
+                  <Typography variant="body2" color="text.secondary">{stat.label}</Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          );
+        })}
+      </Grid>
 
-      <div className="grid grid-cols-3 gap-6 mb-6">
-        {/* Routing Rules */}
-        <div className="col-span-2 bg-white rounded-xl shadow-sm border">
-          <div className="p-6 border-b flex items-center justify-between">
-            <h2 className="font-bold text-gray-900">Routing Rules</h2>
-            <div className="flex gap-2">
-              <select className="px-3 py-1 border rounded text-sm">
-                <option>All Rules</option>
-                <option>Active</option>
-                <option>Inactive</option>
-              </select>
-              <button className="px-3 py-1 bg-blue-500 text-white rounded text-sm">+ New Rule</button>
-            </div>
-          </div>
+      <Grid container spacing={3} mb={3}>
+        <Grid item xs={12} lg={8}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <Stack direction="row" justifyContent="space-between" alignItems="center" p={3} borderBottom="1px solid" borderColor="divider">
+              <Typography fontWeight={700}>Routing Rules</Typography>
+              <Stack direction="row" spacing={1}>
+                <Select size="small" defaultValue="All Rules">
+                  <MenuItem value="All Rules">All Rules</MenuItem>
+                  <MenuItem value="Active">Active</MenuItem>
+                  <MenuItem value="Inactive">Inactive</MenuItem>
+                </Select>
+                <Button variant="contained" size="small">New Rule</Button>
+              </Stack>
+            </Stack>
+            <Stack divider={<Divider />}>
+              {routingRules.map((rule) => {
+                const Icon = rule.icon;
+                const status = statusChip(rule.status);
+                return (
+                  <Box key={rule.title} sx={{ p: 3 }}>
+                    <Stack direction="row" spacing={2} alignItems="flex-start">
+                      <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#f8fafc", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <Icon size={22} />
+                      </Box>
+                      <Box flex={1}>
+                        <Stack direction="row" justifyContent="space-between" alignItems="flex-start" mb={1}>
+                          <Typography fontWeight={700}>{rule.title}</Typography>
+                          <Stack direction="row" spacing={1} alignItems="center">
+                            <Chip label={status.label} color={status.color} size="small" />
+                            <Button variant="text" size="small">���</Button>
+                          </Stack>
+                        </Stack>
+                        <Typography variant="body2" color="text.secondary" mb={2}>{rule.desc}</Typography>
+                        <Grid container spacing={2}>
+                          {[
+                            { label: "Conditions", value: rule.conditions },
+                            { label: "Route To", value: rule.routeTo },
+                            { label: "Success Rate", value: rule.successRate },
+                          ].map((item) => (
+                            <Grid item xs={12} md={4} key={item.label}>
+                              <Typography variant="caption" color="text.secondary">{item.label}:</Typography>
+                              <Typography variant="body2" fontWeight={600}>{item.value}</Typography>
+                            </Grid>
+                          ))}
+                        </Grid>
+                      </Box>
+                    </Stack>
+                  </Box>
+                );
+              })}
+            </Stack>
+          </Card>
+        </Grid>
 
-          <div className="divide-y">
-            {routingRules.map((rule, i) => (
-              <div key={i} className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-2xl">{rule.icon}</div>
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="font-bold text-gray-900">{rule.title}</h3>
-                      <div className="flex items-center gap-2">
-                        <span className={`px-2 py-1 rounded text-xs font-medium ${rule.statusBadge}`}>{rule.status}</span>
-                        <button className="text-gray-400 hover:text-gray-600">•••</button>
-                      </div>
-                    </div>
-                    <p className="text-sm text-gray-600 mb-3">{rule.desc}</p>
-                    <div className="grid grid-cols-3 gap-4 text-sm">
-                      <div>
-                        <p className="text-gray-500 text-xs mb-1">Conditions:</p>
-                        <p className="text-gray-900 font-medium">{rule.conditions}</p>
-                      </div>
-                      <div>
-                        <p className="text-gray-500 text-xs mb-1">Route To:</p>
-                        <p className="text-gray-900 font-medium">{rule.routeTo}</p>
-                      </div>
-                      <div>
-                        <p className="text-gray-500 text-xs mb-1">Success Rate:</p>
-                        <p className="text-gray-900 font-medium">{rule.successRate}</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <Grid item xs={12} lg={4}>
+          <Stack spacing={3}>
+            <Card variant="outlined" sx={{ borderRadius: 2, p: 3 }}>
+              <Typography fontWeight={700} mb={2}>Performance Metrics</Typography>
+              <Stack spacing={2}>
+                {[
+                  { label: "Routing Accuracy", value: 94, color: "#22c55e" },
+                  { label: "Response Time", value: 85, color: "#3b82f6" },
+                  { label: "Agent Satisfaction", value: 87, color: "#8b5cf6" },
+                  { label: "Rule Coverage", value: 91, color: "#f97316" },
+                ].map((metric) => (
+                  <Box key={metric.label}>
+                    <Stack direction="row" justifyContent="space-between" mb={1}>
+                      <Typography variant="body2" color="text.secondary">{metric.label}</Typography>
+                      <Typography variant="body2" fontWeight={700}>{metric.value}%</Typography>
+                    </Stack>
+                    <Box sx={{ width: "100%", height: 8, backgroundColor: "#e5e7eb", borderRadius: 999 }}>
+                      <Box sx={{ width: `${metric.value}%`, height: "100%", borderRadius: 999, backgroundColor: metric.color }} />
+                    </Box>
+                  </Box>
+                ))}
+              </Stack>
+            </Card>
 
-        {/* Performance Metrics */}
-        <div className="space-y-6">
-          <div className="bg-white rounded-xl shadow-sm border p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Performance Metrics</h3>
-            <div className="space-y-4">
-              <div>
-                <div className="flex justify-between mb-2">
-                  <span className="text-sm text-gray-600">Routing Accuracy</span>
-                  <span className="text-sm font-bold text-gray-900">94%</span>
-                </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div className="bg-green-500 h-2 rounded-full" style={{ width: "94%" }}></div>
-                </div>
-              </div>
-              <div>
-                <div className="flex justify-between mb-2">
-                  <span className="text-sm text-gray-600">Response Time</span>
-                  <span className="text-sm font-bold text-gray-900">2.3s</span>
-                </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div className="bg-blue-500 h-2 rounded-full" style={{ width: "85%" }}></div>
-                </div>
-              </div>
-              <div>
-                <div className="flex justify-between mb-2">
-                  <span className="text-sm text-gray-600">Agent Satisfaction</span>
-                  <span className="text-sm font-bold text-gray-900">87%</span>
-                </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div className="bg-purple-500 h-2 rounded-full" style={{ width: "87%" }}></div>
-                </div>
-              </div>
-              <div>
-                <div className="flex justify-between mb-2">
-                  <span className="text-sm text-gray-600">Rule Coverage</span>
-                  <span className="text-sm font-bold text-gray-900">91%</span>
-                </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div className="bg-orange-500 h-2 rounded-full" style={{ width: "91%" }}></div>
-                </div>
-              </div>
-            </div>
-          </div>
+            <Card variant="outlined" sx={{ borderRadius: 2, p: 3 }}>
+              <Typography fontWeight={700} mb={2}>Team Distribution</Typography>
+              <Stack spacing={2}>
+                {teamDist.map((team) => (
+                  <Box key={team.team}>
+                    <Stack direction="row" justifyContent="space-between" mb={0.5}>
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Box sx={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: team.color }} />
+                        <Typography variant="body2" color="text.secondary">{team.team}</Typography>
+                      </Stack>
+                      <Typography variant="body2" fontWeight={700}>{team.percentage}%</Typography>
+                    </Stack>
+                    <Box sx={{ width: "100%", height: 6, backgroundColor: "#e5e7eb", borderRadius: 999 }}>
+                      <Box sx={{ width: `${team.percentage}%`, height: "100%", borderRadius: 999, backgroundColor: team.color }} />
+                    </Box>
+                  </Box>
+                ))}
+              </Stack>
+            </Card>
 
-          <div className="bg-white rounded-xl shadow-sm border p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Team Distribution</h3>
-            <div className="space-y-3">
-              {teamDist.map((team, i) => (
-                <div key={i}>
-                  <div className="flex items-center justify-between mb-1">
-                    <div className="flex items-center gap-2">
-                      <div className={`w-3 h-3 rounded-full ${team.color}`}></div>
-                      <span className="text-sm text-gray-700">{team.team}</span>
-                    </div>
-                    <span className="text-sm font-bold text-gray-900">{team.percentage}%</span>
-                  </div>
-                  <div className="w-full bg-gray-200 rounded-full h-1.5">
-                    <div className={`h-1.5 rounded-full ${team.color}`} style={{ width: `${team.percentage}%` }}></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+            <Card variant="outlined" sx={{ borderRadius: 2, p: 3 }}>
+              <Typography fontWeight={700} mb={2}>Quick Actions</Typography>
+              <Stack spacing={2}>
+                <Button variant="contained">Create New Rule</Button>
+                <Button variant="outlined" startIcon={<Download size={16} />}>Export Configuration</Button>
+                <Button variant="outlined">View Analytics</Button>
+                <Button variant="outlined">Routing History</Button>
+              </Stack>
+            </Card>
 
-          <div className="bg-white rounded-xl shadow-sm border p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Quick Actions</h3>
-            <div className="space-y-2">
-              <button className="w-full px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 text-sm flex items-center justify-center gap-2">+ Create New Rule</button>
-              <button className="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm flex items-center justify-center gap-2">📤 Export Configuration</button>
-              <button className="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm flex items-center justify-center gap-2">📊 View Analytics</button>
-              <button className="w-full px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm flex items-center justify-center gap-2">🔄 Routing History</button>
-            </div>
-          </div>
+            <Card variant="outlined" sx={{ borderRadius: 2, p: 3 }}>
+              <Typography fontWeight={700} mb={2}>Recent Activity</Typography>
+              <Stack spacing={2}>
+                {recentActivity.map((activity, index) => {
+                  const Icon = activity.icon;
+                  return (
+                    <Stack key={index} direction="row" spacing={1.5} alignItems="flex-start">
+                      <Icon size={16} />
+                      <Box>
+                        <Typography variant="body2">{activity.label}</Typography>
+                        <Typography variant="caption" color="text.secondary">{activity.time}</Typography>
+                      </Box>
+                    </Stack>
+                  );
+                })}
+              </Stack>
+            </Card>
+          </Stack>
+        </Grid>
+      </Grid>
 
-          <div className="bg-white rounded-xl shadow-sm border p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Recent Activity</h3>
-            <div className="space-y-3">
-              {recentActivity.map((activity, i) => (
-                <div key={i} className="flex items-start gap-2">
-                  <span className="text-lg">{activity.icon}</span>
-                  <div>
-                    <p className="text-sm text-gray-900">{activity.label}</p>
-                    <p className="text-xs text-gray-500">{activity.time}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Routing Flow Diagram */}
-      <div className="bg-white rounded-xl shadow-sm border p-6">
-        <h3 className="font-bold text-gray-900 mb-6">Routing Flow Diagram</h3>
-        <div className="grid grid-cols-4 gap-4">
-          {flowSteps.map((step, i) => (
-            <div key={i}>
-              <div className={`${step.color} text-white rounded-lg p-4 text-center`}>
-                <div className="text-3xl mb-2">{step.icon}</div>
-                <p className="font-bold text-sm mb-1">{step.title}</p>
-                <p className="text-xs opacity-90">{step.desc}</p>
-              </div>
-              {i < flowSteps.length - 1 && (
-                <div className="flex justify-center my-4">
-                  <div className="text-gray-400 text-2xl">→</div>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+      <Card variant="outlined" sx={{ borderRadius: 2, p: 3 }}>
+        <Typography fontWeight={700} mb={3}>Routing Flow Diagram</Typography>
+        <Grid container spacing={2}>
+          {flowSteps.map((step, index) => {
+            const Icon = step.icon;
+            return (
+              <Grid item xs={12} md={3} key={step.title}>
+                <Box sx={{ p: 2, borderRadius: 2, backgroundColor: step.color, color: "#fff", textAlign: "center" }}>
+                  <Icon size={28} />
+                  <Typography fontWeight={700} mt={1}>{step.title}</Typography>
+                  <Typography variant="caption" color="rgba(255,255,255,0.8)">{step.desc}</Typography>
+                </Box>
+                {index < flowSteps.length - 1 && (
+                  <Stack alignItems="center" my={2}>
+                    <ArrowRight size={20} color="#9ca3af" />
+                  </Stack>
+                )}
+              </Grid>
+            );
+          })}
+        </Grid>
+      </Card>
+    </Box>
   );
 }

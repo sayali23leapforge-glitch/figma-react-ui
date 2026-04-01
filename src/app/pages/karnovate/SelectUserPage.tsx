@@ -1,13 +1,27 @@
-import { Users, UserPlus, Upload, Download, SlidersHorizontal, Search } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Link, useNavigate } from "react-router";
 import { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { Users, UserPlus, Upload, Download, SlidersHorizontal, Search, Bell, ArrowLeft, ArrowRight } from "lucide-react";
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  IconButton,
+  InputAdornment,
+  Link as MUILink,
+  Stack,
+  Tab,
+  Tabs,
+  TextField,
+  Typography,
+} from "@mui/material";
 
 export function SelectUserPage() {
   const navigate = useNavigate();
-  const [selectedTab, setSelectedTab] = useState("all");
+  const [selectedTab, setSelectedTab] = useState(0);
 
   const users = [
     {
@@ -16,9 +30,11 @@ export function SelectUserPage() {
       email: "sarah.johnson@company.com",
       avatar: "https://i.pravatar.cc/150?img=1",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#DCFCE7",
+      statusText: "#166534",
       role: "Manager",
-      roleColor: "bg-purple-100 text-purple-700",
+      roleColor: "#EDE9FE",
+      roleText: "#6D28D9",
       department: "Product Development",
       lastLogin: "2 hours ago",
       products: "Analytics Pro, CRM",
@@ -29,9 +45,11 @@ export function SelectUserPage() {
       email: "michael.chen@company.com",
       avatar: "https://i.pravatar.cc/150?img=2",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#DCFCE7",
+      statusText: "#166534",
       role: "Admin",
-      roleColor: "bg-red-100 text-red-700",
+      roleColor: "#FEE2E2",
+      roleText: "#B91C1C",
       department: "Engineering",
       lastLogin: "30 minutes ago",
       products: "All Products",
@@ -42,9 +60,11 @@ export function SelectUserPage() {
       email: "emily.rodriguez@company.com",
       avatar: "https://i.pravatar.cc/150?img=3",
       status: "Pending",
-      statusColor: "bg-yellow-100 text-yellow-700",
+      statusColor: "#FEF3C7",
+      statusText: "#A16207",
       role: "User",
-      roleColor: "bg-blue-100 text-blue-700",
+      roleColor: "#DBEAFE",
+      roleText: "#1D4ED8",
       department: "Marketing",
       lastLogin: "Never",
       products: "CRM Suite",
@@ -55,9 +75,11 @@ export function SelectUserPage() {
       email: "d.kim@company.com",
       avatar: "https://i.pravatar.cc/150?img=4",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#DCFCE7",
+      statusText: "#166534",
       role: "Manager",
-      roleColor: "bg-purple-100 text-purple-700",
+      roleColor: "#EDE9FE",
+      roleText: "#6D28D9",
       department: "Sales",
       lastLogin: "1 day ago",
       products: "CRM Suite, Reports",
@@ -68,9 +90,11 @@ export function SelectUserPage() {
       email: "lisa.wang@company.com",
       avatar: "https://i.pravatar.cc/150?img=5",
       status: "Inactive",
-      statusColor: "bg-gray-100 text-gray-700",
+      statusColor: "#F3F4F6",
+      statusText: "#374151",
       role: "User",
-      roleColor: "bg-blue-100 text-blue-700",
+      roleColor: "#DBEAFE",
+      roleText: "#1D4ED8",
       department: "HR",
       lastLogin: "3 weeks ago",
       products: "HR Portal",
@@ -81,9 +105,11 @@ export function SelectUserPage() {
       email: "james.wilson@company.com",
       avatar: "https://i.pravatar.cc/150?img=6",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "#DCFCE7",
+      statusText: "#166534",
       role: "User",
-      roleColor: "bg-blue-100 text-blue-700",
+      roleColor: "#DBEAFE",
+      roleText: "#1D4ED8",
       department: "Engineering",
       lastLogin: "5 hours ago",
       products: "Analytics Pro",
@@ -91,224 +117,158 @@ export function SelectUserPage() {
   ];
 
   const quickActions = [
-    {
-      icon: UserPlus,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
-      title: "Add New User",
-      description: "Create account",
-      action: () => navigate("/karnovate/create-new-user-single"),
-    },
-    {
-      icon: Upload,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
-      title: "Bulk Import",
-      description: "Upload CSV",
-      action: () => {},
-    },
-    {
-      icon: Download,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
-      title: "Export Users",
-      description: "Download list",
-      action: () => {},
-    },
-    {
-      icon: SlidersHorizontal,
-      iconBg: "bg-orange-100",
-      iconColor: "text-orange-600",
-      title: "Advanced Filter",
-      description: "Custom search",
-      action: () => {},
-    },
+    { icon: UserPlus, color: "#2563EB", bg: "#DBEAFE", title: "Add New User", description: "Create account", action: () => navigate("/karnovate/create-new-user-single") },
+    { icon: Upload, color: "#16A34A", bg: "#DCFCE7", title: "Bulk Import", description: "Upload CSV", action: () => {} },
+    { icon: Download, color: "#7C3AED", bg: "#EDE9FE", title: "Export Users", description: "Download list", action: () => {} },
+    { icon: SlidersHorizontal, color: "#EA580C", bg: "#FFEDD5", title: "Advanced Filter", description: "Custom search", action: () => {} },
   ];
 
-  const tabs = [
-    { id: "all", label: "All Users" },
-    { id: "active", label: "Active" },
-    { id: "inactive", label: "Inactive" },
-    { id: "pending", label: "Pending" },
-    { id: "recent", label: "Recently Added" },
-  ];
+  const tabs = ["All Users", "Active", "Inactive", "Pending", "Recently Added"];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Select User</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="text-blue-600 hover:text-blue-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/iam" className="text-blue-600 hover:text-blue-700">IAM</Link>
-              <span>/</span>
-              <Link to="/karnovate/users" className="text-blue-600 hover:text-blue-700">Users</Link>
-              <span>/</span>
-              <span className="text-gray-900">Select</span>
-            </nav>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="relative">
-              <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
-                <span className="text-white text-xs font-semibold">3</span>
-              </div>
-              <Button variant="outline" size="icon" className="w-10 h-10">
-                <span className="text-xl">🔔</span>
-              </Button>
-            </div>
-            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
-              ← Back to Users
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F8FAFC" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h4" fontWeight={800} color="#111827">Select User</Typography>
+            <Breadcrumbs sx={{ color: "#6B7280", mt: 1 }}>
+              <MUILink component={Link} to="/karnovate" underline="hover" color="#2563EB">Home</MUILink>
+              <MUILink component={Link} to="/karnovate/iam" underline="hover" color="#2563EB">IAM</MUILink>
+              <MUILink component={Link} to="/karnovate/users" underline="hover" color="#2563EB">Users</MUILink>
+              <Typography color="#111827">Select</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Box sx={{ position: "relative" }}>
+              <Box sx={{ position: "absolute", top: -4, right: -4, bgcolor: "#EF4444", color: "#FFFFFF", width: 20, height: 20, borderRadius: "50%", fontSize: 12, display: "flex", alignItems: "center", justifyContent: "center" }}>3</Box>
+              <IconButton sx={{ bgcolor: "#F3F4F6" }}>
+                <Bell size={18} color="#475569" />
+              </IconButton>
+            </Box>
+            <Button variant="contained" startIcon={<ArrowLeft size={16} />} sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }}>
+              Back to Users
             </Button>
-          </div>
-        </div>
-      </div>
+          </Stack>
+        </Stack>
+      </Box>
 
-      <div className="max-w-6xl mx-auto p-8">
-        {/* Page Header */}
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-6">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="bg-blue-600 p-2 rounded-lg">
-              <Users className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h2 className="text-xl font-bold text-gray-900">Select User to Manage</h2>
-              <p className="text-gray-600">Choose a user from the list below or search to find specific users</p>
-            </div>
-          </div>
-        </div>
+      <Box sx={{ maxWidth: 1200, mx: "auto", p: 4 }}>
+        <Card sx={{ borderRadius: 3, border: "1px solid #BFDBFE", bgcolor: "#EFF6FF", mb: 3 }}>
+          <CardContent>
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Box sx={{ width: 40, height: 40, bgcolor: "#2563EB", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Users size={20} color="#FFFFFF" />
+              </Box>
+              <Box>
+                <Typography fontWeight={700} color="#111827">Select User to Manage</Typography>
+                <Typography variant="body2" color="#6B7280">Choose a user from the list below or search to find specific users</Typography>
+              </Box>
+            </Stack>
+          </CardContent>
+        </Card>
 
-        {/* Search and Filters */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
-          <div className="flex items-center gap-4">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <input
-                type="text"
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }}>
+              <TextField
+                fullWidth
                 placeholder="Search by name, email, or department..."
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Search size={18} color="#94A3B8" />
+                    </InputAdornment>
+                  ),
+                }}
               />
-            </div>
-            <Button variant="outline">All Departments</Button>
-            <Button variant="outline">All Roles</Button>
-          </div>
-        </div>
+              <Button variant="outlined">All Departments</Button>
+              <Button variant="outlined">All Roles</Button>
+            </Stack>
+          </CardContent>
+        </Card>
 
-        {/* Tabs */}
-        <div className="bg-white rounded-t-xl shadow-sm border border-gray-200 border-b-0">
-          <div className="flex items-center gap-2 px-6">
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setSelectedTab(tab.id)}
-                className={`px-4 py-3 font-medium text-sm border-b-2 transition-colors ${
-                  selectedTab === tab.id
-                    ? "border-blue-600 text-blue-600 bg-blue-50"
-                    : "border-transparent text-gray-600 hover:text-gray-900 hover:bg-gray-50"
-                }`}
-              >
-                {tab.label}
-              </button>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <Tabs value={selectedTab} onChange={(_, value) => setSelectedTab(value)}>
+            {tabs.map((label, index) => (
+              <Tab key={label} label={label} value={index} />
             ))}
-          </div>
-        </div>
+          </Tabs>
+          <Box sx={{ p: 3 }}>
+            <Stack direction={{ xs: "column", lg: "row" }} spacing={3} flexWrap="wrap">
+              {users.map((user) => (
+                <Card key={user.id} onClick={() => navigate("/karnovate/user-profile-page")} sx={{ flex: "1 1 300px", borderRadius: 3, border: "1px solid #E5E7EB", cursor: "pointer", "&:hover": { boxShadow: 4, borderColor: "#93C5FD" } }}>
+                  <CardContent>
+                    <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+                      <Avatar src={user.avatar} sx={{ width: 56, height: 56 }} />
+                      <Box sx={{ flex: 1, minWidth: 0 }}>
+                        <Typography fontWeight={700} color="#111827" noWrap>{user.name}</Typography>
+                        <Typography variant="caption" color="#6B7280" noWrap>{user.email}</Typography>
+                        <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
+                          <Chip label={user.status} size="small" sx={{ bgcolor: user.statusColor, color: user.statusText, fontWeight: 600 }} />
+                          <Chip label={user.role} size="small" sx={{ bgcolor: user.roleColor, color: user.roleText, fontWeight: 600 }} />
+                        </Stack>
+                      </Box>
+                    </Stack>
+                    <Stack spacing={1}>
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="caption" color="#6B7280">Department</Typography>
+                        <Typography variant="caption" fontWeight={600} color="#111827">{user.department}</Typography>
+                      </Stack>
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="caption" color="#6B7280">Last Login</Typography>
+                        <Typography variant="caption" fontWeight={600} color="#111827">{user.lastLogin}</Typography>
+                      </Stack>
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="caption" color="#6B7280">Products</Typography>
+                        <Typography variant="caption" fontWeight={600} color="#111827" noWrap>{user.products}</Typography>
+                      </Stack>
+                    </Stack>
+                  </CardContent>
+                </Card>
+              ))}
+            </Stack>
 
-        {/* Users Grid */}
-        <div className="bg-white rounded-b-xl shadow-sm border border-gray-200 p-6 mb-6">
-          <div className="grid grid-cols-3 gap-6 mb-6">
-            {users.map((user) => (
-              <button
-                key={user.id}
-                onClick={() => navigate(`/karnovate/user-profile-page`)}
-                className="border border-gray-200 rounded-xl p-5 text-left hover:shadow-lg hover:border-blue-300 transition-all group"
-              >
-                <div className="flex items-start gap-3 mb-3">
-                  <Avatar className="w-16 h-16 border-2 border-white shadow-sm group-hover:scale-110 transition-transform">
-                    <AvatarImage src={user.avatar} />
-                    <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-bold text-gray-900 truncate group-hover:text-blue-600 transition-colors">
-                      {user.name}
-                    </h3>
-                    <p className="text-xs text-gray-600 truncate">{user.email}</p>
-                    <div className="flex items-center gap-1 mt-1">
-                      <Badge className={user.statusColor} text className="text-xs">{user.status}</Badge>
-                      <Badge className={user.roleColor} className="text-xs">{user.role}</Badge>
-                    </div>
-                  </div>
-                </div>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mt: 3, pt: 2, borderTop: "1px solid #E5E7EB" }}>
+              <Typography variant="body2" color="#6B7280">Showing 1-6 of 247 users</Typography>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Button variant="outlined">Previous</Button>
+                <Button variant="contained" sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }}>1</Button>
+                <Button variant="outlined">2</Button>
+                <Button variant="outlined">3</Button>
+                <Typography variant="body2" color="#6B7280">...</Typography>
+                <Button variant="outlined">41</Button>
+                <Button variant="outlined">Next</Button>
+              </Stack>
+            </Stack>
+          </Box>
+        </Card>
 
-                <div className="space-y-2 text-xs">
-                  <div className="flex justify-between">
-                    <span className="text-gray-500">Department:</span>
-                    <span className="font-medium text-gray-900">{user.department}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-500">Last Login:</span>
-                    <span className="font-medium text-gray-900">{user.lastLogin}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-500">Products:</span>
-                    <span className="font-medium text-gray-900 truncate ml-2">{user.products}</span>
-                  </div>
-                </div>
-              </button>
-            ))}
-          </div>
-
-          {/* Pagination */}
-          <div className="flex items-center justify-between pt-4 border-t border-gray-200">
-            <p className="text-sm text-gray-600">Showing 1-6 of 247 users</p>
-            <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm">← Previous</Button>
-              <Button variant="outline" size="sm" className="bg-blue-600 text-white">1</Button>
-              <Button variant="outline" size="sm">2</Button>
-              <Button variant="outline" size="sm">3</Button>
-              <span className="text-sm text-gray-500">...</span>
-              <Button variant="outline" size="sm">41</Button>
-              <Button variant="outline" size="sm">Next →</Button>
-            </div>
-          </div>
-        </div>
-
-        {/* Quick Actions */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h3 className="font-semibold text-gray-900 mb-4">Quick Actions</h3>
-          <div className="grid grid-cols-4 gap-4">
-            {quickActions.map((action, index) => {
-              const Icon = action.icon;
-              return (
-                <button
-                  key={index}
-                  onClick={action.action}
-                  className="flex items-center gap-3 p-4 border border-gray-200 rounded-lg hover:border-blue-300 hover:shadow-md transition-all group"
-                >
-                  <div className={`${action.iconBg} p-3 rounded-lg group-hover:scale-110 transition-transform`}>
-                    <Icon className={`w-5 h-5 ${action.iconColor}`} />
-                  </div>
-                  <div className="text-left">
-                    <p className="font-medium text-gray-900 text-sm">{action.title}</p>
-                    <p className="text-xs text-gray-600">{action.description}</p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div className="mt-6 pt-6 border-t border-gray-200 flex items-center justify-between text-sm text-gray-600">
-          <p>© 2024 Karnovate Enterprise Suite. All rights reserved.</p>
-          <div className="flex items-center gap-4">
-            <Link to="/privacy" className="hover:text-gray-900">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-gray-900">Terms of Service</Link>
-            <Link to="/support" className="hover:text-gray-900">Support</Link>
-          </div>
-        </div>
-      </div>
-    </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <CardContent>
+            <Typography fontWeight={700} color="#111827" sx={{ mb: 2 }}>Quick Actions</Typography>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
+              {quickActions.map((action) => {
+                const Icon = action.icon;
+                return (
+                  <Card key={action.title} onClick={action.action} sx={{ flex: 1, borderRadius: 2, border: "1px solid #E5E7EB", cursor: "pointer" }}>
+                    <CardContent>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Box sx={{ width: 40, height: 40, bgcolor: action.bg, borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <Icon size={18} color={action.color} />
+                        </Box>
+                        <Box>
+                          <Typography fontWeight={700} color="#111827" variant="body2">{action.title}</Typography>
+                          <Typography variant="caption" color="#6B7280">{action.description}</Typography>
+                        </Box>
+                      </Stack>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </Stack>
+          </CardContent>
+        </Card>
+      </Box>
+    </Box>
   );
 }

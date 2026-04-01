@@ -1,205 +1,198 @@
-import { Menu, Bell, Users, Activity, FileText, CheckCircle, Plus, TrendingUp, Shield, UserPlus, Calendar, Search, Zap, Settings as SettingsIcon } from "lucide-react";
+import { Box, Button, Chip, Grid, IconButton, Paper, Stack, Typography, Avatar } from "@mui/material";
+import {
+  Menu,
+  Bell,
+  Users,
+  Activity,
+  FileText,
+  CheckCircle,
+  UserPlus,
+  Shield,
+  Calendar,
+  Search,
+  Zap,
+  Settings as SettingsIcon,
+  AlertTriangle,
+} from "lucide-react";
 
 export function DashboardMobileView() {
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b">
-        <div className="px-4 py-3 flex items-center justify-between">
-          <button className="p-2 hover:bg-gray-100 rounded-lg">
-            <Menu className="w-6 h-6 text-gray-700" />
-          </button>
-          <div className="flex items-center gap-3">
-            <button className="p-2 hover:bg-gray-100 rounded-lg relative">
-              <Bell className="w-5 h-5 text-gray-600" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span>
-            </button>
-            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop" alt="User" className="w-8 h-8 rounded-full" />
-          </div>
-        </div>
-      </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "grey.50" }}>
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "grey.200" }}>
+        <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ px: 2, py: 1.5 }}>
+          <IconButton size="small">
+            <Menu size={20} />
+          </IconButton>
+          <Stack direction="row" spacing={1.5} alignItems="center">
+            <IconButton size="small" sx={{ position: "relative" }}>
+              <Bell size={18} />
+              <Box sx={{ position: "absolute", top: 6, right: 6, width: 8, height: 8, bgcolor: "error.main", borderRadius: "50%" }} />
+            </IconButton>
+            <Avatar src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop" sx={{ width: 32, height: 32 }} />
+          </Stack>
+        </Stack>
+      </Box>
 
-      {/* Welcome Section */}
-      <div className="px-4 py-6 bg-white">
-        <h1 className="text-xl font-semibold text-gray-900 mb-1">Welcome back, Michael!</h1>
-        <p className="text-sm text-gray-500">Here's what's happening with your enterprise today.</p>
-      </div>
+      <Box sx={{ px: 2, py: 3, bgcolor: "common.white" }}>
+        <Typography variant="h6" fontWeight={700}>
+          Welcome back, Michael!
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          Here's what's happening with your enterprise today.
+        </Typography>
+      </Box>
 
-      {/* System Alert */}
-      <div className="mx-4 my-4 bg-orange-50 border-l-4 border-orange-500 rounded-lg p-4">
-        <div className="flex gap-2">
-          <svg className="w-5 h-5 text-orange-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-            <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-          </svg>
-          <div className="flex-1 min-w-0">
-            <h3 className="text-sm font-semibold text-orange-900 mb-1">System Maintenance Scheduled</h3>
-            <p className="text-xs text-orange-800 mb-2">
-              Scheduled maintenance and secure on Sunday, January 28, 2024 From 2:00 AM EST to 8:00 AM EST...
-            </p>
-            <div className="flex gap-2">
-              <button className="px-3 py-1.5 bg-white text-orange-700 border border-orange-300 rounded text-xs font-medium">
+      <Paper variant="outlined" sx={{ mx: 2, my: 2, p: 2, borderLeft: "4px solid", borderColor: "warning.main", bgcolor: "warning.light" }}>
+        <Stack direction="row" spacing={1.5} alignItems="flex-start">
+          <AlertTriangle size={18} />
+          <Box>
+            <Typography fontWeight={700}>System Maintenance Scheduled</Typography>
+            <Typography variant="body2" color="text.secondary">
+              Scheduled maintenance on Sunday, January 28, 2024 from 2:00 AM EST to 8:00 AM EST...
+            </Typography>
+            <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
+              <Button size="small" variant="outlined">
                 View Details
-              </button>
-              <button className="px-3 py-1.5 text-orange-700 text-xs font-medium">
+              </Button>
+              <Button size="small" variant="text">
                 Dismiss
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+              </Button>
+            </Stack>
+          </Box>
+        </Stack>
+      </Paper>
 
-      {/* Info Alerts */}
-      <div className="mx-4 mb-4 space-y-3">
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
-          <div className="flex gap-2">
-            <div className="w-6 h-6 bg-blue-100 rounded flex items-center justify-center flex-shrink-0">
-              <CheckCircle className="w-4 h-4 text-blue-600" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <h4 className="text-sm font-semibold text-blue-900">New Feature Available</h4>
-              <p className="text-xs text-blue-800 mt-0.5">Analytics Hub now includes predictive services!</p>
-            </div>
-            <button className="text-blue-600"><svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" /></svg></button>
-          </div>
-        </div>
+      <Stack spacing={2} sx={{ mx: 2, mb: 2 }}>
+        {[
+          { title: "New Feature Available", desc: "Analytics Hub now includes predictive services!", color: "info.light" },
+          { title: "Access Request Approved", desc: "Your request for CRM Platform admin access has been approved", color: "success.light" },
+        ].map((alert) => (
+          <Paper key={alert.title} variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: alert.color }}>
+            <Stack direction="row" spacing={1.5} alignItems="center">
+              <CheckCircle size={16} />
+              <Box>
+                <Typography fontWeight={600}>{alert.title}</Typography>
+                <Typography variant="caption" color="text.secondary">
+                  {alert.desc}
+                </Typography>
+              </Box>
+            </Stack>
+          </Paper>
+        ))}
+      </Stack>
 
-        <div className="bg-green-50 border border-green-200 rounded-lg p-3">
-          <div className="flex gap-2">
-            <div className="w-6 h-6 bg-green-100 rounded flex items-center justify-center flex-shrink-0">
-              <CheckCircle className="w-4 h-4 text-green-600" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <h4 className="text-sm font-semibold text-green-900">Access Request Approved</h4>
-              <p className="text-xs text-green-800 mt-0.5">Your request for CRM Platform admin access has been approved</p>
-            </div>
-            <button className="text-green-600"><svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" /></svg></button>
-          </div>
-        </div>
-      </div>
+      <Box sx={{ px: 2, mb: 2 }}>
+        <Grid container spacing={2}>
+          {[
+            { label: "Active Users", value: "2,847", icon: Users, chip: "+12%", color: "success" },
+            { label: "Active Products", value: "6", icon: Activity, chip: "-8%", color: "error" },
+            { label: "Open Tickets", value: "142", icon: FileText, chip: "+24%", color: "success" },
+            { label: "System Uptime", value: "98.7%", icon: CheckCircle, chip: "+5%", color: "success" },
+          ].map((stat) => {
+            const Icon = stat.icon;
+            return (
+              <Grid item xs={6} key={stat.label}>
+                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
+                  <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+                    <Icon size={16} />
+                    <Chip label={stat.chip} size="small" color={stat.color as any} />
+                  </Stack>
+                  <Typography variant="h6" fontWeight={700}>
+                    {stat.value}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    {stat.label}
+                  </Typography>
+                </Paper>
+              </Grid>
+            );
+          })}
+        </Grid>
+      </Box>
 
-      {/* Metrics Grid */}
-      <div className="px-4 mb-4">
-        <div className="grid grid-cols-2 gap-3">
-          <div className="bg-white border border-gray-200 rounded-lg p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <Users className="w-4 h-4 text-blue-600" />
-              <span className="text-xs bg-green-100 text-green-700 px-1.5 py-0.5 rounded">+12%</span>
-            </div>
-            <div className="text-2xl font-semibold text-gray-900 mb-0.5">2,847</div>
-            <div className="text-xs text-gray-500">Active Users</div>
-          </div>
+      <Box sx={{ px: 2, mb: 2 }}>
+        <Typography fontWeight={700} sx={{ mb: 1 }}>
+          Quick Actions
+        </Typography>
+        <Grid container spacing={2}>
+          {[
+            { label: "Add User", icon: UserPlus },
+            { label: "Generate Report", icon: FileText },
+            { label: "Manage Access", icon: Shield },
+            { label: "Create Ticket", icon: FileText },
+            { label: "Schedule Event", icon: Calendar },
+            { label: "System Config", icon: SettingsIcon },
+          ].map((action) => {
+            const Icon = action.icon;
+            return (
+              <Grid item xs={4} key={action.label}>
+                <Paper variant="outlined" sx={{ p: 1.5, borderRadius: 2, textAlign: "center" }}>
+                  <Icon size={18} />
+                  <Typography variant="caption" sx={{ mt: 0.5, display: "block" }}>
+                    {action.label}
+                  </Typography>
+                </Paper>
+              </Grid>
+            );
+          })}
+        </Grid>
+      </Box>
 
-          <div className="bg-white border border-gray-200 rounded-lg p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <Activity className="w-4 h-4 text-purple-600" />
-              <span className="text-xs bg-red-100 text-red-700 px-1.5 py-0.5 rounded">-8%</span>
-            </div>
-            <div className="text-2xl font-semibold text-gray-900 mb-0.5">6</div>
-            <div className="text-xs text-gray-500">Active Products</div>
-          </div>
+      <Box sx={{ px: 2, pb: 10 }}>
+        <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1 }}>
+          <Typography fontWeight={700}>Recent Activity</Typography>
+          <Button size="small">View All</Button>
+        </Stack>
+        <Paper variant="outlined" sx={{ borderRadius: 2 }}>
+          {[
+            { title: "New user registered", desc: "Sarah Johnson joined Tenant: Acme Corp", time: "2 minutes ago", icon: Users },
+            { title: "Access request approved", desc: "Jane Doe got HRM admin access to Karnovate Hub", time: "15 minutes ago", icon: Shield },
+          ].map((activity) => {
+            const Icon = activity.icon;
+            return (
+              <Box key={activity.title} sx={{ p: 2, borderBottom: "1px solid", borderColor: "grey.200" }}>
+                <Stack direction="row" spacing={1.5}>
+                  <Box sx={{ width: 32, height: 32, bgcolor: "primary.light", borderRadius: 2, display: "grid", placeItems: "center" }}>
+                    <Icon size={16} />
+                  </Box>
+                  <Box>
+                    <Typography variant="body2" fontWeight={600}>
+                      {activity.title}
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      {activity.desc}
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+                      {activity.time}
+                    </Typography>
+                  </Box>
+                </Stack>
+              </Box>
+            );
+          })}
+        </Paper>
+      </Box>
 
-          <div className="bg-white border border-gray-200 rounded-lg p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <FileText className="w-4 h-4 text-orange-600" />
-              <span className="text-xs bg-green-100 text-green-700 px-1.5 py-0.5 rounded">+24%</span>
-            </div>
-            <div className="text-2xl font-semibold text-gray-900 mb-0.5">142</div>
-            <div className="text-xs text-gray-500">Open Tickets</div>
-          </div>
-
-          <div className="bg-white border border-gray-200 rounded-lg p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <CheckCircle className="w-4 h-4 text-green-600" />
-              <span className="text-xs bg-green-100 text-green-700 px-1.5 py-0.5 rounded">+5%</span>
-            </div>
-            <div className="text-2xl font-semibold text-gray-900 mb-0.5">98.7%</div>
-            <div className="text-xs text-gray-500">System Uptime</div>
-          </div>
-        </div>
-      </div>
-
-      {/* Quick Actions */}
-      <div className="px-4 mb-4">
-        <h2 className="font-semibold text-gray-900 mb-3">Quick Actions</h2>
-        <div className="grid grid-cols-3 gap-3">
-          <button className="bg-white border border-gray-200 rounded-lg p-3 flex flex-col items-center gap-2 hover:bg-gray-50">
-            <UserPlus className="w-6 h-6 text-blue-600" />
-            <span className="text-xs text-gray-700 text-center">Add User</span>
-          </button>
-          <button className="bg-white border border-gray-200 rounded-lg p-3 flex flex-col items-center gap-2 hover:bg-gray-50">
-            <FileText className="w-6 h-6 text-green-600" />
-            <span className="text-xs text-gray-700 text-center">Generate Report</span>
-          </button>
-          <button className="bg-white border border-gray-200 rounded-lg p-3 flex flex-col items-center gap-2 hover:bg-gray-50">
-            <Shield className="w-6 h-6 text-purple-600" />
-            <span className="text-xs text-gray-700 text-center">Manage Access</span>
-          </button>
-          <button className="bg-white border border-gray-200 rounded-lg p-3 flex flex-col items-center gap-2 hover:bg-gray-50">
-            <FileText className="w-6 h-6 text-orange-600" />
-            <span className="text-xs text-gray-700 text-center">Create Ticket</span>
-          </button>
-          <button className="bg-white border border-gray-200 rounded-lg p-3 flex flex-col items-center gap-2 hover:bg-gray-50">
-            <Calendar className="w-6 h-6 text-indigo-600" />
-            <span className="text-xs text-gray-700 text-center">Schedule Event</span>
-          </button>
-          <button className="bg-white border border-gray-200 rounded-lg p-3 flex flex-col items-center gap-2 hover:bg-gray-50">
-            <SettingsIcon className="w-6 h-6 text-gray-600" />
-            <span className="text-xs text-gray-700 text-center">System Config</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Recent Activity */}
-      <div className="px-4 pb-20">
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="font-semibold text-gray-900">Recent Activity</h2>
-          <button className="text-sm text-blue-600">View All</button>
-        </div>
-        <div className="bg-white border border-gray-200 rounded-lg divide-y">
-          <div className="p-3 flex gap-3">
-            <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-              <Users className="w-4 h-4 text-blue-600" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <h4 className="text-sm font-semibold text-gray-900">New user registered</h4>
-              <p className="text-xs text-gray-600 mt-0.5">Sarah Johnson joined Tenant: Acme Corp</p>
-              <p className="text-xs text-gray-500 mt-1">2 minutes ago</p>
-            </div>
-          </div>
-          <div className="p-3 flex gap-3">
-            <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-              <Shield className="w-4 h-4 text-green-600" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <h4 className="text-sm font-semibold text-gray-900">Access request approved</h4>
-              <p className="text-xs text-gray-600 mt-0.5">Jane Doe got HRM admin access to Karnovate Hub</p>
-              <p className="text-xs text-gray-500 mt-1">15 minutes ago</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Nav */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t">
-        <div className="grid grid-cols-4 gap-1 p-2">
-          <button className="flex flex-col items-center gap-1 py-2 text-blue-600">
-            <Activity className="w-5 h-5" />
-            <span className="text-xs">Dashboard</span>
-          </button>
-          <button className="flex flex-col items-center gap-1 py-2 text-gray-500">
-            <Search className="w-5 h-5" />
-            <span className="text-xs">Search</span>
-          </button>
-          <button className="flex flex-col items-center gap-1 py-2 text-gray-500">
-            <Zap className="w-5 h-5" />
-            <span className="text-xs">Quick Access</span>
-          </button>
-          <button className="flex flex-col items-center gap-1 py-2 text-gray-500">
-            <SettingsIcon className="w-5 h-5" />
-            <span className="text-xs">Settings</span>
-          </button>
-        </div>
-      </div>
-    </div>
+      <Paper sx={{ position: "fixed", bottom: 0, left: 0, right: 0, borderTop: "1px solid", borderColor: "grey.200" }}>
+        <Grid container>
+          {[
+            { label: "Dashboard", icon: Activity, active: true },
+            { label: "Search", icon: Search },
+            { label: "Quick Access", icon: Zap },
+            { label: "Settings", icon: SettingsIcon },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <Grid item xs={3} key={item.label}>
+                <Stack alignItems="center" spacing={0.5} sx={{ py: 1.5, color: item.active ? "primary.main" : "text.secondary" }}>
+                  <Icon size={18} />
+                  <Typography variant="caption">{item.label}</Typography>
+                </Stack>
+              </Grid>
+            );
+          })}
+        </Grid>
+      </Paper>
+    </Box>
   );
 }

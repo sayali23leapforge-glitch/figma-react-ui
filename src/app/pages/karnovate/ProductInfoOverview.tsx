@@ -1,17 +1,24 @@
 import { Shield } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Input } from "../../components/ui/input";
-import { Label } from "../../components/ui/label";
-import { Textarea } from "../../components/ui/textarea";
-import { Link } from "react-router";
 import {
+  Badge,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  FormControl,
+  InputLabel,
+  Link,
+  MenuItem,
   Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../components/ui/select";
+  Stack,
+  Tab,
+  Tabs,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
 
 export function ProductInfoOverview() {
   const tabs = [
@@ -30,153 +37,128 @@ export function ProductInfoOverview() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Product Access Management</h1>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/products" className="hover:text-gray-700">Products</Link>
-              <span>/</span>
-              <span className="text-gray-900">Access Management</span>
-            </nav>
-          </div>
-          <div className="flex gap-2">
-            <Badge className="bg-red-100 text-red-700">
-              <div className="w-2 h-2 bg-red-600 rounded-full mr-2" />
-              3
-            </Badge>
-            <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-              + New Product
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F9FAFB" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h4" fontWeight={700} color="#111827">
+              Product Access Management
+            </Typography>
+            <Breadcrumbs sx={{ mt: 1, color: "#6B7280" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Link component={RouterLink} to="/karnovate/products" underline="hover" color="inherit">
+                Products
+              </Link>
+              <Typography color="#111827">Access Management</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Badge badgeContent={3} color="error" />
+            <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
+              New Product
             </Button>
-          </div>
-        </div>
-      </div>
+          </Stack>
+        </Stack>
+      </Box>
 
-      <div className="p-8">
-        {/* Product Header */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="bg-blue-600 p-4 rounded-xl">
-                <Shield className="w-8 h-8 text-white" />
-              </div>
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900">IAM Security Suite</h2>
-                <p className="text-gray-600">Identity and Access Management Platform for enterprise security</p>
-                <div className="flex items-center gap-3 mt-2">
-                  <Badge className="bg-green-100 text-green-700">Active</Badge>
-                  <span className="text-sm text-gray-600">Version 2.1.0</span>
-                  <span className="text-sm text-gray-600">•</span>
-                  <span className="text-sm text-gray-600">247 Users</span>
-                </div>
-              </div>
-            </div>
-            <div className="flex gap-2">
-              <Button variant="outline">
-                Configure
-              </Button>
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white">
-                Save Changes
-              </Button>
-            </div>
-          </div>
-        </div>
+      <Box sx={{ px: 4, py: 4 }}>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems={{ md: "center" }} justifyContent="space-between">
+              <Stack direction="row" spacing={3} alignItems="center">
+                <Box sx={{ bgcolor: "#2563EB", p: 2, borderRadius: 3 }}>
+                  <Shield size={28} color="#FFFFFF" />
+                </Box>
+                <Box>
+                  <Typography variant="h5" fontWeight={700} color="#111827">
+                    IAM Security Suite
+                  </Typography>
+                  <Typography variant="body2" color="#6B7280">
+                    Identity and Access Management Platform for enterprise security
+                  </Typography>
+                  <Stack direction="row" spacing={2} sx={{ mt: 1 }}>
+                    <Chip label="Active" size="small" sx={{ bgcolor: "#DCFCE7", color: "#166534", fontWeight: 600 }} />
+                    <Typography variant="body2" color="#6B7280">
+                      Version 2.1.0
+                    </Typography>
+                    <Typography variant="body2" color="#6B7280">
+                      247 Users
+                    </Typography>
+                  </Stack>
+                </Box>
+              </Stack>
+              <Stack direction="row" spacing={2}>
+                <Button variant="outlined">Configure</Button>
+                <Button variant="contained" sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }}>
+                  Save Changes
+                </Button>
+              </Stack>
+            </Stack>
+          </CardContent>
+        </Card>
 
-        {/* Tabs */}
-        <div className="bg-white rounded-t-xl shadow-sm border border-gray-200 border-b-0">
-          <div className="flex items-center gap-1 px-6">
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <Tabs value="overview" sx={{ px: 2, borderBottom: "1px solid #E5E7EB" }}>
             {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                className={`px-4 py-3 text-sm font-medium transition-colors ${
-                  tab.active
-                    ? "text-blue-600 border-b-2 border-blue-600"
-                    : "text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                {tab.label}
-              </button>
+              <Tab key={tab.id} value={tab.id} label={tab.label} />
             ))}
-          </div>
-        </div>
-
-        {/* Content */}
-        <div className="bg-white rounded-b-xl shadow-sm border border-gray-200 p-6">
-          <div className="grid grid-cols-3 gap-6">
-            {/* Product Information */}
-            <div className="col-span-2">
-              <h3 className="text-lg font-semibold text-gray-900 mb-6">Product Information</h3>
-              
-              <div className="space-y-6">
-                <div>
-                  <Label className="text-sm font-medium text-gray-700 mb-2 block">Product Name</Label>
-                  <Input defaultValue="IAM Security Suite" />
-                </div>
-
-                <div>
-                  <Label className="text-sm font-medium text-gray-700 mb-2 block">Description</Label>
-                  <Textarea 
-                    rows={4}
+          </Tabs>
+          <CardContent>
+            <Stack direction={{ xs: "column", lg: "row" }} spacing={3}>
+              <Box sx={{ flex: 2 }}>
+                <Typography variant="h6" fontWeight={600} color="#111827" sx={{ mb: 3 }}>
+                  Product Information
+                </Typography>
+                <Stack spacing={3}>
+                  <TextField label="Product Name" defaultValue="IAM Security Suite" fullWidth />
+                  <TextField
+                    label="Description"
                     defaultValue="Identity and Access Management Platform for enterprise security"
-                    className="resize-none"
+                    multiline
+                    rows={4}
+                    fullWidth
                   />
-                </div>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
+                    <TextField label="Version" defaultValue="2.1.0" fullWidth />
+                    <FormControl fullWidth>
+                      <InputLabel>Status</InputLabel>
+                      <Select label="Status" defaultValue="active">
+                        <MenuItem value="active">Active</MenuItem>
+                        <MenuItem value="inactive">Inactive</MenuItem>
+                      </Select>
+                    </FormControl>
+                  </Stack>
+                </Stack>
+              </Box>
 
-                <div className="grid grid-cols-2 gap-6">
-                  <div>
-                    <Label className="text-sm font-medium text-gray-700 mb-2 block">Version</Label>
-                    <Input defaultValue="2.1.0" />
-                  </div>
-
-                  <div>
-                    <Label className="text-sm font-medium text-gray-700 mb-2 block">Status</Label>
-                    <Select defaultValue="active">
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="active">Active</SelectItem>
-                        <SelectItem value="inactive">Inactive</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Usage Statistics */}
-            <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-6">Usage Statistics</h3>
-              
-              <div className="space-y-4">
-                <div className="bg-blue-50 rounded-lg p-4">
-                  <p className="text-sm text-gray-600 mb-1">Total Users</p>
-                  <p className="text-3xl font-bold text-gray-900">{usageStats.totalUsers}</p>
-                </div>
-
-                <div className="bg-green-50 rounded-lg p-4">
-                  <p className="text-sm text-gray-600 mb-1">Active Sessions</p>
-                  <p className="text-3xl font-bold text-gray-900">{usageStats.activeSessions}</p>
-                </div>
-
-                <div className="bg-purple-50 rounded-lg p-4">
-                  <p className="text-sm text-gray-600 mb-1">Roles Assigned</p>
-                  <p className="text-3xl font-bold text-gray-900">{usageStats.rolesAssigned}</p>
-                </div>
-
-                <div className="bg-orange-50 rounded-lg p-4">
-                  <p className="text-sm text-gray-600 mb-1">Features Enabled</p>
-                  <p className="text-3xl font-bold text-gray-900">{usageStats.featuresEnabled}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+              <Box sx={{ flex: 1 }}>
+                <Typography variant="h6" fontWeight={600} color="#111827" sx={{ mb: 3 }}>
+                  Usage Statistics
+                </Typography>
+                <Stack spacing={2}>
+                  {[
+                    { label: "Total Users", value: usageStats.totalUsers, color: "#EFF6FF" },
+                    { label: "Active Sessions", value: usageStats.activeSessions, color: "#ECFDF3" },
+                    { label: "Roles Assigned", value: usageStats.rolesAssigned, color: "#F5F3FF" },
+                    { label: "Features Enabled", value: usageStats.featuresEnabled, color: "#FFF7ED" },
+                  ].map((stat) => (
+                    <Box key={stat.label} sx={{ bgcolor: stat.color, p: 2, borderRadius: 2 }}>
+                      <Typography variant="body2" color="#6B7280">
+                        {stat.label}
+                      </Typography>
+                      <Typography variant="h4" fontWeight={700} color="#111827">
+                        {stat.value}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Stack>
+              </Box>
+            </Stack>
+          </CardContent>
+        </Card>
+      </Box>
+    </Box>
   );
 }

@@ -1,345 +1,310 @@
-import { Shield, Users, Building2, TrendingUp, DollarSign, Eye, Filter, Download } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Link } from "react-router";
+import { Link as RouterLink } from "react-router";
+import {
+  Box,
+  Stack,
+  Typography,
+  Card,
+  Button,
+  Chip,
+  TextField,
+  MenuItem,
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
+  Avatar,
+  IconButton,
+  Link,
+} from "@mui/material";
+import { Shield, Users, Building2, TrendingUp, DollarSign, Eye, Filter, Download, Search, MoreVertical } from "lucide-react";
 
 export function TenantsOverviewDashboard() {
   const stats = [
     {
       icon: Building2,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
       label: "Total Tenants",
       value: "8",
       change: "+2 this month",
-      changeColor: "text-green-600",
+      changeColor: "success.main",
     },
     {
       icon: TrendingUp,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
       label: "Active Tenants",
       value: "7",
       change: "87.5% active",
-      changeColor: "text-green-600",
+      changeColor: "success.main",
     },
     {
       icon: Users,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
       label: "Total Users",
       value: "1,247",
       change: "Across all tenants",
-      changeColor: "text-gray-600",
+      changeColor: "text.secondary",
     },
     {
       icon: DollarSign,
-      iconBg: "bg-yellow-100",
-      iconColor: "text-yellow-600",
       label: "Monthly Revenue",
       value: "$12.4K",
       change: "+18% growth",
-      changeColor: "text-green-600",
+      changeColor: "success.main",
     },
   ];
 
   const tenants = [
     {
       initials: "AC",
-      initialsColor: "bg-blue-600",
+      initialsColor: "#2563eb",
       name: "Acme Corporation",
       domain: "acme.karnovate.com",
       plan: "Enterprise",
-      planColor: "bg-purple-100 text-purple-700",
+      planColor: "secondary",
       users: 247,
       revenue: "$2,990/mo",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "success",
       created: "Jan 15, 2024",
     },
     {
       initials: "TC",
-      initialsColor: "bg-teal-600",
+      initialsColor: "#0f766e",
       name: "TechCorp Solutions",
       domain: "techcorp.karnovate.com",
       plan: "Professional",
-      planColor: "bg-blue-100 text-blue-700",
+      planColor: "primary",
       users: 89,
       revenue: "$1,290/mo",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "success",
       created: "Dec 8, 2023",
     },
     {
       initials: "SI",
-      initialsColor: "bg-orange-600",
+      initialsColor: "#f97316",
       name: "StartupInc",
       domain: "startup.karnovate.com",
       plan: "Starter",
-      planColor: "bg-gray-100 text-gray-700",
+      planColor: "default",
       users: 12,
       revenue: "$290/mo",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "success",
       created: "Feb 2, 2024",
     },
     {
       initials: "DL",
-      initialsColor: "bg-pink-600",
+      initialsColor: "#db2777",
       name: "DigitalLogic Ltd",
       domain: "digitallogic.karnovate.com",
       plan: "Professional",
-      planColor: "bg-blue-100 text-blue-700",
+      planColor: "primary",
       users: 156,
       revenue: "$1,890/mo",
       status: "Suspended",
-      statusColor: "bg-yellow-100 text-yellow-700",
+      statusColor: "warning",
       created: "Nov 20, 2023",
     },
     {
       initials: "IS",
-      initialsColor: "bg-indigo-600",
+      initialsColor: "#4f46e5",
       name: "InnovateSoft",
       domain: "innovate.karnovate.com",
       plan: "Enterprise",
-      planColor: "bg-purple-100 text-purple-700",
+      planColor: "secondary",
       users: 342,
       revenue: "$3,490/mo",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "success",
       created: "Oct 5, 2023",
     },
     {
       initials: "CW",
-      initialsColor: "bg-cyan-600",
+      initialsColor: "#0891b2",
       name: "CloudWorks",
       domain: "cloudworks.karnovate.com",
       plan: "Starter",
-      planColor: "bg-gray-100 text-gray-700",
+      planColor: "default",
       users: 8,
       revenue: "$190/mo",
       status: "Active",
-      statusColor: "bg-green-100 text-green-700",
+      statusColor: "success",
       created: "Jan 28, 2024",
     },
   ];
 
   return (
-    <div className="flex h-screen bg-gray-50">
-      {/* Sidebar */}
-      <div className="w-64 bg-slate-900 text-white flex flex-col">
-        <div className="p-4 border-b border-slate-800">
-          <div className="flex items-center gap-3">
-            <div className="bg-orange-500 p-2 rounded-lg">
-              <Shield className="w-5 h-5" />
-            </div>
-            <div>
-              <h1 className="font-bold">Karnovate</h1>
-              <p className="text-xs text-slate-400">Enterprise Suite</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 mt-3">
-            <div className="w-2 h-2 bg-green-500 rounded-full" />
-            <span className="text-xs text-green-400">Production</span>
-          </div>
-        </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f5f7fb" }}>
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "divider" }}>
+        <Stack
+          direction={{ xs: "column", md: "row" }}
+          spacing={2}
+          alignItems={{ xs: "flex-start", md: "center" }}
+          justifyContent="space-between"
+          sx={{ px: { xs: 3, md: 8 }, py: 3 }}
+        >
+          <Box>
+            <Typography variant="h5" fontWeight={700} color="text.primary">
+              Tenants
+            </Typography>
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1, color: "text.secondary" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Typography variant="body2">/</Typography>
+              <Link component={RouterLink} to="/karnovate/iam" underline="hover" color="inherit">
+                IAM
+              </Link>
+              <Typography variant="body2">/</Typography>
+              <Typography variant="body2" color="text.primary">
+                Tenants
+              </Typography>
+            </Stack>
+          </Box>
+          <Stack direction="row" spacing={2}>
+            <Button variant="outlined" startIcon={<Download size={16} />}>
+              Export Data
+            </Button>
+            <Button variant="contained">Add Tenant</Button>
+          </Stack>
+        </Stack>
+      </Box>
 
-        <div className="p-4 border-b border-slate-800">
-          <div className="flex items-center gap-2">
-            <div className="bg-blue-600 p-2 rounded-full">
-              <Users className="w-4 h-4" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold">IAM Admin</p>
-              <p className="text-xs text-slate-400">Identity & Access</p>
-            </div>
-          </div>
-        </div>
+      <Box sx={{ px: { xs: 3, md: 8 }, py: 4 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ mb: 3 }}>
+          {stats.map((stat) => {
+            const Icon = stat.icon;
+            return (
+              <Card key={stat.label} sx={{ p: 3, flex: 1 }}>
+                <Box
+                  sx={{
+                    width: 48,
+                    height: 48,
+                    borderRadius: 2,
+                    bgcolor: "grey.100",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Icon size={22} />
+                </Box>
+                <Typography variant="h4" fontWeight={700} color="text.primary" sx={{ mt: 2 }}>
+                  {stat.value}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {stat.label}
+                </Typography>
+                <Typography variant="caption" color={stat.changeColor} sx={{ mt: 1, display: "block" }}>
+                  {stat.change}
+                </Typography>
+              </Card>
+            );
+          })}
+        </Stack>
 
-        <nav className="flex-1 p-4 space-y-1">
-          <Link
-            to="/karnovate"
-            className="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"
-          >
-            <span className="text-lg">📊</span>
-            <span className="text-sm">Dashboard</span>
-            <Badge className="ml-auto bg-orange-500 text-white">12</Badge>
-          </Link>
+        <Card sx={{ p: 3, mb: 3 }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "stretch", md: "center" }}>
+            <TextField
+              fullWidth
+              placeholder="Search tenants..."
+              InputProps={{
+                startAdornment: (
+                  <Box sx={{ mr: 1.5, display: "flex", alignItems: "center" }}>
+                    <Search size={18} />
+                  </Box>
+                ),
+              }}
+            />
+            <TextField select defaultValue="all-status" sx={{ minWidth: 160 }}>
+              <MenuItem value="all-status">All Status</MenuItem>
+              <MenuItem value="active">Active</MenuItem>
+              <MenuItem value="suspended">Suspended</MenuItem>
+            </TextField>
+            <TextField select defaultValue="all-plans" sx={{ minWidth: 160 }}>
+              <MenuItem value="all-plans">All Plans</MenuItem>
+              <MenuItem value="enterprise">Enterprise</MenuItem>
+              <MenuItem value="professional">Professional</MenuItem>
+              <MenuItem value="starter">Starter</MenuItem>
+            </TextField>
+            <Button variant="outlined" startIcon={<Filter size={16} />}>
+              More Filters
+            </Button>
+            <Button variant="outlined" startIcon={<Download size={16} />}>
+              Export
+            </Button>
+          </Stack>
+        </Card>
 
-          <div className="pt-4">
-            <p className="text-xs text-slate-500 uppercase px-3 mb-2">Core Management</p>
-            <Link
-              to="/karnovate/tenants"
-              className="flex items-center gap-3 px-3 py-2 rounded-lg bg-orange-500 text-white"
-            >
-              <Building2 className="w-4 h-4" />
-              <span className="text-sm">Tenants</span>
-              <Badge className="ml-auto bg-orange-600 text-white">8</Badge>
-            </Link>
-            <Link
-              to="/karnovate/users"
-              className="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"
-            >
-              <Users className="w-4 h-4" />
-              <span className="text-sm">Users</span>
-              <Badge className="ml-auto bg-slate-700 text-white">247</Badge>
-            </Link>
-          </div>
-        </nav>
-
-        <div className="p-4 border-t border-slate-800">
-          <div className="flex items-center gap-3">
-            <Avatar className="w-10 h-10">
-              <AvatarImage src="https://i.pravatar.cc/150?img=33" />
-              <AvatarFallback>MC</AvatarFallback>
-            </Avatar>
-            <div>
-              <p className="text-sm font-semibold">Michael Chen</p>
-              <p className="text-xs text-slate-400">Super Admin</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Header */}
-        <div className="bg-white border-b border-gray-200 px-8 py-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">Tenants</h1>
-              <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-                <Link to="/karnovate" className="text-blue-600 hover:text-blue-700">Home</Link>
-                <span>/</span>
-                <Link to="/karnovate/iam" className="text-blue-600 hover:text-blue-700">IAM</Link>
-                <span>/</span>
-                <span className="text-gray-900">Tenants</span>
-              </nav>
-            </div>
-            <div className="flex items-center gap-3">
-              <Button variant="outline">Export Data</Button>
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white">
-                + Add Tenant
-              </Button>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex-1 overflow-auto p-8">
-          {/* Stats Cards */}
-          <div className="grid grid-cols-4 gap-6 mb-6">
-            {stats.map((stat, index) => {
-              const Icon = stat.icon;
-              return (
-                <div key={index} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className={`${stat.iconBg} p-3 rounded-lg`}>
-                      <Icon className={`w-6 h-6 ${stat.iconColor}`} />
-                    </div>
-                  </div>
-                  <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
-                  <p className="text-sm text-gray-600 mt-1">{stat.label}</p>
-                  <p className={`text-xs ${stat.changeColor} mt-2`}>{stat.change}</p>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Search and Filters */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
-            <div className="flex items-center gap-4">
-              <div className="flex-1 relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
-                <input
-                  type="text"
-                  placeholder="Search tenants..."
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
-              </div>
-              <select className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                <option>All Status</option>
-                <option>Active</option>
-                <option>Suspended</option>
-              </select>
-              <select className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                <option>All Plans</option>
-                <option>Enterprise</option>
-                <option>Professional</option>
-                <option>Starter</option>
-              </select>
-              <Button variant="outline">
-                <Filter className="w-4 h-4 mr-2" />
-                More Filters
-              </Button>
-              <Button variant="outline">
-                <Download className="w-4 h-4 mr-2" />
-                Export
-              </Button>
-            </div>
-          </div>
-
-          {/* Tenants Table */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-            <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
-                <tr>
-                  <th className="text-left py-3 px-6 text-xs font-medium text-gray-700 uppercase">Tenant</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-700 uppercase">Plan</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-700 uppercase">Users</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-700 uppercase">Revenue</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-700 uppercase">Status</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-700 uppercase">Created</th>
-                  <th className="text-left py-3 px-4 text-xs font-medium text-gray-700 uppercase">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {tenants.map((tenant, index) => (
-                  <tr key={index} className="border-t border-gray-200 hover:bg-gray-50">
-                    <td className="py-4 px-6">
-                      <div className="flex items-center gap-3">
-                        <div className={`${tenant.initialsColor} w-10 h-10 rounded-lg flex items-center justify-center`}>
-                          <span className="text-white font-bold text-sm">{tenant.initials}</span>
-                        </div>
-                        <div>
-                          <p className="font-medium text-gray-900">{tenant.name}</p>
-                          <p className="text-sm text-gray-600">{tenant.domain}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-4 px-4">
-                      <Badge className={tenant.planColor}>{tenant.plan}</Badge>
-                    </td>
-                    <td className="py-4 px-4">
-                      <span className="text-sm text-gray-900">{tenant.users}</span>
-                    </td>
-                    <td className="py-4 px-4">
-                      <span className="text-sm font-semibold text-gray-900">{tenant.revenue}</span>
-                    </td>
-                    <td className="py-4 px-4">
-                      <Badge className={tenant.statusColor}>
-                        <span className="mr-1">●</span>
-                        {tenant.status}
-                      </Badge>
-                    </td>
-                    <td className="py-4 px-4">
-                      <span className="text-sm text-gray-900">{tenant.created}</span>
-                    </td>
-                    <td className="py-4 px-4">
-                      <div className="flex items-center gap-2">
-                        <Button variant="ghost" size="sm">
-                          <Eye className="w-4 h-4" />
-                        </Button>
-                        <Button variant="ghost" size="sm">⋮</Button>
-                      </div>
-                    </td>
-                  </tr>
+        <Card sx={{ overflow: "hidden" }}>
+          <Box sx={{ overflowX: "auto" }}>
+            <Table>
+              <TableHead sx={{ bgcolor: "grey.50" }}>
+                <TableRow>
+                  <TableCell>Tenant</TableCell>
+                  <TableCell>Plan</TableCell>
+                  <TableCell>Users</TableCell>
+                  <TableCell>Revenue</TableCell>
+                  <TableCell>Status</TableCell>
+                  <TableCell>Created</TableCell>
+                  <TableCell>Actions</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {tenants.map((tenant) => (
+                  <TableRow key={tenant.name} hover>
+                    <TableCell>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Avatar sx={{ bgcolor: tenant.initialsColor, borderRadius: 2, fontWeight: 700 }}>
+                          {tenant.initials}
+                        </Avatar>
+                        <Box>
+                          <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                            {tenant.name}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            {tenant.domain}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    </TableCell>
+                    <TableCell>
+                      <Chip label={tenant.plan} size="small" color={tenant.planColor as any} variant="outlined" />
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2" color="text.primary">
+                        {tenant.users}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                        {tenant.revenue}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Chip label={tenant.status} size="small" color={tenant.statusColor as any} />
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2" color="text.primary">
+                        {tenant.created}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={1}>
+                        <IconButton size="small">
+                          <Eye size={16} />
+                        </IconButton>
+                        <IconButton size="small">
+                          <MoreVertical size={16} />
+                        </IconButton>
+                      </Stack>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
+              </TableBody>
+            </Table>
+          </Box>
+        </Card>
+      </Box>
+    </Box>
   );
 }

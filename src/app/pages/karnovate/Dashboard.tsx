@@ -1,5 +1,17 @@
-import { Users, Building2, Shield, Activity, TrendingUp, ArrowRight } from "lucide-react";
-import { Link } from "react-router";
+import { Users, Building2, Shield, Activity, ArrowRight } from "lucide-react";
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  Grid,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
 
 export function KarnovateDashboard() {
   const stats = [
@@ -8,28 +20,28 @@ export function KarnovateDashboard() {
       value: "12",
       change: "+2 this month",
       icon: Building2,
-      color: "bg-blue-500",
+      color: "primary.main",
     },
     {
       label: "Active Users",
       value: "247",
       change: "+15 this week",
       icon: Users,
-      color: "bg-green-500",
+      color: "success.main",
     },
     {
       label: "Security Score",
       value: "98%",
       change: "+2% improved",
       icon: Shield,
-      color: "bg-purple-500",
+      color: "secondary.main",
     },
     {
       label: "API Requests",
       value: "1.2M",
       change: "+12% today",
       icon: Activity,
-      color: "bg-orange-500",
+      color: "warning.main",
     },
   ];
 
@@ -79,137 +91,232 @@ export function KarnovateDashboard() {
   ];
 
   return (
-    <div className="p-6">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">IAM Dashboard</h1>
-        <p className="text-gray-500">Identity & Access Management Overview</p>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Box sx={{ mb: 3 }}>
+        <Typography variant="h4" fontWeight={700} color="text.primary">
+          IAM Dashboard
+        </Typography>
+        <Typography color="text.secondary">Identity & Access Management Overview</Typography>
+      </Box>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <Grid container spacing={3} sx={{ mb: 4 }}>
         {stats.map((stat) => (
-          <div key={stat.label} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-start justify-between mb-4">
-              <div className={`${stat.color} w-12 h-12 rounded-lg flex items-center justify-center`}>
-                <stat.icon className="w-6 h-6 text-white" />
-              </div>
-            </div>
-            <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
-            <p className="text-sm font-medium text-gray-700 mt-1">{stat.label}</p>
-            <p className="text-xs text-gray-500 mt-1">{stat.change}</p>
-          </div>
+          <Grid item xs={12} md={6} lg={3} key={stat.label}>
+            <Card variant="outlined" sx={{ borderRadius: 3 }}>
+              <CardContent>
+                <Box sx={{ display: "flex", justifyContent: "space-between", mb: 2 }}>
+                  <Box
+                    sx={{
+                      width: 48,
+                      height: 48,
+                      borderRadius: 2,
+                      bgcolor: stat.color,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <stat.icon size={24} color="#fff" />
+                  </Box>
+                </Box>
+                <Typography variant="h4" fontWeight={700} color="text.primary">
+                  {stat.value}
+                </Typography>
+                <Typography variant="subtitle2" color="text.primary" sx={{ mt: 0.5 }}>
+                  {stat.label}
+                </Typography>
+                <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, display: "block" }}>
+                  {stat.change}
+                </Typography>
+              </CardContent>
+            </Card>
+          </Grid>
         ))}
-      </div>
+      </Grid>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Applications */}
-        <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-gray-900">Applications</h2>
-            <Link
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={8}>
+          <Card variant="outlined" sx={{ borderRadius: 3 }}>
+            <Box sx={{ px: 3, py: 2, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <Typography variant="h6" fontWeight={700}>
+                Applications
+              </Typography>
+              <Button
+                component={RouterLink}
+                to="/karnovate/applications/create"
+                variant="contained"
+                color="warning"
+              >
+                Create Application
+              </Button>
+            </Box>
+            <Divider />
+            <Stack divider={<Divider />} sx={{ px: 0 }}>
+              {applications.map((app) => (
+                <Box key={app.name} sx={{ px: 3, py: 2.5 }}>
+                  <Box sx={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", mb: 1.5 }}>
+                    <Box>
+                      <Typography fontWeight={600} color="text.primary">
+                        {app.name}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                        {app.type}
+                      </Typography>
+                    </Box>
+                    <Chip label={app.status} color="success" size="small" />
+                  </Box>
+                  <Stack direction="row" spacing={3} color="text.secondary">
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Users size={16} />
+                      <Typography variant="body2">{app.users} users</Typography>
+                    </Stack>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Activity size={16} />
+                      <Typography variant="body2">{app.requests}</Typography>
+                    </Stack>
+                  </Stack>
+                </Box>
+              ))}
+            </Stack>
+            <Divider />
+            <Box sx={{ px: 2, py: 1.5 }}>
+              <Button
+                component={RouterLink}
+                to="/karnovate/apps"
+                variant="text"
+                color="warning"
+                endIcon={<ArrowRight size={16} />}
+              >
+                View all applications
+              </Button>
+            </Box>
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} lg={4}>
+          <Card variant="outlined" sx={{ borderRadius: 3, height: "100%" }}>
+            <Box sx={{ px: 3, py: 2 }}>
+              <Typography variant="h6" fontWeight={700}>
+                Recent Activity
+              </Typography>
+            </Box>
+            <Divider />
+            <Stack spacing={2} sx={{ px: 3, py: 2 }}>
+              {recentActivity.map((activity, index) => (
+                <Box key={`${activity.action}-${index}`} sx={{ pb: 2, borderBottom: "1px solid #f1f5f9" }}>
+                  <Typography variant="body2" fontWeight={600} color="text.primary" sx={{ mb: 0.5 }}>
+                    {activity.action}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                    {activity.details}
+                  </Typography>
+                  <Box sx={{ display: "flex", justifyContent: "space-between", color: "text.secondary" }}>
+                    <Typography variant="caption">{activity.user}</Typography>
+                    <Typography variant="caption">{activity.time}</Typography>
+                  </Box>
+                </Box>
+              ))}
+            </Stack>
+            <Divider />
+            <Box sx={{ px: 2, py: 1.5 }}>
+              <Button
+                component={RouterLink}
+                to="/karnovate/audit"
+                variant="text"
+                color="warning"
+                endIcon={<ArrowRight size={16} />}
+              >
+                View audit log
+              </Button>
+            </Box>
+          </Card>
+        </Grid>
+      </Grid>
+
+      <Paper
+        sx={{
+          mt: 3,
+          p: 3,
+          borderRadius: 3,
+          color: "#fff",
+          background: "linear-gradient(90deg, #f97316 0%, #ea580c 100%)",
+        }}
+      >
+        <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+          Quick Actions
+        </Typography>
+        <Grid container spacing={2}>
+          <Grid item xs={12} md={4}>
+            <Paper
+              component={RouterLink}
               to="/karnovate/applications/create"
-              className="px-4 py-2 bg-orange-500 text-white rounded-lg text-sm font-medium hover:bg-orange-600"
+              sx={{
+                display: "block",
+                p: 2,
+                borderRadius: 2,
+                textDecoration: "none",
+                color: "inherit",
+                backgroundColor: "rgba(255,255,255,0.12)",
+                "&:hover": { backgroundColor: "rgba(255,255,255,0.18)" },
+              }}
             >
-              Create Application
-            </Link>
-          </div>
-          <div className="divide-y divide-gray-200">
-            {applications.map((app) => (
-              <div key={app.name} className="p-6 hover:bg-gray-50 transition-colors">
-                <div className="flex items-start justify-between mb-3">
-                  <div>
-                    <h3 className="font-medium text-gray-900">{app.name}</h3>
-                    <p className="text-sm text-gray-500 mt-1">{app.type}</p>
-                  </div>
-                  <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">
-                    {app.status}
-                  </span>
-                </div>
-                <div className="flex items-center gap-6 text-sm text-gray-600">
-                  <div className="flex items-center gap-2">
-                    <Users className="w-4 h-4" />
-                    <span>{app.users} users</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Activity className="w-4 h-4" />
-                    <span>{app.requests}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="p-4 border-t border-gray-200">
-            <Link
-              to="/karnovate/apps"
-              className="text-sm text-orange-600 hover:text-orange-700 font-medium flex items-center gap-2"
+              <Building2 size={24} />
+              <Typography fontWeight={600} sx={{ mt: 1 }}>
+                Create Application
+              </Typography>
+              <Typography variant="body2" sx={{ opacity: 0.8, mt: 0.5 }}>
+                Register new OAuth2/OIDC app
+              </Typography>
+            </Paper>
+          </Grid>
+          <Grid item xs={12} md={4}>
+            <Paper
+              component={RouterLink}
+              to="/karnovate/employees"
+              sx={{
+                display: "block",
+                p: 2,
+                borderRadius: 2,
+                textDecoration: "none",
+                color: "inherit",
+                backgroundColor: "rgba(255,255,255,0.12)",
+                "&:hover": { backgroundColor: "rgba(255,255,255,0.18)" },
+              }}
             >
-              View all applications
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Recent Activity */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200">
-            <h2 className="text-lg font-bold text-gray-900">Recent Activity</h2>
-          </div>
-          <div className="p-4 space-y-4">
-            {recentActivity.map((activity, index) => (
-              <div key={index} className="pb-4 border-b border-gray-100 last:border-0">
-                <p className="font-medium text-sm text-gray-900 mb-1">
-                  {activity.action}
-                </p>
-                <p className="text-sm text-gray-600 mb-2">{activity.details}</p>
-                <div className="flex items-center justify-between text-xs text-gray-500">
-                  <span>{activity.user}</span>
-                  <span>{activity.time}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="p-4 border-t border-gray-200">
-            <Link
-              to="/karnovate/audit"
-              className="text-sm text-orange-600 hover:text-orange-700 font-medium flex items-center gap-2"
+              <Users size={24} />
+              <Typography fontWeight={600} sx={{ mt: 1 }}>
+                Manage Users
+              </Typography>
+              <Typography variant="body2" sx={{ opacity: 0.8, mt: 0.5 }}>
+                View and edit user access
+              </Typography>
+            </Paper>
+          </Grid>
+          <Grid item xs={12} md={4}>
+            <Paper
+              component={RouterLink}
+              to="/karnovate/security"
+              sx={{
+                display: "block",
+                p: 2,
+                borderRadius: 2,
+                textDecoration: "none",
+                color: "inherit",
+                backgroundColor: "rgba(255,255,255,0.12)",
+                "&:hover": { backgroundColor: "rgba(255,255,255,0.18)" },
+              }}
             >
-              View audit log
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Quick Actions */}
-      <div className="mt-6 bg-gradient-to-r from-orange-500 to-orange-600 rounded-xl p-6 text-white">
-        <h3 className="text-lg font-bold mb-4">Quick Actions</h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Link
-            to="/karnovate/applications/create"
-            className="bg-white/10 hover:bg-white/20 backdrop-blur rounded-lg p-4 transition-colors"
-          >
-            <Building2 className="w-6 h-6 mb-2" />
-            <p className="font-medium">Create Application</p>
-            <p className="text-sm text-white/80 mt-1">Register new OAuth2/OIDC app</p>
-          </Link>
-          <Link
-            to="/karnovate/employees"
-            className="bg-white/10 hover:bg-white/20 backdrop-blur rounded-lg p-4 transition-colors"
-          >
-            <Users className="w-6 h-6 mb-2" />
-            <p className="font-medium">Manage Users</p>
-            <p className="text-sm text-white/80 mt-1">View and edit user access</p>
-          </Link>
-          <Link
-            to="/karnovate/security"
-            className="bg-white/10 hover:bg-white/20 backdrop-blur rounded-lg p-4 transition-colors"
-          >
-            <Shield className="w-6 h-6 mb-2" />
-            <p className="font-medium">Security Settings</p>
-            <p className="text-sm text-white/80 mt-1">Configure policies & rules</p>
-          </Link>
-        </div>
-      </div>
-    </div>
+              <Shield size={24} />
+              <Typography fontWeight={600} sx={{ mt: 1 }}>
+                Security Policies
+              </Typography>
+              <Typography variant="body2" sx={{ opacity: 0.8, mt: 0.5 }}>
+                Configure security settings
+              </Typography>
+            </Paper>
+          </Grid>
+        </Grid>
+      </Paper>
+    </Box>
   );
 }

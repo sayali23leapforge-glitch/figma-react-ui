@@ -1,76 +1,120 @@
+import { Shield, Users, Key, Edit, Eye } from "lucide-react";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Link,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
+
 export function RoleManagement() {
   const roles = [
-    { icon: "👑", name: "Super Admin", desc: "Full system access and control", users: 3, permissions: 24, color: "bg-purple-100", badge: "bg-purple-600 text-white" },
-    { icon: "👤", name: "Admin", desc: "Administrative access to tenant", users: 12, permissions: 18, color: "bg-blue-100", badge: "bg-blue-600 text-white" },
-    { icon: "👥", name: "Manager", desc: "Team and department management", users: 45, permissions: 12, color: "bg-green-100", badge: "bg-green-600 text-white" },
-    { icon: "📝", name: "Editor", desc: "Content creation and editing", users: 89, permissions: 8, color: "bg-orange-100", badge: "bg-orange-600 text-white" },
-    { icon: "👁️", name: "Viewer", desc: "Read-only access to resources", users: 157, permissions: 4, color: "bg-gray-100", badge: "bg-gray-600 text-white" },
+    { icon: Shield, name: "Super Admin", desc: "Full system access and control", users: 3, permissions: 24, color: "#EDE9FE", badge: "#7C3AED" },
+    { icon: Users, name: "Admin", desc: "Administrative access to tenant", users: 12, permissions: 18, color: "#DBEAFE", badge: "#2563EB" },
+    { icon: Users, name: "Manager", desc: "Team and department management", users: 45, permissions: 12, color: "#DCFCE7", badge: "#16A34A" },
+    { icon: Edit, name: "Editor", desc: "Content creation and editing", users: 89, permissions: 8, color: "#FFEDD5", badge: "#EA580C" },
+    { icon: Eye, name: "Viewer", desc: "Read-only access to resources", users: 157, permissions: 4, color: "#F3F4F6", badge: "#6B7280" },
+  ];
+
+  const stats = [
+    { label: "Total Roles", value: "5", icon: Shield, color: "#2563EB", bg: "#EFF6FF" },
+    { label: "Assigned Users", value: "306", icon: Users, color: "#16A34A", bg: "#ECFDF3" },
+    { label: "Total Permissions", value: "66", icon: Key, color: "#7C3AED", bg: "#F5F3FF" },
   ];
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Role Management</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <span className="text-blue-600">Home</span> / <span className="text-blue-600">IAM</span> / <span className="text-gray-900">Roles</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">+ Create Role</button>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700} color="#111827">
+            Role Management
+          </Typography>
+          <Breadcrumbs sx={{ color: "#6B7280", mt: 0.5 }}>
+            <Link underline="hover" color="#2563EB">
+              Home
+            </Link>
+            <Link underline="hover" color="#2563EB">
+              IAM
+            </Link>
+            <Typography color="#111827">Roles</Typography>
+          </Breadcrumbs>
+        </Box>
+        <Button variant="contained" sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }}>
+          Create Role
+        </Button>
+      </Stack>
 
-      <div className="grid grid-cols-3 gap-6 mb-6">
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-2xl">🎭</div>
-          </div>
-          <p className="text-3xl font-bold text-gray-900">5</p>
-          <p className="text-sm text-gray-600">Total Roles</p>
-        </div>
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 text-2xl">👥</div>
-          </div>
-          <p className="text-3xl font-bold text-gray-900">306</p>
-          <p className="text-sm text-gray-600">Assigned Users</p>
-        </div>
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 text-2xl">🔐</div>
-          </div>
-          <p className="text-3xl font-bold text-gray-900">66</p>
-          <p className="text-sm text-gray-600">Total Permissions</p>
-        </div>
-      </div>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ mb: 3 }}>
+        {stats.map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Card key={stat.label} sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB", bgcolor: stat.bg }}>
+              <CardContent>
+                <Box sx={{ width: 48, height: 48, bgcolor: "#FFFFFF", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center", mb: 2 }}>
+                  <Icon size={22} color={stat.color} />
+                </Box>
+                <Typography variant="h4" fontWeight={700} color="#111827">
+                  {stat.value}
+                </Typography>
+                <Typography variant="body2" color="#6B7280">
+                  {stat.label}
+                </Typography>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </Stack>
 
-      <div className="bg-white rounded-xl shadow-sm border">
-        <div className="p-6 border-b flex items-center justify-between">
-          <h2 className="font-bold text-gray-900">Roles</h2>
-          <input type="text" placeholder="Search roles..." className="px-4 py-2 border rounded-lg w-64" />
-        </div>
-
-        <div className="divide-y">
-          {roles.map((role, i) => (
-            <div key={i} className="p-6 hover:bg-gray-50">
-              <div className="flex items-center gap-4">
-                <div className={`w-14 h-14 ${role.color} rounded-xl flex items-center justify-center text-3xl`}>{role.icon}</div>
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-1">
-                    <h3 className="font-bold text-gray-900">{role.name}</h3>
-                    <span className={`px-2 py-1 rounded text-xs font-medium ${role.badge}`}>{role.users} users</span>
-                  </div>
-                  <p className="text-sm text-gray-600">{role.desc}</p>
-                  <p className="text-sm text-gray-500 mt-2">{role.permissions} permissions granted</p>
-                </div>
-                <div className="flex gap-2">
-                  <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">Edit</button>
-                  <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">View</button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+      <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+        <CardContent sx={{ borderBottom: "1px solid #E5E7EB" }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+            <Typography fontWeight={700} color="#111827">
+              Roles
+            </Typography>
+            <TextField placeholder="Search roles..." size="small" sx={{ minWidth: 240 }} />
+          </Stack>
+        </CardContent>
+        <Box sx={{ display: "flex", flexDirection: "column" }}>
+          {roles.map((role) => {
+            const Icon = role.icon;
+            return (
+              <Box key={role.name} sx={{ p: 3, borderTop: "1px solid #F3F4F6", "&:hover": { bgcolor: "#F9FAFB" } }}>
+                <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <Box sx={{ width: 56, height: 56, bgcolor: role.color, borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <Icon size={24} color="#111827" />
+                    </Box>
+                    <Box>
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Typography fontWeight={700} color="#111827">
+                          {role.name}
+                        </Typography>
+                        <Box sx={{ bgcolor: role.badge, color: "#FFFFFF", px: 1, py: 0.5, borderRadius: 1, fontSize: 12 }}>
+                          {role.users} users
+                        </Box>
+                      </Stack>
+                      <Typography variant="body2" color="#6B7280">
+                        {role.desc}
+                      </Typography>
+                      <Typography variant="caption" color="#6B7280" sx={{ mt: 0.5, display: "block" }}>
+                        {role.permissions} permissions granted
+                      </Typography>
+                    </Box>
+                  </Stack>
+                  <Stack direction="row" spacing={2}>
+                    <Button variant="outlined">Edit</Button>
+                    <Button variant="outlined">View</Button>
+                  </Stack>
+                </Stack>
+              </Box>
+            );
+          })}
+        </Box>
+      </Card>
+    </Box>
   );
 }

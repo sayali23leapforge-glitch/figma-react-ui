@@ -1,8 +1,22 @@
-import { Shield, Users, Building2, ArrowRight, CheckCircle, Settings, XCircle } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Link } from "react-router";
+import { Link as RouterLink } from "react-router";
+import {
+  Box,
+  Stack,
+  Typography,
+  Card,
+  Chip,
+  Button,
+  Divider,
+} from "@mui/material";
+import {
+  Shield,
+  Users,
+  Building2,
+  ArrowRight,
+  CheckCircle,
+  Settings,
+  XCircle,
+} from "lucide-react";
 
 export function TenantManagementFlow() {
   const flowSteps = [
@@ -40,224 +54,198 @@ export function TenantManagementFlow() {
     {
       step: "Pre-Suspension",
       actions: ["Review tenant activity", "Notify stakeholders", "Document reason"],
-      color: "bg-blue-50 border-blue-200",
+      tone: "info",
     },
     {
       step: "Suspension",
       actions: ["Terminate active sessions", "Revoke API access", "Block user logins"],
-      color: "bg-orange-50 border-orange-200",
+      tone: "warning",
     },
     {
       step: "Post-Suspension",
       actions: ["Create audit log", "Monitor suspension", "Plan reactivation"],
-      color: "bg-red-50 border-red-200",
+      tone: "error",
     },
   ];
 
   return (
-    <div className="flex h-screen bg-gray-50">
-      {/* Sidebar */}
-      <div className="w-64 bg-slate-900 text-white flex flex-col">
-        <div className="p-4 border-b border-slate-800">
-          <div className="flex items-center gap-3">
-            <div className="bg-orange-500 p-2 rounded-lg">
-              <Shield className="w-5 h-5" />
-            </div>
-            <div>
-              <h1 className="font-bold">Karnovate</h1>
-              <p className="text-xs text-slate-400">Enterprise Suite</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 mt-3">
-            <div className="w-2 h-2 bg-green-500 rounded-full" />
-            <span className="text-xs text-green-400">Production</span>
-          </div>
-        </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f5f7fb" }}>
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "divider" }}>
+        <Box sx={{ px: { xs: 3, md: 8 }, py: 3 }}>
+          <Typography variant="h5" fontWeight={800} color="text.primary">
+            Tenant Management Flow (Super Admin)
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+            Complete workflow for tenant lifecycle management
+          </Typography>
+        </Box>
+      </Box>
 
-        <div className="p-4 border-b border-slate-800">
-          <div className="flex items-center gap-2">
-            <div className="bg-blue-600 p-2 rounded-full">
-              <Users className="w-4 h-4" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold">IAM Admin</p>
-              <p className="text-xs text-slate-400">Identity & Access</p>
-            </div>
-          </div>
-        </div>
+      <Box sx={{ px: { xs: 3, md: 8 }, py: 4 }}>
+        <Card sx={{ p: { xs: 3, md: 4 }, mb: 3 }}>
+          <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 3 }}>
+            Tenant Creation Workflow
+          </Typography>
 
-        <nav className="flex-1 p-4 space-y-1">
-          <Link
-            to="/karnovate"
-            className="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"
-          >
-            <span className="text-lg">📊</span>
-            <span className="text-sm">Dashboard</span>
-          </Link>
+          <Box sx={{ position: "relative" }}>
+            <Box
+              sx={{
+                position: "absolute",
+                top: 32,
+                left: 32,
+                right: 32,
+                height: 2,
+                bgcolor: "grey.300",
+              }}
+            />
+            <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ position: "relative" }}>
+              {flowSteps.map((step) => {
+                const Icon = step.icon;
+                const isComplete = step.status === "complete";
+                const isCurrent = step.status === "current";
 
-          <div className="pt-4">
-            <p className="text-xs text-slate-500 uppercase px-3 mb-2">Core Management</p>
-            <Link
-              to="/karnovate/tenants"
-              className="flex items-center gap-3 px-3 py-2 rounded-lg bg-orange-500 text-white"
-            >
-              <Building2 className="w-4 h-4" />
-              <span className="text-sm">Tenants</span>
-            </Link>
-          </div>
-        </nav>
+                return (
+                  <Box key={step.number} sx={{ textAlign: "center", flex: 1 }}>
+                    <Box
+                      sx={{
+                        width: 64,
+                        height: 64,
+                        borderRadius: "50%",
+                        bgcolor: isComplete ? "success.main" : isCurrent ? "primary.main" : "grey.300",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        mx: "auto",
+                        mb: 2,
+                        position: "relative",
+                        zIndex: 1,
+                      }}
+                    >
+                      {isComplete ? <CheckCircle size={28} color="white" /> : <Icon size={28} color="white" />}
+                    </Box>
+                    <Typography variant="subtitle1" fontWeight={700} color="text.primary">
+                      {step.title}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                      {step.description}
+                    </Typography>
+                    <Chip
+                      label={isComplete ? "Complete" : isCurrent ? "In Progress" : "Pending"}
+                      size="small"
+                      color={isComplete ? "success" : isCurrent ? "primary" : "default"}
+                      sx={{ mt: 1.5 }}
+                    />
+                  </Box>
+                );
+              })}
+            </Stack>
+          </Box>
+        </Card>
 
-        <div className="p-4 border-t border-slate-800">
-          <div className="flex items-center gap-3">
-            <Avatar className="w-10 h-10">
-              <AvatarImage src="https://i.pravatar.cc/150?img=33" />
-              <AvatarFallback>MC</AvatarFallback>
-            </Avatar>
-            <div>
-              <p className="text-sm font-semibold">Michael Chen</p>
-              <p className="text-xs text-slate-400">Super Admin</p>
-            </div>
-          </div>
-        </div>
-      </div>
+        <Card sx={{ p: { xs: 3, md: 4 }, mb: 3 }}>
+          <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 3 }}>
+            Tenant Suspension Workflow
+          </Typography>
 
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Header */}
-        <div className="bg-white border-b border-gray-200 px-8 py-6">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">TENANT MANAGEMENT FLOW (SUPER ADMIN)</h1>
-            <p className="text-gray-600 mt-2">Complete workflow for tenant lifecycle management</p>
-          </div>
-        </div>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems="stretch">
+            {suspensionFlow.map((phase, index) => (
+              <Box key={phase.step} sx={{ flex: 1 }}>
+                <Card variant="outlined" sx={{ p: 3, bgcolor: "grey.50", height: "100%" }}>
+                  <Typography variant="subtitle1" fontWeight={700} color="text.primary" sx={{ mb: 2 }}>
+                    {phase.step}
+                  </Typography>
+                  <Stack spacing={1}>
+                    {phase.actions.map((action) => (
+                      <Stack key={action} direction="row" spacing={1} alignItems="flex-start">
+                        <CheckCircle size={16} />
+                        <Typography variant="body2" color="text.secondary">
+                          {action}
+                        </Typography>
+                      </Stack>
+                    ))}
+                  </Stack>
+                </Card>
+                {index < suspensionFlow.length - 1 && (
+                  <Stack alignItems="center" sx={{ my: 2 }}>
+                    <ArrowRight size={20} color="#9ca3af" />
+                  </Stack>
+                )}
+              </Box>
+            ))}
+          </Stack>
+        </Card>
 
-        <div className="flex-1 overflow-auto p-8">
-          {/* Tenant Creation Flow */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-6">
-            <h2 className="text-xl font-bold text-gray-900 mb-6">Tenant Creation Workflow</h2>
-
-            <div className="relative">
-              {/* Connection Line */}
-              <div className="absolute top-8 left-8 right-8 h-0.5 bg-gray-300" style={{ width: 'calc(100% - 64px)' }} />
-
-              <div className="grid grid-cols-4 gap-6 relative">
-                {flowSteps.map((step, index) => {
-                  const Icon = step.icon;
-                  const isComplete = step.status === "complete";
-                  const isCurrent = step.status === "current";
-
-                  return (
-                    <div key={index} className="flex flex-col items-center">
-                      <div
-                        className={`w-16 h-16 rounded-full flex items-center justify-center mb-4 relative z-10 ${
-                          isComplete
-                            ? "bg-green-600"
-                            : isCurrent
-                            ? "bg-blue-600"
-                            : "bg-gray-300"
-                        }`}
-                      >
-                        {isComplete ? (
-                          <CheckCircle className="w-8 h-8 text-white" />
-                        ) : (
-                          <Icon className="w-8 h-8 text-white" />
-                        )}
-                      </div>
-                      <div className="text-center">
-                        <p className="font-bold text-gray-900 mb-1">{step.title}</p>
-                        <p className="text-sm text-gray-600">{step.description}</p>
-                        <Badge
-                          className={`mt-2 ${
-                            isComplete
-                              ? "bg-green-100 text-green-700"
-                              : isCurrent
-                              ? "bg-blue-100 text-blue-700"
-                              : "bg-gray-100 text-gray-700"
-                          }`}
-                        >
-                          {step.status === "complete"
-                            ? "Complete"
-                            : step.status === "current"
-                            ? "In Progress"
-                            : "Pending"}
-                        </Badge>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Suspension Workflow */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-6">
-            <h2 className="text-xl font-bold text-gray-900 mb-6">Tenant Suspension Workflow</h2>
-
-            <div className="grid grid-cols-3 gap-6">
-              {suspensionFlow.map((phase, index) => (
-                <div key={index}>
-                  <div className={`${phase.color} border rounded-xl p-6`}>
-                    <h3 className="font-bold text-gray-900 mb-4">{phase.step}</h3>
-                    <ul className="space-y-2">
-                      {phase.actions.map((action, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-sm text-gray-700">
-                          <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0 text-gray-600" />
-                          <span>{action}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  {index < suspensionFlow.length - 1 && (
-                    <div className="flex justify-center my-4">
-                      <ArrowRight className="w-6 h-6 text-gray-400" />
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Quick Actions */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-            <h2 className="text-xl font-bold text-gray-900 mb-6">Tenant Management Actions</h2>
-
-            <div className="grid grid-cols-3 gap-6">
-              <Link
-                to="/karnovate/tenants/create"
-                className="border border-gray-200 rounded-xl p-6 hover:border-blue-300 transition-colors group"
-              >
-                <div className="bg-blue-100 w-12 h-12 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-200">
-                  <Building2 className="w-6 h-6 text-blue-600" />
-                </div>
-                <h3 className="font-bold text-gray-900 mb-2">Create New Tenant</h3>
-                <p className="text-sm text-gray-600">Add a new organization to the platform</p>
-              </Link>
-
-              <Link
-                to="/karnovate/tenants/list"
-                className="border border-gray-200 rounded-xl p-6 hover:border-blue-300 transition-colors group"
-              >
-                <div className="bg-purple-100 w-12 h-12 rounded-lg flex items-center justify-center mb-4 group-hover:bg-purple-200">
-                  <Users className="w-6 h-6 text-purple-600" />
-                </div>
-                <h3 className="font-bold text-gray-900 mb-2">View All Tenants</h3>
-                <p className="text-sm text-gray-600">Browse and manage existing tenants</p>
-              </Link>
-
-              <Link
-                to="/karnovate/tenants/suspended"
-                className="border border-gray-200 rounded-xl p-6 hover:border-blue-300 transition-colors group"
-              >
-                <div className="bg-red-100 w-12 h-12 rounded-lg flex items-center justify-center mb-4 group-hover:bg-red-200">
-                  <XCircle className="w-6 h-6 text-red-600" />
-                </div>
-                <h3 className="font-bold text-gray-900 mb-2">Suspended Tenants</h3>
-                <p className="text-sm text-gray-600">Review and manage suspended accounts</p>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+        <Card sx={{ p: { xs: 3, md: 4 } }}>
+          <Typography variant="h6" fontWeight={700} color="text.primary" sx={{ mb: 3 }}>
+            Tenant Management Actions
+          </Typography>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
+            {[
+              {
+                title: "Create New Tenant",
+                description: "Add a new organization to the platform",
+                icon: Building2,
+                color: "primary.main",
+                to: "/karnovate/tenants/create",
+              },
+              {
+                title: "View All Tenants",
+                description: "Browse and manage existing tenants",
+                icon: Users,
+                color: "secondary.main",
+                to: "/karnovate/tenants/list",
+              },
+              {
+                title: "Suspended Tenants",
+                description: "Review and manage suspended accounts",
+                icon: XCircle,
+                color: "error.main",
+                to: "/karnovate/tenants/suspended",
+              },
+            ].map((action) => {
+              const Icon = action.icon;
+              return (
+                <Card
+                  key={action.title}
+                  component={RouterLink}
+                  to={action.to}
+                  variant="outlined"
+                  sx={{
+                    flex: 1,
+                    p: 3,
+                    textDecoration: "none",
+                    color: "inherit",
+                    borderColor: "divider",
+                    "&:hover": { borderColor: "primary.main", boxShadow: 2 },
+                  }}
+                >
+                  <Box
+                    sx={{
+                      width: 48,
+                      height: 48,
+                      borderRadius: 2,
+                      bgcolor: "grey.100",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: action.color,
+                      mb: 2,
+                    }}
+                  >
+                    <Icon size={22} />
+                  </Box>
+                  <Typography variant="subtitle1" fontWeight={700} color="text.primary" sx={{ mb: 1 }}>
+                    {action.title}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {action.description}
+                  </Typography>
+                </Card>
+              );
+            })}
+          </Stack>
+        </Card>
+      </Box>
+    </Box>
   );
 }

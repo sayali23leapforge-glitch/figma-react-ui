@@ -1,297 +1,343 @@
-import { Plus, ArrowLeft, Save, Eye, Trash2 } from "lucide-react";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Divider,
+  Grid,
+  MenuItem,
+  Select,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
+import {
+  Plus,
+  ArrowLeft,
+  Save,
+  Trash2,
+  Zap,
+  Crown,
+  Mail,
+  Users,
+  Tag,
+  Moon,
+  Play,
+  ArrowRight,
+  Check,
+} from "lucide-react";
 
 export function AutomationBuilderDefineActions() {
   const quickTemplates = [
     {
-      icon: "⚠️",
+      icon: Zap,
       title: "Escalate High Priority",
       description: "Set priority to urgent, assign to team lead, notify manager",
-      color: "bg-red-50 border-red-200",
+      color: { bg: "#fef2f2", border: "#fecaca" },
     },
     {
-      icon: "👔",
+      icon: Crown,
       title: "VIP Treatment",
       description: "Assign to senior agent, add VIP tag, send priority email",
-      color: "bg-purple-50 border-purple-200",
+      color: { bg: "#f5f3ff", border: "#ddd6fe" },
     },
     {
-      icon: "✉️",
+      icon: Mail,
       title: "Auto Acknowledge",
       description: "Send confirmation email, set status to in progress",
-      color: "bg-blue-50 border-blue-200",
+      color: { bg: "#eff6ff", border: "#bfdbfe" },
     },
     {
-      icon: "👥",
+      icon: Users,
       title: "Round Robin Assign",
       description: "Assign to next available agent using round robin",
-      color: "bg-green-50 border-green-200",
+      color: { bg: "#ecfdf3", border: "#bbf7d0" },
     },
     {
-      icon: "🏷️",
+      icon: Tag,
       title: "Categorize & Tag",
       description: "Set department, add relevant tags, assign category",
-      color: "bg-orange-50 border-orange-200",
+      color: { bg: "#fff7ed", border: "#fed7aa" },
     },
     {
-      icon: "🌙",
+      icon: Moon,
       title: "After Hours",
       description: "Set low priority, send auto-response, queue for morning",
-      color: "bg-yellow-50 border-yellow-200",
+      color: { bg: "#fefce8", border: "#fde68a" },
     },
   ];
 
   return (
-    <div className="p-6">
-      {/* Progress Steps */}
-      <div className="flex items-center gap-3 mb-6">
-        <div className="flex items-center gap-2 px-4 py-2 bg-green-100 text-green-700 rounded-full">
-          <span className="w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold">✓</span>
-          <span className="font-medium">Create Rule</span>
-        </div>
-        <div className="flex items-center gap-2 px-4 py-2 bg-green-100 text-green-700 rounded-full">
-          <span className="w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold">✓</span>
-          <span className="font-medium">Select Trigger</span>
-        </div>
-        <div className="flex items-center gap-2 px-4 py-2 bg-green-100 text-green-700 rounded-full">
-          <span className="w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold">✓</span>
-          <span className="font-medium">Add Conditions</span>
-        </div>
-        <div className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-full">
-          <span className="w-6 h-6 bg-white text-blue-500 rounded-full flex items-center justify-center text-sm font-bold">4</span>
-          <span className="font-medium">Define Actions</span>
-        </div>
-        <div className="flex items-center gap-2 px-4 py-2 bg-gray-200 text-gray-600 rounded-full">
-          <span className="w-6 h-6 bg-gray-400 text-white rounded-full flex items-center justify-center text-sm font-bold">5</span>
-          <span className="font-medium">Preview Execution</span>
-        </div>
-        <div className="flex items-center gap-2 px-4 py-2 bg-gray-200 text-gray-600 rounded-full">
-          <span className="w-6 h-6 bg-gray-400 text-white rounded-full flex items-center justify-center text-sm font-bold">6</span>
-          <span className="font-medium">Activate</span>
-        </div>
-      </div>
+    <Box sx={{ p: 3 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} mb={3}>
+        {[
+          { label: "Create Rule", active: false },
+          { label: "Select Trigger", active: false },
+          { label: "Add Conditions", active: false },
+          { label: "Define Actions", active: true },
+          { label: "Preview Execution", active: false },
+          { label: "Activate", active: false },
+        ].map((step, index) => (
+          <Stack direction="row" spacing={1} alignItems="center" key={step.label}>
+            <Box
+              sx={{
+                px: 2,
+                py: 1,
+                borderRadius: 999,
+                display: "flex",
+                alignItems: "center",
+                gap: 1,
+                backgroundColor: step.active ? "#3b82f6" : "#e5e7eb",
+                color: step.active ? "#fff" : "#6b7280",
+              }}
+            >
+              <Box
+                sx={{
+                  width: 24,
+                  height: 24,
+                  borderRadius: "50%",
+                  backgroundColor: step.active ? "#fff" : "#9ca3af",
+                  color: step.active ? "#3b82f6" : "#fff",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: 12,
+                  fontWeight: 700,
+                }}
+              >
+                {step.active ? index + 1 : <Check size={12} />}
+              </Box>
+              <Typography variant="body2" fontWeight={600}>
+                {step.label}
+              </Typography>
+            </Box>
+          </Stack>
+        ))}
+      </Stack>
 
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Automation Builder</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-            <span>Home</span>
-            <span>/</span>
-            <span>Automation</span>
-            <span>/</span>
-            <span className="text-gray-900">Builder</span>
-          </nav>
-        </div>
-        <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
-          Save Rule
-        </button>
-      </div>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mb={3}>
+        <Box>
+          <Typography variant="h4" fontWeight={700}>
+            Automation Builder
+          </Typography>
+          <Breadcrumbs sx={{ mt: 1 }}>
+            <Typography variant="body2">Home</Typography>
+            <Typography variant="body2">Automation</Typography>
+            <Typography variant="body2" color="text.primary">
+              Builder
+            </Typography>
+          </Breadcrumbs>
+        </Box>
+        <Button variant="contained">Save Rule</Button>
+      </Stack>
 
-      {/* Rule Summary */}
-      <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
-        <div className="flex items-start gap-4">
-          <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center text-white text-2xl">
-            ⚡
-          </div>
-          <div className="flex-1">
-            <div className="flex items-center justify-between mb-2">
-              <h2 className="text-lg font-bold text-gray-900">Rule Summary</h2>
-              <button className="text-blue-600 text-sm font-medium hover:underline flex items-center gap-1">
-                ✏️ Review
-              </button>
-            </div>
-            <p className="text-gray-700 mb-3">
-              Trigger: <span className="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-sm font-medium">Ticket Created</span> | Conditions: 2 added
-            </p>
-            <div className="bg-white rounded-lg p-3 border border-blue-200">
-              <p className="text-sm">
-                <span className="font-medium">IF</span>{" "}
-                <span className="px-2 py-0.5 bg-gray-100 rounded text-sm">Ticket Created</span>{" "}
-                <span className="font-medium">AND</span>{" "}
-                Customer Type is VIP{" "}
-                <span className="font-medium">AND</span>{" "}
-                Priority is High
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <Card variant="outlined" sx={{ borderRadius: 2, mb: 4 }}>
+        <CardContent>
+          <Stack direction="row" spacing={2} alignItems="flex-start">
+            <Box
+              sx={{
+                width: 48,
+                height: 48,
+                borderRadius: 2,
+                backgroundColor: "#3b82f6",
+                color: "#fff",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Zap size={24} />
+            </Box>
+            <Box flex={1}>
+              <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
+                <Typography variant="h6" fontWeight={700}>
+                  Rule Summary
+                </Typography>
+                <Button variant="text" size="small">
+                  Review
+                </Button>
+              </Stack>
+              <Typography color="text.secondary" mb={2}>
+                Trigger: <Box component="span" sx={{ px: 1, py: 0.5, borderRadius: 1, backgroundColor: "#dbeafe", color: "#1d4ed8", fontSize: 12, fontWeight: 600 }}>Ticket Created</Box> | Conditions: 2 added
+              </Typography>
+              <Box sx={{ backgroundColor: "#fff", borderRadius: 1.5, p: 2, border: "1px solid #bfdbfe" }}>
+                <Typography variant="body2">
+                  <strong>IF</strong> <Box component="span" sx={{ px: 1, py: 0.5, borderRadius: 1, backgroundColor: "#f3f4f6", fontSize: 12 }}>Ticket Created</Box> <strong>AND</strong> Customer Type is VIP <strong>AND</strong> Priority is High
+                </Typography>
+              </Box>
+            </Box>
+          </Stack>
+        </CardContent>
+      </Card>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Main Content */}
-        <div className="lg:col-span-2">
-          {/* Define Actions */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center text-white">
-                ▶
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-gray-900">Define Actions</h2>
-                <p className="text-sm text-gray-600">Set what happens when the conditions are met</p>
-              </div>
-            </div>
-
-            <div className="space-y-6">
-              {/* Action 1 */}
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <p className="font-medium text-gray-900">Action 1</p>
-                  <button className="text-red-500 hover:text-red-600">
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-sm text-gray-600 mb-1">Action Type</label>
-                    <select className="w-full px-3 py-2 border border-gray-300 rounded-lg">
-                      <option>Select action...</option>
-                      <option>Assign Agent</option>
-                      <option>Send Email</option>
-                      <option>Update Status</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-sm text-gray-600 mb-1">Value</label>
-                    <input
-                      type="text"
-                      placeholder="Enter value..."
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Action 2 */}
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <p className="font-medium text-gray-900">Action 2</p>
-                  <button className="text-red-500 hover:text-red-600">
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <input
-                      type="text"
-                      value="Assign Agent"
-                      readOnly
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50"
-                    />
-                  </div>
-                  <div>
-                    <input
-                      type="text"
-                      value="Senior Support Agent"
-                      readOnly
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Action 3 */}
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <p className="font-medium text-gray-900">Action 3</p>
-                  <button className="text-red-500 hover:text-red-600">
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <input
-                      type="text"
-                      value="Send Email"
-                      readOnly
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50"
-                    />
-                  </div>
-                  <div>
-                    <input
-                      type="text"
-                      value="VIP Customer Notification"
-                      readOnly
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <button className="w-full px-4 py-3 border-2 border-dashed border-gray-300 rounded-lg text-gray-600 hover:border-blue-500 hover:text-blue-600 flex items-center justify-center gap-2">
-                <Plus className="w-4 h-4" />
-                Add Another Action
-              </button>
-            </div>
-          </div>
-
-          {/* Action Preview */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mt-6">
-            <h3 className="font-bold text-gray-900 mb-4">Action Preview</h3>
-            <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
-              <p className="text-sm text-gray-600 mb-3 font-medium">THEN perform these actions:</p>
-              <div className="space-y-2">
-                <div className="flex items-start gap-2">
-                  <span className="text-blue-600">→</span>
-                  <p className="text-sm">
-                    <span className="font-medium">Assign Agent</span> to Senior Support Agent
-                  </p>
-                </div>
-                <div className="flex items-start gap-2">
-                  <span className="text-blue-600">→</span>
-                  <p className="text-sm">
-                    <span className="font-medium">Send Email</span> to VIP Customer Notification
-                  </p>
-                </div>
-              </div>
-              <p className="text-xs text-gray-500 mt-4 italic">
-                Add actions above to see what will happen when the rule triggers
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Sidebar */}
-        <div>
-          {/* Quick Templates */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h3 className="font-bold text-gray-900 mb-4">Quick Action Templates</h3>
-            <div className="space-y-3">
-              {quickTemplates.map((template) => (
-                <div
-                  key={template.title}
-                  className={`${template.color} border rounded-lg p-4 cursor-pointer hover:shadow-md transition-shadow`}
+      <Grid container spacing={3}>
+        <Grid item xs={12} lg={8}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <CardContent>
+              <Stack direction="row" spacing={2} alignItems="center" mb={3}>
+                <Box
+                  sx={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 2,
+                    backgroundColor: "#22c55e",
+                    color: "#fff",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
                 >
-                  <div className="flex items-start gap-3">
-                    <span className="text-2xl">{template.icon}</span>
-                    <div>
-                      <p className="font-medium text-gray-900 text-sm mb-1">{template.title}</p>
-                      <p className="text-xs text-gray-600">{template.description}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+                  <Play size={18} />
+                </Box>
+                <Box>
+                  <Typography variant="h6" fontWeight={700}>
+                    Define Actions
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    Set what happens when the conditions are met
+                  </Typography>
+                </Box>
+              </Stack>
 
-      {/* Navigation */}
-      <div className="flex items-center justify-between mt-8">
-        <button className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2">
-          <ArrowLeft className="w-4 h-4" />
+              <Stack spacing={3}>
+                <Box>
+                  <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
+                    <Typography fontWeight={600}>Action 1</Typography>
+                    <Button size="small" color="error" variant="text" startIcon={<Trash2 size={16} />}>
+                      Remove
+                    </Button>
+                  </Stack>
+                  <Grid container spacing={2}>
+                    <Grid item xs={12} md={6}>
+                      <Typography variant="caption" color="text.secondary">Action Type</Typography>
+                      <Select fullWidth size="small" defaultValue="Select action...">
+                        <MenuItem value="Select action...">Select action...</MenuItem>
+                        <MenuItem value="Assign Agent">Assign Agent</MenuItem>
+                        <MenuItem value="Send Email">Send Email</MenuItem>
+                        <MenuItem value="Update Status">Update Status</MenuItem>
+                      </Select>
+                    </Grid>
+                    <Grid item xs={12} md={6}>
+                      <Typography variant="caption" color="text.secondary">Value</Typography>
+                      <TextField fullWidth size="small" placeholder="Enter value..." />
+                    </Grid>
+                  </Grid>
+                </Box>
+
+                {[
+                  { label: "Action 2", type: "Assign Agent", value: "Senior Support Agent" },
+                  { label: "Action 3", type: "Send Email", value: "VIP Customer Notification" },
+                ].map((action) => (
+                  <Box key={action.label}>
+                    <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
+                      <Typography fontWeight={600}>{action.label}</Typography>
+                      <Button size="small" color="error" variant="text" startIcon={<Trash2 size={16} />}>
+                        Remove
+                      </Button>
+                    </Stack>
+                    <Grid container spacing={2}>
+                      <Grid item xs={12} md={6}>
+                        <TextField fullWidth size="small" value={action.type} InputProps={{ readOnly: true }} />
+                      </Grid>
+                      <Grid item xs={12} md={6}>
+                        <TextField fullWidth size="small" value={action.value} InputProps={{ readOnly: true }} />
+                      </Grid>
+                    </Grid>
+                  </Box>
+                ))}
+
+                <Button variant="outlined" startIcon={<Plus size={16} />} sx={{ borderStyle: "dashed" }}>
+                  Add Another Action
+                </Button>
+              </Stack>
+            </CardContent>
+          </Card>
+
+          <Card variant="outlined" sx={{ borderRadius: 2, mt: 3 }}>
+            <CardContent>
+              <Typography fontWeight={700} mb={2}>
+                Action Preview
+              </Typography>
+              <Box sx={{ backgroundColor: "#f8fafc", borderRadius: 2, p: 2, border: "1px solid #e5e7eb" }}>
+                <Typography variant="body2" fontWeight={600} color="text.secondary" mb={2}>
+                  THEN perform these actions:
+                </Typography>
+                <Stack spacing={1.5}>
+                  <Stack direction="row" spacing={1} alignItems="flex-start">
+                    <ArrowRight size={16} color="#2563eb" />
+                    <Typography variant="body2">
+                      <strong>Assign Agent</strong> to Senior Support Agent
+                    </Typography>
+                  </Stack>
+                  <Stack direction="row" spacing={1} alignItems="flex-start">
+                    <ArrowRight size={16} color="#2563eb" />
+                    <Typography variant="body2">
+                      <strong>Send Email</strong> to VIP Customer Notification
+                    </Typography>
+                  </Stack>
+                </Stack>
+                <Typography variant="caption" color="text.secondary" mt={2} display="block" fontStyle="italic">
+                  Add actions above to see what will happen when the rule triggers
+                </Typography>
+              </Box>
+            </CardContent>
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} lg={4}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <CardContent>
+              <Typography variant="h6" fontWeight={700} mb={2}>
+                Quick Action Templates
+              </Typography>
+              <Stack spacing={2}>
+                {quickTemplates.map((template) => {
+                  const Icon = template.icon;
+                  return (
+                    <Box
+                      key={template.title}
+                      sx={{
+                        p: 2,
+                        borderRadius: 2,
+                        border: `1px solid ${template.color.border}`,
+                        backgroundColor: template.color.bg,
+                        cursor: "pointer",
+                      }}
+                    >
+                      <Stack direction="row" spacing={2} alignItems="flex-start">
+                        <Icon size={20} />
+                        <Box>
+                          <Typography variant="body2" fontWeight={600} mb={0.5}>
+                            {template.title}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            {template.description}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    </Box>
+                  );
+                })}
+              </Stack>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
+
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" alignItems={{ xs: "flex-start", md: "center" }} mt={4}>
+        <Button variant="outlined" startIcon={<ArrowLeft size={16} />}>
           Back to Conditions
-        </button>
-        <div className="flex gap-3">
-          <button className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2">
-            <Save className="w-4 h-4" />
+        </Button>
+        <Stack direction="row" spacing={2}>
+          <Button variant="outlined" startIcon={<Save size={16} />}>
             Save Draft
-          </button>
-          <button className="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 flex items-center gap-2">
+          </Button>
+          <Button variant="contained" endIcon={<ArrowRight size={16} />}>
             Continue to Preview
-            <span>→</span>
-          </button>
-        </div>
-      </div>
-    </div>
+          </Button>
+        </Stack>
+      </Stack>
+    </Box>
   );
 }

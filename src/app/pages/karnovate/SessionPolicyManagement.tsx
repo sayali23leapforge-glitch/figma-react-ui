@@ -1,13 +1,31 @@
-import { Shield, Users, Monitor, Chrome, X, RefreshCw } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Switch } from "../../components/ui/switch";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Link } from "react-router";
 import { useState } from "react";
+import { Shield, Users, RefreshCw, X, Chrome, Bell, CheckCircle } from "lucide-react";
+import { Link as RouterLink } from "react-router";
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  IconButton,
+  Link,
+  Stack,
+  Switch,
+  Tab,
+  Tabs,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+  TextField,
+  Typography,
+} from "@mui/material";
 
 export function SessionPolicyManagement() {
-  const [activeTab, setActiveTab] = useState("session-policy");
+  const [activeTab, setActiveTab] = useState(4);
   const [showSuccessBanner, setShowSuccessBanner] = useState(true);
   const [sessionName, setSessionName] = useState("Sarah Johnson");
 
@@ -21,480 +39,193 @@ export function SessionPolicyManagement() {
   });
 
   const activeSessions = [
-    {
-      user: {
-        name: "Michael Chen",
-        email: "m.chen@company.com",
-        avatar: "https://i.pravatar.cc/150?img=1",
-      },
-      device: "Chrome 119",
-      location: "New York, US",
-      started: "2h 15m ago",
-    },
-    {
-      user: {
-        name: "David Wilson",
-        email: "d.wilson@company.com",
-        avatar: "https://i.pravatar.cc/150?img=2",
-      },
-      device: "Firefox 118",
-      location: "London, UK",
-      started: "45m ago",
-    },
+    { user: { name: "Michael Chen", email: "m.chen@company.com", avatar: "https://i.pravatar.cc/150?img=1" }, device: "Chrome 119", location: "New York, US", started: "2h 15m ago" },
+    { user: { name: "David Wilson", email: "d.wilson@company.com", avatar: "https://i.pravatar.cc/150?img=2" }, device: "Firefox 118", location: "London, UK", started: "45m ago" },
   ];
 
   return (
-    <div className="flex h-screen bg-gray-50">
-      {/* Sidebar */}
-      <div className="w-64 bg-slate-900 text-white flex flex-col">
-        <div className="p-4 border-b border-slate-800">
-          <div className="flex items-center gap-3">
-            <div className="bg-orange-500 p-2 rounded-lg">
-              <Shield className="w-5 h-5" />
-            </div>
-            <div>
-              <h1 className="font-bold">Karnovate</h1>
-              <p className="text-xs text-slate-400">Enterprise Suit</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 mt-3">
-            <div className="w-2 h-2 bg-green-500 rounded-full" />
-            <span className="text-xs text-green-400">Production</span>
-          </div>
-        </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F8FAFC" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Typography variant="h5" fontWeight={700} color="#111827">Session Policy Management</Typography>
+            <Breadcrumbs sx={{ color: "#6B7280", mt: 0.5 }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="#2563EB">Home</Link>
+              <Link component={RouterLink} to="/karnovate/products" underline="hover" color="#2563EB">Products</Link>
+              <Typography color="#111827">Session Policy</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Box sx={{ position: "relative" }}>
+              <Box sx={{ position: "absolute", top: -4, right: -4, bgcolor: "#EF4444", color: "#FFFFFF", width: 20, height: 20, borderRadius: "50%", fontSize: 12, display: "flex", alignItems: "center", justifyContent: "center" }}>3</Box>
+              <IconButton sx={{ bgcolor: "#F3F4F6" }}>
+                <Bell size={18} color="#475569" />
+              </IconButton>
+            </Box>
+            <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>New Policy</Button>
+          </Stack>
+        </Stack>
+      </Box>
 
-        <div className="p-4 border-b border-slate-800">
-          <div className="flex items-center justify-between mb-2">
-            <div className="flex items-center gap-2">
-              <div className="bg-blue-600 p-2 rounded-full">
-                <Users className="w-4 h-4" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold">IAM Admin</p>
-                <p className="text-xs text-slate-400">Identity & Access</p>
-              </div>
-            </div>
-          </div>
-        </div>
+      <Box sx={{ maxWidth: 1200, mx: "auto", p: 4 }}>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <Tabs value={activeTab} onChange={(_, value) => setActiveTab(value)}>
+            {['Overview','Users','Roles','Features','Session Policy'].map((label, index) => (
+              <Tab key={label} label={label} value={index} />
+            ))}
+          </Tabs>
+        </Card>
 
-        <nav className="flex-1 p-4 space-y-1">
-          <Link
-            to="/karnovate"
-            className="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"
-          >
-            <Monitor className="w-4 h-4" />
-            <span className="text-sm">Dashboard</span>
-            <Badge className="ml-auto bg-orange-500 text-white">12</Badge>
-          </Link>
+        {showSuccessBanner && (
+          <Card sx={{ borderRadius: 2, border: "1px solid #BBF7D0", bgcolor: "#F0FDF4", mb: 3 }}>
+            <CardContent sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Box sx={{ width: 36, height: 36, bgcolor: "#16A34A", borderRadius: 2, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <CheckCircle size={18} color="#FFFFFF" />
+                </Box>
+                <Box>
+                  <Typography fontWeight={700} color="#166534">Session Terminated Successfully</Typography>
+                  <Typography variant="body2" color="#166534">User session for {sessionName} has been revoked and terminated immediately.</Typography>
+                </Box>
+              </Stack>
+              <IconButton onClick={() => setShowSuccessBanner(false)}>
+                <X size={18} color="#166534" />
+              </IconButton>
+            </CardContent>
+          </Card>
+        )}
 
-          <div className="pt-4">
-            <p className="text-xs text-slate-500 uppercase px-3 mb-2">Core Management</p>
-            <Link
-              to="/karnovate/tenants"
-              className="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"
-            >
-              <Shield className="w-4 h-4" />
-              <span className="text-sm">Tenants</span>
-              <Badge className="ml-auto bg-slate-700 text-white">8</Badge>
-            </Link>
-            <Link
-              to="/karnovate/users"
-              className="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800"
-            >
-              <Users className="w-4 h-4" />
-              <span className="text-sm">Users</span>
-              <Badge className="ml-auto bg-slate-700 text-white">247</Badge>
-            </Link>
-            <Link
-              to="/karnovate/products"
-              className="flex items-center gap-3 px-3 py-2 rounded-lg bg-blue-600 text-white"
-            >
-              <Shield className="w-4 h-4" />
-              <span className="text-sm">Products & Apps</span>
-            </Link>
-          </div>
-        </nav>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Typography variant="h6" fontWeight={700} color="#111827">Session Timeout Settings</Typography>
+            <Typography variant="body2" color="#6B7280" sx={{ mb: 3 }}>Configure automatic session expiration and idle timeout policies</Typography>
 
-        <div className="p-4 border-t border-slate-800">
-          <div className="flex items-center gap-3">
-            <Avatar className="w-10 h-10">
-              <AvatarImage src="https://i.pravatar.cc/150?img=33" />
-              <AvatarFallback>MC</AvatarFallback>
-            </Avatar>
-            <div>
-              <p className="text-sm font-semibold">Michael Chen</p>
-              <p className="text-xs text-slate-400">Super Admin</p>
-            </div>
-          </div>
-        </div>
-      </div>
+            <Stack spacing={3}>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
+                    <Box>
+                      <Typography fontWeight={700} color="#111827">Idle Timeout Duration</Typography>
+                      <Typography variant="body2" color="#6B7280">Automatically log out users after period of inactivity</Typography>
+                    </Box>
+                    <Switch checked={settings.idleTimeout} onChange={(e) => setSettings({ ...settings, idleTimeout: e.target.checked })} />
+                  </Stack>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
+                    <TextField label="Minutes" defaultValue="30" fullWidth />
+                    <TextField label="Warning Before (minutes)" defaultValue="5" fullWidth />
+                    <TextField label="Apply To" defaultValue="All Users" fullWidth />
+                  </Stack>
+                </CardContent>
+              </Card>
 
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Header */}
-        <div className="bg-white border-b border-gray-200 px-8 py-4">
-          <div className="flex items-center justify-between mb-3">
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">Session Policy Management</h1>
-              <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-                <Link to="/karnovate" className="text-blue-600 hover:text-blue-700">Home</Link>
-                <span>/</span>
-                <Link to="/karnovate/products" className="text-blue-600 hover:text-blue-700">Products</Link>
-                <span>/</span>
-                <span className="text-gray-900">Session Policy</span>
-              </nav>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="relative">
-                <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
-                  <span className="text-white text-xs font-semibold">3</span>
-                </div>
-                <Button variant="outline" size="icon" className="w-10 h-10">
-                  <span className="text-xl">🔔</span>
-                </Button>
-              </div>
-              <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-                + New Policy
-              </Button>
-            </div>
-          </div>
-        </div>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
+                    <Box>
+                      <Typography fontWeight={700} color="#111827">Absolute Session Timeout</Typography>
+                      <Typography variant="body2" color="#6B7280">Maximum session duration regardless of activity</Typography>
+                    </Box>
+                    <Switch checked={settings.absoluteTimeout} onChange={(e) => setSettings({ ...settings, absoluteTimeout: e.target.checked })} />
+                  </Stack>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
+                    <TextField label="Hours" defaultValue="8" fullWidth />
+                    <TextField label="Extend on Activity" defaultValue="No" fullWidth />
+                  </Stack>
+                </CardContent>
+              </Card>
+            </Stack>
+          </CardContent>
+        </Card>
 
-        <div className="flex-1 overflow-auto p-8">
-          {/* Product Header */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-4">
-                <div className="bg-blue-600 p-4 rounded-xl">
-                  <Shield className="w-8 h-8 text-white" />
-                </div>
-                <div>
-                  <h2 className="text-xl font-bold text-gray-900">IAM Security Suite</h2>
-                  <p className="text-gray-600">Identity and Access Management Platform</p>
-                  <div className="flex items-center gap-3 mt-2">
-                    <div className="flex items-center gap-1">
-                      <div className="w-2 h-2 bg-green-500 rounded-full" />
-                      <span className="text-sm text-gray-600">Active</span>
-                    </div>
-                    <span className="text-sm text-gray-400">• Version 2.1.0</span>
-                    <span className="text-sm text-gray-400">• 246 Users</span>
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <Button variant="outline">
-                  <span className="mr-2">⚙️</span>
-                  Configure
-                </Button>
-                <Button className="bg-blue-600 hover:bg-blue-700 text-white">
-                  <span className="mr-2">💾</span>
-                  Save Changes
-                </Button>
-              </div>
-            </div>
-          </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Typography variant="h6" fontWeight={700} color="#111827">Security Policies</Typography>
+            <Typography variant="body2" color="#6B7280" sx={{ mb: 3 }}>Additional security measures for session management</Typography>
+            <Stack spacing={2}>
+              <Stack direction="row" alignItems="center" justifyContent="space-between">
+                <Box>
+                  <Typography fontWeight={600} color="#111827">Concurrent Session Limit</Typography>
+                  <Typography variant="body2" color="#6B7280">Maximum number of active sessions per user</Typography>
+                </Box>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <TextField defaultValue="3" size="small" sx={{ width: 80 }} />
+                  <Switch checked={settings.concurrentSessionLimit} onChange={(e) => setSettings({ ...settings, concurrentSessionLimit: e.target.checked })} />
+                </Stack>
+              </Stack>
+              <Stack direction="row" alignItems="center" justifyContent="space-between">
+                <Box>
+                  <Typography fontWeight={600} color="#111827">Require Re-authentication</Typography>
+                  <Typography variant="body2" color="#6B7280">Prompt for password after extended inactivity</Typography>
+                </Box>
+                <Switch checked={settings.requireReauth} onChange={(e) => setSettings({ ...settings, requireReauth: e.target.checked })} />
+              </Stack>
+              <Stack direction="row" alignItems="center" justifyContent="space-between">
+                <Box>
+                  <Typography fontWeight={600} color="#111827">IP Address Validation</Typography>
+                  <Typography variant="body2" color="#6B7280">Verify session IP matches login IP address</Typography>
+                </Box>
+                <Switch checked={settings.ipValidation} onChange={(e) => setSettings({ ...settings, ipValidation: e.target.checked })} />
+              </Stack>
+              <Stack direction="row" alignItems="center" justifyContent="space-between">
+                <Box>
+                  <Typography fontWeight={600} color="#111827">Remember Device</Typography>
+                  <Typography variant="body2" color="#6B7280">Allow users to save trusted devices for faster login</Typography>
+                </Box>
+                <Switch checked={settings.rememberDevice} onChange={(e) => setSettings({ ...settings, rememberDevice: e.target.checked })} />
+              </Stack>
+            </Stack>
+          </CardContent>
+        </Card>
 
-          {/* Tabs */}
-          <div className="bg-white rounded-t-xl shadow-sm border border-gray-200 border-b-0">
-            <div className="flex items-center gap-8 px-6">
-              <button
-                onClick={() => setActiveTab("overview")}
-                className={`flex items-center gap-2 py-4 border-b-2 transition-colors ${
-                  activeTab === "overview"
-                    ? "border-blue-600 text-blue-600"
-                    : "border-transparent text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                <span className="text-lg">ℹ️</span>
-                <span className="font-medium">Overview</span>
-              </button>
-              <button
-                onClick={() => setActiveTab("users")}
-                className={`flex items-center gap-2 py-4 border-b-2 transition-colors ${
-                  activeTab === "users"
-                    ? "border-blue-600 text-blue-600"
-                    : "border-transparent text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                <Users className="w-4 h-4" />
-                <span className="font-medium">Users</span>
-              </button>
-              <button
-                onClick={() => setActiveTab("roles")}
-                className={`flex items-center gap-2 py-4 border-b-2 transition-colors ${
-                  activeTab === "roles"
-                    ? "border-blue-600 text-blue-600"
-                    : "border-transparent text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                <Shield className="w-4 h-4" />
-                <span className="font-medium">Roles</span>
-              </button>
-              <button
-                onClick={() => setActiveTab("features")}
-                className={`flex items-center gap-2 py-4 border-b-2 transition-colors ${
-                  activeTab === "features"
-                    ? "border-blue-600 text-blue-600"
-                    : "border-transparent text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                <span className="text-lg">⭐</span>
-                <span className="font-medium">Features</span>
-              </button>
-              <button
-                onClick={() => setActiveTab("session-policy")}
-                className={`flex items-center gap-2 py-4 border-b-2 transition-colors ${
-                  activeTab === "session-policy"
-                    ? "border-blue-600 text-blue-600"
-                    : "border-transparent text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                <div className="w-2 h-2 bg-blue-600 rounded-full" />
-                <span className="font-medium">Session Policy</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Success Banner */}
-          {showSuccessBanner && (
-            <div className="bg-green-50 border-x border-green-200 p-4 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="bg-green-600 p-2 rounded-lg">
-                  <span className="text-white text-xl">✓</span>
-                </div>
-                <div>
-                  <p className="font-semibold text-green-900">Session Terminated Successfully</p>
-                  <p className="text-sm text-green-700">
-                    User session for {sessionName} has been revoked and terminated immediately.
-                  </p>
-                </div>
-              </div>
-              <button onClick={() => setShowSuccessBanner(false)} className="text-green-600 hover:text-green-700">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-          )}
-
-          {/* Content */}
-          <div className="bg-white rounded-b-xl shadow-sm border border-gray-200 p-8">
-            {/* Session Timeout Settings */}
-            <div className="mb-8">
-              <h3 className="text-lg font-bold text-gray-900 mb-1">Session Timeout Settings</h3>
-              <p className="text-sm text-gray-600 mb-6">Configure automatic session expiration and idle timeout policies</p>
-
-              <div className="space-y-6">
-                {/* Idle Timeout */}
-                <div className="border border-gray-200 rounded-lg p-6">
-                  <div className="flex items-start justify-between mb-4">
-                    <div>
-                      <h4 className="font-semibold text-gray-900">Idle Timeout Duration</h4>
-                      <p className="text-sm text-gray-600">Automatically log out users after period of inactivity</p>
-                    </div>
-                    <Switch
-                      checked={settings.idleTimeout}
-                      onCheckedChange={(checked) => setSettings({ ...settings, idleTimeout: checked })}
-                      className="data-[state=checked]:bg-blue-600"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-4">
-                    <div>
-                      <label className="text-sm text-gray-600 mb-2 block">Minutes</label>
-                      <input
-                        type="text"
-                        defaultValue="30"
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm text-gray-600 mb-2 block">Warning Before (minutes)</label>
-                      <input
-                        type="text"
-                        defaultValue="5"
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm text-gray-600 mb-2 block">Apply To</label>
-                      <input
-                        type="text"
-                        defaultValue="All Users"
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Absolute Timeout */}
-                <div className="border border-gray-200 rounded-lg p-6">
-                  <div className="flex items-start justify-between mb-4">
-                    <div>
-                      <h4 className="font-semibold text-gray-900">Absolute Session Timeout</h4>
-                      <p className="text-sm text-gray-600">Maximum session duration regardless of activity</p>
-                    </div>
-                    <Switch
-                      checked={settings.absoluteTimeout}
-                      onCheckedChange={(checked) => setSettings({ ...settings, absoluteTimeout: checked })}
-                      className="data-[state=checked]:bg-blue-600"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-sm text-gray-600 mb-2 block">Hours</label>
-                      <input
-                        type="text"
-                        defaultValue="8"
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm text-gray-600 mb-2 block">Extend on Activity</label>
-                      <input
-                        type="text"
-                        defaultValue="No"
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Security Policies */}
-            <div className="mb-8">
-              <h3 className="text-lg font-bold text-gray-900 mb-1">Security Policies</h3>
-              <p className="text-sm text-gray-600 mb-6">Additional security measures for session management</p>
-
-              <div className="space-y-4">
-                <div className="flex items-center justify-between py-4 border-b border-gray-200">
-                  <div>
-                    <h4 className="font-medium text-gray-900">Concurrent Session Limit</h4>
-                    <p className="text-sm text-gray-600">Maximum number of active sessions per user</p>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <input
-                      type="text"
-                      defaultValue="3"
-                      className="w-16 px-3 py-2 border border-gray-300 rounded-lg text-center focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    />
-                    <Switch
-                      checked={settings.concurrentSessionLimit}
-                      onCheckedChange={(checked) => setSettings({ ...settings, concurrentSessionLimit: checked })}
-                      className="data-[state=checked]:bg-blue-600"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between py-4 border-b border-gray-200">
-                  <div>
-                    <h4 className="font-medium text-gray-900">Require Re-authentication</h4>
-                    <p className="text-sm text-gray-600">Prompt for password after extended inactivity</p>
-                  </div>
-                  <Switch
-                    checked={settings.requireReauth}
-                    onCheckedChange={(checked) => setSettings({ ...settings, requireReauth: checked })}
-                    className="data-[state=checked]:bg-blue-600"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between py-4 border-b border-gray-200">
-                  <div>
-                    <h4 className="font-medium text-gray-900">IP Address Validation</h4>
-                    <p className="text-sm text-gray-600">Verify session IP matches login IP address</p>
-                  </div>
-                  <Switch
-                    checked={settings.ipValidation}
-                    onCheckedChange={(checked) => setSettings({ ...settings, ipValidation: checked })}
-                    className="data-[state=checked]:bg-gray-300"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between py-4">
-                  <div>
-                    <h4 className="font-medium text-gray-900">Remember Device</h4>
-                    <p className="text-sm text-gray-600">Allow users to save trusted devices for faster login</p>
-                  </div>
-                  <Switch
-                    checked={settings.rememberDevice}
-                    onCheckedChange={(checked) => setSettings({ ...settings, rememberDevice: checked })}
-                    className="data-[state=checked]:bg-blue-600"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Active Sessions Monitor */}
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h3 className="text-lg font-bold text-gray-900">Active Sessions Monitor</h3>
-                  <p className="text-sm text-gray-600">Real-time view of current user sessions</p>
-                </div>
-                <Button variant="outline" size="sm">
-                  <RefreshCw className="w-4 h-4 mr-2" />
-                  Refresh
-                </Button>
-              </div>
-
-              <div className="border border-gray-200 rounded-lg overflow-hidden">
-                <table className="w-full">
-                  <thead className="bg-gray-50">
-                    <tr>
-                      <th className="text-left py-3 px-4 text-sm font-medium text-gray-700">USER</th>
-                      <th className="text-left py-3 px-4 text-sm font-medium text-gray-700">DEVICE</th>
-                      <th className="text-left py-3 px-4 text-sm font-medium text-gray-700">LOCATION</th>
-                      <th className="text-left py-3 px-4 text-sm font-medium text-gray-700">STARTED</th>
-                      <th className="text-left py-3 px-4 text-sm font-medium text-gray-700">ACTIONS</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {activeSessions.map((session, index) => (
-                      <tr key={index} className="border-t border-gray-200 hover:bg-gray-50">
-                        <td className="py-3 px-4">
-                          <div className="flex items-center gap-3">
-                            <Avatar className="w-10 h-10">
-                              <AvatarImage src={session.user.avatar} />
-                              <AvatarFallback>{session.user.name.charAt(0)}</AvatarFallback>
-                            </Avatar>
-                            <div>
-                              <p className="font-medium text-gray-900">{session.user.name}</p>
-                              <p className="text-sm text-gray-600">{session.user.email}</p>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="py-3 px-4">
-                          <div className="flex items-center gap-2">
-                            <Chrome className="w-4 h-4 text-gray-400" />
-                            <span className="text-sm text-gray-900">{session.device}</span>
-                          </div>
-                        </td>
-                        <td className="py-3 px-4">
-                          <span className="text-sm text-gray-900">{session.location}</span>
-                        </td>
-                        <td className="py-3 px-4">
-                          <span className="text-sm text-gray-900">{session.started}</span>
-                        </td>
-                        <td className="py-3 px-4">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="text-red-600 hover:text-red-700 hover:bg-red-50"
-                            onClick={() => setSessionName(session.user.name.split(" ")[0] + " " + session.user.name.split(" ")[1])}
-                          >
-                            <X className="w-4 h-4 mr-1" />
-                            End
-                          </Button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <CardContent>
+            <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
+              <Box>
+                <Typography variant="h6" fontWeight={700} color="#111827">Active Sessions Monitor</Typography>
+                <Typography variant="body2" color="#6B7280">Real-time view of current user sessions</Typography>
+              </Box>
+              <Button variant="outlined" startIcon={<RefreshCw size={16} />}>Refresh</Button>
+            </Stack>
+            <Table>
+              <TableHead>
+                <TableRow sx={{ bgcolor: "#F9FAFB" }}>
+                  {['User','Device','Location','Started','Actions'].map((label) => (
+                    <TableCell key={label} sx={{ fontSize: 12, textTransform: "uppercase", color: "#6B7280", fontWeight: 700 }}>{label}</TableCell>
+                  ))}
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {activeSessions.map((session) => (
+                  <TableRow key={session.user.email} hover>
+                    <TableCell>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Avatar src={session.user.avatar} />
+                        <Box>
+                          <Typography fontWeight={600} color="#111827">{session.user.name}</Typography>
+                          <Typography variant="caption" color="#6B7280">{session.user.email}</Typography>
+                        </Box>
+                      </Stack>
+                    </TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Chrome size={14} color="#6B7280" />
+                        <Typography variant="body2" color="#111827">{session.device}</Typography>
+                      </Stack>
+                    </TableCell>
+                    <TableCell>{session.location}</TableCell>
+                    <TableCell>{session.started}</TableCell>
+                    <TableCell>
+                      <Button variant="text" color="error" onClick={() => setSessionName(session.user.name)} startIcon={<X size={14} />}>
+                        End
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      </Box>
+    </Box>
   );
 }

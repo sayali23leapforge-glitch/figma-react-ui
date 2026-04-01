@@ -1,6 +1,35 @@
 import { useState } from "react";
-import { Link } from "react-router";
-import { Users, Clock, AlertTriangle, Smartphone, Search, Download, Settings as SettingsIcon, Eye, XCircle } from "lucide-react";
+import { Link as RouterLink } from "react-router";
+import {
+  Box,
+  Stack,
+  Typography,
+  Card,
+  Button,
+  TextField,
+  MenuItem,
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
+  Checkbox,
+  Avatar,
+  Chip,
+  IconButton,
+  Link,
+} from "@mui/material";
+import {
+  Users,
+  Clock,
+  AlertTriangle,
+  Smartphone,
+  Search,
+  Settings as SettingsIcon,
+  Eye,
+  XCircle,
+  Download,
+} from "lucide-react";
 
 interface Session {
   id: string;
@@ -13,7 +42,6 @@ interface Session {
     name: string;
     type: "Desktop" | "Mobile";
     os: string;
-    icon: string;
   };
   location: {
     city: string;
@@ -43,7 +71,6 @@ export function ViewSessionsMain() {
         name: "Chrome 120",
         type: "Desktop",
         os: "Windows 11",
-        icon: "💻",
       },
       location: {
         city: "New York",
@@ -65,7 +92,6 @@ export function ViewSessionsMain() {
         name: "Safari",
         type: "Mobile",
         os: "iOS 17.2",
-        icon: "📱",
       },
       location: {
         city: "San Francisco",
@@ -87,7 +113,6 @@ export function ViewSessionsMain() {
         name: "Firefox 121",
         type: "Desktop",
         os: "macOS 14",
-        icon: "💻",
       },
       location: {
         city: "London",
@@ -109,7 +134,6 @@ export function ViewSessionsMain() {
         name: "Chrome",
         type: "Mobile",
         os: "Android 14",
-        icon: "📱",
       },
       location: {
         city: "Toronto",
@@ -131,7 +155,6 @@ export function ViewSessionsMain() {
         name: "Edge 120",
         type: "Desktop",
         os: "Windows 11",
-        icon: "💻",
       },
       location: {
         city: "Sydney",
@@ -149,237 +172,273 @@ export function ViewSessionsMain() {
       label: "Active Sessions",
       value: "1,246",
       badge: "Live",
-      badgeColor: "bg-green-100 text-green-700",
+      badgeColor: "success",
       icon: Users,
-      iconBg: "bg-green-50",
-      iconColor: "text-green-600",
+      color: "success.main",
     },
     {
       label: "Avg. Duration",
       value: "4.2h",
       badge: "24h",
-      badgeColor: "bg-blue-100 text-blue-700",
+      badgeColor: "primary",
       icon: Clock,
-      iconBg: "bg-blue-50",
-      iconColor: "text-blue-600",
+      color: "primary.main",
     },
     {
       label: "Suspicious Sessions",
       value: "22",
       badge: "Alert",
-      badgeColor: "bg-red-100 text-red-700",
+      badgeColor: "error",
       icon: AlertTriangle,
-      iconBg: "bg-red-50",
-      iconColor: "text-red-600",
+      color: "error.main",
     },
     {
       label: "Mobile Sessions",
       value: "67%",
       badge: "Mobile",
-      badgeColor: "bg-purple-100 text-purple-700",
+      badgeColor: "secondary",
       icon: Smartphone,
-      iconBg: "bg-purple-50",
-      iconColor: "text-purple-600",
+      color: "secondary.main",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold text-gray-900">View Sessions</h1>
-            <div className="flex items-center gap-2 mt-1 text-sm text-gray-500">
-              <Link to="/karnovate" className="hover:text-blue-600">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/security-policies-overview" className="hover:text-blue-600">Security</Link>
-              <span>/</span>
-              <span className="text-gray-900">Sessions</span>
-            </div>
-          </div>
-          <button className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
-            <XCircle className="w-4 h-4" />
+    <Box sx={{ minHeight: "100vh", bgcolor: "#f5f7fb" }}>
+      <Box sx={{ bgcolor: "common.white", borderBottom: "1px solid", borderColor: "divider" }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "flex-start", md: "center" }} justifyContent="space-between" sx={{ px: { xs: 3, md: 8 }, py: 3 }}>
+          <Box>
+            <Typography variant="h5" fontWeight={700} color="text.primary">
+              View Sessions
+            </Typography>
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1, color: "text.secondary" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Typography variant="body2">/</Typography>
+              <Link component={RouterLink} to="/karnovate/security-policies-overview" underline="hover" color="inherit">
+                Security
+              </Link>
+              <Typography variant="body2">/</Typography>
+              <Typography variant="body2" color="text.primary">
+                Sessions
+              </Typography>
+            </Stack>
+          </Box>
+          <Button variant="contained" color="error" startIcon={<XCircle size={16} />}>
             Revoke Session
-          </button>
-        </div>
-      </div>
+          </Button>
+        </Stack>
+      </Box>
 
-      <div className="px-8 py-6">
-        {/* Stats */}
-        <div className="grid grid-cols-4 gap-6 mb-6">
-          {stats.map((stat, index) => (
-            <div key={index} className="bg-white rounded-lg border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-3">
-                <div className={`w-12 h-12 rounded-lg ${stat.iconBg} flex items-center justify-center`}>
-                  <stat.icon className={`w-6 h-6 ${stat.iconColor}`} />
-                </div>
-                <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${stat.badgeColor}`}>
-                  {stat.badge}
-                </span>
-              </div>
-              <div className="text-3xl font-bold text-gray-900 mb-1">{stat.value}</div>
-              <div className="text-sm text-gray-600">{stat.label}</div>
-            </div>
-          ))}
-        </div>
+      <Box sx={{ px: { xs: 3, md: 8 }, py: 4 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={3} sx={{ mb: 3 }}>
+          {stats.map((stat) => {
+            const Icon = stat.icon;
+            return (
+              <Card key={stat.label} sx={{ p: 3, flex: 1 }}>
+                <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
+                  <Box
+                    sx={{
+                      width: 44,
+                      height: 44,
+                      borderRadius: 2,
+                      bgcolor: "grey.100",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: stat.color,
+                    }}
+                  >
+                    <Icon size={20} />
+                  </Box>
+                  <Chip label={stat.badge} size="small" color={stat.badgeColor as any} />
+                </Stack>
+                <Typography variant="h5" fontWeight={700} color="text.primary">
+                  {stat.value}
+                </Typography>
+                <Typography variant="caption" color="text.secondary">
+                  {stat.label}
+                </Typography>
+              </Card>
+            );
+          })}
+        </Stack>
 
-        {/* Alert */}
         {showAlert && (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6 flex items-start justify-between">
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                <AlertTriangle className="w-5 h-5 text-red-600" />
-              </div>
-              <div>
-                <h4 className="font-semibold text-red-900 mb-1">Session Revoked Successfully</h4>
-                <p className="text-sm text-red-700">
-                  User "Unknown User" session from Russia has been terminated and access revoked.
-                </p>
-              </div>
-            </div>
-            <button onClick={() => setShowAlert(false)} className="text-red-600 hover:text-red-700">
-              <XCircle className="w-5 h-5" />
-            </button>
-          </div>
+          <Card sx={{ p: 3, mb: 3, bgcolor: "error.light", borderColor: "error.main" }}>
+            <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Box
+                  sx={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 2,
+                    bgcolor: "error.main",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "common.white",
+                  }}
+                >
+                  <AlertTriangle size={18} />
+                </Box>
+                <Box>
+                  <Typography variant="subtitle1" fontWeight={700} color="error.dark">
+                    Session Revoked Successfully
+                  </Typography>
+                  <Typography variant="body2" color="error.dark">
+                    User "Unknown User" session from Russia has been terminated and access revoked.
+                  </Typography>
+                </Box>
+              </Stack>
+              <IconButton onClick={() => setShowAlert(false)}>
+                <XCircle size={18} />
+              </IconButton>
+            </Stack>
+          </Card>
         )}
 
-        {/* Search and Filters */}
-        <div className="bg-white rounded-lg border border-gray-200 p-4 mb-6">
-          <div className="flex items-center gap-4">
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <input
-                type="text"
-                placeholder="Search sessions..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-            <select
-              value={sessionFilter}
-              onChange={(e) => setSessionFilter(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option>All Sessions</option>
-              <option>Active</option>
-              <option>Suspicious</option>
-            </select>
-            <select
-              value={deviceFilter}
-              onChange={(e) => setDeviceFilter(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option>All Devices</option>
-              <option>Desktop</option>
-              <option>Mobile</option>
-            </select>
-            <button className="p-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-              <SettingsIcon className="w-5 h-5 text-gray-600" />
-            </button>
-          </div>
-        </div>
+        <Card sx={{ p: 3, mb: 3 }}>
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ xs: "stretch", md: "center" }}>
+            <TextField
+              fullWidth
+              placeholder="Search sessions..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              InputProps={{
+                startAdornment: (
+                  <Box sx={{ mr: 1.5, display: "flex", alignItems: "center" }}>
+                    <Search size={18} />
+                  </Box>
+                ),
+              }}
+            />
+            <TextField select value={sessionFilter} onChange={(e) => setSessionFilter(e.target.value)} sx={{ minWidth: 160 }}>
+              {["All Sessions", "Active", "Suspicious"].map((option) => (
+                <MenuItem key={option} value={option}>{option}</MenuItem>
+              ))}
+            </TextField>
+            <TextField select value={deviceFilter} onChange={(e) => setDeviceFilter(e.target.value)} sx={{ minWidth: 160 }}>
+              {["All Devices", "Desktop", "Mobile"].map((option) => (
+                <MenuItem key={option} value={option}>{option}</MenuItem>
+              ))}
+            </TextField>
+            <Button variant="outlined" startIcon={<SettingsIcon size={16} />}>
+              Settings
+            </Button>
+          </Stack>
+        </Card>
 
-        {/* Active Sessions */}
-        <div className="bg-white rounded-lg border border-gray-200">
-          <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-gray-900">Active Sessions</h3>
-            <div className="flex items-center gap-3">
-              <button className="p-2 hover:bg-gray-100 rounded-lg" title="Download">
-                <Download className="w-5 h-5 text-gray-600" />
-              </button>
-              <button className="p-2 hover:bg-gray-100 rounded-lg" title="Settings">
-                <SettingsIcon className="w-5 h-5 text-gray-600" />
-              </button>
-            </div>
-          </div>
+        <Card sx={{ overflow: "hidden" }}>
+          <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ px: 3, py: 2.5, borderBottom: "1px solid", borderColor: "divider" }}>
+            <Typography variant="h6" fontWeight={700} color="text.primary">
+              Active Sessions
+            </Typography>
+            <Stack direction="row" spacing={1}>
+              <IconButton size="small">
+                <Download size={18} />
+              </IconButton>
+              <IconButton size="small">
+                <SettingsIcon size={18} />
+              </IconButton>
+            </Stack>
+          </Stack>
 
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
-                <tr>
-                  <th className="px-6 py-3 text-left">
-                    <input type="checkbox" className="w-4 h-4 rounded border-gray-300" />
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Device</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Location</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Started</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Duration</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
+          <Box sx={{ overflowX: "auto" }}>
+            <Table>
+              <TableHead sx={{ bgcolor: "grey.50" }}>
+                <TableRow>
+                  <TableCell padding="checkbox">
+                    <Checkbox />
+                  </TableCell>
+                  <TableCell>User</TableCell>
+                  <TableCell>Device</TableCell>
+                  <TableCell>Location</TableCell>
+                  <TableCell>Started</TableCell>
+                  <TableCell>Duration</TableCell>
+                  <TableCell>Status</TableCell>
+                  <TableCell>Actions</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
                 {sessions.map((session) => (
-                  <tr key={session.id} className="hover:bg-gray-50">
-                    <td className="px-6 py-4">
-                      <input type="checkbox" className="w-4 h-4 rounded border-gray-300" />
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <img src={session.user.avatar} alt={session.user.name} className="w-10 h-10 rounded-full" />
-                        <div>
-                          <div className="font-medium text-gray-900">{session.user.name}</div>
-                          <div className="text-sm text-gray-500">{session.user.email}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-2">
-                        <span className="text-2xl">{session.device.icon}</span>
-                        <div>
-                          <div className="text-sm font-medium text-gray-900">{session.device.name}</div>
-                          <div className="text-xs text-gray-500">{session.device.type === "Desktop" ? "💻" : "📱"} {session.device.os}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="text-sm text-gray-900">{session.location.city}, {session.location.country}</div>
-                      <div className="text-xs text-gray-500 font-mono">{session.location.ip}</div>
-                    </td>
-                    <td className="px-6 py-4 text-sm text-gray-600">{session.started}</td>
-                    <td className="px-6 py-4 text-sm font-medium text-gray-900">{session.duration}</td>
-                    <td className="px-6 py-4">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                        session.status === "Active" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"
-                      }`}>
-                        {session.status}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-2">
-                        <button className="p-1 hover:bg-blue-50 text-blue-600 rounded" title="View">
-                          <Eye className="w-4 h-4" />
-                        </button>
-                        <button className="p-1 hover:bg-red-50 text-red-600 rounded" title="Revoke">
-                          <XCircle className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
+                  <TableRow key={session.id} hover>
+                    <TableCell padding="checkbox">
+                      <Checkbox />
+                    </TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={2} alignItems="center">
+                        <Avatar src={session.user.avatar} />
+                        <Box>
+                          <Typography variant="subtitle2" fontWeight={600} color="text.primary">
+                            {session.user.name}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            {session.user.email}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="subtitle2" color="text.primary">
+                        {session.device.name}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {session.device.type} | {session.device.os}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="subtitle2" color="text.primary">
+                        {session.location.city}, {session.location.country}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {session.location.ip}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2" color="text.secondary">
+                        {session.started}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="subtitle2" color="text.primary">
+                        {session.duration}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Chip label={session.status} size="small" color={session.status === "Active" ? "success" : "error"} />
+                    </TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={1}>
+                        <IconButton size="small">
+                          <Eye size={16} />
+                        </IconButton>
+                        <IconButton size="small" color="error">
+                          <XCircle size={16} />
+                        </IconButton>
+                      </Stack>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </TableBody>
+            </Table>
+          </Box>
 
-          <div className="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
-            <div className="text-sm text-gray-600">
-              Showing <span className="font-medium">1-5</span> of <span className="font-medium">1,246</span> sessions
-            </div>
-            <div className="flex items-center gap-2">
-              <button className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">&lt;</button>
-              <button className="px-3 py-1 bg-blue-600 text-white rounded">1</button>
-              <button className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">2</button>
-              <button className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">3</button>
-              <span className="px-2 text-gray-600">...</span>
-              <button className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">25</button>
-              <button className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">&gt;</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ xs: "flex-start", sm: "center" }} justifyContent="space-between" sx={{ px: 3, py: 2.5, borderTop: "1px solid", borderColor: "divider" }}>
+            <Typography variant="body2" color="text.secondary">
+              Showing 1-5 of 1,246 sessions
+            </Typography>
+            <Stack direction="row" spacing={1}>
+              <Button variant="outlined" size="small">Prev</Button>
+              <Button variant="contained" size="small">1</Button>
+              <Button variant="outlined" size="small">2</Button>
+              <Button variant="outlined" size="small">3</Button>
+              <Button variant="outlined" size="small">25</Button>
+              <Button variant="outlined" size="small">Next</Button>
+            </Stack>
+          </Stack>
+        </Card>
+      </Box>
+    </Box>
   );
 }

@@ -1,336 +1,267 @@
+import {
+  Box,
+  Button,
+  Checkbox,
+  FormControlLabel,
+  Grid,
+  Paper,
+  Radio,
+  RadioGroup,
+  Select,
+  MenuItem,
+  Stack,
+  Step,
+  StepLabel,
+  Stepper,
+  TextField,
+  Typography,
+} from "@mui/material";
 import { Link } from "react-router";
+import { Mail, Phone, Shield } from "lucide-react";
 
 export function CreateNewUserSingle() {
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Create New User</h1>
-          <nav className="flex items-center gap-2 text-sm text-gray-500 mt-1">
-            <Link to="/karnovate" className="text-blue-600 hover:underline">Home</Link>
-            <span>/</span>
-            <Link to="/karnovate" className="text-blue-600 hover:underline">IAM</Link>
-            <span>/</span>
-            <Link to="/karnovate/users" className="text-blue-600 hover:underline">Users</Link>
-            <span>/</span>
-            <span className="text-gray-900">Create</span>
-          </nav>
-        </div>
-        <Link
-          to="/karnovate/users"
-          className="px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg flex items-center gap-2"
-        >
+    <Box sx={{ p: 4 }}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" sx={{ mb: 3 }}>
+        <Box>
+          <Typography variant="h5" fontWeight={700}>
+            Create New User
+          </Typography>
+          <Stack direction="row" spacing={1} sx={{ mt: 0.5 }} alignItems="center">
+            <Typography component={Link} to="/karnovate" style={{ textDecoration: "none", color: "#1976d2" }}>
+              Home
+            </Typography>
+            <Typography color="text.secondary">/</Typography>
+            <Typography component={Link} to="/karnovate" style={{ textDecoration: "none", color: "#1976d2" }}>
+              IAM
+            </Typography>
+            <Typography color="text.secondary">/</Typography>
+            <Typography component={Link} to="/karnovate/users" style={{ textDecoration: "none", color: "#1976d2" }}>
+              Users
+            </Typography>
+            <Typography color="text.secondary">/</Typography>
+            <Typography color="text.primary">Create</Typography>
+          </Stack>
+        </Box>
+        <Button component={Link} to="/karnovate/users" variant="text">
           ← Back to Users
-        </Link>
-      </div>
+        </Button>
+      </Stack>
 
-      {/* Progress Steps */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <div className="flex items-center justify-between max-w-2xl mx-auto">
-          <div className="flex flex-col items-center">
-            <div className="w-10 h-10 bg-orange-500 text-white rounded-full flex items-center justify-center font-bold mb-2">
-              👤
-            </div>
-            <span className="text-sm font-medium text-orange-500">Basic Info</span>
-          </div>
-          <div className="flex-1 h-px bg-gray-300 mx-4"></div>
-          <div className="flex flex-col items-center">
-            <div className="w-10 h-10 bg-gray-200 text-gray-500 rounded-full flex items-center justify-center font-bold mb-2">
-              🔑
-            </div>
-            <span className="text-sm text-gray-500">Permissions</span>
-          </div>
-          <div className="flex-1 h-px bg-gray-300 mx-4"></div>
-          <div className="flex flex-col items-center">
-            <div className="w-10 h-10 bg-gray-200 text-gray-500 rounded-full flex items-center justify-center font-bold mb-2">
-              ✓
-            </div>
-            <span className="text-sm text-gray-500">Review</span>
-          </div>
-        </div>
-      </div>
+      <Paper variant="outlined" sx={{ p: 3, borderRadius: 3, mb: 3 }}>
+        <Stepper activeStep={0} alternativeLabel>
+          {["Basic Info", "Permissions", "Review"].map((label) => (
+            <Step key={label}>
+              <StepLabel>{label}</StepLabel>
+            </Step>
+          ))}
+        </Stepper>
+      </Paper>
 
-      <div className="max-w-4xl mx-auto">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-          {/* Basic Information */}
-          <div className="mb-8">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-2xl">
-                👤
-              </div>
-              <div>
-                <h2 className="font-bold text-gray-900">Basic Information</h2>
-                <p className="text-sm text-gray-600">Enter the user's personal and contact details</p>
-              </div>
-            </div>
+      <Box sx={{ maxWidth: 1000, mx: "auto" }}>
+        <Paper variant="outlined" sx={{ p: 4, borderRadius: 3 }}>
+          <Box sx={{ mb: 4 }}>
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>
+              Basic Information
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              Enter the user's personal and contact details
+            </Typography>
+          </Box>
 
-            <div className="grid grid-cols-2 gap-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  First Name <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  placeholder="Enter first name"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Last Name <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  placeholder="Enter last name"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-
-              <div className="col-span-2">
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Email Address <span className="text-red-500">*</span>
-                </label>
-                <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">📧</span>
-                  <input
-                    type="email"
-                    placeholder="user@company.com"
-                    className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
-                <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">📞</span>
-                  <input
-                    type="tel"
-                    placeholder="+1 (555) 000-0000"
-                    className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Department</label>
-                <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-                  <option>Select department</option>
-                  <option>Engineering</option>
-                  <option>Product</option>
-                  <option>Design</option>
-                  <option>Sales</option>
-                  <option>Marketing</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Job Title</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Software Engineer"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Employee ID</label>
-                <input
-                  type="text"
-                  placeholder="e.g. EMP-12345"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Tenant & Role Assignment */}
-          <div className="mb-8 pt-8 border-t border-gray-200">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 text-2xl">
-                🎭
-              </div>
-              <div>
-                <h2 className="font-bold text-gray-900">Tenant & Role Assignment</h2>
-                <p className="text-sm text-gray-600">Assign tenant and define user role</p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-6 mb-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Tenant <span className="text-red-500">*</span>
-                </label>
-                <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-                  <option>Select tenant</option>
-                  <option>Acme Corporation</option>
-                  <option>TechCorp Global</option>
-                  <option>Innovation Labs</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Primary Role <span className="text-red-500">*</span>
-                </label>
-                <select className="w-full px-4 py-2 border border-gray-300 rounded-lg">
-                  <option>Select role</option>
-                  <option>Administrator</option>
-                  <option>Manager</option>
-                  <option>Developer</option>
-                  <option>Viewer</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-3">Additional Roles</label>
-              <div className="grid grid-cols-2 gap-3">
-                {["Content Manager", "Data Analyst", "Report Viewer", "API Access"].map((role, i) => (
-                  <label key={i} className="flex items-center gap-2">
-                    <input type="checkbox" className="w-4 h-4 text-blue-600 rounded" />
-                    <span className="text-sm text-gray-700">{role}</span>
-                  </label>
+          <Grid container spacing={3}>
+            <Grid item xs={12} md={6}>
+              <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                First Name <Typography component="span" color="error.main">*</Typography>
+              </Typography>
+              <TextField fullWidth placeholder="Enter first name" />
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                Last Name <Typography component="span" color="error.main">*</Typography>
+              </Typography>
+              <TextField fullWidth placeholder="Enter last name" />
+            </Grid>
+            <Grid item xs={12}>
+              <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                Email Address <Typography component="span" color="error.main">*</Typography>
+              </Typography>
+              <TextField fullWidth placeholder="user@company.com" InputProps={{ startAdornment: <Mail size={16} /> }} />
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                Phone Number
+              </Typography>
+              <TextField fullWidth placeholder="+1 (555) 000-0000" InputProps={{ startAdornment: <Phone size={16} /> }} />
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                Department
+              </Typography>
+              <Select fullWidth defaultValue="Select department">
+                {["Select department", "Engineering", "Product", "Design", "Sales", "Marketing"].map((dept) => (
+                  <MenuItem key={dept} value={dept}>
+                    {dept}
+                  </MenuItem>
                 ))}
-              </div>
-            </div>
-          </div>
+              </Select>
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                Job Title
+              </Typography>
+              <TextField fullWidth placeholder="e.g. Software Engineer" />
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                Employee ID
+              </Typography>
+              <TextField fullWidth placeholder="e.g. EMP-12345" />
+            </Grid>
+          </Grid>
 
-          {/* Access & Security */}
-          <div className="mb-8 pt-8 border-t border-gray-200">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 text-2xl">
-                🔒
-              </div>
-              <div>
-                <h2 className="font-bold text-gray-900">Access & Security</h2>
-                <p className="text-sm text-gray-600">Configure authentication and access settings</p>
-              </div>
-            </div>
+          <Box sx={{ my: 4, pt: 3, borderTop: "1px solid", borderColor: "grey.200" }}>
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>
+              Tenant & Role Assignment
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+              Assign tenant and define user role
+            </Typography>
 
-            <div className="space-y-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-3">
-                  Account Status <span className="text-red-500">*</span>
-                </label>
-                <div className="grid grid-cols-3 gap-4">
-                  <label className="flex items-center p-4 border-2 border-green-300 bg-green-50 rounded-lg cursor-pointer">
-                    <input type="radio" name="status" defaultChecked className="mr-3" />
-                    <div>
-                      <p className="font-bold text-gray-900">Active</p>
-                      <p className="text-xs text-gray-600">User can login immediately</p>
-                    </div>
-                  </label>
+            <Grid container spacing={3} sx={{ mb: 2 }}>
+              <Grid item xs={12} md={6}>
+                <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                  Tenant <Typography component="span" color="error.main">*</Typography>
+                </Typography>
+                <Select fullWidth defaultValue="Select tenant">
+                  {["Select tenant", "Acme Corporation", "TechCorp Global", "Innovation Labs"].map((tenant) => (
+                    <MenuItem key={tenant} value={tenant}>
+                      {tenant}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                  Primary Role <Typography component="span" color="error.main">*</Typography>
+                </Typography>
+                <Select fullWidth defaultValue="Select role">
+                  {["Select role", "Administrator", "Manager", "Developer", "Viewer"].map((role) => (
+                    <MenuItem key={role} value={role}>
+                      {role}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </Grid>
+            </Grid>
 
-                  <label className="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-gray-300">
-                    <input type="radio" name="status" className="mr-3" />
-                    <div>
-                      <p className="font-bold text-gray-900">Pending</p>
-                      <p className="text-xs text-gray-600">Awaiting verification</p>
-                    </div>
-                  </label>
+            <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+              Additional Roles
+            </Typography>
+            <Grid container spacing={2}>
+              {["Content Manager", "Data Analyst", "Report Viewer", "API Access"].map((role) => (
+                <Grid item xs={12} md={6} key={role}>
+                  <FormControlLabel control={<Checkbox />} label={role} />
+                </Grid>
+              ))}
+            </Grid>
+          </Box>
 
-                  <label className="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-gray-300">
-                    <input type="radio" name="status" className="mr-3" />
-                    <div>
-                      <p className="font-bold text-gray-900">Inactive</p>
-                      <p className="text-xs text-gray-600">Account disabled</p>
-                    </div>
-                  </label>
-                </div>
-              </div>
+          <Box sx={{ my: 4, pt: 3, borderTop: "1px solid", borderColor: "grey.200" }}>
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>
+              Access & Security
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+              Configure authentication and access settings
+            </Typography>
 
-              <div className="grid grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Temporary Password</label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      placeholder="Auto-generated"
-                      defaultValue="Auto-generated"
-                      className="flex-1 px-4 py-2 border border-gray-300 rounded-lg bg-gray-50"
-                      disabled
-                    />
-                    <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-                      Generate
-                    </button>
-                  </div>
-                  <p className="text-xs text-gray-600 mt-1">User will be prompted to change on first login</p>
-                </div>
+            <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+              Account Status <Typography component="span" color="error.main">*</Typography>
+            </Typography>
+            <RadioGroup defaultValue="active">
+              <Grid container spacing={2} sx={{ mb: 2 }}>
+                {[
+                  { value: "active", label: "Active", desc: "User can login immediately" },
+                  { value: "pending", label: "Pending", desc: "Awaiting verification" },
+                  { value: "inactive", label: "Inactive", desc: "Account disabled" },
+                ].map((opt) => (
+                  <Grid item xs={12} md={4} key={opt.value}>
+                    <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
+                      <FormControlLabel
+                        value={opt.value}
+                        control={<Radio />}
+                        label={
+                          <Box>
+                            <Typography fontWeight={700}>{opt.label}</Typography>
+                            <Typography variant="body2" color="text.secondary">
+                              {opt.desc}
+                            </Typography>
+                          </Box>
+                        }
+                      />
+                    </Paper>
+                  </Grid>
+                ))}
+              </Grid>
+            </RadioGroup>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Session Timeout (minutes)</label>
-                  <input
-                    type="number"
-                    defaultValue="30"
-                    placeholder="30 minutes"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                  />
-                </div>
-              </div>
+            <Grid container spacing={3}>
+              <Grid item xs={12} md={6}>
+                <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                  Temporary Password
+                </Typography>
+                <Stack direction="row" spacing={1}>
+                  <TextField fullWidth value="Auto-generated" disabled />
+                  <Button variant="contained">Generate</Button>
+                </Stack>
+                <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, display: "block" }}>
+                  User will be prompted to change on first login
+                </Typography>
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
+                  Session Timeout (minutes)
+                </Typography>
+                <TextField fullWidth type="number" defaultValue="30" />
+              </Grid>
+            </Grid>
 
-              <div className="space-y-3 bg-blue-50 p-4 rounded-lg">
-                <label className="flex items-center gap-2">
-                  <input type="checkbox" defaultChecked className="w-4 h-4 text-blue-600 rounded" />
-                  <span className="text-sm text-gray-700">Send Welcome Email</span>
-                  <span className="text-xs text-gray-600">User will receive login credentials and setup instructions</span>
-                </label>
+            <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: "info.light", mt: 2 }}>
+              <Stack spacing={1}>
+                {[
+                  "Send Welcome Email",
+                  "Require Two-Factor Authentication",
+                  "Force Password Change on First Login",
+                ].map((label, index) => (
+                  <FormControlLabel key={label} control={<Checkbox defaultChecked={index === 0} />} label={label} />
+                ))}
+              </Stack>
+            </Paper>
+          </Box>
 
-                <label className="flex items-center gap-2">
-                  <input type="checkbox" className="w-4 h-4 text-blue-600 rounded" />
-                  <span className="text-sm text-gray-700">Require Two-Factor Authentication</span>
-                  <span className="text-xs text-gray-600">Increased security with MFA verification</span>
-                </label>
+          <Box sx={{ pt: 3, borderTop: "1px solid", borderColor: "grey.200" }}>
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>
+              Additional Notes
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+              Optional information about this user
+            </Typography>
+            <TextField fullWidth multiline rows={4} placeholder="Add any additional notes about this user..." />
+          </Box>
 
-                <label className="flex items-center gap-2">
-                  <input type="checkbox" className="w-4 h-4 text-blue-600 rounded" />
-                  <span className="text-sm text-gray-700">Force Password Change on First Login</span>
-                  <span className="text-xs text-gray-600">User must set a new password when first log in</span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          {/* Additional Notes */}
-          <div className="pt-8 border-t border-gray-200">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 text-2xl">
-                📝
-              </div>
-              <div>
-                <h2 className="font-bold text-gray-900">Additional Notes</h2>
-                <p className="text-sm text-gray-600">Optional information about this user</p>
-              </div>
-            </div>
-
-            <textarea
-              rows={4}
-              placeholder="Add any additional notes about this user..."
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-            />
-          </div>
-
-          {/* Action Buttons */}
-          <div className="flex gap-3 mt-8 pt-6 border-t border-gray-200">
-            <Link
-              to="/karnovate/users"
-              className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 text-center font-medium"
-            >
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ mt: 3, pt: 2, borderTop: "1px solid", borderColor: "grey.200" }}>
+            <Button component={Link} to="/karnovate/users" variant="outlined" fullWidth>
               Cancel
-            </Link>
-            <button className="flex-1 px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 font-medium">
+            </Button>
+            <Button variant="contained" color="inherit" fullWidth>
               Save as Draft
-            </button>
-            <Link
-              to="/karnovate/users"
-              className="flex-1 px-6 py-3 bg-orange-500 text-white rounded-lg hover:bg-orange-600 text-center font-medium"
-            >
+            </Button>
+            <Button component={Link} to="/karnovate/users" variant="contained" color="warning" fullWidth>
               Create User
-            </Link>
-          </div>
-        </div>
-      </div>
-    </div>
+            </Button>
+          </Stack>
+        </Paper>
+      </Box>
+    </Box>
   );
 }

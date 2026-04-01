@@ -1,10 +1,28 @@
-import { Star, TrendingUp, Target, Award, MessageSquare, Calendar, User, CheckCircle } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "../../components/ui/avatar";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Progress } from "../../components/ui/progress";
-import { Textarea } from "../../components/ui/textarea";
-import { Link } from "react-router";
+import {
+  Star,
+  TrendingUp,
+  Target,
+  Award,
+  MessageSquare,
+  Calendar,
+  User,
+  CheckCircle,
+} from "lucide-react";
+import {
+  Avatar,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  LinearProgress,
+  Link,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
 
 export function PerformanceReviewDetail() {
   const review = {
@@ -24,40 +42,40 @@ export function PerformanceReviewDetail() {
   };
 
   const competencyRatings = [
-    { 
-      category: "Technical Skills", 
-      rating: 4.5, 
+    {
+      category: "Technical Skills",
+      rating: 4.5,
       weight: 30,
       description: "Strong proficiency in React, TypeScript, and modern web technologies",
-      color: "bg-blue-500"
+      color: "#3B82F6",
     },
-    { 
-      category: "Communication", 
-      rating: 4.0, 
+    {
+      category: "Communication",
+      rating: 4.0,
       weight: 20,
       description: "Excellent written and verbal communication with team members",
-      color: "bg-green-500"
+      color: "#22C55E",
     },
-    { 
-      category: "Problem Solving", 
-      rating: 5.0, 
+    {
+      category: "Problem Solving",
+      rating: 5.0,
       weight: 25,
       description: "Outstanding ability to tackle complex technical challenges",
-      color: "bg-purple-500"
+      color: "#8B5CF6",
     },
-    { 
-      category: "Teamwork", 
-      rating: 4.5, 
+    {
+      category: "Teamwork",
+      rating: 4.5,
       weight: 15,
       description: "Great collaboration and mentorship of junior developers",
-      color: "bg-yellow-500"
+      color: "#FACC15",
     },
-    { 
-      category: "Leadership", 
-      rating: 4.0, 
+    {
+      category: "Leadership",
+      rating: 4.0,
       weight: 10,
       description: "Shows initiative in leading small projects and initiatives",
-      color: "bg-pink-500"
+      color: "#EC4899",
     },
   ];
 
@@ -118,241 +136,319 @@ export function PerformanceReviewDetail() {
   ];
 
   const managerComments = {
-    strengths: "Sarah consistently delivers high-quality work and shows exceptional problem-solving skills. Her technical expertise is invaluable to the team, and she's become a go-to person for complex frontend challenges. Her mentorship of junior developers has been outstanding.",
-    improvements: "While Sarah excels technically, she could benefit from improving her project management skills when handling multiple initiatives. I'd also like to see her take more initiative in cross-team collaborations and strategic planning discussions.",
-    overall: "Sarah is a top performer and a key contributor to our team's success. Her technical skills and dedication are exemplary. I'm excited to see her continue to grow into more leadership responsibilities.",
+    strengths:
+      "Sarah consistently delivers high-quality work and shows exceptional problem-solving skills. Her technical expertise is invaluable to the team, and she has become a go-to person for complex frontend challenges. Her mentorship of junior developers has been outstanding.",
+    improvements:
+      "While Sarah excels technically, she could benefit from improving her project management skills when handling multiple initiatives. I would also like to see her take more initiative in cross-team collaborations and strategic planning discussions.",
+    overall:
+      "Sarah is a top performer and a key contributor to our team's success. Her technical skills and dedication are exemplary. I am excited to see her continue to grow into more leadership responsibilities.",
   };
 
   const getRatingColor = (rating: number) => {
-    if (rating >= 4.5) return "text-green-600";
-    if (rating >= 3.5) return "text-blue-600";
-    if (rating >= 2.5) return "text-yellow-600";
-    return "text-red-600";
+    if (rating >= 4.5) return "#16A34A";
+    if (rating >= 3.5) return "#2563EB";
+    if (rating >= 2.5) return "#F59E0B";
+    return "#DC2626";
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="flex items-center gap-3 mb-2">
-              <h1 className="text-3xl font-bold text-gray-900">Performance Review</h1>
-              <Badge className="bg-green-100 text-green-700">Completed</Badge>
-            </div>
-            <nav className="flex items-center gap-2 text-sm text-gray-500 mt-2">
-              <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-              <span>/</span>
-              <Link to="/karnovate/hrm/performance" className="hover:text-gray-700">Performance</Link>
-              <span>/</span>
-              <span className="text-gray-900">Review Details</span>
-            </nav>
-          </div>
-          <Button variant="outline">
-            <MessageSquare className="w-4 h-4 mr-2" />
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F9FAFB" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+          <Box>
+            <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1 }}>
+              <Typography variant="h4" fontWeight={700} color="#111827">
+                Performance Review
+              </Typography>
+              <Chip label="Completed" sx={{ bgcolor: "#DCFCE7", color: "#166534", fontWeight: 600 }} />
+            </Stack>
+            <Breadcrumbs sx={{ color: "#6B7280" }}>
+              <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+                Home
+              </Link>
+              <Link component={RouterLink} to="/karnovate/hrm/performance" underline="hover" color="inherit">
+                Performance
+              </Link>
+              <Typography color="#111827">Review Details</Typography>
+            </Breadcrumbs>
+          </Box>
+          <Button variant="outlined" startIcon={<MessageSquare size={16} />}>
             Export Report
           </Button>
-        </div>
-      </div>
+        </Stack>
+      </Box>
 
-      <div className="max-w-7xl mx-auto p-8">
-        {/* Employee Info & Overall Rating */}
-        <div className="grid grid-cols-3 gap-6 mb-6">
-          <div className="col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-start gap-4">
-              <Avatar className="w-20 h-20">
-                <AvatarImage src={review.employee.avatar} />
-                <AvatarFallback>{review.employee.name.charAt(0)}</AvatarFallback>
-              </Avatar>
-              <div className="flex-1">
-                <h2 className="text-2xl font-bold text-gray-900">{review.employee.name}</h2>
-                <p className="text-gray-600">{review.employee.position}</p>
-                <div className="flex items-center gap-4 mt-3 text-sm text-gray-500">
-                  <div className="flex items-center gap-1">
-                    <User className="w-4 h-4" />
-                    <span>{review.employee.department}</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Calendar className="w-4 h-4" />
-                    <span>{review.period}</span>
-                  </div>
-                  <div>Manager: {review.employee.manager}</div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <Box sx={{ maxWidth: 1200, mx: "auto", px: 4, py: 4 }}>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3} sx={{ mb: 3 }}>
+          <Card sx={{ flex: 2, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+            <CardContent>
+              <Stack direction="row" spacing={3} alignItems="center">
+                <Avatar src={review.employee.avatar} sx={{ width: 80, height: 80 }} />
+                <Box sx={{ flex: 1 }}>
+                  <Typography variant="h5" fontWeight={700} color="#111827">
+                    {review.employee.name}
+                  </Typography>
+                  <Typography variant="body2" color="#6B7280">
+                    {review.employee.position}
+                  </Typography>
+                  <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ mt: 2 }}>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <User size={16} color="#6B7280" />
+                      <Typography variant="body2" color="#6B7280">
+                        {review.employee.department}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Calendar size={16} color="#6B7280" />
+                      <Typography variant="body2" color="#6B7280">
+                        {review.period}
+                      </Typography>
+                    </Stack>
+                    <Typography variant="body2" color="#6B7280">
+                      Manager: {review.employee.manager}
+                    </Typography>
+                  </Stack>
+                </Box>
+              </Stack>
+            </CardContent>
+          </Card>
 
-          <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl shadow-sm p-6 text-white">
-            <div className="flex items-center gap-2 mb-3">
-              <Award className="w-6 h-6" />
-              <h3 className="font-semibold">Overall Rating</h3>
-            </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-5xl font-bold">{review.overallRating}</span>
-              <span className="text-xl opacity-90">/ 5.0</span>
-            </div>
-            <div className="flex gap-1 mt-3">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <Star
-                  key={star}
-                  className={`w-5 h-5 ${star <= Math.floor(review.overallRating) ? "fill-white" : "fill-white/30"}`}
-                />
-              ))}
-            </div>
-            <p className="text-sm opacity-90 mt-3">Excellent Performance</p>
-          </div>
-        </div>
-
-        {/* Competency Ratings */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Competency Ratings</h2>
-          <div className="space-y-4">
-            {competencyRatings.map((comp, index) => (
-              <div key={index} className="border border-gray-200 rounded-lg p-4">
-                <div className="flex items-start justify-between mb-3">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-1">
-                      <h3 className="font-medium text-gray-900">{comp.category}</h3>
-                      <Badge className="bg-gray-100 text-gray-700">{comp.weight}% weight</Badge>
-                    </div>
-                    <p className="text-sm text-gray-600">{comp.description}</p>
-                  </div>
-                  <div className="text-right ml-4">
-                    <div className={`text-3xl font-bold ${getRatingColor(comp.rating)}`}>{comp.rating}</div>
-                    <div className="flex gap-0.5 mt-1">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <Star
-                          key={star}
-                          className={`w-4 h-4 ${
-                            star <= Math.floor(comp.rating) 
-                              ? "fill-orange-400 text-orange-400" 
-                              : star - comp.rating < 1 
-                              ? "fill-orange-200 text-orange-200"
-                              : "fill-gray-200 text-gray-200"
-                          }`}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <Progress value={comp.rating * 20} className="h-2" />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Goals & Achievements */}
-        <div className="grid grid-cols-2 gap-6 mb-6">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-2 mb-4">
-              <Target className="w-5 h-5 text-orange-600" />
-              <h2 className="text-lg font-semibold text-gray-900">Goals Progress</h2>
-            </div>
-            <div className="space-y-4">
-              {goals.map((goal, index) => (
-                <div key={index} className="border border-gray-200 rounded-lg p-4">
-                  <div className="flex items-start justify-between mb-2">
-                    <h3 className="font-medium text-gray-900">{goal.title}</h3>
-                    {goal.status === "completed" ? (
-                      <Badge className="bg-green-100 text-green-700">Completed</Badge>
-                    ) : (
-                      <Badge className="bg-blue-100 text-blue-700">In Progress</Badge>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-600 mb-2">
-                    <Calendar className="w-4 h-4" />
-                    <span>Due: {goal.dueDate}</span>
-                  </div>
-                  <Progress value={goal.progress} className="h-2 mb-2" />
-                  <p className="text-sm text-gray-600">{goal.achievement}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center gap-2 mb-4">
-              <TrendingUp className="w-5 h-5 text-green-600" />
-              <h2 className="text-lg font-semibold text-gray-900">Key Achievements</h2>
-            </div>
-            <ul className="space-y-3">
-              {achievements.map((achievement, index) => (
-                <li key={index} className="flex items-start gap-2 text-sm text-gray-700">
-                  <CheckCircle className="w-4 h-4 text-green-600 flex-shrink-0 mt-0.5" />
-                  <span>{achievement}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-6 pt-6 border-t border-gray-200">
-              <h3 className="font-medium text-gray-900 mb-3">Areas for Improvement</h3>
-              <ul className="space-y-2">
-                {areasForImprovement.map((area, index) => (
-                  <li key={index} className="flex items-start gap-2 text-sm text-gray-700">
-                    <div className="w-1.5 h-1.5 bg-orange-500 rounded-full flex-shrink-0 mt-2" />
-                    <span>{area}</span>
-                  </li>
+          <Card sx={{ flex: 1, borderRadius: 3, bgcolor: "#F97316", color: "#FFFFFF" }}>
+            <CardContent>
+              <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
+                <Award size={24} />
+                <Typography fontWeight={600}>Overall Rating</Typography>
+              </Stack>
+              <Stack direction="row" spacing={1} alignItems="baseline">
+                <Typography variant="h3" fontWeight={700}>
+                  {review.overallRating}
+                </Typography>
+                <Typography variant="h6" sx={{ opacity: 0.8 }}>
+                  / 5.0
+                </Typography>
+              </Stack>
+              <Stack direction="row" spacing={0.5} sx={{ mt: 2 }}>
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star
+                    key={star}
+                    size={18}
+                    color="#FFFFFF"
+                    style={{ fill: star <= Math.floor(review.overallRating) ? "#FFFFFF" : "rgba(255,255,255,0.3)" }}
+                  />
                 ))}
-              </ul>
-            </div>
-          </div>
-        </div>
+              </Stack>
+              <Typography variant="body2" sx={{ opacity: 0.8, mt: 2 }}>
+                Excellent Performance
+              </Typography>
+            </CardContent>
+          </Card>
+        </Stack>
 
-        {/* Manager Comments */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Manager's Assessment</h2>
-          <div className="space-y-4">
-            <div>
-              <h3 className="font-medium text-gray-900 mb-2">Strengths</h3>
-              <p className="text-gray-700 leading-relaxed">{managerComments.strengths}</p>
-            </div>
-            <div>
-              <h3 className="font-medium text-gray-900 mb-2">Areas for Development</h3>
-              <p className="text-gray-700 leading-relaxed">{managerComments.improvements}</p>
-            </div>
-            <div>
-              <h3 className="font-medium text-gray-900 mb-2">Overall Comments</h3>
-              <p className="text-gray-700 leading-relaxed">{managerComments.overall}</p>
-            </div>
-          </div>
-        </div>
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Typography variant="h6" fontWeight={600} color="#111827" sx={{ mb: 2 }}>
+              Competency Ratings
+            </Typography>
+            <Stack spacing={2}>
+              {competencyRatings.map((comp) => (
+                <Card key={comp.category} variant="outlined" sx={{ borderRadius: 2, borderColor: "#E5E7EB" }}>
+                  <CardContent>
+                    <Stack direction={{ xs: "column", md: "row" }} spacing={2} justifyContent="space-between" sx={{ mb: 2 }}>
+                      <Box sx={{ flex: 1 }}>
+                        <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 0.5 }}>
+                          <Typography fontWeight={600} color="#111827">
+                            {comp.category}
+                          </Typography>
+                          <Chip label={`${comp.weight}% weight`} size="small" sx={{ bgcolor: "#F3F4F6", color: "#374151" }} />
+                        </Stack>
+                        <Typography variant="body2" color="#6B7280">
+                          {comp.description}
+                        </Typography>
+                      </Box>
+                      <Box sx={{ textAlign: "right" }}>
+                        <Typography variant="h4" fontWeight={700} sx={{ color: getRatingColor(comp.rating) }}>
+                          {comp.rating}
+                        </Typography>
+                        <Stack direction="row" spacing={0.5} sx={{ mt: 0.5 }}>
+                          {[1, 2, 3, 4, 5].map((star) => {
+                            const fillColor = star <= Math.floor(comp.rating) ? "#F97316" : star - comp.rating < 1 ? "#FDBA74" : "#E5E7EB";
+                            return <Star key={star} size={16} color={fillColor} style={{ fill: fillColor }} />;
+                          })}
+                        </Stack>
+                      </Box>
+                    </Stack>
+                    <LinearProgress variant="determinate" value={comp.rating * 20} sx={{ height: 8, borderRadius: 4 }} />
+                  </CardContent>
+                </Card>
+              ))}
+            </Stack>
+          </CardContent>
+        </Card>
 
-        {/* Future Goals */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Goals for Next Period</h2>
-          <div className="grid grid-cols-3 gap-4">
-            {futureGoals.map((goal, index) => (
-              <div key={index} className="border border-gray-200 rounded-lg p-4">
-                <h3 className="font-medium text-gray-900 mb-2">{goal.title}</h3>
-                <p className="text-sm text-gray-600 mb-3">{goal.description}</p>
-                <div className="flex items-center gap-2 text-sm text-gray-500">
-                  <Calendar className="w-4 h-4" />
-                  <span>Target: {goal.targetDate}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3} sx={{ mb: 3 }}>
+          <Card sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+            <CardContent>
+              <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
+                <Target size={20} color="#EA580C" />
+                <Typography variant="h6" fontWeight={600} color="#111827">
+                  Goals Progress
+                </Typography>
+              </Stack>
+              <Stack spacing={2}>
+                {goals.map((goal) => (
+                  <Card key={goal.title} variant="outlined" sx={{ borderRadius: 2, borderColor: "#E5E7EB" }}>
+                    <CardContent>
+                      <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={{ mb: 1 }}>
+                        <Typography fontWeight={600} color="#111827">
+                          {goal.title}
+                        </Typography>
+                        <Chip
+                          label={goal.status === "completed" ? "Completed" : "In Progress"}
+                          sx={{ bgcolor: goal.status === "completed" ? "#DCFCE7" : "#DBEAFE", color: goal.status === "completed" ? "#166534" : "#1D4ED8", fontWeight: 600 }}
+                        />
+                      </Stack>
+                      <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+                        <Calendar size={16} color="#6B7280" />
+                        <Typography variant="body2" color="#6B7280">
+                          Due: {goal.dueDate}
+                        </Typography>
+                      </Stack>
+                      <LinearProgress variant="determinate" value={goal.progress} sx={{ height: 8, borderRadius: 4, mb: 1 }} />
+                      <Typography variant="body2" color="#6B7280">
+                        {goal.achievement}
+                      </Typography>
+                    </CardContent>
+                  </Card>
+                ))}
+              </Stack>
+            </CardContent>
+          </Card>
 
-        {/* Employee Feedback Section */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Employee Feedback</h2>
-          <Textarea
-            placeholder="Add your comments and feedback on this review..."
-            rows={4}
-            className="resize-none mb-4"
-          />
-          <div className="flex justify-between items-center">
-            <p className="text-sm text-gray-500">This review has been acknowledged by the employee</p>
-            <div className="flex gap-3">
-              <Button variant="outline">Save Draft</Button>
-              <Button className="bg-orange-500 hover:bg-orange-600 text-white">
-                Submit Feedback
-              </Button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+          <Card sx={{ flex: 1, borderRadius: 3, border: "1px solid #E5E7EB" }}>
+            <CardContent>
+              <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
+                <TrendingUp size={20} color="#16A34A" />
+                <Typography variant="h6" fontWeight={600} color="#111827">
+                  Key Achievements
+                </Typography>
+              </Stack>
+              <Stack spacing={1.5}>
+                {achievements.map((achievement) => (
+                  <Stack key={achievement} direction="row" spacing={1} alignItems="flex-start">
+                    <CheckCircle size={16} color="#16A34A" />
+                    <Typography variant="body2" color="#374151">
+                      {achievement}
+                    </Typography>
+                  </Stack>
+                ))}
+              </Stack>
+              <Box sx={{ mt: 3, pt: 3, borderTop: "1px solid #E5E7EB" }}>
+                <Typography fontWeight={600} color="#111827" sx={{ mb: 1 }}>
+                  Areas for Improvement
+                </Typography>
+                <Stack spacing={1}>
+                  {areasForImprovement.map((area) => (
+                    <Stack key={area} direction="row" spacing={1} alignItems="flex-start">
+                      <Box sx={{ width: 6, height: 6, bgcolor: "#F97316", borderRadius: "999px", mt: 1 }} />
+                      <Typography variant="body2" color="#374151">
+                        {area}
+                      </Typography>
+                    </Stack>
+                  ))}
+                </Stack>
+              </Box>
+            </CardContent>
+          </Card>
+        </Stack>
+
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Typography variant="h6" fontWeight={600} color="#111827" sx={{ mb: 2 }}>
+              Manager's Assessment
+            </Typography>
+            <Stack spacing={2}>
+              <Box>
+                <Typography fontWeight={600} color="#111827" sx={{ mb: 0.5 }}>
+                  Strengths
+                </Typography>
+                <Typography variant="body2" color="#374151">
+                  {managerComments.strengths}
+                </Typography>
+              </Box>
+              <Box>
+                <Typography fontWeight={600} color="#111827" sx={{ mb: 0.5 }}>
+                  Areas for Development
+                </Typography>
+                <Typography variant="body2" color="#374151">
+                  {managerComments.improvements}
+                </Typography>
+              </Box>
+              <Box>
+                <Typography fontWeight={600} color="#111827" sx={{ mb: 0.5 }}>
+                  Overall Comments
+                </Typography>
+                <Typography variant="body2" color="#374151">
+                  {managerComments.overall}
+                </Typography>
+              </Box>
+            </Stack>
+          </CardContent>
+        </Card>
+
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB", mb: 3 }}>
+          <CardContent>
+            <Typography variant="h6" fontWeight={600} color="#111827" sx={{ mb: 2 }}>
+              Goals for Next Period
+            </Typography>
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
+              {futureGoals.map((goal) => (
+                <Card key={goal.title} variant="outlined" sx={{ flex: 1, borderRadius: 2, borderColor: "#E5E7EB" }}>
+                  <CardContent>
+                    <Typography fontWeight={600} color="#111827" sx={{ mb: 1 }}>
+                      {goal.title}
+                    </Typography>
+                    <Typography variant="body2" color="#6B7280" sx={{ mb: 2 }}>
+                      {goal.description}
+                    </Typography>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Calendar size={16} color="#6B7280" />
+                      <Typography variant="body2" color="#6B7280">
+                        Target: {goal.targetDate}
+                      </Typography>
+                    </Stack>
+                  </CardContent>
+                </Card>
+              ))}
+            </Stack>
+          </CardContent>
+        </Card>
+
+        <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+          <CardContent>
+            <Typography variant="h6" fontWeight={600} color="#111827" sx={{ mb: 2 }}>
+              Employee Feedback
+            </Typography>
+            <TextField
+              placeholder="Add your comments and feedback on this review..."
+              multiline
+              rows={4}
+              fullWidth
+              sx={{ mb: 2 }}
+            />
+            <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between">
+              <Typography variant="body2" color="#6B7280">
+                This review has been acknowledged by the employee
+              </Typography>
+              <Stack direction="row" spacing={2}>
+                <Button variant="outlined">Save Draft</Button>
+                <Button variant="contained" sx={{ bgcolor: "#F97316", "&:hover": { bgcolor: "#EA580C" } }}>
+                  Submit Feedback
+                </Button>
+              </Stack>
+            </Stack>
+          </CardContent>
+        </Card>
+      </Box>
+    </Box>
   );
 }

@@ -1,4 +1,16 @@
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Grid,
+  Slider,
+  Stack,
+  Typography,
+} from "@mui/material";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
+import { AlertOctagon, AlertTriangle, BarChart3, Lightbulb, RefreshCcw, Save, Settings, Target, TrendingUp } from "lucide-react";
 
 export function WarningThresholdConfiguration() {
   const performanceData = [
@@ -9,174 +21,222 @@ export function WarningThresholdConfiguration() {
     { threshold: 90, escalations: 50, false: 38, actual: 42 },
   ];
 
+  const priorityThresholds = [
+    { priority: "Critical Priority", threshold: 70, color: "#ef4444", bg: "#fef2f2", border: "#fecaca", label: "SLA at time" },
+    { priority: "High Priority", threshold: 75, color: "#f97316", bg: "#fff7ed", border: "#fed7aa", label: "SLA at time" },
+    { priority: "Medium Priority", threshold: 80, color: "#3b82f6", bg: "#eff6ff", border: "#bfdbfe", label: "SLA at time" },
+    { priority: "Low Priority", threshold: 85, color: "#22c55e", bg: "#f0fdf4", border: "#bbf7d0", label: "20% buffer" },
+  ];
+
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">Warning Threshold Configuration</h1>
+    <Box sx={{ p: 3 }}>
+      <Typography variant="h5" fontWeight={700} mb={3}>Warning Threshold Configuration</Typography>
 
-      <div className="grid grid-cols-3 gap-6 mb-6">
-        <div className="bg-yellow-50 rounded-xl p-6 border-2 border-yellow-200">
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-12 h-12 bg-yellow-500 rounded-lg flex items-center justify-center text-white text-xl">⚠️</div>
-            <span className="px-3 py-1 bg-yellow-500 text-white rounded font-medium text-sm">ACTIVE</span>
-          </div>
-          <p className="text-4xl font-bold text-gray-900 mb-1">80%</p>
-          <p className="text-sm font-medium text-gray-900">Current Warning Threshold</p>
-          <p className="text-xs text-gray-600">Triggers when 80% of SLA time consumed</p>
-        </div>
+      <Grid container spacing={3} mb={3}>
+        <Grid item xs={12} md={4}>
+          <Card variant="outlined" sx={{ borderRadius: 2, backgroundColor: "#fffbeb", borderColor: "#fef3c7" }}>
+            <CardContent>
+              <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
+                <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#f59e0b", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <AlertTriangle size={22} color="#fff" />
+                </Box>
+                <Chip label="ACTIVE" color="warning" size="small" />
+              </Stack>
+              <Typography variant="h4" fontWeight={700}>80%</Typography>
+              <Typography variant="body2" fontWeight={600} color="text.primary">Current Warning Threshold</Typography>
+              <Typography variant="caption" color="text.secondary">Triggers when 80% of SLA time consumed</Typography>
+            </CardContent>
+          </Card>
+        </Grid>
+        <Grid item xs={12} md={4}>
+          <Card variant="outlined" sx={{ borderRadius: 2, backgroundColor: "#fff7ed" }}>
+            <CardContent>
+              <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#fed7aa", display: "flex", alignItems: "center", justifyContent: "center", color: "#ea580c", mb: 2 }}>
+                <RefreshCcw size={20} />
+              </Box>
+              <Typography variant="h4" fontWeight={700}>8</Typography>
+              <Typography variant="body2" fontWeight={600} color="text.primary">Tickets in Warning Zone</Typography>
+              <Typography variant="caption" color="text.secondary">Currently exceeding threshold</Typography>
+            </CardContent>
+          </Card>
+        </Grid>
+        <Grid item xs={12} md={4}>
+          <Card variant="outlined" sx={{ borderRadius: 2, backgroundColor: "#eff6ff" }}>
+            <CardContent>
+              <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#bfdbfe", display: "flex", alignItems: "center", justifyContent: "center", color: "#2563eb", mb: 2 }}>
+                <BarChart3 size={20} />
+              </Box>
+              <Typography variant="h4" fontWeight={700}>92%</Typography>
+              <Typography variant="body2" fontWeight={600} color="text.primary">Threshold Accuracy</Typography>
+              <Typography variant="caption" color="text.secondary">Predictive escalations this month</Typography>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
 
-        <div className="bg-orange-50 rounded-xl p-6 border border-gray-200">
-          <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 text-xl mb-2">🔄</div>
-          <p className="text-4xl font-bold text-gray-900 mb-1">8</p>
-          <p className="text-sm font-medium text-gray-900">Tickets in Warning Zone</p>
-          <p className="text-xs text-gray-600">Currently exceeding threshold</p>
-        </div>
+      <Grid container spacing={3} mb={3}>
+        <Grid item xs={12} md={6}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <CardContent>
+              <Stack direction="row" spacing={2} alignItems="center" mb={3}>
+                <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#fef3c7", display: "flex", alignItems: "center", justifyContent: "center", color: "#d97706" }}>
+                  <Settings size={20} />
+                </Box>
+                <Box>
+                  <Typography variant="h6" fontWeight={700}>Threshold Configuration</Typography>
+                  <Typography variant="body2" color="text.secondary">Adjust warning threshold percentage</Typography>
+                </Box>
+              </Stack>
 
-        <div className="bg-blue-50 rounded-xl p-6 border border-gray-200">
-          <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-xl mb-2">📊</div>
-          <p className="text-4xl font-bold text-gray-900 mb-1">92%</p>
-          <p className="text-sm font-medium text-gray-900">Threshold Accuracy</p>
-          <p className="text-xs text-gray-600">Predictive escalations this month</p>
-        </div>
-      </div>
+              <Box mb={3}>
+                <Typography variant="body2" fontWeight={600} color="text.secondary" mb={2}>Warning Threshold Level</Typography>
+                <Slider defaultValue={80} min={30} max={95} valueLabelDisplay="auto" sx={{ color: "#f59e0b" }} />
+                <Stack direction="row" justifyContent="space-between" mt={1}>
+                  {["30%", "50%", "70%", "80%", "90%", "95%"].map((label) => (
+                    <Typography key={label} variant="caption" color="text.secondary">{label}</Typography>
+                  ))}
+                </Stack>
+                <Box textAlign="center" mt={2}>
+                  <Typography variant="h3" fontWeight={700} color="#d97706">80%</Typography>
+                  <Typography variant="body2" color="text.secondary">Standard</Typography>
+                </Box>
+              </Box>
 
-      <div className="grid grid-cols-2 gap-6 mb-6">
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center text-yellow-600 text-xl">⚙️</div>
-            <div>
-              <h2 className="text-lg font-bold text-gray-900">Threshold Configuration</h2>
-              <p className="text-sm text-gray-600">Adjust warning threshold percentage</p>
-            </div>
-          </div>
+              <Box sx={{ border: "1px solid", borderColor: "#bfdbfe", backgroundColor: "#eff6ff", borderRadius: 2, p: 2, mb: 2 }}>
+                <Stack direction="row" spacing={1} alignItems="center" mb={1}>
+                  <Lightbulb size={16} color="#1d4ed8" />
+                  <Typography variant="body2" fontWeight={600} color="#1e3a8a">Recommended: 75-85%</Typography>
+                </Stack>
+                <Typography variant="body2" color="text.secondary">Optimal balance between early warning and alert fatigue</Typography>
+              </Box>
 
-          <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 mb-4">Warning Threshold Level</label>
-            <div className="relative">
-              <input type="range" min="30" max="95" defaultValue="80" className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" style={{ accentColor: "#f59e0b" }} />
-              <div className="flex justify-between text-xs text-gray-600 mt-2">
-                <span>30%</span>
-                <span>50%</span>
-                <span>70%</span>
-                <span>80%</span>
-                <span>90%</span>
-                <span>95%</span>
-              </div>
-            </div>
-            <div className="text-center mt-4">
-              <span className="text-5xl font-bold text-yellow-600">80%</span>
-              <p className="text-sm text-gray-600 mt-2">Standard</p>
-            </div>
-          </div>
+              <Grid container spacing={2} mb={2}>
+                {[
+                  { label: "70%", desc: "Conservative", active: false },
+                  { label: "80%", desc: "Standard", active: true },
+                  { label: "85%", desc: "Moderate", active: false },
+                  { label: "90%", desc: "Aggressive", active: false },
+                ].map((item) => (
+                  <Grid item xs={6} key={item.label}>
+                    <Box sx={{ borderRadius: 2, p: 2, textAlign: "center", backgroundColor: item.active ? "#f59e0b" : "#f8fafc", color: item.active ? "#fff" : "inherit" }}>
+                      <Typography variant="h6" fontWeight={700}>{item.label}</Typography>
+                      <Typography variant="caption" color={item.active ? "inherit" : "text.secondary"}>{item.desc}</Typography>
+                    </Box>
+                  </Grid>
+                ))}
+              </Grid>
 
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
-            <p className="font-medium text-blue-900 text-sm mb-2">💡 Recommended: 75-85%</p>
-            <p className="text-sm text-gray-700">Optimal balance between early warning and alert fatigue</p>
-          </div>
+              <Stack direction="row" spacing={2}>
+                <Button variant="contained" startIcon={<Save size={16} />} sx={{ backgroundColor: "#f59e0b" }}>Apply Changes</Button>
+                <Button variant="outlined" startIcon={<RefreshCcw size={16} />}>Reset</Button>
+              </Stack>
+            </CardContent>
+          </Card>
+        </Grid>
 
-          <div className="grid grid-cols-2 gap-3 mb-4">
-            <div className="bg-gray-50 rounded-lg p-3 text-center">
-              <p className="text-2xl font-bold text-gray-900">70%</p>
-              <p className="text-xs text-gray-600">Conservative</p>
-            </div>
-            <div className="bg-yellow-500 text-white rounded-lg p-3 text-center">
-              <p className="text-2xl font-bold">80%</p>
-              <p className="text-xs">Standard</p>
-            </div>
-            <div className="bg-gray-50 rounded-lg p-3 text-center">
-              <p className="text-2xl font-bold text-gray-900">85%</p>
-              <p className="text-xs text-gray-600">Moderate</p>
-            </div>
-            <div className="bg-gray-50 rounded-lg p-3 text-center">
-              <p className="text-2xl font-bold text-gray-900">90%</p>
-              <p className="text-xs text-gray-600">Aggressive</p>
-            </div>
-          </div>
+        <Grid item xs={12} md={6}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <CardContent>
+              <Stack direction="row" spacing={2} alignItems="center" mb={3}>
+                <Box sx={{ width: 48, height: 48, borderRadius: 2, backgroundColor: "#f3e8ff", display: "flex", alignItems: "center", justifyContent: "center", color: "#7c3aed" }}>
+                  <Target size={20} />
+                </Box>
+                <Box>
+                  <Typography variant="h6" fontWeight={700}>Priority-Based Thresholds</Typography>
+                  <Typography variant="body2" color="text.secondary">Custom thresholds per priority level</Typography>
+                </Box>
+              </Stack>
 
-          <div className="flex gap-2">
-            <button className="flex-1 px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 font-medium">💾 Apply Changes</button>
-            <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">🔄 Reset</button>
-          </div>
-        </div>
+              <Stack spacing={2}>
+                {priorityThresholds.map((item) => (
+                  <Box key={item.priority} sx={{ borderRadius: 2, p: 2, border: "1px solid", borderColor: item.border, backgroundColor: item.bg }}>
+                    <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
+                      <Stack direction="row" spacing={1} alignItems="center">
+                        <Box sx={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: item.color }} />
+                        <Typography variant="body2" fontWeight={600}>{item.priority}</Typography>
+                      </Stack>
+                      <Typography variant="h6" fontWeight={700}>{item.threshold}%</Typography>
+                    </Stack>
+                    <Typography variant="caption" color="text.secondary" mb={1} display="block">{item.label}</Typography>
+                    <Slider defaultValue={item.threshold} min={50} max={90} valueLabelDisplay="auto" sx={{ color: item.color }} />
+                    <Stack direction="row" justifyContent="space-between" mt={0.5}>
+                      {["50%", "70%", "90%"].map((label) => (
+                        <Typography key={label} variant="caption" color="text.secondary">{label}</Typography>
+                      ))}
+                    </Stack>
+                  </Box>
+                ))}
+              </Stack>
 
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 text-xl">🎯</div>
-            <div>
-              <h2 className="text-lg font-bold text-gray-900">Priority-Based Thresholds</h2>
-              <p className="text-sm text-gray-600">Custom thresholds per priority level</p>
-            </div>
-          </div>
+              <Button variant="contained" fullWidth sx={{ mt: 2, backgroundColor: "#7c3aed" }} startIcon={<Save size={16} />}>Save Priority Thresholds</Button>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
 
-          <div className="space-y-4">
-            {[
-              { priority: "Critical Priority", threshold: 70, color: "bg-red-500", label: "SLA at time" },
-              { priority: "High Priority", threshold: 75, color: "bg-orange-500", label: "SLA at time" },
-              { priority: "Medium Priority", threshold: 80, color: "bg-blue-500", label: "SLA at time" },
-              { priority: "Low Priority", threshold: 85, color: "bg-green-500", label: "20% buffer" },
-            ].map((item, i) => (
-              <div key={i} className={`rounded-lg p-4 ${i === 0 ? "bg-red-50 border border-red-200" : i === 1 ? "bg-orange-50 border border-orange-200" : i === 2 ? "bg-blue-50 border border-blue-200" : "bg-green-50 border border-green-200"}`}>
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    <div className={`w-3 h-3 rounded-full ${item.color}`}></div>
-                    <span className="font-medium text-gray-900 text-sm">{item.priority}</span>
-                  </div>
-                  <span className="text-2xl font-bold text-gray-900">{item.threshold}%</span>
-                </div>
-                <p className="text-xs text-gray-600 mb-2">{item.label}</p>
-                <div className="relative">
-                  <input type="range" min="50" max="90" defaultValue={item.threshold} className="w-full h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer" />
-                  <div className="flex justify-between text-xs text-gray-500 mt-1">
-                    <span>50%</span>
-                    <span>70%</span>
-                    <span>90%</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+      <Grid container spacing={3}>
+        <Grid item xs={12} md={6}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <CardContent>
+              <Typography fontWeight={700} mb={1}>Threshold Impact Analysis</Typography>
+              <Typography variant="body2" color="text.secondary" mb={2}>Historical performance by threshold level</Typography>
+              <ResponsiveContainer width="100%" height={220}>
+                <LineChart data={performanceData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                  <XAxis dataKey="threshold" stroke="#666" style={{ fontSize: "12px" }} />
+                  <YAxis stroke="#666" style={{ fontSize: "12px" }} />
+                  <Tooltip />
+                  <Line type="monotone" dataKey="escalations" stroke="#10b981" strokeWidth={2} name="Escalations Prevented" />
+                  <Line type="monotone" dataKey="false" stroke="#ef4444" strokeWidth={2} name="False Positives" />
+                  <Line type="monotone" dataKey="actual" stroke="#f59e0b" strokeWidth={2} name="Actual Escalations" />
+                </LineChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+        </Grid>
 
-          <button className="w-full mt-4 px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 font-medium">💾 Save Priority Thresholds</button>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <h3 className="font-bold text-gray-900 mb-4">Threshold Impact Analysis</h3>
-          <p className="text-sm text-gray-600 mb-4">Historical performance by threshold level</p>
-          <ResponsiveContainer width="100%" height={200}>
-            <LineChart data={performanceData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-              <XAxis dataKey="threshold" stroke="#666" style={{ fontSize: "12px" }} />
-              <YAxis stroke="#666" style={{ fontSize: "12px" }} />
-              <Tooltip />
-              <Line type="monotone" dataKey="escalations" stroke="#10b981" strokeWidth={2} name="Escalations Prevented" />
-              <Line type="monotone" dataKey="false" stroke="#ef4444" strokeWidth={2} name="False Positives" />
-              <Line type="monotone" dataKey="actual" stroke="#f59e0b" strokeWidth={2} name="Actual Escalations" />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
-
-        <div className="bg-white rounded-xl shadow-sm border p-6">
-          <div className="grid grid-cols-2 gap-4 mb-4">
-            <div className="bg-yellow-50 rounded-lg p-4">
-              <p className="text-sm text-gray-600 mb-1">⚠️ Warnings Triggered</p>
-              <p className="text-3xl font-bold text-gray-900">247</p>
-            </div>
-            <div className="bg-green-50 rounded-lg p-4">
-              <p className="text-sm text-gray-600 mb-1">✅ Resolved Before Escalation</p>
-              <p className="text-3xl font-bold text-gray-900">228</p>
-            </div>
-            <div className="bg-red-50 rounded-lg p-4">
-              <p className="text-sm text-gray-600 mb-1">🔺 Escalated Anyway</p>
-              <p className="text-3xl font-bold text-gray-900">19</p>
-            </div>
-            <div className="bg-green-500 rounded-lg p-4 text-white">
-              <p className="text-sm mb-1">Success Rate</p>
-              <p className="text-3xl font-bold">92.3%</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+        <Grid item xs={12} md={6}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <CardContent>
+              <Grid container spacing={2}>
+                <Grid item xs={6}>
+                  <Box sx={{ backgroundColor: "#fffbeb", borderRadius: 2, p: 2 }}>
+                    <Stack direction="row" spacing={1} alignItems="center" mb={1}>
+                      <AlertTriangle size={16} color="#d97706" />
+                      <Typography variant="caption" color="text.secondary">Warnings Triggered</Typography>
+                    </Stack>
+                    <Typography variant="h4" fontWeight={700}>247</Typography>
+                  </Box>
+                </Grid>
+                <Grid item xs={6}>
+                  <Box sx={{ backgroundColor: "#f0fdf4", borderRadius: 2, p: 2 }}>
+                    <Stack direction="row" spacing={1} alignItems="center" mb={1}>
+                      <TrendingUp size={16} color="#16a34a" />
+                      <Typography variant="caption" color="text.secondary">Resolved Before Escalation</Typography>
+                    </Stack>
+                    <Typography variant="h4" fontWeight={700}>228</Typography>
+                  </Box>
+                </Grid>
+                <Grid item xs={6}>
+                  <Box sx={{ backgroundColor: "#fef2f2", borderRadius: 2, p: 2 }}>
+                    <Stack direction="row" spacing={1} alignItems="center" mb={1}>
+                      <AlertOctagon size={16} color="#dc2626" />
+                      <Typography variant="caption" color="text.secondary">Escalated Anyway</Typography>
+                    </Stack>
+                    <Typography variant="h4" fontWeight={700}>19</Typography>
+                  </Box>
+                </Grid>
+                <Grid item xs={6}>
+                  <Box sx={{ backgroundColor: "#22c55e", borderRadius: 2, p: 2, color: "#fff" }}>
+                    <Typography variant="caption">Success Rate</Typography>
+                    <Typography variant="h4" fontWeight={700}>92.3%</Typography>
+                  </Box>
+                </Grid>
+              </Grid>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
+    </Box>
   );
 }

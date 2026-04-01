@@ -1,11 +1,35 @@
-import { ArrowLeft, Settings, Edit, Users, UserPlus, Clock, Star, TrendingUp, Shield, Calendar, CheckCircle, Database } from "lucide-react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import { Link } from "react-router";
+import {
+  ArrowLeft,
+  Settings,
+  Edit,
+  Users,
+  UserPlus,
+  Clock,
+  Star,
+  TrendingUp,
+  Shield,
+  CheckCircle,
+  Database,
+} from "lucide-react";
+import {
+  Badge,
+  Box,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Link,
+  Stack,
+  Tab,
+  Tabs,
+  Typography,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
 
 export function ProductDetailOverview() {
   const tabs = [
-    { id: "overview", label: "Overview", icon: Database, active: true },
+    { id: "overview", label: "Overview", icon: Database },
     { id: "users", label: "Users & Access", icon: Users },
     { id: "configuration", label: "Configuration", icon: Settings },
     { id: "security", label: "Security", icon: Shield },
@@ -14,24 +38,24 @@ export function ProductDetailOverview() {
   ];
 
   const features = [
-    { icon: UserPlus, label: "Employee Onboarding", description: "Streamlined recruitment process", iconBg: "bg-blue-50", iconColor: "text-blue-600" },
-    { icon: Clock, label: "Attendance Tracking", description: "Real-time monitoring", iconBg: "bg-purple-50", iconColor: "text-purple-600" },
-    { icon: TrendingUp, label: "Payroll Management", description: "Automated salary processing", iconBg: "bg-green-50", iconColor: "text-green-600" },
-    { icon: Star, label: "Performance Review", description: "360-degree feedback", iconBg: "bg-orange-50", iconColor: "text-orange-600" },
+    { icon: UserPlus, label: "Employee Onboarding", description: "Streamlined recruitment process", iconBg: "#EFF6FF", iconColor: "#2563EB" },
+    { icon: Clock, label: "Attendance Tracking", description: "Real-time monitoring", iconBg: "#F5F3FF", iconColor: "#7C3AED" },
+    { icon: TrendingUp, label: "Payroll Management", description: "Automated salary processing", iconBg: "#ECFDF3", iconColor: "#16A34A" },
+    { icon: Star, label: "Performance Review", description: "360-degree feedback", iconBg: "#FFF7ED", iconColor: "#EA580C" },
   ];
 
   const usageMetrics = [
-    { label: "Active Users", value: "247", change: "+12% this month", color: "text-blue-600", changeColor: "text-green-600" },
-    { label: "Transactions", value: "1,847", change: "+8% this month", color: "text-green-600", changeColor: "text-green-600" },
-    { label: "Uptime", value: "98.5%", change: "Last 30 days", color: "text-purple-600", changeColor: "text-gray-600" },
-    { label: "User Rating", value: "4.8", change: "Based on 156 reviews", color: "text-orange-600", changeColor: "text-gray-600" },
+    { label: "Active Users", value: "247", change: "+12% this month", color: "#2563EB", changeColor: "#16A34A" },
+    { label: "Transactions", value: "1,847", change: "+8% this month", color: "#16A34A", changeColor: "#16A34A" },
+    { label: "Uptime", value: "98.5%", change: "Last 30 days", color: "#7C3AED", changeColor: "#6B7280" },
+    { label: "User Rating", value: "4.8", change: "Based on 156 reviews", color: "#EA580C", changeColor: "#6B7280" },
   ];
 
   const recentActivity = [
-    { icon: Users, label: "User permissions updated", time: "2 hours ago", color: "text-blue-600", bg: "bg-blue-100" },
-    { icon: Shield, label: "Security policy enabled", time: "1 day ago", color: "text-green-600", bg: "bg-green-100" },
-    { icon: Settings, label: "System maintenance completed", time: "3 days ago", color: "text-purple-600", bg: "bg-purple-100" },
-    { icon: CheckCircle, label: "New module activated", time: "1 week ago", color: "text-orange-600", bg: "bg-orange-100" },
+    { icon: Users, label: "User permissions updated", time: "2 hours ago", color: "#2563EB", bg: "#DBEAFE" },
+    { icon: Shield, label: "Security policy enabled", time: "1 day ago", color: "#16A34A", bg: "#DCFCE7" },
+    { icon: Settings, label: "System maintenance completed", time: "3 days ago", color: "#7C3AED", bg: "#EDE9FE" },
+    { icon: CheckCircle, label: "New module activated", time: "1 week ago", color: "#EA580C", bg: "#FFEDD5" },
   ];
 
   const quickStats = {
@@ -43,175 +67,183 @@ export function ProductDetailOverview() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <div className="flex items-center justify-between mb-4">
-          <Link to="/karnovate/products" className="flex items-center gap-2 text-blue-600 hover:text-blue-700">
-            <ArrowLeft className="w-4 h-4" />
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F9FAFB" }}>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB", px: 4, py: 3 }}>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} justifyContent="space-between" sx={{ mb: 2 }}>
+          <Link component={RouterLink} to="/karnovate/products" underline="hover" color="#2563EB" sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <ArrowLeft size={16} />
             Back to Products
           </Link>
-          <div className="flex gap-3">
-            <Button variant="outline">
-              <Settings className="w-4 h-4 mr-2" />
+          <Stack direction="row" spacing={2}>
+            <Button variant="outlined" startIcon={<Settings size={16} />}>
               Settings
             </Button>
-            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
-              <Edit className="w-4 h-4 mr-2" />
+            <Button variant="contained" sx={{ bgcolor: "#2563EB", "&:hover": { bgcolor: "#1D4ED8" } }} startIcon={<Edit size={16} />}>
               Manage
             </Button>
-          </div>
-        </div>
+          </Stack>
+        </Stack>
 
-        <div className="flex items-start gap-4">
-          <div className="bg-blue-600 p-4 rounded-xl">
-            <Users className="w-8 h-8 text-white" />
-          </div>
-          <div className="flex-1">
-            <h1 className="text-3xl font-bold text-gray-900">Human Resource Management</h1>
-            <div className="flex items-center gap-3 mt-2">
-              <Badge className="bg-green-100 text-green-700">
-                Active
-              </Badge>
-              <span className="text-sm text-gray-600">247 Active Users</span>
-            </div>
-          </div>
-        </div>
+        <Stack direction={{ xs: "column", md: "row" }} spacing={3} alignItems={{ md: "center" }}>
+          <Box sx={{ bgcolor: "#2563EB", p: 2, borderRadius: 3, width: "fit-content" }}>
+            <Users size={32} color="#FFFFFF" />
+          </Box>
+          <Box sx={{ flex: 1 }}>
+            <Typography variant="h4" fontWeight={700} color="#111827">
+              Human Resource Management
+            </Typography>
+            <Stack direction="row" spacing={2} alignItems="center" sx={{ mt: 1 }}>
+              <Chip label="Active" size="small" sx={{ bgcolor: "#DCFCE7", color: "#166534", fontWeight: 600 }} />
+              <Typography variant="body2" color="#6B7280">
+                247 Active Users
+              </Typography>
+            </Stack>
+          </Box>
+        </Stack>
 
-        {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-gray-500 mt-4">
-          <Link to="/karnovate" className="hover:text-gray-700">Home</Link>
-          <span>/</span>
-          <Link to="/karnovate/products" className="hover:text-gray-700">Products & Apps</Link>
-          <span>/</span>
-          <span className="text-gray-900">HRM Details</span>
-        </nav>
-      </div>
+        <Breadcrumbs sx={{ mt: 3, color: "#6B7280" }}>
+          <Link component={RouterLink} to="/karnovate" underline="hover" color="inherit">
+            Home
+          </Link>
+          <Link component={RouterLink} to="/karnovate/products" underline="hover" color="inherit">
+            Products & Apps
+          </Link>
+          <Typography color="#111827">HRM Details</Typography>
+        </Breadcrumbs>
+      </Box>
 
-      {/* Tabs */}
-      <div className="bg-white border-b border-gray-200">
-        <div className="px-8">
-          <div className="flex items-center gap-1">
-            {tabs.map((tab) => {
-              const Icon = tab.icon;
-              return (
-                <button
-                  key={tab.id}
-                  className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-colors ${
-                    tab.active
-                      ? "border-blue-600 text-blue-600"
-                      : "border-transparent text-gray-600 hover:text-gray-900"
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  <span className="text-sm font-medium">{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+      <Box sx={{ bgcolor: "#FFFFFF", borderBottom: "1px solid #E5E7EB" }}>
+        <Tabs value="overview" sx={{ px: 4 }}>
+          {tabs.map((tab) => {
+            const Icon = tab.icon;
+            return <Tab key={tab.id} value={tab.id} label={tab.label} icon={<Icon size={16} />} iconPosition="start" />;
+          })}
+        </Tabs>
+      </Box>
 
-      <div className="p-8">
-        <div className="grid grid-cols-3 gap-6">
-          {/* Main Content */}
-          <div className="col-span-2 space-y-6">
-            {/* Product Description */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Product Description</h2>
-              <p className="text-gray-700 leading-relaxed mb-6">
-                Our comprehensive Human Resource Management system provides end-to-end solutions for managing your workforce. 
-                From employee onboarding to performance evaluation, this platform streamlines all HR processes while ensuring 
-                compliance with industry standards and regulations.
-              </p>
+      <Box sx={{ px: 4, py: 4 }}>
+        <Stack direction={{ xs: "column", lg: "row" }} spacing={3}>
+          <Stack spacing={3} sx={{ flex: 2 }}>
+            <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={600} color="#111827" sx={{ mb: 2 }}>
+                  Product Description
+                </Typography>
+                <Typography variant="body2" color="#374151" sx={{ mb: 3 }}>
+                  Our comprehensive Human Resource Management system provides end-to-end solutions for managing your workforce. From employee onboarding to performance evaluation, this platform streamlines all HR processes while ensuring compliance with industry standards and regulations.
+                </Typography>
+                <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
+                  {features.map((feature) => {
+                    const Icon = feature.icon;
+                    return (
+                      <Box key={feature.label} sx={{ flex: 1, bgcolor: feature.iconBg, p: 2, borderRadius: 2 }}>
+                        <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 1 }}>
+                          <Box sx={{ bgcolor: "#FFFFFF", p: 1, borderRadius: 2 }}>
+                            <Icon size={18} color={feature.iconColor} />
+                          </Box>
+                          <Typography fontWeight={600} color="#111827">
+                            {feature.label}
+                          </Typography>
+                        </Stack>
+                        <Typography variant="body2" color="#6B7280">
+                          {feature.description}
+                        </Typography>
+                      </Box>
+                    );
+                  })}
+                </Stack>
+              </CardContent>
+            </Card>
 
-              <div className="grid grid-cols-2 gap-4">
-                {features.map((feature, index) => {
-                  const Icon = feature.icon;
-                  return (
-                    <div key={index} className={`${feature.iconBg} p-4 rounded-lg`}>
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="bg-white p-2 rounded-lg">
-                          <Icon className={`w-5 h-5 ${feature.iconColor}`} />
-                        </div>
-                        <h3 className="font-medium text-gray-900">{feature.label}</h3>
-                      </div>
-                      <p className="text-sm text-gray-600">{feature.description}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={600} color="#111827" sx={{ mb: 1 }}>
+                  Usage Metrics
+                </Typography>
+                <Typography variant="body2" color="#6B7280" sx={{ mb: 3 }}>
+                  Current month performance indicators
+                </Typography>
+                <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
+                  {usageMetrics.map((metric) => (
+                    <Box key={metric.label} sx={{ flex: 1, textAlign: "center" }}>
+                      <Typography variant="h4" fontWeight={700} sx={{ color: metric.color }}>
+                        {metric.value}
+                      </Typography>
+                      <Typography variant="body2" fontWeight={600} color="#111827">
+                        {metric.label}
+                      </Typography>
+                      <Typography variant="caption" sx={{ color: metric.changeColor }}>
+                        {metric.change}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Stack>
+              </CardContent>
+            </Card>
+          </Stack>
 
-            {/* Usage Metrics */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-xl font-semibold text-gray-900 mb-2">Usage Metrics</h2>
-              <p className="text-sm text-gray-600 mb-6">Current month performance indicators</p>
+          <Stack spacing={3} sx={{ flex: 1 }}>
+            <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+              <CardContent>
+                <Typography fontWeight={600} color="#111827" sx={{ mb: 2 }}>
+                  Quick Stats
+                </Typography>
+                <Stack spacing={1.5}>
+                  {[
+                    { label: "License Type", value: quickStats.licenseType },
+                    { label: "Deployment", value: quickStats.deployment },
+                    { label: "Version", value: quickStats.version },
+                    { label: "Last Updated", value: quickStats.lastUpdated },
+                  ].map((item) => (
+                    <Stack key={item.label} direction="row" justifyContent="space-between" alignItems="center">
+                      <Typography variant="body2" color="#6B7280">
+                        {item.label}
+                      </Typography>
+                      <Typography variant="body2" fontWeight={600} color="#111827">
+                        {item.value}
+                      </Typography>
+                    </Stack>
+                  ))}
+                  <Stack direction="row" justifyContent="space-between" alignItems="center">
+                    <Typography variant="body2" color="#6B7280">
+                      Support Level
+                    </Typography>
+                    <Chip label={quickStats.supportLevel} size="small" sx={{ bgcolor: "#DCFCE7", color: "#166534", fontWeight: 600 }} />
+                  </Stack>
+                </Stack>
+              </CardContent>
+            </Card>
 
-              <div className="grid grid-cols-4 gap-6">
-                {usageMetrics.map((metric, index) => (
-                  <div key={index} className="text-center">
-                    <p className={`text-3xl font-bold ${metric.color} mb-1`}>{metric.value}</p>
-                    <p className="text-sm text-gray-900 font-medium mb-1">{metric.label}</p>
-                    <p className={`text-xs ${metric.changeColor}`}>{metric.change}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Sidebar */}
-          <div className="space-y-6">
-            {/* Quick Stats */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="font-semibold text-gray-900 mb-4">Quick Stats</h3>
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">License Type</span>
-                  <span className="font-medium text-gray-900">{quickStats.licenseType}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Deployment</span>
-                  <span className="font-medium text-gray-900">{quickStats.deployment}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Version</span>
-                  <span className="font-medium text-gray-900">{quickStats.version}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Last Updated</span>
-                  <span className="font-medium text-gray-900">{quickStats.lastUpdated}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Support Level</span>
-                  <Badge className="bg-green-100 text-green-700">{quickStats.supportLevel}</Badge>
-                </div>
-              </div>
-            </div>
-
-            {/* Recent Activity */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="font-semibold text-gray-900 mb-4">Recent Activity</h3>
-              <div className="space-y-3">
-                {recentActivity.map((activity, index) => {
-                  const Icon = activity.icon;
-                  return (
-                    <div key={index} className="flex items-start gap-3">
-                      <div className={`${activity.bg} p-2 rounded-lg flex-shrink-0`}>
-                        <Icon className={`w-4 h-4 ${activity.color}`} />
-                      </div>
-                      <div className="flex-1">
-                        <p className="text-sm font-medium text-gray-900">{activity.label}</p>
-                        <p className="text-xs text-gray-500">{activity.time}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            <Card sx={{ borderRadius: 3, border: "1px solid #E5E7EB" }}>
+              <CardContent>
+                <Typography fontWeight={600} color="#111827" sx={{ mb: 2 }}>
+                  Recent Activity
+                </Typography>
+                <Stack spacing={2}>
+                  {recentActivity.map((activity) => {
+                    const Icon = activity.icon;
+                    return (
+                      <Stack key={activity.label} direction="row" spacing={2} alignItems="flex-start">
+                        <Box sx={{ bgcolor: activity.bg, p: 1, borderRadius: 2 }}>
+                          <Icon size={16} color={activity.color} />
+                        </Box>
+                        <Box>
+                          <Typography variant="body2" fontWeight={600} color="#111827">
+                            {activity.label}
+                          </Typography>
+                          <Typography variant="caption" color="#6B7280">
+                            {activity.time}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    );
+                  })}
+                </Stack>
+              </CardContent>
+            </Card>
+          </Stack>
+        </Stack>
+      </Box>
+    </Box>
   );
 }
